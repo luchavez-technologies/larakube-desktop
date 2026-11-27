@@ -24,11 +24,15 @@ import EnvironmentVariablesTable, {
     createDraftRow,
     normalizeEnvKey,
     type DraftEnvRow,
+    type EnvKeyClassification,
+    type EnvMarkAction,
     type EnvTableRow,
     type StagedEnvChange,
 } from '@/components/environment-variables-table';
 import { cn } from '@/lib/utils';
 import {
+    classify as classifyRoute,
+    mark as markRoute,
     pull as pullRoute,
     push as pushRoute,
     status as statusRoute,
@@ -39,6 +43,10 @@ import type { ProjectEnvironment } from '@/types/larakube';
 type DriftItem = {
     key: string;
     status: string;
+    owner?: 'managed' | 'app';
+    secret?: boolean;
+    build?: boolean;
+    reason?: string;
     isSecret: boolean;
     isExcluded: boolean;
     isBlank?: boolean;
@@ -135,6 +143,8 @@ export default function EnvironmentSecretsCard({
         push?: string;
         pull?: string;
         update?: string;
+        classify?: string;
+        mark?: string;
     };
     onOpenPipelineSettings?: () => void;
     refreshKey?: string | number | null;
@@ -159,6 +169,7 @@ export default function EnvironmentSecretsCard({
     ]);
 
     const [saving, setSaving] = useState(false);
+    const [markingKey, setMarkingKey] = useState<string | null>(null);
     const [pushing, setPushing] = useState(false);
     const [leaveBlank, setLeaveBlank] = useState(false);
     const [pulling, setPulling] = useState(false);
@@ -181,6 +192,16 @@ export default function EnvironmentSecretsCard({
     const updateUrl =
         customEndpoints?.update ??
         (project.id ? updateRoute({ project: project.id }).url : '');
+    const classifyUrl = customEndpoints
+        ? (customEndpoints.classify ?? '')
+        : project.id
+          ? classifyRoute({ project: project.id }).url
+          : '';
+    const markUrl = customEndpoints
+        ? (customEndpoints.mark ?? '')
+        : project.id
+          ? markRoute({ project: project.id }).url
+          : '';
 
     const editable = Boolean(updateUrl);
     const isLocalEnv = activeEnv === 'local';
@@ -286,6 +307,102 @@ export default function EnvironmentSecretsCard({
     function discardChanges() {
         setStagedChanges({});
         setDraftRows([createDraftRow()]);
+    }
+
+    async function handleClassifyKey(
+        key: string,
+        value: string,
+    ): Promise<EnvKeyClassification | null> {
+        if (!classifyUrl) {
+            return null;
+        }
+
+        const params = new URLSearchParams({
+            environment: activeEnv,
+            key,
+            value,
+        });
+
+        try {
+            const response = await fetch(
+                `${classifyUrl}?${params.toString()}`,
+                {
+                    headers: { Accept: 'application/json' },
+                },
+            );
+            if (!response.ok) {
+                return null;
+            }
+            const json = await response.json();
+
+            return (json.classification ?? null) as EnvKeyClassification | null;
+        } catch {
+            return null;
+        }
+    }
+
+    async function handleMarkKey(key: string, action: EnvMarkAction) {
+        if (!markUrl) {
+            return;
+        }
+
+        setMarkingKey(key);
+        setMessage(null);
+
+        try {
+            const response = await fetch(markUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN':
+                        (
+                            document.querySelector(
+                                'meta[name="csrf-token"]',
+                            ) as HTMLMetaElement | null
+                        )?.content ?? '',
+                },
+                body: JSON.stringify({
+                    environment: activeEnv,
+                    key,
+                    action,
+                    reveal: revealRef.current,
+                }),
+            });
+
+            const result = await response.json();
+            if (!response.ok || !result.success) {
+                setMessage({
+                    text:
+                        result.error ??
+                        `Failed to update classification for ${key}.`,
+                    type: 'error',
+                });
+
+                return;
+            }
+
+            if (result.status) {
+                setData(result.status);
+            } else {
+                fetchStatus(revealRef.current);
+            }
+
+            setMessage({
+                text:
+                    action === 'reset'
+                        ? `Reset classification override for ${key}.`
+                        : `Updated ${key} classification in .larakube.json.`,
+                type: 'ok',
+            });
+        } catch (err: unknown) {
+            setMessage({
+                text: err instanceof Error ? err.message : 'Request failed.',
+                type: 'error',
+            });
+        } finally {
+            setMarkingKey(null);
+        }
     }
 
     const stagedVariables = useMemo(() => {
@@ -431,7 +548,10 @@ export default function EnvironmentSecretsCard({
             (data?.items ?? []).map((item) => ({
                 key: item.key,
                 value: item.local,
-                isSecret: item.isSecret,
+                isSecret: item.secret ?? item.isSecret,
+                owner: item.owner,
+                build: item.build,
+                reason: item.reason,
                 status: item.status,
                 isExcluded: item.isExcluded,
                 clusterValue: item.cluster,
@@ -442,7 +562,7 @@ export default function EnvironmentSecretsCard({
     const needsValue = useMemo(
         () =>
             (data?.items ?? [])
-                .filter((item) => item.isBlank)
+                .filter((item) => item.isBlank && item.owner !== 'managed')
                 .map((item) => item.key),
         [data],
     );
@@ -844,6 +964,11 @@ export default function EnvironmentSecretsCard({
                     isStaticSite={isStaticSpa}
                     secretTargetLabel="app-secrets"
                     configTargetLabel="app-config"
+                    onMarkKey={editable && markUrl ? handleMarkKey : undefined}
+                    markingKey={markingKey}
+                    onClassifyKey={
+                        editable && classifyUrl ? handleClassifyKey : undefined
+                    }
                 />
 
                 {/* Bottom Action Footer */}

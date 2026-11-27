@@ -234,6 +234,8 @@ Route::get('/projects/{project}/dotenv/status', [ProjectDotenvController::class,
 Route::post('/projects/{project}/dotenv/update', [ProjectDotenvController::class, 'update'])->name('projects.dotenv.update');
 Route::post('/projects/{project}/dotenv/push', [ProjectDotenvController::class, 'push'])->name('projects.dotenv.push');
 Route::post('/projects/{project}/dotenv/pull', [ProjectDotenvController::class, 'pull'])->name('projects.dotenv.pull');
+Route::get('/projects/{project}/dotenv/classify', [ProjectDotenvController::class, 'classify'])->name('projects.dotenv.classify');
+Route::post('/projects/{project}/dotenv/mark', [ProjectDotenvController::class, 'mark'])->name('projects.dotenv.mark');
 
 Route::get('/plex', [PlexController::class, 'entry'])->name('plex');
 Route::get('/servers/{server}/plex', [PlexController::class, 'index'])->name('servers.plex.index');

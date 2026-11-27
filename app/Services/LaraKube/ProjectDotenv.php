@@ -63,6 +63,114 @@ class ProjectDotenv
     }
 
     /**
+     * Ask the CLI classifier how a single key (and optional value) is classified
+     * for this project and environment, without touching a cluster.
+     *
+     * @return array{key: string, owner: string, managed: bool, secret: bool, build: bool, reason: string}|null
+     */
+    public function classify(string $projectPath, string $environment, string $key, ?string $value = null): ?array
+    {
+        $cli = $this->locator->find('larakube');
+        $hostPath = $this->locator->isWindows() ? WslDistro::toWindows($projectPath) : $projectPath;
+
+        if ($cli === null || ! is_dir($hostPath)) {
+            return null;
+        }
+
+        try {
+            $cmd = [$cli, 'dotenv', $environment, '--classify='.$key, '--json', '--no-interaction'];
+            if ($value !== null && $value !== '') {
+                $cmd[] = '--value='.$value;
+            }
+            $result = $this->locator->run($cmd, 15, cwd: $projectPath);
+        } catch (ProcessTimedOutException) {
+            return null;
+        }
+
+        $lines = preg_split('/\R/', trim($result->output())) ?: [];
+        $decoded = json_decode((string) end($lines), true);
+
+        if (! is_array($decoded) || ($decoded['success'] ?? false) !== true) {
+            return null;
+        }
+
+        return [
+            'key' => (string) ($decoded['key'] ?? $key),
+            'owner' => (string) ($decoded['owner'] ?? ((bool) ($decoded['managed'] ?? false) ? 'managed' : 'app')),
+            'managed' => (bool) ($decoded['managed'] ?? false),
+            'secret' => (bool) ($decoded['secret'] ?? false),
+            'build' => (bool) ($decoded['build'] ?? false),
+            'reason' => (string) ($decoded['reason'] ?? 'default'),
+        ];
+    }
+
+    /**
+     * Persist a per-project classification override via `larakube env:mark`.
+     *
+     * @return array{success: bool, error: ?string, override: mixed, classification: ?array<string, mixed>}
+     */
+    public function mark(string $projectPath, string $key, string $action): array
+    {
+        $cli = $this->locator->find('larakube');
+        $hostPath = $this->locator->isWindows() ? WslDistro::toWindows($projectPath) : $projectPath;
+
+        if ($cli === null || ! is_dir($hostPath)) {
+            return ['success' => false, 'error' => 'LaraKube CLI not found.', 'override' => null, 'classification' => null];
+        }
+
+        $flags = match ($action) {
+            'secret' => ['--secret'],
+            'setting' => ['--setting'],
+            'build' => ['--build'],
+            'setting-build' => ['--setting', '--build'],
+            'runtime' => ['--runtime'],
+            'reset' => ['--reset'],
+            default => null,
+        };
+
+        if ($flags === null) {
+            return ['success' => false, 'error' => "Unsupported env:mark action '{$action}'.", 'override' => null, 'classification' => null];
+        }
+
+        try {
+            $cmd = [$cli, 'env:mark', $key, ...$flags, '--json', '--no-interaction'];
+            $result = $this->locator->run($cmd, 15, cwd: $projectPath);
+        } catch (ProcessTimedOutException) {
+            return ['success' => false, 'error' => 'Timed out running larakube env:mark.', 'override' => null, 'classification' => null];
+        }
+
+        $lines = preg_split('/\R/', trim($result->output())) ?: [];
+        $decoded = json_decode((string) end($lines), true);
+
+        if (! is_array($decoded)) {
+            $error = trim($result->errorOutput() ?: $result->output());
+
+            return [
+                'success' => false,
+                'error' => $error !== '' ? $error : 'Failed to update key classification.',
+                'override' => null,
+                'classification' => null,
+            ];
+        }
+
+        if (($decoded['success'] ?? false) !== true) {
+            return [
+                'success' => false,
+                'error' => is_string($decoded['error'] ?? null) ? $decoded['error'] : 'Failed to update key classification.',
+                'override' => null,
+                'classification' => null,
+            ];
+        }
+
+        return [
+            'success' => true,
+            'error' => null,
+            'override' => $decoded['override'] ?? null,
+            'classification' => is_array($decoded['classification'] ?? null) ? $decoded['classification'] : null,
+        ];
+    }
+
+    /**
      * Update environment variables on local disk (.env or .env.{environment}),
      * push to the cluster (OpenBao / app-secrets) or CI ({ENV}_BUILD_ENV for
      * static sites), and optionally trigger rolling restart.

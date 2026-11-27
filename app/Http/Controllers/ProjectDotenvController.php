@@ -49,6 +49,55 @@ class ProjectDotenvController extends Controller
         return response()->json($result);
     }
 
+    public function classify(Request $request, Project $project): JsonResponse
+    {
+        $validated = $request->validate([
+            'environment' => ['nullable', 'string'],
+            'key' => ['required', 'string', 'regex:/^[A-Za-z_][A-Za-z0-9_]*$/'],
+            'value' => ['nullable', 'string'],
+        ]);
+
+        $environment = (string) ($validated['environment'] ?? 'production');
+        $key = (string) $validated['key'];
+        $value = isset($validated['value']) ? (string) $validated['value'] : null;
+
+        return response()->json([
+            'classification' => $this->dotenv->classify($project->path, $environment, $key, $value),
+        ]);
+    }
+
+    public function mark(Request $request, Project $project): JsonResponse
+    {
+        abort_unless($project->existsOnHost(), 404);
+
+        $validated = $request->validate([
+            'environment' => ['nullable', 'string'],
+            'key' => ['required', 'string', 'regex:/^[A-Za-z_][A-Za-z0-9_]*$/'],
+            'action' => ['required', 'string', 'in:secret,setting,build,setting-build,runtime,reset'],
+            'reveal' => ['nullable', 'boolean'],
+        ]);
+
+        $environment = (string) ($validated['environment'] ?? 'production');
+        $key = (string) $validated['key'];
+        $action = (string) $validated['action'];
+        $reveal = (bool) ($validated['reveal'] ?? false);
+
+        $result = $this->dotenv->mark($project->path, $key, $action);
+
+        if (! $result['success']) {
+            return response()->json([
+                'success' => false,
+                'error' => $result['error'] ?? 'Failed to update key classification.',
+            ], 422);
+        }
+
+        return response()->json([
+            'success' => true,
+            'result' => $result,
+            'status' => $this->dotenv->get($project->path, $environment, $reveal),
+        ]);
+    }
+
     public function push(Request $request, Project $project): RedirectResponse
     {
         $environment = (string) $request->input('environment', 'production');

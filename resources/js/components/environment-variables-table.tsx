@@ -1,14 +1,46 @@
-import { useRef, useState } from 'react';
-import { Globe, Lock, Plus, RotateCw, Search, Trash2, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+    Globe,
+    Lock,
+    MoreHorizontal,
+    Package,
+    Plus,
+    RotateCcw,
+    RotateCw,
+    Search,
+    Server,
+    ShieldCheck,
+    Trash2,
+    X,
+} from 'lucide-react';
 import Button from '@/components/button';
 import InfoTooltip from '@/components/info-tooltip';
 import StatusPill from '@/components/status-pill';
 import { cn } from '@/lib/utils';
 
+export type EnvKeyClassification = {
+    owner: 'managed' | 'app';
+    managed: boolean;
+    secret: boolean;
+    build: boolean;
+    reason: string;
+};
+
+export type EnvMarkAction =
+    | 'secret'
+    | 'setting'
+    | 'build'
+    | 'setting-build'
+    | 'runtime'
+    | 'reset';
+
 export type EnvTableRow = {
     key: string;
     value: string | null;
     isSecret: boolean;
+    owner?: 'managed' | 'app';
+    build?: boolean;
+    reason?: string;
     status?: string;
     isExcluded?: boolean;
     clusterValue?: string | null;
@@ -19,6 +51,9 @@ export type DraftEnvRow = {
     key: string;
     value: string;
     isSecret: boolean;
+    build?: boolean;
+    owner?: 'managed' | 'app';
+    reason?: string;
     secretTouched?: boolean;
 };
 
@@ -48,30 +83,14 @@ export function normalizeEnvKey(raw: string): string {
     return raw.trim().toUpperCase().replace(/\s+/g, '_');
 }
 
-export function inferIsSecretKey(key: string): boolean {
-    const upper = key.toUpperCase();
-
-    return (
-        upper.includes('SECRET') ||
-        upper.includes('KEY') ||
-        upper.includes('PASSWORD') ||
-        upper.includes('PASS') ||
-        upper.includes('TOKEN') ||
-        upper.includes('PRIVATE') ||
-        upper.includes('DSN') ||
-        upper.includes('CREDENTIAL')
-    );
-}
-
 /**
  * Parse `KEY=value` lines from pasted `.env` content, ignoring blank lines,
  * comments, optional `export ` prefixes, and matching surrounding quotes.
  */
 export function parseDotenv(
     text: string,
-): Array<{ key: string; value: string; isSecret: boolean }> {
-    const entries: Array<{ key: string; value: string; isSecret: boolean }> =
-        [];
+): Array<{ key: string; value: string }> {
+    const entries: Array<{ key: string; value: string }> = [];
 
     for (const raw of text.split(/\r?\n/)) {
         const line = raw.trim().replace(/^export\s+/, '');
@@ -99,7 +118,6 @@ export function parseDotenv(
             entries.push({
                 key,
                 value,
-                isSecret: inferIsSecretKey(key),
             });
         }
     }
@@ -283,6 +301,9 @@ export default function EnvironmentVariablesTable({
     secretTargetLabel = 'app-secrets',
     configTargetLabel = 'app-config',
     emptyMessage = 'No environment variables found.',
+    onMarkKey,
+    markingKey = null,
+    onClassifyKey,
 }: {
     rows: EnvTableRow[];
     stagedChanges: Record<string, StagedEnvChange>;
@@ -301,6 +322,12 @@ export default function EnvironmentVariablesTable({
     secretTargetLabel?: string;
     configTargetLabel?: string;
     emptyMessage?: string;
+    onMarkKey?: (key: string, action: EnvMarkAction) => Promise<void> | void;
+    markingKey?: string | null;
+    onClassifyKey?: (
+        key: string,
+        value: string,
+    ) => Promise<EnvKeyClassification | null>;
 }) {
     const [search, setSearch] = useState('');
     const [filter, setFilter] = useState<
@@ -309,7 +336,50 @@ export default function EnvironmentVariablesTable({
     const [focusedMaskedKey, setFocusedMaskedKey] = useState<string | null>(
         null,
     );
+    const [openMenuKey, setOpenMenuKey] = useState<string | null>(null);
     const tableRef = useRef<HTMLTableElement>(null);
+    const draftRowsRef = useRef(draftRows);
+    draftRowsRef.current = draftRows;
+    const classifyTimersRef = useRef<
+        Record<string, ReturnType<typeof setTimeout>>
+    >({});
+
+    useEffect(() => {
+        const timers = classifyTimersRef.current;
+
+        return () => {
+            for (const timer of Object.values(timers)) {
+                clearTimeout(timer);
+            }
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!openMenuKey) {
+            return;
+        }
+
+        function handlePointerDown(event: MouseEvent) {
+            const target = event.target as HTMLElement | null;
+            if (!target?.closest('[data-env-mark-menu]')) {
+                setOpenMenuKey(null);
+            }
+        }
+
+        function handleKeyDown(event: KeyboardEvent) {
+            if (event.key === 'Escape') {
+                setOpenMenuKey(null);
+            }
+        }
+
+        document.addEventListener('mousedown', handlePointerDown);
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.removeEventListener('mousedown', handlePointerDown);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [openMenuKey]);
 
     const existingKeys = new Set(rows.map((r) => r.key));
     const sortedRows = [...rows].sort((a, b) => a.key.localeCompare(b.key));
@@ -391,25 +461,92 @@ export default function EnvironmentVariablesTable({
         focusCell(`input[data-draft-key="${nextRow.id}"]`);
     }
 
+    function scheduleDraftClassify(
+        draftId: string,
+        rawKey: string,
+        value: string,
+    ) {
+        const existingTimer = classifyTimersRef.current[draftId];
+        if (existingTimer) {
+            clearTimeout(existingTimer);
+            delete classifyTimersRef.current[draftId];
+        }
+
+        if (!onClassifyKey) {
+            return;
+        }
+
+        const normalized = normalizeEnvKey(rawKey);
+        if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(normalized)) {
+            return;
+        }
+
+        classifyTimersRef.current[draftId] = setTimeout(() => {
+            delete classifyTimersRef.current[draftId];
+            onClassifyKey(normalized, value)
+                .then((classification) => {
+                    if (!classification) {
+                        return;
+                    }
+
+                    const current = draftRowsRef.current;
+                    let changed = false;
+                    const next = current.map((row) => {
+                        if (
+                            row.id !== draftId ||
+                            normalizeEnvKey(row.key) !== normalized
+                        ) {
+                            return row;
+                        }
+
+                        changed = true;
+
+                        return {
+                            ...row,
+                            isSecret: row.secretTouched
+                                ? row.isSecret
+                                : classification.secret,
+                            build: classification.build,
+                            owner: classification.owner,
+                            reason: classification.reason,
+                        };
+                    });
+
+                    if (changed) {
+                        onChangeDraftRows(next);
+                    }
+                })
+                .catch(() => {});
+        }, 250);
+    }
+
     function updateDraftRow(id: string, patch: Partial<DraftEnvRow>) {
         const base =
             draftRows.length > 0
                 ? ensureTrailingBlank(draftRows)
                 : [{ ...FALLBACK_BLANK_ROW }];
+        let classifyTarget: { key: string; value: string } | null = null;
         const mapped = base.map((row) => {
             if (row.id !== id) {
                 return row;
             }
 
             const updated = { ...row, ...patch };
-            if (patch.key !== undefined && !updated.secretTouched) {
-                updated.isSecret = inferIsSecretKey(updated.key);
+            if (patch.key !== undefined || patch.value !== undefined) {
+                classifyTarget = {
+                    key: updated.key,
+                    value: updated.value,
+                };
             }
 
             return updated;
         });
 
         onChangeDraftRows(ensureTrailingBlank(mapped));
+        if (classifyTarget !== null) {
+            const target = classifyTarget as { key: string; value: string };
+            scheduleDraftClassify(id, target.key, target.value);
+        }
     }
 
     function removeDraftRow(id: string) {
@@ -467,10 +604,15 @@ export default function EnvironmentVariablesTable({
         const fallbackSecret = Boolean(targetDraft?.isSecret);
 
         let insertedIntoDrafts = 0;
+        const pastedDrafts: Array<{ id: string; key: string; value: string }> =
+            [];
 
         for (const entry of entries) {
             const existingRow = rows.find((r) => r.key === entry.key);
             if (existingRow) {
+                if (existingRow.owner === 'managed') {
+                    continue;
+                }
                 onStageEdit(
                     entry.key,
                     entry.value,
@@ -482,20 +624,24 @@ export default function EnvironmentVariablesTable({
                 continue;
             }
 
-            const desiredSecret = preserveTargetSecret
-                ? fallbackSecret
-                : entry.isSecret;
+            const desiredSecret = preserveTargetSecret ? fallbackSecret : false;
 
             const existingDraftIndex = nextDrafts.findIndex(
                 (d) => normalizeEnvKey(d.key) === entry.key,
             );
             if (existingDraftIndex >= 0) {
+                const targetRow = nextDrafts[existingDraftIndex];
                 nextDrafts[existingDraftIndex] = {
-                    ...nextDrafts[existingDraftIndex],
+                    ...targetRow,
                     key: entry.key,
                     value: entry.value,
                     isSecret: desiredSecret,
                 };
+                pastedDrafts.push({
+                    id: targetRow.id,
+                    key: entry.key,
+                    value: entry.value,
+                });
                 continue;
             }
 
@@ -507,21 +653,31 @@ export default function EnvironmentVariablesTable({
                     value: entry.value,
                     isSecret: desiredSecret,
                 };
+                pastedDrafts.push({
+                    id: slot.id,
+                    key: entry.key,
+                    value: entry.value,
+                });
             } else {
-                nextDrafts.splice(
-                    targetIndex + insertedIntoDrafts,
-                    0,
-                    createDraftRow({
-                        key: entry.key,
-                        value: entry.value,
-                        isSecret: desiredSecret,
-                    }),
-                );
+                const created = createDraftRow({
+                    key: entry.key,
+                    value: entry.value,
+                    isSecret: desiredSecret,
+                });
+                nextDrafts.splice(targetIndex + insertedIntoDrafts, 0, created);
+                pastedDrafts.push({
+                    id: created.id,
+                    key: entry.key,
+                    value: entry.value,
+                });
             }
             insertedIntoDrafts += 1;
         }
 
         onChangeDraftRows(ensureTrailingBlank(nextDrafts));
+        for (const pasted of pastedDrafts) {
+            scheduleDraftClassify(pasted.id, pasted.key, pasted.value);
+        }
 
         return true;
     }
@@ -660,6 +816,8 @@ export default function EnvironmentVariablesTable({
                                     )}
 
                                 {filteredExisting.map((row, idx) => {
+                                    const isManaged = row.owner === 'managed';
+                                    const rowEditable = editable && !isManaged;
                                     const staged = stagedChanges[row.key];
                                     const isStaged = row.key in stagedChanges;
                                     const isDeleted = staged?.value === null;
@@ -680,7 +838,7 @@ export default function EnvironmentVariablesTable({
                                           : (row.value ?? '');
 
                                     const canToggleThisRow =
-                                        editable &&
+                                        rowEditable &&
                                         canToggleSecret &&
                                         !isDeleted &&
                                         (reveal || !row.isSecret || isStaged);
@@ -690,6 +848,7 @@ export default function EnvironmentVariablesTable({
                                             key={row.key}
                                             className={cn(
                                                 'divide-x divide-line transition-colors hover:bg-paper/30',
+                                                isManaged && 'bg-paper/20',
                                                 isStaged &&
                                                     !isDeleted &&
                                                     'bg-brand/5',
@@ -702,7 +861,7 @@ export default function EnvironmentVariablesTable({
                                             </td>
 
                                             <td className="px-3 py-2 font-mono">
-                                                <div className="flex items-center gap-2">
+                                                <div className="flex flex-wrap items-center gap-2">
                                                     {effectiveSecret ? (
                                                         <span title="Secret">
                                                             <Lock className="size-3 shrink-0 text-amber-500" />
@@ -721,6 +880,41 @@ export default function EnvironmentVariablesTable({
                                                     >
                                                         {row.key}
                                                     </span>
+                                                    {isManaged && (
+                                                        <InfoTooltip
+                                                            trigger={
+                                                                <span className="inline-flex items-center gap-1 rounded-full bg-badge px-1.5 py-0.5 font-sans text-[10px] font-medium text-soft">
+                                                                    <ShieldCheck className="size-2.5 text-brand" />
+                                                                    <span>
+                                                                        Managed
+                                                                        by
+                                                                        LaraKube
+                                                                    </span>
+                                                                </span>
+                                                            }
+                                                        >
+                                                            {row.reason
+                                                                ? `Managed by LaraKube (${row.reason}) — read-only.`
+                                                                : 'Managed by LaraKube — read-only.'}
+                                                        </InfoTooltip>
+                                                    )}
+                                                    {row.build &&
+                                                        !isStaticSite && (
+                                                            <InfoTooltip
+                                                                trigger={
+                                                                    <span className="inline-flex items-center gap-1 rounded-full bg-paper px-1.5 py-0.5 font-sans text-[10px] font-medium text-soft">
+                                                                        <Package className="size-2.5" />
+                                                                        <span>
+                                                                            Build
+                                                                        </span>
+                                                                    </span>
+                                                                }
+                                                            >
+                                                                {row.reason
+                                                                    ? `Included in image build (${row.reason}).`
+                                                                    : 'Included in image build.'}
+                                                            </InfoTooltip>
+                                                        )}
                                                     {(row.status ===
                                                         'rotated' ||
                                                         row.status ===
@@ -846,7 +1040,7 @@ export default function EnvironmentVariablesTable({
                                             </td>
 
                                             <td className="p-0">
-                                                {editable && !isDeleted ? (
+                                                {rowEditable && !isDeleted ? (
                                                     isMaskedUnrevealed &&
                                                     !isEditingMasked ? (
                                                         <button
@@ -999,8 +1193,8 @@ export default function EnvironmentVariablesTable({
                                             )}
 
                                             <td className="px-2 py-1.5 text-right">
-                                                {editable && (
-                                                    <div className="flex items-center justify-end gap-1">
+                                                {rowEditable && (
+                                                    <div className="relative flex items-center justify-end gap-1">
                                                         {isStaged && (
                                                             <button
                                                                 type="button"
@@ -1019,6 +1213,150 @@ export default function EnvironmentVariablesTable({
                                                                 <RotateCw className="size-3.5" />
                                                             </button>
                                                         )}
+                                                        {onMarkKey &&
+                                                            !isDeleted && (
+                                                                <div
+                                                                    data-env-mark-menu
+                                                                    className="relative"
+                                                                >
+                                                                    <button
+                                                                        type="button"
+                                                                        disabled={
+                                                                            markingKey ===
+                                                                            row.key
+                                                                        }
+                                                                        onClick={() =>
+                                                                            setOpenMenuKey(
+                                                                                openMenuKey ===
+                                                                                    row.key
+                                                                                    ? null
+                                                                                    : row.key,
+                                                                            )
+                                                                        }
+                                                                        className="cursor-pointer rounded p-1 text-soft transition-colors hover:bg-paper hover:text-ink disabled:opacity-50"
+                                                                        title={`Classify ${row.key} (env:mark)`}
+                                                                    >
+                                                                        {markingKey ===
+                                                                        row.key ? (
+                                                                            <RotateCw className="size-3.5 animate-spin" />
+                                                                        ) : (
+                                                                            <MoreHorizontal className="size-3.5" />
+                                                                        )}
+                                                                    </button>
+
+                                                                    {openMenuKey ===
+                                                                        row.key && (
+                                                                        <div className="absolute top-full right-0 z-30 mt-1 w-48 rounded-lg border border-line bg-surface p-1 text-left shadow-lg">
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() => {
+                                                                                    setOpenMenuKey(
+                                                                                        null,
+                                                                                    );
+                                                                                    void onMarkKey(
+                                                                                        row.key,
+                                                                                        'secret',
+                                                                                    );
+                                                                                }}
+                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink hover:bg-paper"
+                                                                            >
+                                                                                <Lock className="size-3.5 text-amber-500" />
+                                                                                <span>
+                                                                                    Mark
+                                                                                    as
+                                                                                    secret
+                                                                                </span>
+                                                                            </button>
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() => {
+                                                                                    setOpenMenuKey(
+                                                                                        null,
+                                                                                    );
+                                                                                    void onMarkKey(
+                                                                                        row.key,
+                                                                                        'setting',
+                                                                                    );
+                                                                                }}
+                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink hover:bg-paper"
+                                                                            >
+                                                                                <Globe className="size-3.5 text-blue-500" />
+                                                                                <span>
+                                                                                    Mark
+                                                                                    as
+                                                                                    setting
+                                                                                </span>
+                                                                            </button>
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() => {
+                                                                                    setOpenMenuKey(
+                                                                                        null,
+                                                                                    );
+                                                                                    void onMarkKey(
+                                                                                        row.key,
+                                                                                        effectiveSecret
+                                                                                            ? 'setting-build'
+                                                                                            : 'build',
+                                                                                    );
+                                                                                }}
+                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink hover:bg-paper"
+                                                                            >
+                                                                                <Package className="size-3.5 text-brand" />
+                                                                                <span>
+                                                                                    Mark
+                                                                                    as
+                                                                                    build-time
+                                                                                </span>
+                                                                            </button>
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() => {
+                                                                                    setOpenMenuKey(
+                                                                                        null,
+                                                                                    );
+                                                                                    void onMarkKey(
+                                                                                        row.key,
+                                                                                        'runtime',
+                                                                                    );
+                                                                                }}
+                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink hover:bg-paper"
+                                                                            >
+                                                                                <Server className="size-3.5 text-soft" />
+                                                                                <span>
+                                                                                    Mark
+                                                                                    as
+                                                                                    runtime
+                                                                                    only
+                                                                                </span>
+                                                                            </button>
+                                                                            {row.reason ===
+                                                                                'override' && (
+                                                                                <button
+                                                                                    type="button"
+                                                                                    onClick={() => {
+                                                                                        setOpenMenuKey(
+                                                                                            null,
+                                                                                        );
+                                                                                        void onMarkKey(
+                                                                                            row.key,
+                                                                                            'reset',
+                                                                                        );
+                                                                                    }}
+                                                                                    className="flex w-full cursor-pointer items-center gap-2 rounded-md border-t border-line/70 px-2.5 pt-2 pb-1.5 text-xs text-soft hover:bg-paper hover:text-ink"
+                                                                                >
+                                                                                    <RotateCcw className="size-3.5" />
+                                                                                    <span>
+                                                                                        Reset
+                                                                                        to
+                                                                                        automatic
+                                                                                    </span>
+                                                                                </button>
+                                                                            )}
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+                                                            )}
                                                         {!isDeleted && (
                                                             <button
                                                                 type="button"
@@ -1199,15 +1537,26 @@ export default function EnvironmentVariablesTable({
                                                     <InfoTooltip
                                                         className="w-full"
                                                         trigger={
-                                                            <div className="flex h-full w-full items-center px-3 py-2 font-mono text-[11px] whitespace-nowrap text-soft">
-                                                                {draft.isSecret &&
-                                                                !isStaticSite
-                                                                    ? secretTargetLabel
-                                                                    : isLocalEnv
-                                                                      ? '.env (mounted)'
-                                                                      : isStaticSite
-                                                                        ? 'Build-Time (.env)'
-                                                                        : configTargetLabel}
+                                                            <div className="flex h-full w-full items-center gap-1.5 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-soft">
+                                                                <span>
+                                                                    {draft.isSecret &&
+                                                                    !isStaticSite
+                                                                        ? secretTargetLabel
+                                                                        : isLocalEnv
+                                                                          ? '.env (mounted)'
+                                                                          : isStaticSite
+                                                                            ? 'Build-Time (.env)'
+                                                                            : configTargetLabel}
+                                                                </span>
+                                                                {draft.build &&
+                                                                    !isStaticSite && (
+                                                                        <span className="inline-flex items-center gap-0.5 rounded-full bg-paper px-1.5 py-0.5 font-sans text-[10px] font-medium text-soft">
+                                                                            <Package className="size-2.5" />
+                                                                            <span>
+                                                                                Build
+                                                                            </span>
+                                                                        </span>
+                                                                    )}
                                                             </div>
                                                         }
                                                     >
@@ -1216,10 +1565,10 @@ export default function EnvironmentVariablesTable({
                                                                 ? 'Static Local Dev pods mount your .env file directly from disk.'
                                                                 : 'Static site variables are saved to .env, baked at image build time, and synced to CI ({ENV}_BUILD_ENV).'
                                                             : draft.isSecret
-                                                              ? `Inferred from key name (*KEY*, *SECRET*, *PASSWORD*, *TOKEN*). Saved to .env and pushed to ${secretTargetLabel}.`
+                                                              ? `${draft.reason ? `Classified as secret (${draft.reason}). ` : ''}Saved to .env and pushed to ${secretTargetLabel}.`
                                                               : isLocalEnv
-                                                                ? 'Non-secret variables in Local Dev are saved to .env on disk and read via the container mount (not pushed to a ConfigMap).'
-                                                                : `Non-secret variable saved to .env and applied to ${configTargetLabel} during deploy.`}
+                                                                ? `${draft.reason ? `Classified as setting (${draft.reason}). ` : ''}Non-secret variables in Local Dev are saved to .env on disk and read via the container mount (not pushed to a ConfigMap).`
+                                                                : `${draft.reason ? `Classified as setting (${draft.reason}). ` : ''}Non-secret variable saved to .env and applied to ${configTargetLabel} during deploy.`}
                                                     </InfoTooltip>
                                                 )}
                                             </td>
