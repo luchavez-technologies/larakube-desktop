@@ -2,7 +2,6 @@
 
 use App\Enums\RunKind;
 use App\Jobs\Sync\SyncPlexJob;
-use App\Jobs\Sync\SyncServerBackupJob;
 use App\Jobs\Sync\SyncServerClusterUsersJob;
 use App\Jobs\Sync\SyncServerExternalDnsJob;
 use App\Jobs\Sync\SyncServerTlsJob;
@@ -623,25 +622,11 @@ test('demo mode off shows every server, even ones on the hidden list', function 
     File::deleteDirectory($home);
 });
 
-test('a server page asks for its backup state on its own, in one call', function () {
-    $bin = serversFakeCli();
-    serversFakeStacks();
-    Cache::flush();
-
-    $this->get(route('servers.show', 'workshop-demo'))
-        ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->missing('backup'));
-
-    File::deleteDirectory($bin);
-});
-
-test('a server page reads backup, plex, dns, tls, and clusterUsers straight from the database when fresh, never calling the cluster live', function () {
+test('a server page reads plex, dns, tls, and clusterUsers straight from the database when fresh, never calling the cluster live', function () {
     $bin = serversFakeCli();
     serversFakeStacks();
 
     $status = mock(ClusterStatus::class);
-    $status->shouldNotReceive('backup');
     $status->shouldNotReceive('plex');
     $status->shouldNotReceive('dns');
     $status->shouldNotReceive('tls');
@@ -655,10 +640,6 @@ test('a server page reads backup, plex, dns, tls, and clusterUsers straight from
         'kind' => 'vps',
         'context' => 'larakube-203.0.113.21',
         'status' => 'ready',
-        'backup_configured' => true,
-        'backup_data' => ['success' => true, 'configured' => true, 'destination' => ['bucket' => 'my-backups']],
-        'backup_sync_status' => 'fresh',
-        'backup_last_synced_at' => now(),
         'plex_data' => ['success' => true, 'initialized' => true],
         'plex_sync_status' => 'fresh',
         'plex_last_synced_at' => now(),
@@ -676,12 +657,10 @@ test('a server page reads backup, plex, dns, tls, and clusterUsers straight from
     $this->get(route('servers.show', 'workshop-demo'))
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $page) => $page
-            ->has('backup')
             ->has('plex')
             ->has('dns')
             ->has('tls')
             ->has('clusterUsers')
-            ->where('backup.destination.bucket', 'my-backups')
             ->where('plex.initialized', true)
             ->where('dns.0.group', 'client-a')
             ->where('tls.provider', 'letsencrypt')
@@ -690,7 +669,7 @@ test('a server page reads backup, plex, dns, tls, and clusterUsers straight from
     File::deleteDirectory($bin);
 });
 
-test('a server page falls back to a live call for backup, plex, dns, tls, and clusterUsers when the stored sync is stale', function () {
+test('a server page falls back to a live call for plex, dns, tls, and clusterUsers when the stored sync is stale', function () {
     $bin = serversFakeCli();
     serversFakeStacks();
 
@@ -701,8 +680,6 @@ test('a server page falls back to a live call for backup, plex, dns, tls, and cl
         'kind' => 'vps',
         'context' => 'larakube-203.0.113.21',
         'status' => 'ready',
-        'backup_sync_status' => 'fresh',
-        'backup_last_synced_at' => now()->subSeconds(SyncServerBackupJob::FRESH_SECONDS + 1),
         'plex_sync_status' => 'fresh',
         'plex_last_synced_at' => now()->subSeconds(SyncPlexJob::FRESH_SECONDS + 1),
         'externaldns_sync_status' => 'fresh',
@@ -716,7 +693,6 @@ test('a server page falls back to a live call for backup, plex, dns, tls, and cl
     $this->get(route('servers.show', 'workshop-demo'))
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $page) => $page
-            ->missing('backup')
             ->missing('plex')
             ->missing('dns')
             ->missing('tls')

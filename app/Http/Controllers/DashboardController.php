@@ -10,7 +10,6 @@ use App\Models\Project;
 use App\Models\Run;
 use App\Models\Server;
 use App\Models\ServerDomain;
-use App\Services\LaraKube\ClusterStatus;
 use App\Services\LaraKube\DomainCatalog;
 use App\Services\LaraKube\FleetMetrics;
 use App\Services\LaraKube\FrameworkCatalog;
@@ -33,7 +32,6 @@ class DashboardController extends Controller
         ProjectInspector $inspector,
         ToolLocator $locator,
         LocalCluster $localCluster,
-        ClusterStatus $clusterStatus,
         FleetMetrics $fleetMetrics,
         DomainCatalog $domains,
         GlobalSettings $settings,
@@ -191,7 +189,6 @@ class DashboardController extends Controller
                             'status' => $s->status,
                             'role' => $s->role,
                             'isCurrent' => $s->context !== null && $s->context === $currentContext,
-                            'backupConfigured' => $s->backup_configured,
                             'hasExternalDns' => $hasExternalDns,
                             'domains' => $serverDomains,
                             'capacity' => $s->capacity_data,
@@ -240,20 +237,6 @@ class DashboardController extends Controller
                 return $fleetMetrics->summary(array_values($servers), array_values($projects));
             }, 'fleetMetrics'),
 
-            // backups/unprotectedServers already shared one HTTP request (same
-            // 'backups' defer group) but used to independently recompute the
-            // identical cloud-server/backup-status scan — on a cold
-            // ClusterStatus::backup() cache (uncached per-context kubectl
-            // calls), that was 2x the subprocess work for one response.
-            // Computed once here and reshaped for both keys below.
-            'backups' => Inertia::defer(function () use ($stacks, $clusterStatus): array {
-                return $this->backupSummary($stacks, $clusterStatus);
-            }, 'backups'),
-
-            'unprotectedServers' => Inertia::defer(function () use ($stacks, $clusterStatus): array {
-                return $this->backupSummary($stacks, $clusterStatus)['unprotected'];
-            }, 'backups'),
-
             // For the dev-only Quick Launch Projects toggle (welcome-onboarding.tsx) — the
             // same catalog/devBoxes/parent shape projects/create.tsx already uses.
             'projectCatalog' => Inertia::defer(fn (): ?array => $frameworks->catalog() === null ? null : [
@@ -265,66 +248,5 @@ class DashboardController extends Controller
                 ? array_map(fn (array $box): array => ['name' => $box['name'], 'ip' => $box['ip'] ?? null], array_values(array_filter($stacks->devBoxes() ?? [], fn (array $box): bool => $box['status'] === 'ready')))
                 : [], 'projectDevBoxes'),
         ]);
-    }
-
-    /**
-     * The cloud-server/backup-status scan 'backups' and 'unprotectedServers'
-     * both need. They share one HTTP request (the 'backups' defer group),
-     * but each still runs its OWN closure within it — once() memoizes the
-     * actual scan (including every per-context ClusterStatus::backup() call
-     * on a cache miss) so it only runs once per request instead of twice.
-     *
-     * @return array{total: int, protected: int, unprotected: list<string>}
-     */
-    private function backupSummary(StackCatalog $stacks, ClusterStatus $clusterStatus): array
-    {
-        return once(function () use ($stacks, $clusterStatus): array {
-            if (Server::activeUnfiltered()->exists()) {
-                $cloudServers = Server::active()
-                    ->where('status', 'ready')
-                    ->whereNotNull('context')
-                    ->get()
-                    ->reject(fn (Server $s): bool => Server::isStackLocal([
-                        'name' => $s->name,
-                        'provider' => $s->provider,
-                        'kind' => $s->kind,
-                        'ip' => $s->ip,
-                        'context' => $s->context,
-                        'status' => $s->status,
-                    ]))->values();
-
-                // SyncAllServerBackupsJob keeps backup_configured/backup_last_synced_at
-                // fresh on its own recurring schedule now (plus an immediate
-                // dispatch on app boot) — this request only ever reads, it
-                // never dispatches a sync itself.
-                $unprotected = [];
-                foreach ($cloudServers as $server) {
-                    if ($server->backup_configured === false) {
-                        $unprotected[] = $server->name;
-                    }
-                }
-
-                $total = $cloudServers->count();
-                $protected = max(0, $total - count($unprotected));
-
-                return ['total' => $total, 'protected' => $protected, 'unprotected' => $unprotected];
-            }
-
-            $allServers = $stacks->all() ?? [];
-            $cloudServers = collect($allServers)
-                ->filter(fn (array $server): bool => $server['status'] === 'ready' && is_string($server['context'] ?? null))
-                ->reject(fn (array $server): bool => Server::isStackLocal($server))
-                ->values();
-
-            $unprotected = array_values($cloudServers
-                ->filter(fn (array $server): bool => ($clusterStatus->backup((string) $server['context'])['configured'] ?? true) === false)
-                ->map(fn (array $server): string => (string) $server['name'])
-                ->all());
-
-            $total = $cloudServers->count();
-            $protected = max(0, $total - count($unprotected));
-
-            return ['total' => $total, 'protected' => $protected, 'unprotected' => $unprotected];
-        });
     }
 }

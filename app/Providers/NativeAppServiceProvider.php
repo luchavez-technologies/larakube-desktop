@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use App\Enums\RunKind;
 use App\Enums\RunStatus;
-use App\Jobs\Sync\SyncAllServerBackupsJob;
 use App\Jobs\Sync\SyncAllServerClusterUsersJob;
 use App\Jobs\Sync\SyncAllServerExternalDnsJob;
 use App\Jobs\Sync\SyncAllServerPlexJob;
@@ -14,15 +13,11 @@ use App\Jobs\Sync\SyncCatalogToolsJob;
 use App\Jobs\Sync\SyncCliWithDesktopJob;
 use App\Jobs\Sync\SyncCloudProvidersJob;
 use App\Jobs\Sync\SyncClusterToolsJob;
-use App\Jobs\Sync\SyncDriveJob;
 use App\Jobs\Sync\SyncLocalClusterJob;
 use App\Jobs\Sync\SyncLocalWorkloadsJob;
-use App\Jobs\Sync\SyncMailJob;
-use App\Jobs\Sync\SyncOpenBaoJob;
 use App\Jobs\Sync\SyncPlexJob;
 use App\Jobs\Sync\SyncServerDomainsJob;
 use App\Jobs\Sync\SyncServersJob;
-use App\Jobs\Sync\SyncSsoJob;
 use App\Models\Run;
 use App\Models\Server;
 use App\Services\Elevation;
@@ -172,7 +167,6 @@ class NativeAppServiceProvider implements ProvidesPhpIni
             SyncCloudProvidersJob::dispatch();
             SyncLocalClusterJob::dispatch();
             SyncLocalWorkloadsJob::dispatch();
-            SyncAllServerBackupsJob::dispatch();
             SyncAllServerPlexJob::dispatch();
             SyncAllServerExternalDnsJob::dispatch();
             SyncAllServerTlsJob::dispatch();
@@ -182,22 +176,6 @@ class NativeAppServiceProvider implements ProvidesPhpIni
                 SyncClusterToolsJob::dispatch($server->id);
                 SyncServerDomainsJob::dispatch($server->id);
                 SyncPlexJob::dispatch($server->id);
-
-                if ($server->mailTool()?->installed) {
-                    SyncMailJob::dispatch($server->id);
-                }
-
-                if ($server->driveTool()?->installed) {
-                    SyncDriveJob::dispatch($server->id);
-                }
-
-                if ($server->openBaoTool()?->installed) {
-                    SyncOpenBaoJob::dispatch($server->id);
-                }
-
-                if ($server->ssoTool()?->installed) {
-                    SyncSsoJob::dispatch($server->id);
-                }
             }
         } catch (\Throwable) {
             // The database may not be migrated yet on a first launch.

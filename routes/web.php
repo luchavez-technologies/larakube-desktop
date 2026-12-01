@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\BackupController;
 use App\Http\Controllers\CloudAccountController;
 use App\Http\Controllers\CloudAuthController;
 use App\Http\Controllers\CloudflareController;
@@ -14,15 +13,12 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DevBoxController;
 use App\Http\Controllers\DiagnosticsController;
 use App\Http\Controllers\DomainStatusController;
-use App\Http\Controllers\DriveController;
 use App\Http\Controllers\HelpController;
 use App\Http\Controllers\LocalClusterController;
 use App\Http\Controllers\LocalController;
 use App\Http\Controllers\LocalSetupController;
-use App\Http\Controllers\MailController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OnboardingController;
-use App\Http\Controllers\OpenBaoController;
 use App\Http\Controllers\OpenExternalController;
 use App\Http\Controllers\PlexController;
 use App\Http\Controllers\ProjectController;
@@ -36,7 +32,6 @@ use App\Http\Controllers\RunController;
 use App\Http\Controllers\ServerController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SimulatorController;
-use App\Http\Controllers\SsoController;
 use App\Http\Controllers\SupabaseFunctionsController;
 use App\Http\Controllers\SupabaseMcpController;
 use App\Http\Controllers\ToolInstallController;
@@ -119,18 +114,6 @@ Route::post('/servers/{server}/plex/services', [PlexController::class, 'addServi
 Route::post('/servers/{server}/plex/services/{service}/public-host', [PlexController::class, 'setPublicHost'])->where('service', '[a-z0-9-]+')->name('servers.plex.services.public-host');
 Route::post('/servers/{server}/plex/tenants/{tenant}/evict', [PlexController::class, 'evictTenant'])->name('servers.plex.tenants.evict');
 Route::post('/servers/{server}/plex/tenants/{tenant}/rotate', [PlexController::class, 'rotateTenant'])->name('servers.plex.tenants.rotate');
-Route::get('/backups', [BackupController::class, 'entry'])->name('backups');
-Route::get('/servers/{server}/backups', [BackupController::class, 'index'])->name('servers.backups.index');
-Route::post('/servers/{server}/backups/refresh', [BackupController::class, 'refresh'])->name('servers.backups.refresh');
-Route::post('/servers/{server}/backups/setup', [BackupController::class, 'setup'])->name('servers.backups.setup');
-Route::post('/servers/{server}/backups/schedule', [BackupController::class, 'schedule'])->name('servers.backups.schedule');
-Route::post('/servers/{server}/backups/unschedule', [BackupController::class, 'unschedule'])->name('servers.backups.unschedule');
-Route::post('/servers/{server}/backups/run', [BackupController::class, 'run'])->name('servers.backups.run');
-Route::post('/servers/{server}/backups/check', [BackupController::class, 'check'])->name('servers.backups.check');
-Route::post('/servers/{server}/backups/restore', [BackupController::class, 'restore'])->name('servers.backups.restore');
-Route::post('/servers/{server}/backups/prune', [BackupController::class, 'prune'])->name('servers.backups.prune');
-Route::post('/servers/{server}/backups/prune-preview', [BackupController::class, 'prunePreview'])->name('servers.backups.prune_preview');
-Route::post('/servers/{server}/backups/recovery-card', [BackupController::class, 'recoveryCard'])->name('servers.backups.recovery-card');
 Route::post('/servers/{server}/access/grant', [ClusterAccessController::class, 'grant'])->name('servers.access.grant');
 Route::post('/servers/{server}/access/revoke', [ClusterAccessController::class, 'revoke'])->name('servers.access.revoke');
 
@@ -239,56 +222,6 @@ Route::post('/projects/{project}/dotenv/mark', [ProjectDotenvController::class, 
 
 Route::get('/plex', [PlexController::class, 'entry'])->name('plex');
 Route::get('/servers/{server}/plex', [PlexController::class, 'index'])->name('servers.plex.index');
-
-Route::get('/mail', [MailController::class, 'entry'])->name('mail');
-Route::get('/servers/{server}/mail', [MailController::class, 'index'])->name('servers.mail.index');
-Route::post('/servers/{server}/mail/refresh', [MailController::class, 'refresh'])->name('servers.mail.refresh');
-Route::middleware(HandlePrecognitiveRequests::class)->group(function (): void {
-    Route::post('/servers/{server}/mail/deploy', [MailController::class, 'deploy'])->name('servers.mail.deploy');
-    Route::post('/servers/{server}/mail/accounts', [MailController::class, 'createAccount'])->name('servers.mail.accounts.store');
-    Route::post('/servers/{server}/mail/accounts/password', [MailController::class, 'resetPassword'])->name('servers.mail.accounts.password');
-    Route::delete('/servers/{server}/mail/accounts', [MailController::class, 'deleteAccount'])->name('servers.mail.accounts.destroy');
-    Route::post('/servers/{server}/mail/domains', [MailController::class, 'addDomain'])->name('servers.mail.domains.store');
-    Route::delete('/servers/{server}/mail/domains', [MailController::class, 'removeDomain'])->name('servers.mail.domains.destroy');
-    Route::post('/servers/{server}/mail/relay', [MailController::class, 'configureRelay'])->name('servers.mail.relay.store');
-    Route::post('/servers/{server}/mail/test', [MailController::class, 'sendTest'])->name('servers.mail.test');
-});
-Route::post('/servers/{server}/mail/sync-sso', [MailController::class, 'syncSso'])->name('servers.mail.sync-sso');
-Route::get('/servers/{server}/mail/check-dns', [MailController::class, 'checkDns'])->name('servers.mail.check-dns');
-
-Route::get('/drive', [DriveController::class, 'entry'])->name('drive');
-Route::get('/servers/{server}/drive', [DriveController::class, 'index'])->name('servers.drive.index');
-Route::post('/servers/{server}/drive/refresh', [DriveController::class, 'refresh'])->name('servers.drive.refresh');
-Route::post('/servers/{server}/drive/deploy', [DriveController::class, 'deploy'])->name('servers.drive.deploy');
-Route::post('/servers/{server}/drive/office/deploy', [DriveController::class, 'deployOffice'])->name('servers.drive.office.deploy');
-Route::post('/servers/{server}/drive/extensions/install', [DriveController::class, 'installExtension'])->name('servers.drive.extensions.install');
-Route::post('/servers/{server}/drive/extensions/uninstall', [DriveController::class, 'uninstallExtension'])->name('servers.drive.extensions.uninstall');
-Route::post('/servers/{server}/drive/restart', [DriveController::class, 'restart'])->name('servers.drive.restart');
-Route::delete('/servers/{server}/drive', [DriveController::class, 'destroy'])->name('servers.drive.destroy');
-
-Route::get('/openbao', [OpenBaoController::class, 'entry'])->name('openbao');
-Route::get('/servers/{server}/openbao', [OpenBaoController::class, 'index'])->name('servers.openbao.index');
-Route::post('/servers/{server}/openbao/refresh', [OpenBaoController::class, 'refresh'])->name('servers.openbao.refresh');
-Route::post('/servers/{server}/openbao/seal', [OpenBaoController::class, 'seal'])->name('servers.openbao.seal');
-Route::post('/servers/{server}/openbao/unseal', [OpenBaoController::class, 'unseal'])->name('servers.openbao.unseal');
-Route::post('/servers/{server}/openbao/rotate', [OpenBaoController::class, 'rotate'])->name('servers.openbao.rotate');
-Route::post('/servers/{server}/openbao/grant', [OpenBaoController::class, 'grant'])->name('servers.openbao.grant');
-Route::post('/servers/{server}/openbao/revoke', [OpenBaoController::class, 'revoke'])->name('servers.openbao.revoke');
-Route::post('/servers/{server}/openbao/export', [OpenBaoController::class, 'export'])->name('servers.openbao.export');
-Route::post('/servers/{server}/openbao/import', [OpenBaoController::class, 'import'])->name('servers.openbao.import');
-
-Route::get('/sso', [SsoController::class, 'entry'])->name('sso');
-Route::get('/servers/{server}/sso', [SsoController::class, 'index'])->name('servers.sso.index');
-Route::post('/servers/{server}/sso/refresh', [SsoController::class, 'refresh'])->name('servers.sso.refresh');
-Route::post('/servers/{server}/sso/wire', [SsoController::class, 'wire'])->name('servers.sso.wire');
-Route::post('/servers/{server}/sso/unwire', [SsoController::class, 'unwire'])->name('servers.sso.unwire');
-Route::post('/servers/{server}/sso/grant', [SsoController::class, 'grant'])->name('servers.sso.grant');
-Route::post('/servers/{server}/sso/revoke', [SsoController::class, 'revoke'])->name('servers.sso.revoke');
-Route::post('/servers/{server}/sso/create', [SsoController::class, 'create'])->name('servers.sso.create');
-Route::post('/servers/{server}/sso/org', [SsoController::class, 'org'])->name('servers.sso.org');
-Route::post('/servers/{server}/sso/org-grant', [SsoController::class, 'orgGrant'])->name('servers.sso.org-grant');
-Route::post('/servers/{server}/sso/org-delete', [SsoController::class, 'deleteOrg'])->name('servers.sso.org-delete');
-Route::post('/servers/{server}/sso/prune', [SsoController::class, 'prune'])->name('servers.sso.prune');
 
 // Apps (App Store & Cluster Apps)
 Route::get('/apps', [ClusterToolController::class, 'entry'])->name('apps');

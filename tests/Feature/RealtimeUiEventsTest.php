@@ -11,19 +11,14 @@ use App\Events\RunStarted;
 use App\Events\ServerDataSynced;
 use App\Events\ServersSynced;
 use App\Jobs\Sync\SyncClusterToolsJob;
-use App\Jobs\Sync\SyncDriveJob;
 use App\Jobs\Sync\SyncLocalClusterJob;
 use App\Jobs\Sync\SyncLocalWorkloadsJob;
-use App\Jobs\Sync\SyncMailJob;
-use App\Jobs\Sync\SyncOpenBaoJob;
 use App\Jobs\Sync\SyncPlexJob;
-use App\Jobs\Sync\SyncServerBackupJob;
 use App\Jobs\Sync\SyncServerClusterUsersJob;
 use App\Jobs\Sync\SyncServerDomainsJob;
 use App\Jobs\Sync\SyncServerExternalDnsJob;
 use App\Jobs\Sync\SyncServersJob;
 use App\Jobs\Sync\SyncServerTlsJob;
-use App\Jobs\Sync\SyncSsoJob;
 use App\Listeners\RecordRunOutput;
 use App\Models\Activity;
 use App\Models\Project;
@@ -120,12 +115,7 @@ test('every server sync announces its scope, even when it has nothing to read', 
         && $event->scope === $scope->value);
 })->with([
     'tools' => [SyncClusterToolsJob::class, ServerDataScope::Tools],
-    'mail' => [SyncMailJob::class, ServerDataScope::Mail],
-    'drive' => [SyncDriveJob::class, ServerDataScope::Drive],
-    'openbao' => [SyncOpenBaoJob::class, ServerDataScope::OpenBao],
-    'sso' => [SyncSsoJob::class, ServerDataScope::Sso],
     'plex' => [SyncPlexJob::class, ServerDataScope::Plex],
-    'backups' => [SyncServerBackupJob::class, ServerDataScope::Backups],
     'domains' => [SyncServerDomainsJob::class, ServerDataScope::Domains],
     'external-dns' => [SyncServerExternalDnsJob::class, ServerDataScope::ExternalDns],
     'tls' => [SyncServerTlsJob::class, ServerDataScope::Tls],
@@ -135,13 +125,9 @@ test('every server sync announces its scope, even when it has nothing to read', 
 test('a sync for a server that no longer exists announces nothing', function () {
     Event::fake([ServerDataSynced::class]);
 
-    SyncMailJob::dispatchSync(999_999);
+    SyncClusterToolsJob::dispatchSync(999_999);
 
     Event::assertNotDispatched(ServerDataSynced::class);
-});
-
-test('the backup sync still runs on the dedicated sync queue', function () {
-    expect((new SyncServerBackupJob(1))->queue)->toBe('sync');
 });
 
 test('the UI events reach windows through NativePHP without going through Laravel broadcasting', function (object $event) {

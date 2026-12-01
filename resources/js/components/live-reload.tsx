@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronDown, Eye, RefreshCw } from 'lucide-react';
 import LiveDot from '@/components/live-dot';
-import { ago } from '@/lib/backups';
+import { ago } from '@/lib/time';
 import { sendJson } from '@/lib/http';
 import { cn } from '@/lib/utils';
 import {

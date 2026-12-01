@@ -59,11 +59,9 @@ import {
 } from '@/routes/projects';
 import { dns, index, terminal, tls } from '@/routes/servers';
 import { index as toolsIndex } from '@/routes/servers/tools';
-import BackupsCard from '@/pages/servers/backups-card';
 import PlexCommonsCard, { CheckingRow } from '@/components/plex-commons-card';
 import { providerLabels, toolName, toolTagline } from '@/types/larakube';
 import type {
-    BackupStatus,
     ClusterTool,
     ClusterUser,
     DiagnoseReport,
@@ -106,7 +104,7 @@ type Dialog =
 const SERVER_TABS = [
     { key: 'overview', label: 'Overview' },
     { key: 'workloads', label: 'Projects & Apps' },
-    { key: 'storage', label: 'Storage & Backups' },
+    { key: 'storage', label: 'Storage' },
     { key: 'settings', label: 'Settings' },
 ] as const;
 
@@ -120,7 +118,6 @@ export default function ShowServer({
     dns: dnsGroups,
     tls: tlsReport,
     plex,
-    backup,
     clusterUsers,
     nodeMetrics,
     capacity,
@@ -141,7 +138,6 @@ export default function ShowServer({
     dns?: DnsGroup[] | null;
     tls?: TlsReport | null;
     plex?: PlexStatus | null;
-    backup?: BackupStatus | null;
     clusterUsers?: ClusterUser[] | null;
     nodeMetrics?: NodeMetrics | null;
     capacity?: CapacityAssessment | null;
@@ -227,7 +223,6 @@ export default function ShowServer({
         'external-dns': ['dns'],
         tls: ['tls'],
         plex: ['plex'],
-        backups: ['backup'],
         'cluster-users': ['clusterUsers'],
         capacity: ['capacity'],
     });
@@ -895,21 +890,6 @@ export default function ShowServer({
                         <PlexCommonsCard
                             server={server}
                             plex={plex}
-                            disabled={!ready}
-                        />
-                    </Deferred>
-
-                    <Deferred
-                        data="backup"
-                        fallback={
-                            <Card label="Backups">
-                                <CheckingRow title="Checking backups…" />
-                            </Card>
-                        }
-                    >
-                        <BackupsCard
-                            server={server}
-                            backup={backup}
                             disabled={!ready}
                         />
                     </Deferred>

@@ -35,14 +35,6 @@ enum RunKind: string
     case InstallTool = 'install-tool';
     /** The CLI's local setup (container runtime and a local k3s cluster), run with temporary passwordless sudo. */
     case SetupLocal = 'setup-local';
-    /** Backups on a server: destination, schedule, a backup now, checking and restoring one, clearing old ones. */
-    case BackupInit = 'backup-init';
-    case BackupSchedule = 'backup-schedule';
-    case BackupUnschedule = 'backup-unschedule';
-    case BackupRun = 'backup-run';
-    case BackupCheck = 'backup-check';
-    case BackupRestore = 'backup-restore';
-    case BackupPrune = 'backup-prune';
     case InstallClusterTool = 'install-cluster-tool';
     case RemoveClusterTool = 'remove-cluster-tool';
     case RebindClusterTool = 'rebind-cluster-tool';
@@ -117,46 +109,9 @@ enum RunKind: string
     /** A tunnel from this computer to a workspace editor. Runs until it is stopped. */
     case WorkspaceOpen = 'workspace-open';
 
-    /** Mail & Stalwart management. */
-    case MailDeploy = 'mail-deploy';
-    case MailCreateAccount = 'mail-create-account';
-    case MailDeleteAccount = 'mail-delete-account';
-    case MailResetPassword = 'mail-reset-password';
-    case MailSyncSso = 'mail-sync-sso';
-    case MailAddDomain = 'mail-add-domain';
-    case MailRemoveDomain = 'mail-remove-domain';
-    case MailConfigureRelay = 'mail-configure-relay';
-    case MailSendTest = 'mail-send-test';
-
-    /** Drive & oCIS / Collabora Office management. */
-    case DriveDeploy = 'drive-deploy';
-    case DriveOfficeDeploy = 'drive-office-deploy';
-    case DriveInstallExtension = 'drive-install-extension';
-    case DriveUninstallExtension = 'drive-uninstall-extension';
-    case DriveRestart = 'drive-restart';
-    case DriveRemove = 'drive-remove';
-
-    /** OpenBao secrets management. */
-    case OpenBaoSeal = 'openbao-seal';
-    case OpenBaoUnseal = 'openbao-unseal';
-    case OpenBaoRotate = 'openbao-rotate';
-    case OpenBaoGrant = 'openbao-grant';
-    case OpenBaoRevoke = 'openbao-revoke';
-    case OpenBaoExport = 'openbao-export';
-    case OpenBaoImport = 'openbao-import';
-
-    /** Zitadel SSO management. */
-    case SsoCreate = 'sso-create';
-    case SsoGrant = 'sso-grant';
-    case SsoRevoke = 'sso-revoke';
+    /** Tool wiring & integrations */
     case SsoWire = 'sso-wire';
     case SsoUnwire = 'sso-unwire';
-    case SsoOrg = 'sso-org';
-    case SsoOrgGrant = 'sso-org-grant';
-    case SsoOrgDelete = 'sso-org-delete';
-    case SsoPrune = 'sso-prune';
-
-    /** Tool wiring & integrations */
     case MailWire = 'mail-wire';
     case MailUnwire = 'mail-unwire';
     case OpenBaoWire = 'openbao-wire';
@@ -167,11 +122,6 @@ enum RunKind: string
     case MeetUnwire = 'meet-unwire';
     case DataWire = 'data-wire';
     case DataUnwire = 'data-unwire';
-
-    public function changesBackups(): bool
-    {
-        return in_array($this, [self::BackupInit, self::BackupSchedule, self::BackupUnschedule, self::BackupRun, self::BackupRestore, self::BackupPrune], true);
-    }
 
     public function changesClusterTools(): bool
     {
@@ -201,46 +151,6 @@ enum RunKind: string
         ], true);
     }
 
-    public function changesMail(): bool
-    {
-        return in_array($this, [
-            self::MailDeploy,
-            self::MailCreateAccount,
-            self::MailDeleteAccount,
-            self::MailResetPassword,
-            self::MailAddDomain,
-            self::MailRemoveDomain,
-            self::MailConfigureRelay,
-            self::MailWire,
-            self::MailUnwire,
-            self::SsoOrgDelete,
-        ], true);
-    }
-
-    public function changesDrive(): bool
-    {
-        return in_array($this, [self::DriveDeploy, self::DriveOfficeDeploy, self::DriveInstallExtension, self::DriveUninstallExtension, self::DriveRestart, self::DriveRemove], true);
-    }
-
-    public function changesOpenBao(): bool
-    {
-        return in_array($this, [
-            self::OpenBaoSeal,
-            self::OpenBaoUnseal,
-            self::OpenBaoRotate,
-            self::OpenBaoGrant,
-            self::OpenBaoRevoke,
-            self::OpenBaoImport,
-            self::OpenBaoWire,
-            self::OpenBaoUnwire,
-        ], true);
-    }
-
-    public function changesSso(): bool
-    {
-        return in_array($this, [self::SsoWire, self::SsoUnwire, self::SsoGrant, self::SsoRevoke, self::SsoOrg, self::SsoOrgGrant, self::SsoOrgDelete, self::SsoPrune, self::MailRemoveDomain], true);
-    }
-
     /**
      * PlexJoin/PlexLeave excluded on purpose: those carry `project`/`environment`
      * in meta, never `context` — the Plex Commons page's cache is keyed by
@@ -257,12 +167,6 @@ enum RunKind: string
         return match ($this) {
             self::InstallClusterTool => ActivityType::ToolInstalled,
             self::RemoveClusterTool => ActivityType::ToolRemoved,
-            self::MailDeploy => ActivityType::MailDeployed,
-            self::MailCreateAccount => ActivityType::MailAccountCreated,
-            self::MailDeleteAccount => ActivityType::MailAccountDeleted,
-            self::MailAddDomain => ActivityType::MailDomainAdded,
-            self::MailRemoveDomain => ActivityType::MailDomainRemoved,
-            self::MailConfigureRelay => ActivityType::MailRelayConfigured,
             default => null,
         };
     }

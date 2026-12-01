@@ -179,6 +179,10 @@ export default function PlexAddEngineModal({
                             <Form
                                 action={addService(server.name).url}
                                 method="post"
+                                onSuccess={() => {
+                                    setConfirmingOption(null);
+                                    onClose();
+                                }}
                             >
                                 <input
                                     type="hidden"

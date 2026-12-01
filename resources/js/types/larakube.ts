@@ -139,13 +139,6 @@ export type RunKind =
     | 'resize-server'
     | 'install-tool'
     | 'setup-local'
-    | 'backup-init'
-    | 'backup-schedule'
-    | 'backup-unschedule'
-    | 'backup-run'
-    | 'backup-check'
-    | 'backup-restore'
-    | 'backup-prune'
     | 'install-cluster-tool'
     | 'remove-cluster-tool'
     | 'rebind-cluster-tool'
@@ -199,22 +192,7 @@ export type RunKind =
     | 'workspace-suspend'
     | 'workspace-resume'
     | 'workspace-remove'
-    | 'workspace-open'
-    | 'mail-deploy'
-    | 'mail-create-account'
-    | 'mail-delete-account'
-    | 'mail-reset-password'
-    | 'mail-sync-sso'
-    | 'mail-add-domain'
-    | 'mail-configure-relay'
-    | 'mail-send-test'
-    | 'drive-deploy'
-    | 'drive-office-deploy'
-    | 'drive-install-extension'
-    | 'drive-uninstall-extension'
-    | 'drive-restart'
-    | 'drive-remove'
-    | 'sso-org-delete';
+    | 'workspace-open';
 
 export type Run = {
     id: number;
@@ -308,7 +286,6 @@ export type Server = {
     isCurrent?: boolean;
     /** Whether this server has at least one domain ExternalDNS manages — an instant DB read, present for every server, not just a selected one. */
     hasExternalDns?: boolean;
-    backupConfigured?: boolean | null;
     domains?: ServerDomain[];
     /** The last capacity assessment (SyncServerCapacityJob); absent until the first sync. */
     capacity?: import('@/lib/capacity').CapacityAssessment | null;
@@ -825,41 +802,6 @@ export type Untested = {
     dns_providers: string[];
 };
 
-export type BackupSchedule = {
-    scheduled: boolean;
-    cron: string | null;
-    timezone: string | null;
-    suspended: boolean;
-    lastScheduleTime: string | null;
-    lastSuccessfulTime: string | null;
-};
-
-export type BackupStatus = {
-    configured: boolean;
-    destination?: { endpoint: string; bucket: string; region: string };
-    schedule?: BackupSchedule;
-    backups?: {
-        available: boolean;
-        count: number;
-        incomplete: number;
-        last: {
-            id: string;
-            taken: string;
-            bytes: number;
-            items: number;
-        } | null;
-        entries: BackupEntry[];
-    };
-    recoveryCard?: { exists: boolean; path: string };
-};
-
-export type BackupEntry = {
-    id: string;
-    taken: string;
-    bytes: number;
-    items: number;
-};
-
 /** One backing service of a project (database, cache, storage, search), from `services:show --json`. */
 export type BackingService = {
     kind: string;
@@ -973,60 +915,4 @@ export type FleetMetrics = {
     deploySuccessRate: number;
     avgDeployDurationSeconds: number | null;
     deployActivity14d: number[];
-};
-
-export type DriveComponent = {
-    name: string;
-    ready: boolean;
-    replicas?: string;
-    restartCount?: number;
-};
-
-export type DriveOfficeInfo = {
-    installed: boolean;
-    ready: boolean;
-    host: string | null;
-    url: string | null;
-};
-
-export type DriveServerInfo = {
-    installed: boolean;
-    host?: string | null;
-    url?: string | null;
-    webdavUrl?: string | null;
-    adminUsername?: string | null;
-    adminPassword?: string | null;
-    adminEmail?: string | null;
-    storageMode?: string | null;
-    bucket?: string | null;
-    office?: DriveOfficeInfo | null;
-    components?: DriveComponent[];
-    sso?: {
-        installed: boolean;
-        provider?: string | null;
-        clientId?: string | null;
-    };
-    smtp?: {
-        installed: boolean;
-        host?: string | null;
-    };
-    vpn?: {
-        installed: boolean;
-        active?: boolean;
-    };
-};
-
-export type DriveExtension = {
-    id: string;
-    name: string;
-    description: string;
-    version: string;
-    category: string;
-    installed: boolean;
-};
-
-export type DriveSyncState = {
-    status: 'fresh' | 'stale' | 'syncing' | 'error';
-    lastSyncedAt: string | null;
-    error: string | null;
 };

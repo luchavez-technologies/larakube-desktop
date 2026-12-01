@@ -10,12 +10,7 @@ namespace App\Enums;
 enum ServerDataScope: string
 {
     case Tools = 'tools';
-    case Mail = 'mail';
-    case Drive = 'drive';
-    case OpenBao = 'openbao';
-    case Sso = 'sso';
     case Plex = 'plex';
-    case Backups = 'backups';
     case Domains = 'domains';
     case ExternalDns = 'external-dns';
     case Tls = 'tls';

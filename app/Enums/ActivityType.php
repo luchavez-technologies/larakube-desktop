@@ -15,12 +15,4 @@ enum ActivityType: string
 
     case DomainsSyncFailed = 'domains-sync-failed';
     case PlexSyncFailed = 'plex-sync-failed';
-
-    case MailDeployed = 'mail-deployed';
-    case MailAccountCreated = 'mail-account-created';
-    case MailAccountDeleted = 'mail-account-deleted';
-    case MailDomainAdded = 'mail-domain-added';
-    case MailDomainRemoved = 'mail-domain-removed';
-    case MailRelayConfigured = 'mail-relay-configured';
-    case MailSyncFailed = 'mail-sync-failed';
 }

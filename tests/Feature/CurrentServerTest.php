@@ -26,23 +26,23 @@ function currentServerFakes(): void
             ['name' => 'beta', 'provider' => 'do', 'kind' => 'vps', 'region' => 'ams3', 'ip' => '203.0.113.2', 'context' => 'larakube-beta', 'account' => null, 'projectId' => null, 'status' => 'ready'],
         ]])),
         '*tool:list*' => Process::result(output: json_encode([])),
-        '*mail:show*' => Process::result(output: json_encode(['installed' => false])),
+        '*plex:show*' => Process::result(output: json_encode(['initialized' => false])),
     ]);
 }
 
-test('a server picked on Tools is the one Mail opens to', function () {
+test('a server picked on Tools is the one Plex opens to', function () {
     $bin = currentServerFakeCli();
     currentServerFakes();
 
     // Both start out defaulting to the first ready server.
     $this->get(route('apps'))->assertRedirect(route('servers.apps.index', 'alpha'));
-    $this->get(route('mail'))->assertRedirect(route('servers.mail.index', 'alpha'));
+    $this->get(route('plex'))->assertRedirect(route('servers.plex.index', 'alpha'));
 
     // Picking "beta" on Apps...
     $this->get(route('servers.apps.index', 'beta'))->assertOk();
 
-    // ...carries over to Mail, not just back to Apps.
-    $this->get(route('mail'))->assertRedirect(route('servers.mail.index', 'beta'));
+    // ...carries over to Plex, not just back to Apps.
+    $this->get(route('plex'))->assertRedirect(route('servers.plex.index', 'beta'));
 
     File::deleteDirectory($bin);
 });

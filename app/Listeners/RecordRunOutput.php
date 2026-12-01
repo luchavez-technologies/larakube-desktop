@@ -7,19 +7,14 @@ use App\Enums\RunStatus;
 use App\Events\RunFinished;
 use App\Events\ServersSynced;
 use App\Jobs\Sync\SyncClusterToolsJob;
-use App\Jobs\Sync\SyncDriveJob;
 use App\Jobs\Sync\SyncLocalClusterJob;
 use App\Jobs\Sync\SyncLocalWorkloadsJob;
-use App\Jobs\Sync\SyncMailJob;
-use App\Jobs\Sync\SyncOpenBaoJob;
 use App\Jobs\Sync\SyncPlexJob;
-use App\Jobs\Sync\SyncServerBackupJob;
 use App\Jobs\Sync\SyncServerClusterUsersJob;
 use App\Jobs\Sync\SyncServerDomainsJob;
 use App\Jobs\Sync\SyncServerExternalDnsJob;
 use App\Jobs\Sync\SyncServersJob;
 use App\Jobs\Sync\SyncServerTlsJob;
-use App\Jobs\Sync\SyncSsoJob;
 use App\Models\Activity;
 use App\Models\ClusterTool;
 use App\Models\Project;
@@ -163,15 +158,6 @@ class RecordRunOutput
             }
         }
 
-        if ($context !== null && $run->kind?->changesBackups()) {
-            app(ClusterStatus::class)->forgetBackup($context);
-
-            if ($server !== null) {
-                $server->update(['backup_sync_status' => 'syncing']);
-                SyncServerBackupJob::dispatch($server->id);
-            }
-        }
-
         // Busted on completion, not when the action is clicked — the run is
         // async, so the state the click triggers doesn't exist yet at click
         // time. Covers provision/evict/rotate/add-service (PlexInit) and
@@ -290,79 +276,6 @@ class RecordRunOutput
                     ->update(['status' => 'missing']);
             }
             SyncServersJob::dispatch();
-        }
-
-        if ($server !== null && $run->kind?->changesMail()) {
-            // Deploying mail for the first time means the tool list itself doesn't
-            // know about it yet; everything else already has an installed mail tool.
-            if ($run->kind === RunKind::MailDeploy) {
-                SyncClusterToolsJob::dispatch($server->id);
-            } else {
-                $server->mailTool()?->update(['sync_status' => 'syncing']);
-                SyncMailJob::dispatch($server->id);
-            }
-
-            if ($status === RunStatus::Succeeded) {
-                $this->recordActivity($run, $server);
-            }
-        }
-
-        if ($server !== null && $run->kind?->changesDrive()) {
-            $server->driveTool()?->update(['sync_status' => 'syncing']);
-            SyncClusterToolsJob::dispatch($server->id);
-            SyncDriveJob::dispatch($server->id);
-
-            $enableOffice = in_array($run->meta['enable_office'] ?? null, [true, '1', 1], true);
-            if ($run->kind === RunKind::DriveDeploy && $enableOffice && $status === RunStatus::Succeeded && $context !== null) {
-                $runner = app(CliRunner::class);
-                $serverName = $run->meta['server'] ?? $server->name;
-                $vpnOnly = in_array($run->meta['vpn_only'] ?? null, [true, '1', 1], true);
-                $domain = $run->meta['domain'] ?? null;
-                $args = ['drive:office:init', 'production', "--context={$context}", '--force'];
-                if ($domain !== null && $domain !== '') {
-                    $args[] = "--domain={$domain}";
-                }
-                if ($vpnOnly) {
-                    $args[] = '--vpn-only';
-                }
-
-                $runner->start(
-                    label: "Deploy Collabora Online on {$serverName}",
-                    arguments: $args,
-                    kind: RunKind::DriveOfficeDeploy,
-                    subject: $serverName,
-                    meta: ['server' => $serverName, 'context' => $context],
-                    targetType: 'server',
-                    targetName: $serverName,
-                    serverName: $serverName,
-                    context: $context,
-                );
-            }
-        }
-
-        if ($server !== null && $run->kind?->changesOpenBao()) {
-            $server->openBaoTool()?->update(['sync_status' => 'syncing']);
-            SyncOpenBaoJob::dispatch($server->id);
-        }
-
-        if ($server !== null && $run->kind?->changesSso()) {
-            $ssoTool = $server->ssoTool();
-            if ($ssoTool !== null) {
-                $data = $ssoTool->data;
-                if ($run->kind === RunKind::SsoOrgDelete && $status === RunStatus::Succeeded && $run->subject !== null && is_array($data['status']['orgs'] ?? null)) {
-                    $data['status']['orgs'] = array_values(array_filter(
-                        $data['status']['orgs'],
-                        fn (mixed $org): bool => ! is_array($org)
-                            || (strcasecmp((string) ($org['name'] ?? ''), $run->subject) !== 0
-                                && (string) ($org['orgId'] ?? '') !== $run->subject),
-                    ));
-                }
-                $ssoTool->update([
-                    'data' => $data,
-                    'sync_status' => 'syncing',
-                ]);
-            }
-            SyncSsoJob::dispatch($server->id);
         }
     }
 

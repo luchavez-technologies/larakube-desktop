@@ -45,7 +45,8 @@ test('server plex lifecycle commands run plex:init, plex:start, and plex:stop', 
     $fake = ChildProcess::fake();
     $bin = "{$sandbox['bin']}/larakube";
 
-    $this->post(route('servers.plex.init', ['server' => 'demo-vps']))->assertRedirect();
+    $this->post(route('servers.plex.init', ['server' => 'demo-vps']))
+        ->assertRedirect(route('servers.plex.index', 'demo-vps'));
     $fake->assertStarted(fn (array|string $cmd, string $alias, ?string $cwd, mixed ...$rest): bool => array_slice($cmd, 4) === [
         $bin, 'plex:init', '--context=larakube-34.27.253.31', '--no-interaction',
     ]);

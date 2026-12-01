@@ -233,7 +233,8 @@ class PlexController extends Controller
             context: $context,
         );
 
-        return to_route('runs.show', $run);
+        // Stays here: the Activity HUD shows the run, and the page refreshes when it syncs.
+        return to_route('servers.plex.index', $server);
     }
 
     /**
@@ -349,7 +350,8 @@ class PlexController extends Controller
             context: $stack['context'],
         );
 
-        return to_route('runs.show', $run);
+        // Stays here: the Activity HUD shows the run, and the page refreshes when it syncs.
+        return to_route('servers.plex.index', $server);
     }
 
     /** What `plex:update` would change on this server's Commons; the page asks after it loads. */

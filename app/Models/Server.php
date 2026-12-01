@@ -44,11 +44,6 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $plex_last_synced_at
  * @property string|null $plex_last_sync_error
  * @property array<string, mixed>|null $plex_data
- * @property string $backup_sync_status
- * @property bool|null $backup_configured
- * @property array<string, mixed>|null $backup_data
- * @property Carbon|null $backup_last_synced_at
- * @property string|null $backup_last_sync_error
  * @property string $externaldns_sync_status
  * @property list<array<string, mixed>>|null $externaldns_data
  * @property Carbon|null $externaldns_last_synced_at
@@ -70,7 +65,6 @@ use Illuminate\Support\Carbon;
  * @property-read CloudSize|null $cloudSize
  * @property-read Collection<int, Project> $projects
  * @property-read Collection<int, Run> $runs
- * @property-read Collection<int, SsoGrant> $ssoGrants
  */
 class Server extends Model
 {
@@ -103,11 +97,6 @@ class Server extends Model
         'plex_last_synced_at',
         'plex_last_sync_error',
         'plex_data',
-        'backup_sync_status',
-        'backup_configured',
-        'backup_data',
-        'backup_last_synced_at',
-        'backup_last_sync_error',
         'externaldns_sync_status',
         'externaldns_data',
         'externaldns_last_synced_at',
@@ -208,9 +197,6 @@ class Server extends Model
             'domains_last_synced_at' => 'datetime',
             'plex_last_synced_at' => 'datetime',
             'plex_data' => 'array',
-            'backup_configured' => 'boolean',
-            'backup_data' => 'array',
-            'backup_last_synced_at' => 'datetime',
             'externaldns_data' => 'array',
             'externaldns_last_synced_at' => 'datetime',
             'tls_data' => 'array',
@@ -263,30 +249,6 @@ class Server extends Model
     }
 
     /**
-     * @return HasMany<MailAccount, $this>
-     */
-    public function mailAccounts(): HasMany
-    {
-        return $this->hasMany(MailAccount::class);
-    }
-
-    /**
-     * @return HasMany<MailDomain, $this>
-     */
-    public function mailDomains(): HasMany
-    {
-        return $this->hasMany(MailDomain::class);
-    }
-
-    /**
-     * @return HasMany<SsoGrant, $this>
-     */
-    public function ssoGrants(): HasMany
-    {
-        return $this->hasMany(SsoGrant::class);
-    }
-
-    /**
      * @return BelongsTo<CloudProvider, $this>
      */
     public function cloudProvider(): BelongsTo
@@ -308,30 +270,6 @@ class Server extends Model
     public function cloudSize(): BelongsTo
     {
         return $this->belongsTo(CloudSize::class, 'cloud_size_id');
-    }
-
-    /** The cluster tool row for Stalwart mail, under either slug the CLI has used. */
-    public function mailTool(): ?ClusterTool
-    {
-        return $this->clusterTools()->whereIn('tool', ['mail', 'stalwart'])->first();
-    }
-
-    /** The cluster tool row for oCIS drive, under either slug the CLI has used. */
-    public function driveTool(): ?ClusterTool
-    {
-        return $this->clusterTools()->whereIn('tool', ['drive', 'ocis'])->first();
-    }
-
-    /** The cluster tool row for OpenBao secrets management. */
-    public function openBaoTool(): ?ClusterTool
-    {
-        return $this->clusterTools()->where('tool', 'openbao')->first();
-    }
-
-    /** The cluster tool row for Zitadel SSO management, under either slug the CLI has used. */
-    public function ssoTool(): ?ClusterTool
-    {
-        return $this->clusterTools()->whereIn('tool', ['sso', 'zitadel'])->first();
     }
 
     public function isFresh(): bool

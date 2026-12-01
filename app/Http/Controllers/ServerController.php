@@ -7,7 +7,6 @@ use App\Http\Requests\CloudflareStepRequest;
 use App\Http\Requests\DestroyServerRequest;
 use App\Http\Requests\StoreServerRequest;
 use App\Jobs\Sync\SyncPlexJob;
-use App\Jobs\Sync\SyncServerBackupJob;
 use App\Jobs\Sync\SyncServerCapacityJob;
 use App\Jobs\Sync\SyncServerClusterUsersJob;
 use App\Jobs\Sync\SyncServerExternalDnsJob;
@@ -471,9 +470,6 @@ class ServerController extends Controller
             'plex' => $this->isColumnFresh($serverModel?->plex_last_synced_at, SyncPlexJob::FRESH_SECONDS)
                 ? $serverModel->plex_data
                 : Inertia::defer(fn (): ?array => $live(fn (string $c): ?array => $status->plex($c)), 'plex'),
-            'backup' => $this->isColumnFresh($serverModel?->backup_last_synced_at, SyncServerBackupJob::FRESH_SECONDS)
-                ? $serverModel->backup_data
-                : Inertia::defer(fn (): ?array => $live(fn (string $c): ?array => $status->backup($c)), 'backup'),
             'clusterUsers' => $this->isColumnFresh($serverModel?->cluster_users_last_synced_at, SyncServerClusterUsersJob::FRESH_SECONDS)
                 ? $serverModel->cluster_users_data
                 : Inertia::defer(fn (): ?array => $live(fn (string $c): ?array => $status->clusterUsers($c)), 'clusterUsers'),

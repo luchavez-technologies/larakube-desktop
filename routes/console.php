@@ -1,6 +1,5 @@
 <?php
 
-use App\Jobs\Sync\SyncAllServerBackupsJob;
 use App\Jobs\Sync\SyncAllServerCapacityJob;
 use App\Jobs\Sync\SyncAllServerClusterUsersJob;
 use App\Jobs\Sync\SyncAllServerExternalDnsJob;
@@ -27,10 +26,6 @@ Schedule::job(new SyncLocalClusterJob)->everyMinute()->withoutOverlapping();
 
 Schedule::job(new SyncLocalWorkloadsJob)->everyMinute()->withoutOverlapping();
 
-// Cloud backup status is lower-stakes staleness than local cluster state —
-// every few minutes is enough, and NativeAppServiceProvider::warmSync()
-// already triggers an immediate sync on app boot.
-Schedule::job(new SyncAllServerBackupsJob)->everyFiveMinutes()->withoutOverlapping();
 Schedule::job(new SyncAllServerCapacityJob)->everyFiveMinutes()->withoutOverlapping();
 
 // plex:show enumerates every installed Cluster Tool's Commons resources, so

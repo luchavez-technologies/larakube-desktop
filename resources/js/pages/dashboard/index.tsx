@@ -12,8 +12,6 @@ import {
     Store,
     Plus,
     RotateCw,
-    ShieldAlert,
-    ShieldCheck,
     X,
     Zap,
 } from 'lucide-react';
@@ -70,12 +68,6 @@ type RecentRun = {
     created_at: string;
 };
 
-type BackupStats = {
-    total: number;
-    protected: number;
-    unprotected: string[];
-};
-
 type DashboardProps = {
     stats?: {
         projectsCount: number;
@@ -87,7 +79,6 @@ type DashboardProps = {
     projects?: Project[];
     servers?: Server[];
     runs: RecentRun[];
-    backups?: BackupStats;
     footprints?: Record<string, ToolFootprint>;
     localCluster?: {
         engine: string;
@@ -111,8 +102,8 @@ function shortenPath(path: string, home?: string): string {
 
 function TelemetryStripSkeleton() {
     return (
-        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[1, 2, 3, 4].map((i) => (
+        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[1, 2, 3].map((i) => (
                 <Card key={i} className="flex flex-col justify-between p-4">
                     <div className="flex items-start justify-between gap-3">
                         <div className="space-y-2">
@@ -163,7 +154,6 @@ export default function DashboardIndex({
     servers,
     footprints,
     runs,
-    backups,
     localCluster,
     fleetMetrics,
     projectCatalog,
@@ -310,13 +300,13 @@ export default function DashboardIndex({
                 defaultProjectParent={defaultProjectParent}
             />
 
-            {/* Consolidated 4-Card Interactive Fleet Telemetry Strip */}
+            {/* Consolidated 3-Card Interactive Fleet Telemetry Strip */}
             <Deferred
-                data={['stats', 'localCluster', 'fleetMetrics', 'backups']}
+                data={['stats', 'localCluster', 'fleetMetrics']}
                 fallback={<TelemetryStripSkeleton />}
             >
                 {stats && localCluster && (
-                    <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
                         {/* 1. Projects or Cluster Tools */}
                         {hideProjects ? (
                             <Link
@@ -442,69 +432,7 @@ export default function DashboardIndex({
                             </div>
                         </Link>
 
-                        {/* 3. Backup & DR Protection */}
-                        <div className="flex flex-col justify-between rounded-2xl bg-surface p-4 ring-1 ring-line ring-inset">
-                            <div className="flex items-start justify-between gap-3">
-                                <div className="min-w-0 flex-1">
-                                    <p className="text-xs font-medium text-soft">
-                                        Backup & DR Protection
-                                    </p>
-                                    <p className="mt-1 text-2xl font-semibold tracking-tight text-ink">
-                                        {!backups || backups.total === 0 ? (
-                                            '—'
-                                        ) : (
-                                            <>
-                                                {backups.protected}
-                                                <span className="text-sm font-normal text-soft">
-                                                    /{backups.total}
-                                                </span>
-                                            </>
-                                        )}
-                                    </p>
-                                </div>
-                                {backups &&
-                                backups.total > 0 &&
-                                backups.unprotected.length > 0 ? (
-                                    <Link
-                                        href={`/servers/${backups.unprotected[0]}/backups`}
-                                        className={buttonClass(
-                                            'secondary',
-                                            'sm',
-                                        )}
-                                        title={`Configure backups for ${backups.unprotected.join(', ')}`}
-                                    >
-                                        <ShieldAlert className="size-3.5 text-warn" />
-                                        <span>Set up</span>
-                                    </Link>
-                                ) : (
-                                    <Link
-                                        href="/backups"
-                                        className="flex size-10 items-center justify-center rounded-xl bg-ok-tint text-ok transition hover:opacity-85"
-                                        title="Open Disaster Recovery & Backups"
-                                    >
-                                        <ShieldCheck className="size-5" />
-                                    </Link>
-                                )}
-                            </div>
-                            <div className="mt-3 flex items-center justify-between text-[11px] text-soft">
-                                <span className="truncate">
-                                    {!backups || backups.total === 0
-                                        ? 'No cloud clusters yet'
-                                        : backups.unprotected.length === 0
-                                          ? 'All cloud clusters protected'
-                                          : `${backups.unprotected.length} cloud cluster${backups.unprotected.length === 1 ? '' : 's'} at risk`}
-                                </span>
-                                <Link
-                                    href="/backups"
-                                    className="inline-flex shrink-0 items-center gap-0.5 font-medium text-brand hover:underline"
-                                >
-                                    DR Center
-                                    <ChevronRight className="size-3" />
-                                </Link>
-                            </div>
-                        </div>
-
-                        {/* 4. Deployments & Local Engine */}
+                        {/* 3. Deployments & Local Engine */}
                         <div className="flex flex-col justify-between rounded-2xl bg-surface p-4 ring-1 ring-line ring-inset">
                             <div className="flex items-start justify-between gap-3">
                                 <div>
@@ -993,38 +921,16 @@ function DashboardServerMiniCard({ server }: { server: Server }) {
                 )}
             </div>
 
-            {/* Footer: Backup Shield + View Link */}
+            {/* Footer: View Link */}
             <div className="mt-3 flex items-center justify-between border-t border-line/60 pt-2.5">
                 {isLocal ? (
                     <span className="text-[11px] text-faint">
                         Local dev cluster
                     </span>
-                ) : server.backupConfigured ? (
-                    <Link
-                        href={`/servers/${server.name}/backups`}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-ok hover:underline"
-                        title="Backups configured"
-                    >
-                        <ShieldCheck className="size-3.5" />
-                        <span>DR Protected</span>
-                    </Link>
-                ) : server.backupConfigured === false ? (
-                    <Link
-                        href={`/servers/${server.name}/backups`}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-warn hover:underline"
-                        title="Configure offsite backups"
-                    >
-                        <ShieldAlert className="size-3.5" />
-                        <span>No backup</span>
-                    </Link>
                 ) : (
-                    <Link
-                        href={`/servers/${server.name}/backups`}
-                        className="inline-flex items-center gap-1 text-[11px] text-soft hover:text-ink"
-                    >
-                        <ShieldCheck className="size-3.5 text-faint" />
-                        <span>Backups</span>
-                    </Link>
+                    <span className="text-[11px] text-faint">
+                        Cloud cluster
+                    </span>
                 )}
                 <Link
                     href={showServer(server.name).url}

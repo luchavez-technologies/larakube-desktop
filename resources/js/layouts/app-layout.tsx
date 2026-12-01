@@ -15,16 +15,11 @@ import {
     Terminal,
     Settings,
     Code2,
-    Mail,
     Layers,
-    HardDrive,
     HelpCircle,
     Heart,
     PanelLeftClose,
     PanelLeftOpen,
-    KeyRound,
-    ShieldCheck,
-    DatabaseBackup,
     Eye,
     EyeOff,
     AlertTriangle,
@@ -35,16 +30,7 @@ import { ExternalLinkButton } from '@/lib/open-external';
 import ExperimentalBadge from '@/components/experimental-badge';
 import { cn } from '@/lib/utils';
 import type { Untested } from '@/types/larakube';
-import {
-    dashboard,
-    drive,
-    mail,
-    openbao,
-    plex,
-    readiness,
-    sso,
-    tools,
-} from '@/routes';
+import { dashboard, plex, readiness, tools } from '@/routes';
 import { show as helpShow } from '@/routes/help';
 import { index as projectsIndex } from '@/routes/projects';
 import { index as runsIndex } from '@/routes/runs';
@@ -58,20 +44,12 @@ import SidebarServerPicker, {
     type Workspace,
 } from '@/components/sidebar-server-picker';
 
-type NavGroup =
-    | 'build'
-    | 'apps'
-    | 'suites'
-    | 'security'
-    | 'operations'
-    | 'system';
+type NavGroup = 'build' | 'apps' | 'operations' | 'system';
 
 /** The sidebar's sections, in order. `system` sits in the footer as compact rows. */
 const groupLabels: Record<Exclude<NavGroup, 'system'>, string> = {
     build: 'Build',
     apps: 'Apps',
-    suites: 'Suites',
-    security: 'Security',
     operations: 'Operations',
 };
 
@@ -108,12 +86,7 @@ const navigation: NavItem[] = [
             url.startsWith('/servers') &&
             !url.includes('/tools') &&
             !url.includes('/apps') &&
-            !url.includes('/mail') &&
-            !url.includes('/plex') &&
-            !url.includes('/drive') &&
-            !url.includes('/openbao') &&
-            !url.includes('/sso') &&
-            !url.includes('/backups'),
+            !url.includes('/plex'),
         accent: 'bg-servers',
         icon: Server,
     },
@@ -170,51 +143,6 @@ const navigation: NavItem[] = [
         icon: Layers,
     },
     {
-        label: 'Mail',
-        group: 'suites',
-        description: 'Email & mailboxes',
-        href: mail().url,
-        active: (url) =>
-            url.startsWith('/mail') || /^\/servers\/[^/]+\/mail/.test(url),
-        accent: 'bg-emerald-600',
-        icon: Mail,
-        experimental: true,
-    },
-    {
-        label: 'Drive',
-        group: 'suites',
-        description: 'Files & office suite',
-        href: drive().url,
-        active: (url) =>
-            url.startsWith('/drive') || /^\/servers\/[^/]+\/drive/.test(url),
-        accent: 'bg-sky-600',
-        icon: HardDrive,
-        experimental: true,
-    },
-    {
-        label: 'Identity',
-        group: 'security',
-        description: 'Users & access grants',
-        href: sso().url,
-        active: (url) =>
-            url.startsWith('/sso') || /^\/servers\/[^/]+\/sso/.test(url),
-        accent: 'bg-indigo-600',
-        icon: KeyRound,
-        experimental: true,
-    },
-    {
-        label: 'Secrets',
-        group: 'security',
-        description: 'Vault & key rotation',
-        href: openbao().url,
-        active: (url) =>
-            url.startsWith('/openbao') ||
-            /^\/servers\/[^/]+\/openbao/.test(url),
-        accent: 'bg-amber-600',
-        icon: ShieldCheck,
-        experimental: true,
-    },
-    {
         label: 'Activity',
         group: 'operations',
         description: 'Recent runs',
@@ -223,18 +151,6 @@ const navigation: NavItem[] = [
         accent: 'bg-zinc-600',
         icon: Activity,
         showsActiveRuns: true,
-    },
-    {
-        label: 'Backups',
-        group: 'operations',
-        description: 'Disaster recovery',
-        href: '/backups',
-        active: (url) =>
-            url.startsWith('/backups') ||
-            /^\/servers\/[^/]+\/backups/.test(url),
-        accent: 'bg-teal-600',
-        icon: DatabaseBackup,
-        experimental: true,
     },
     {
         label: 'Setup',

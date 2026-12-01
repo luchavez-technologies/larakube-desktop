@@ -66,26 +66,6 @@ class ClusterStatus
     }
 
     /**
-     * Whether the server is backed up, where to, on what schedule, and the
-     * latest backup, from `backup:status --json`. Never holds a key or the passphrase.
-     *
-     * @return array<mixed>|null
-     */
-    public function backup(string $context): ?array
-    {
-        return $this->remember("backup:{$context}", function () use ($context): ?array {
-            $report = $this->json(['backup:status', 'production', "--context={$context}", '--json'], 15);
-
-            return is_array($report) && ($report['success'] ?? false) === true ? $report : null;
-        });
-    }
-
-    public function forgetBackup(string $context): void
-    {
-        Cache::forget("cluster-status:backup:{$context}");
-    }
-
-    /**
      * Live node capacity breakdown and optional per-tool fit verdict
      * (`cluster:capacity --context=... [--tool=...] --json`).
      *

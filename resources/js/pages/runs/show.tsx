@@ -94,27 +94,6 @@ function backLink(run: Run): { href: string; label: string } {
         case 'prune-tls':
         case 'cluster-grant':
         case 'cluster-revoke':
-        case 'backup-init':
-        case 'backup-schedule':
-        case 'backup-unschedule':
-        case 'backup-run':
-        case 'backup-check':
-        case 'backup-restore':
-        case 'backup-prune':
-        case 'mail-deploy':
-        case 'mail-create-account':
-        case 'mail-delete-account':
-        case 'mail-reset-password':
-        case 'mail-sync-sso':
-        case 'mail-add-domain':
-        case 'mail-configure-relay':
-        case 'mail-send-test':
-        case 'drive-deploy':
-        case 'drive-office-deploy':
-        case 'drive-install-extension':
-        case 'drive-uninstall-extension':
-        case 'drive-restart':
-        case 'drive-remove':
         case 'rebind-cluster-tool':
             return server
                 ? { href: showServer(server).url, label: server }

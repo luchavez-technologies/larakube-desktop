@@ -1,13 +1,11 @@
 <?php
 
-use App\Jobs\Sync\SyncAllServerBackupsJob;
 use App\Jobs\Sync\SyncAllServerClusterUsersJob;
 use App\Jobs\Sync\SyncAllServerExternalDnsJob;
 use App\Jobs\Sync\SyncAllServerPlexJob;
 use App\Jobs\Sync\SyncAllServerTlsJob;
 use App\Jobs\Sync\SyncLocalClusterJob;
 use App\Jobs\Sync\SyncPlexJob;
-use App\Jobs\Sync\SyncServerBackupJob;
 use App\Jobs\Sync\SyncServerClusterUsersJob;
 use App\Jobs\Sync\SyncServerExternalDnsJob;
 use App\Jobs\Sync\SyncServerTlsJob;
@@ -168,71 +166,6 @@ test('a first launch with no CLI sends the user to Setup', function () {
     $this->get(route('dashboard'))->assertRedirect(route('readiness'));
 });
 
-test('the dashboard warns about ready servers that have no backups', function () {
-    onboarded();
-    $bin = storage_path('framework/testing/bin-'.bin2hex(random_bytes(6)));
-    File::ensureDirectoryExists($bin);
-    File::put("{$bin}/larakube", "#!/bin/sh\n");
-    chmod("{$bin}/larakube", 0755);
-    app()->instance(ToolLocator::class, new ToolLocator([$bin]));
-
-    $stacks = mock(StackCatalog::class);
-    $stacks->shouldReceive('all')->andReturn([
-        ['name' => 'safe-vps', 'provider' => 'gcp', 'kind' => 'vps', 'region' => 'r', 'ip' => '1.1.1.1', 'context' => 'ctx-safe', 'account' => null, 'projectId' => null, 'status' => 'ready'],
-        ['name' => 'bare-vps', 'provider' => 'gcp', 'kind' => 'vps', 'region' => 'r', 'ip' => '2.2.2.2', 'context' => 'ctx-bare', 'account' => null, 'projectId' => null, 'status' => 'ready'],
-        ['name' => 'new-vps', 'provider' => 'gcp', 'kind' => 'vps', 'region' => 'r', 'ip' => null, 'context' => null, 'account' => null, 'projectId' => null, 'status' => 'creating'],
-    ]);
-    app()->instance(StackCatalog::class, $stacks);
-
-    $backups = mock(ClusterStatus::class);
-    $backups->shouldReceive('backup')->with('ctx-safe')->andReturn(['success' => true, 'configured' => true]);
-    $backups->shouldReceive('backup')->with('ctx-bare')->andReturn(['success' => true, 'configured' => false]);
-    app()->instance(ClusterStatus::class, $backups);
-
-    $this->get(route('dashboard'))->assertInertia(fn (AssertableInertia $page) => $page
-        ->missing('unprotectedServers')
-        ->missing('backups')
-        ->loadDeferredProps(fn (AssertableInertia $reload) => $reload
-            ->where('unprotectedServers', ['bare-vps'])
-            ->where('backups.total', 2)
-            ->where('backups.protected', 1)
-            ->where('backups.unprotected', ['bare-vps'])
-        ));
-
-    File::deleteDirectory($bin);
-});
-
-test('local clusters like orbstack or docker are excluded from backup protection checks', function () {
-    onboarded();
-    $bin = storage_path('framework/testing/bin-'.bin2hex(random_bytes(6)));
-    File::ensureDirectoryExists($bin);
-    File::put("{$bin}/larakube", "#!/bin/sh\n");
-    chmod("{$bin}/larakube", 0755);
-    app()->instance(ToolLocator::class, new ToolLocator([$bin]));
-
-    $stacks = mock(StackCatalog::class);
-    $stacks->shouldReceive('all')->andReturn([
-        ['name' => 'orbstack', 'provider' => 'orbstack', 'kind' => 'discovered', 'region' => 'local', 'ip' => '127.0.0.1', 'context' => 'orbstack', 'account' => null, 'projectId' => null, 'status' => 'ready'],
-        ['name' => 'bare-vps', 'provider' => 'gcp', 'kind' => 'vps', 'region' => 'asia-east1', 'ip' => '34.27.253.31', 'context' => 'ctx-bare', 'account' => null, 'projectId' => null, 'status' => 'ready'],
-    ]);
-    app()->instance(StackCatalog::class, $stacks);
-
-    $backups = mock(ClusterStatus::class);
-    // OrbStack should never even have backup() queried because it is local
-    $backups->shouldReceive('backup')->with('ctx-bare')->andReturn(['success' => true, 'configured' => false]);
-    app()->instance(ClusterStatus::class, $backups);
-
-    $this->get(route('dashboard'))->assertInertia(fn (AssertableInertia $page) => $page
-        ->loadDeferredProps(fn (AssertableInertia $reload) => $reload
-            ->where('backups.total', 1)
-            ->where('backups.protected', 0)
-            ->where('backups.unprotected', ['bare-vps'])
-            ->where('unprotectedServers', ['bare-vps'])
-        ));
-
-    File::deleteDirectory($bin);
-});
-
 test('the dashboard defers the project catalog, dev boxes, and default parent for Quick Launch Projects', function () {
     onboarded();
     $bin = storage_path('framework/testing/bin-'.bin2hex(random_bytes(6)));
@@ -385,32 +318,6 @@ test('missing project folders on disk are excluded from dashboard projects card'
     File::deleteDirectory($existingDir);
 });
 
-test('SyncServerBackupJob updates server backup status', function () {
-    $server = Server::create([
-        'name' => 'cloud-prod',
-        'role' => 'deploy',
-        'provider' => 'digitalocean',
-        'kind' => 'doks',
-        'context' => 'doks-lon1-prod',
-        'status' => 'ready',
-    ]);
-
-    $status = mock(ClusterStatus::class);
-    $status->shouldReceive('backup')
-        ->with('doks-lon1-prod')
-        ->once()
-        ->andReturn(['success' => true, 'configured' => true, 'destination' => ['bucket' => 'cloud-prod-backups']]);
-
-    $job = new SyncServerBackupJob($server->id);
-    $job->handle($status);
-
-    $server->refresh();
-    expect($server->backup_data)->toBe(['success' => true, 'configured' => true, 'destination' => ['bucket' => 'cloud-prod-backups']])
-        ->and($server->backup_configured)->toBeTrue()
-        ->and($server->backup_sync_status)->toBe('fresh')
-        ->and($server->backup_last_synced_at)->not->toBeNull();
-});
-
 test('SyncLocalClusterJob writes a fresh detection into local_cluster_state', function () {
     $localCluster = mock(LocalCluster::class);
     $localCluster->shouldReceive('detect')->with(fresh: true)->once()->andReturn([
@@ -450,19 +357,6 @@ test('SyncLocalClusterJob keeps the last known state and records the error on fa
         ->and($state->context)->toBe('orbstack')
         ->and($state->sync_status)->toBe('error')
         ->and($state->last_sync_error)->toBe('kubectl timed out');
-});
-
-test('SyncAllServerBackupsJob dispatches a per-server sync for every ready server with a context', function () {
-    Queue::fake();
-
-    $ready = Server::create(['name' => 'ready-with-context', 'provider' => 'gcp', 'kind' => 'vps', 'context' => 'ctx-ready', 'status' => 'ready']);
-    Server::create(['name' => 'ready-no-context', 'provider' => 'gcp', 'kind' => 'vps', 'status' => 'ready']);
-    Server::create(['name' => 'not-ready', 'provider' => 'gcp', 'kind' => 'vps', 'context' => 'ctx-missing', 'status' => 'missing']);
-
-    (new SyncAllServerBackupsJob)->handle();
-
-    Queue::assertPushed(SyncServerBackupJob::class, 1);
-    Queue::assertPushed(fn (SyncServerBackupJob $job): bool => $job->serverId === $ready->id);
 });
 
 test('SyncAllServerPlexJob dispatches a per-server sync for every ready server with a context', function () {
