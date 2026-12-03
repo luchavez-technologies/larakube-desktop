@@ -1,20 +1,91 @@
-import {
-    Activity,
-    Database,
-    HardDrive,
-    Layers,
-    Server,
-    Zap,
-} from 'lucide-react';
-import Card from '@/components/card';
-import RadialGauge from '@/components/metrics/radial-gauge';
+import { Activity, Database, Layers, Server } from 'lucide-react';
+import type { ReactNode } from 'react';
+import StatusPill from '@/components/status-pill';
 import { brandIcon } from '@/components/tool-logo';
+import { cn } from '@/lib/utils';
 import type {
     NodeMetrics,
     PlexCommonsServicesReport,
     PlexStatus,
     PodMetrics,
 } from '@/types/larakube';
+
+/** Status colour only: green below 70%, amber to 89%, red from 90%. */
+function usageFill(percent: number): string {
+    if (percent >= 90) {
+        return 'bg-destructive';
+    }
+
+    return percent >= 70 ? 'bg-warning' : 'bg-success';
+}
+
+function UsageBar({
+    percent,
+    fillClassName,
+}: {
+    percent: number;
+    fillClassName?: string;
+}) {
+    const clamped = Math.min(100, Math.max(0, percent));
+
+    return (
+        <div
+            role="meter"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={clamped}
+            className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+        >
+            <div
+                className={cn(
+                    'h-full rounded-full',
+                    fillClassName ?? usageFill(clamped),
+                )}
+                style={{ width: `${clamped}%` }}
+            />
+        </div>
+    );
+}
+
+function KpiTile({
+    label,
+    icon,
+    aside,
+    value,
+    detail,
+    percent,
+    fillClassName,
+    children,
+}: {
+    label: string;
+    icon?: ReactNode;
+    aside?: ReactNode;
+    value: ReactNode;
+    detail: ReactNode;
+    percent?: number | null;
+    fillClassName?: string;
+    children?: ReactNode;
+}) {
+    return (
+        <div className="flex flex-col gap-3 rounded-xl border bg-card p-5">
+            <div className="flex items-center justify-between gap-2">
+                <span className="text-sm text-muted-foreground">{label}</span>
+                {aside}
+                {icon}
+            </div>
+            <div className="min-w-0">
+                <p className="text-2xl font-semibold tabular-nums">{value}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                    {detail}
+                </p>
+            </div>
+            {percent !== null && percent !== undefined && (
+                <UsageBar percent={percent} fillClassName={fillClassName} />
+            )}
+            {children}
+        </div>
+    );
+}
 
 export default function PlexHeroKpiBar({
     plex,
@@ -77,179 +148,80 @@ export default function PlexHeroKpiBar({
     const formattedCpu = totalCpuMilli > 0 ? `${totalCpuMilli}m` : null;
     const formattedMem =
         totalMemoryMiB > 0 ? `${Math.round(totalMemoryMiB)} MiB` : null;
-    const memoryPercent =
-        nodeMetrics?.memoryPercent ??
-        (hasMetrics ? Math.min(100, Math.round(totalMemoryMiB / 10)) : 0);
+    const memoryPercent = nodeMetrics?.memoryPercent ?? null;
 
     return (
-        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {/* 1. Active Engines */}
-            <Card className="flex items-center justify-between p-4">
-                <div className="min-w-0 flex-1 pr-2">
-                    <div className="flex items-center gap-2">
-                        <span className="text-xs font-medium text-muted-foreground">
-                            Backing Engines
+            <KpiTile
+                label="Backing Engines"
+                aside={<StatusPill tone="ok">Healthy</StatusPill>}
+                value={activeEnginesCount}
+                detail={`of ${totalEnginesCount} catalog engines`}
+                percent={activePercentage}
+                fillClassName="bg-success"
+            >
+                <div className="flex flex-wrap items-center gap-1.5">
+                    {activeOptions.map((opt) => (
+                        <span
+                            key={opt.driver}
+                            className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border bg-muted/40 text-foreground"
+                            title={opt.label}
+                        >
+                            {brandIcon(opt.driver) ?? (
+                                <Server className="size-3 text-muted-foreground" />
+                            )}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                            <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
-                            Healthy
-                        </span>
-                    </div>
-                    <div className="mt-1 flex items-baseline gap-1.5">
-                        <span className="text-2xl font-bold tracking-tight text-foreground">
-                            {activeEnginesCount}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                            of {totalEnginesCount} catalog engines
-                        </span>
-                    </div>
-                    <div className="mt-2.5 flex items-center gap-1 overflow-hidden">
-                        {activeOptions.map((opt) => (
-                            <span
-                                key={opt.driver}
-                                className="inline-flex size-5.5 shrink-0 items-center justify-center rounded-md bg-muted/50 text-foreground ring-1 ring-border/60"
-                                title={opt.label}
-                            >
-                                {brandIcon(opt.driver) ?? (
-                                    <Server className="size-2.5 text-muted-foreground" />
-                                )}
-                            </span>
-                        ))}
-                    </div>
+                    ))}
                 </div>
-                <RadialGauge
-                    value={activePercentage}
-                    displayValue={`${activePercentage}%`}
-                    label=""
-                    size="sm"
-                    tone="ok"
-                    className="shrink-0 p-0"
-                />
-            </Card>
+            </KpiTile>
 
             {/* 2. Connected Tenants */}
-            <Card className="flex flex-col justify-between p-4">
-                <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-muted-foreground">
-                        Connected Tenants
-                    </span>
-                    <span className="flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary">
-                        <Layers className="size-3.5" />
-                    </span>
-                </div>
-                <div className="mt-1">
-                    <div className="flex items-baseline gap-1.5">
-                        <span className="text-2xl font-bold tracking-tight text-foreground">
-                            {allTenants.length}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                            active consumers
-                        </span>
-                    </div>
-                    <div className="mt-2.5 flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-                        <span className="rounded bg-muted/50 px-1.5 py-0.5 text-foreground ring-1 ring-border/50">
-                            {toolTenants.length} Tools
-                        </span>
-                        <span>·</span>
-                        <span className="rounded bg-muted/50 px-1.5 py-0.5 text-foreground ring-1 ring-border/50">
-                            {projectTenants.length} Apps
-                        </span>
-                        {customTenants.length > 0 && (
-                            <>
-                                <span>·</span>
-                                <span className="rounded bg-muted/50 px-1.5 py-0.5 text-foreground ring-1 ring-border/50">
-                                    {customTenants.length} Custom
-                                </span>
-                            </>
-                        )}
-                    </div>
-                </div>
-            </Card>
+            <KpiTile
+                label="Connected Tenants"
+                icon={<Layers className="size-4 text-muted-foreground" />}
+                value={allTenants.length}
+                detail={[
+                    `${toolTenants.length} tools`,
+                    `${projectTenants.length} apps`,
+                    ...(customTenants.length > 0
+                        ? [`${customTenants.length} custom`]
+                        : []),
+                ].join(' · ')}
+            />
 
             {/* 3. Allocated Slices */}
-            <Card className="flex flex-col justify-between p-4">
-                <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-muted-foreground">
-                        Resource Slices
-                    </span>
-                    <div className="flex items-center gap-1 text-muted-foreground">
-                        <Database className="size-3 text-primary" />
-                        <Zap className="size-3 text-amber-500" />
-                        <HardDrive className="size-3 text-emerald-500" />
-                    </div>
-                </div>
-                <div className="mt-1">
-                    <div className="flex items-baseline gap-1.5">
-                        <span className="text-2xl font-bold tracking-tight text-foreground">
-                            {totalSlices}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                            slices provisioned
-                        </span>
-                    </div>
-                    <div className="mt-2.5 flex items-center gap-2 font-mono text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                            <span className="size-1.5 rounded-full bg-primary" />
-                            {dbCount} DBs
-                        </span>
-                        <span>·</span>
-                        <span className="flex items-center gap-1">
-                            <span className="size-1.5 rounded-full bg-amber-500" />
-                            {redisCount} Redis
-                        </span>
-                        <span>·</span>
-                        <span className="flex items-center gap-1">
-                            <span className="size-1.5 rounded-full bg-emerald-500" />
-                            {s3Count} S3
-                        </span>
-                    </div>
-                </div>
-            </Card>
+            <KpiTile
+                label="Resource Slices"
+                icon={<Database className="size-4 text-muted-foreground" />}
+                value={totalSlices}
+                detail={`${dbCount} DBs · ${redisCount} Redis · ${s3Count} S3`}
+            />
 
             {/* 4. Live Footprint */}
-            <Card className="flex items-center justify-between p-4">
-                <div className="min-w-0 flex-1 pr-2">
-                    <div className="flex items-center gap-2">
-                        <span className="text-xs font-medium text-muted-foreground">
-                            Live Footprint
-                        </span>
-                        <Activity className="size-3.5 text-primary" />
-                    </div>
-                    <div className="mt-1 flex items-baseline gap-1.5">
-                        <span className="text-2xl font-bold tracking-tight text-foreground">
-                            {formattedMem ?? nodeMetrics?.memoryUsage ?? '—'}
-                        </span>
+            <KpiTile
+                label="Live Footprint"
+                icon={<Activity className="size-4 text-muted-foreground" />}
+                value={
+                    <>
+                        {formattedMem ?? nodeMetrics?.memoryUsage ?? '—'}
                         {formattedCpu && (
-                            <span className="text-xs text-muted-foreground">
+                            <span className="text-sm font-normal text-muted-foreground">
+                                {' '}
                                 / {formattedCpu}
                             </span>
                         )}
-                    </div>
-                    <p className="mt-2.5 truncate text-xs text-muted-foreground">
-                        {hasMetrics
-                            ? `Across ${components.length} Commons workloads`
-                            : nodeMetrics?.memoryPercent !== null &&
-                                nodeMetrics?.memoryPercent !== undefined
-                              ? `${nodeMetrics.memoryPercent}% RAM load on cluster`
-                              : 'Pod metrics streaming live'}
-                    </p>
-                </div>
-                <RadialGauge
-                    value={memoryPercent}
-                    displayValue={
-                        nodeMetrics?.memoryPercent
-                            ? `${nodeMetrics.memoryPercent}%`
-                            : formattedMem
-                              ? `${Math.round(totalMemoryMiB)}M`
-                              : '—'
-                    }
-                    label=""
-                    size="sm"
-                    tone="auto"
-                    direction="lower-is-better"
-                    className="shrink-0 p-0"
-                />
-            </Card>
+                    </>
+                }
+                detail={
+                    hasMetrics
+                        ? `Across ${components.length} Commons workloads`
+                        : memoryPercent !== null
+                          ? `${memoryPercent}% RAM load on cluster`
+                          : 'Pod metrics streaming live'
+                }
+                percent={memoryPercent}
+            />
         </div>
     );
 }

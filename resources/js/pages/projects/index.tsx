@@ -1031,35 +1031,47 @@ function ProjectCard({
                     </div>
                 ) : null}
 
-                {/* Path and Git Repo */}
-                <div className="mt-3 flex items-center justify-between gap-2 text-xs">
-                    <div className="flex min-w-0 items-center gap-1.5 truncate font-mono text-xs text-muted-foreground">
-                        <Folder className="size-3.5 shrink-0 text-muted-foreground" />
-                        <span className="truncate" title={project.path}>
-                            {project.path}
-                        </span>
-                        <CopyButton
-                            value={project.path}
-                            label=""
-                            copiedLabel=""
-                            size="xs"
-                            variant="ghost"
-                            className="h-5 w-5 shrink-0 p-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
-                            title="Copy path"
-                        />
-                    </div>
-                    {project.git?.repoSlug && (
-                        <span
-                            className="inline-flex shrink-0 items-center gap-1 rounded-md bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground ring-1 ring-border/50"
-                            title={`Repository: ${project.git.repoSlug}`}
-                        >
-                            <GitBranch className="size-2.5 text-muted-foreground" />
-                            <span className="max-w-[110px] truncate">
+                {/* Path */}
+                <div className="mt-3 flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                    <Folder className="size-3.5 shrink-0 text-muted-foreground" />
+                    <span className="truncate" title={project.path}>
+                        {folderName(project.path)}
+                    </span>
+                    <CopyButton
+                        value={project.path}
+                        label=""
+                        copiedLabel=""
+                        size="xs"
+                        variant="ghost"
+                        className="h-5 w-5 shrink-0 p-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
+                        title="Copy path"
+                    />
+                </div>
+
+                {/* Git remote */}
+                {project.git?.repoSlug && (
+                    <div className="mt-2.5 flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                        <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
+                        {gitWebHost(project.git) ? (
+                            <a
+                                href={`https://${gitWebHost(project.git)}/${project.git.repoSlug}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="truncate hover:text-primary hover:underline"
+                                title={`Open ${gitWebHost(project.git)}/${project.git.repoSlug}`}
+                            >
+                                {project.git.repoSlug}
+                            </a>
+                        ) : (
+                            <span
+                                className="truncate"
+                                title={project.git.repoSlug}
+                            >
                                 {project.git.repoSlug}
                             </span>
-                        </span>
-                    )}
-                </div>
+                        )}
+                    </div>
+                )}
 
                 {/* Server info if assigned */}
                 {(project.serverName || project.serverIp) && (
@@ -1313,4 +1325,27 @@ function BoxProjectCard({
             </div>
         </div>
     );
+}
+
+/** The web host of a project's repository, from its matching remote or the remote URL. */
+function gitWebHost(git: {
+    remote: string | null;
+    repoSlug: string | null;
+    remotes?: { host: string; repoSlug: string }[];
+}): string | null {
+    const match = git.remotes?.find((r) => r.repoSlug === git.repoSlug);
+    if (match?.host) {
+        return match.host;
+    }
+
+    const host = git.remote?.match(
+        /^(?:[a-z+]+:\/\/)?(?:[^@/]+@)?([^:/]+)/i,
+    )?.[1];
+
+    return host ?? null;
+}
+
+/** The last segment of a folder path; the full path stays in the tooltip. */
+function folderName(path: string): string {
+    return path.replace(/\/+$/, '').split('/').pop() || path;
 }

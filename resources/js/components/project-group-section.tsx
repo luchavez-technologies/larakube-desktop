@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { router } from '@inertiajs/react';
 import {
     ArrowUpCircle,
@@ -6,6 +6,7 @@ import {
     Copy,
     Edit2,
     FolderTree,
+    MoreHorizontal,
     Palette,
     Play,
     PowerOff,
@@ -15,6 +16,13 @@ import {
 } from 'lucide-react';
 import { buttonClass } from '@/components/button';
 import ConfirmModal from '@/components/confirm-modal';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { GROUP_COLORS, groupColorClasses } from '@/lib/group-colors';
 import type { Project } from '@/types/larakube';
@@ -168,22 +176,21 @@ export default function ProjectGroupSection({
             }}
             className={cn(
                 // backdrop-blur creates a stacking context; lift the section while a card menu inside is open.
-                'group/section relative mb-8 rounded-3xl p-5 ring-1 backdrop-blur-xs transition-all duration-200 has-[[data-open=true]]:z-40 has-[details[open]]:z-40',
-                isDragOver
-                    ? 'bg-primary/5 shadow-md ring-2 ring-primary'
-                    : [classes.wash, 'hover:ring-border'],
+                'group/section relative mb-10 rounded-xl transition-colors has-[[data-open=true]]:z-40 has-[details[open]]:z-40',
+                isDragOver &&
+                    'bg-muted/50 outline-2 outline-offset-8 outline-border outline-dashed',
             )}
         >
             {/* Header: Title, Controls, and Partner Domain Chips */}
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-4">
+            <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <div className="flex items-center gap-3">
                     <div
                         className={cn(
-                            'flex size-10 shrink-0 items-center justify-center rounded-xl ring-1',
+                            'flex size-8 shrink-0 items-center justify-center rounded-lg ring-1',
                             classes.icon,
                         )}
                     >
-                        <FolderTree className="size-5" />
+                        <FolderTree className="size-4" />
                     </div>
 
                     {isEditing ? (
@@ -288,28 +295,68 @@ export default function ProjectGroupSection({
                     )}
                 </div>
 
-                {/* Right: Group Lifecycle Actions */}
-                <div className="flex flex-wrap items-center gap-2">
-                    {groupActions.map(({ key, label, hint, icon: Icon }) => (
-                        <button
-                            key={key}
-                            type="button"
-                            onClick={() => runGroupAction(key)}
-                            disabled={pendingAction !== null}
-                            className={buttonClass(
-                                key === 'down' ? 'danger' : 'secondary',
-                                'sm',
-                            )}
-                            title={hint}
-                        >
-                            {pendingAction === key ? (
-                                <RotateCw className="size-3.5 animate-spin" />
-                            ) : (
-                                <Icon className="size-3.5" />
-                            )}
-                            <span>{label}</span>
-                        </button>
-                    ))}
+                {/* Beside the title: bring everything up, the rest in a menu */}
+                <div className="flex items-center gap-2">
+                    {groupActions
+                        .filter(({ key }) => key === 'up')
+                        .map(({ key, label, hint, icon: Icon }) => (
+                            <button
+                                key={key}
+                                type="button"
+                                onClick={() => runGroupAction(key)}
+                                disabled={pendingAction !== null}
+                                className={buttonClass('secondary', 'sm')}
+                                title={hint}
+                            >
+                                {pendingAction === key ? (
+                                    <RotateCw className="size-3.5 animate-spin" />
+                                ) : (
+                                    <Icon className="size-3.5" />
+                                )}
+                                <span>{label}</span>
+                            </button>
+                        ))}
+
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <button
+                                type="button"
+                                disabled={pendingAction !== null}
+                                className={buttonClass('secondary', 'sm')}
+                                aria-label={`More actions for ${group}`}
+                            >
+                                {pendingAction !== null &&
+                                pendingAction !== 'up' ? (
+                                    <RotateCw className="size-3.5 animate-spin" />
+                                ) : (
+                                    <MoreHorizontal className="size-3.5" />
+                                )}
+                            </button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" className="w-56">
+                            {groupActions
+                                .filter(({ key }) => key !== 'up')
+                                .map(({ key, label, hint, icon: Icon }) => (
+                                    <Fragment key={key}>
+                                        {key === 'down' && (
+                                            <DropdownMenuSeparator />
+                                        )}
+                                        <DropdownMenuItem
+                                            variant={
+                                                key === 'down'
+                                                    ? 'destructive'
+                                                    : 'default'
+                                            }
+                                            onSelect={() => runGroupAction(key)}
+                                            title={hint}
+                                        >
+                                            <Icon className="size-4" />
+                                            {label}
+                                        </DropdownMenuItem>
+                                    </Fragment>
+                                ))}
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                 </div>
             </div>
 

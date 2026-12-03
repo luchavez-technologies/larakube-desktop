@@ -1,18 +1,12 @@
 import { useState } from 'react';
-import {
-    Check,
-    Code2,
-    Copy,
-    ExternalLink,
-    Filter,
-    Globe,
-    Network,
-    Server,
-} from 'lucide-react';
-import Button from '@/components/button';
-import RadialGauge from '@/components/metrics/radial-gauge';
+import type { ReactNode } from 'react';
+import { Check, Code2, Copy, ExternalLink, Filter, Server } from 'lucide-react';
+import Button, { buttonClass } from '@/components/button';
 import { brandIcon } from '@/components/tool-logo';
+import { Badge } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
 import { ExternalLinkButton } from '@/lib/open-external';
+import { cn } from '@/lib/utils';
 import type {
     CompanionApp,
     PlexServiceCategoryDetail,
@@ -22,7 +16,6 @@ import type {
     Server as ServerRecord,
 } from '@/types/larakube';
 import ImageRef from '@/components/image-ref';
-import ServiceCard from '@/components/service-card';
 import StatusPill from '@/components/status-pill';
 import PlexPauseButton from './plex-pause-button';
 import PlexPublicAddress from './plex-public-address';
@@ -148,6 +141,70 @@ function getEngineSpec(driver: string): EngineSpec {
     };
 }
 
+/** Status colour only: green below 70%, amber to 89%, red from 90%. */
+function usageFill(percent: number): string {
+    if (percent >= 90) {
+        return 'bg-destructive';
+    }
+
+    return percent >= 70 ? 'bg-warning' : 'bg-success';
+}
+
+function UsageBar({ percent }: { percent: number }) {
+    const clamped = Math.min(100, Math.max(0, percent));
+
+    return (
+        <div
+            role="meter"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={clamped}
+            className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+        >
+            <div
+                className={cn('h-full rounded-full', usageFill(clamped))}
+                style={{ width: `${clamped}%` }}
+            />
+        </div>
+    );
+}
+
+function UsageStat({
+    label,
+    value,
+    left,
+    percent,
+}: {
+    label: string;
+    value: string;
+    left: string;
+    percent: number | null;
+}) {
+    return (
+        <div className="flex min-w-0 flex-col gap-1.5">
+            <span className="truncate text-xs text-muted-foreground">
+                {label}
+            </span>
+            <span className="text-sm font-medium tabular-nums">{value}</span>
+            {percent !== null && <UsageBar percent={percent} />}
+            <span className="text-xs text-muted-foreground">{left}</span>
+        </div>
+    );
+}
+
+function InfoRow({ label, children }: { label: string; children: ReactNode }) {
+    return (
+        <div className="flex items-center gap-3">
+            <dt className="w-20 shrink-0 text-xs text-muted-foreground">
+                {label}
+            </dt>
+            <dd className="flex min-w-0 flex-1 items-center gap-2">
+                {children}
+            </dd>
+        </div>
+    );
+}
+
 export default function PlexServiceEngineCard({
     category,
     option,
@@ -230,14 +287,6 @@ export default function PlexServiceEngineCard({
         0,
         spec.memoryLimitMiB - Math.round(usedMemMiB),
     );
-    const ramTone =
-        ramPercent === null
-            ? 'auto'
-            : ramPercent >= 85
-              ? 'bad'
-              : ramPercent >= 70
-                ? 'warn'
-                : 'ok';
 
     // CPU calculation
     const usedCpuMilli = parseCpuToMilli(componentMetrics?.cpu);
@@ -248,14 +297,6 @@ export default function PlexServiceEngineCard({
         0,
         spec.cpuLimitMilli - Math.round(usedCpuMilli),
     );
-    const cpuTone =
-        cpuPercent === null
-            ? 'auto'
-            : cpuPercent >= 85
-              ? 'bad'
-              : cpuPercent >= 70
-                ? 'warn'
-                : 'ok';
 
     // Capacity / Connections calculation
     const isChrome =
@@ -267,8 +308,6 @@ export default function PlexServiceEngineCard({
         Math.round((usedCapacity / spec.maxCapacity) * 100),
     );
     const capRemaining = Math.max(0, spec.maxCapacity - usedCapacity);
-    const capTone =
-        capPercent >= 85 ? 'bad' : capPercent >= 70 ? 'warn' : 'tools';
 
     const copyToClipboard = (text: string, label: string) => {
         void navigator.clipboard.writeText(text);
@@ -280,150 +319,194 @@ export default function PlexServiceEngineCard({
     const publicDetail = option.details.find(
         (d) => d.label === 'Public' || d.label === 'Console',
     );
+    const hasAddressRows = Boolean(
+        image || internalDetail || publicDetail?.value,
+    );
 
     return (
-        <ServiceCard
-            logo={
-                <span className="flex size-10 items-center justify-center rounded-xl bg-muted/50 text-foreground shadow-xs ring-1 ring-border/80">
-                    {mark ?? (
-                        <Server className="size-5 text-muted-foreground" />
-                    )}
-                </span>
-            }
-            title={option.label}
-            tag={category.label}
-            subtitle={<span className="font-mono">{allocationDetail}</span>}
-            status={
-                paused ? (
+        <Card className="h-full gap-5 p-5">
+            <header className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/40">
+                        {mark ?? (
+                            <Server className="size-4 text-muted-foreground" />
+                        )}
+                    </span>
+                    <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="font-medium text-foreground">
+                                {option.label}
+                            </h3>
+                            <Badge variant="secondary">{category.label}</Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                            {allocationDetail}
+                        </p>
+                    </div>
+                </div>
+                {paused ? (
                     <StatusPill tone="warn">Paused</StatusPill>
                 ) : (
                     <StatusPill tone="ok">Active</StatusPill>
-                )
-            }
-            info={[
-                image ? (
-                    <div className="flex items-center gap-2">
-                        <ImageRef
-                            container={{
-                                running: image,
-                                available:
-                                    change?.to && change.to !== change.from
-                                        ? change.to
-                                        : null,
-                            }}
-                            className="flex-1"
-                        />
-                        {change && change.to === change.from && (
-                            <span
-                                className="shrink-0 rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary"
-                                title="Same image, new probes, limits or config"
-                            >
-                                new settings
+                )}
+            </header>
+
+            <div className="grid grid-cols-3 gap-4">
+                <UsageStat
+                    label="RAM"
+                    value={usedMemMiB > 0 ? `${Math.round(usedMemMiB)}Mi` : '—'}
+                    left={
+                        usedMemMiB > 0 ? `${memRemainingMiB}Mi left` : 'Optimal'
+                    }
+                    percent={ramPercent}
+                />
+                <UsageStat
+                    label="CPU"
+                    value={
+                        usedCpuMilli > 0 ? `${Math.round(usedCpuMilli)}m` : '—'
+                    }
+                    left={
+                        usedCpuMilli > 0
+                            ? `${cpuRemainingMilli}m left`
+                            : 'Optimal'
+                    }
+                    percent={cpuPercent}
+                />
+                <UsageStat
+                    label={spec.capacityLabel}
+                    value={`${usedCapacity} / ${spec.maxCapacity}`}
+                    left={`${capRemaining} left`}
+                    percent={capPercent}
+                />
+            </div>
+
+            {hasAddressRows && (
+                <dl className="space-y-2.5">
+                    {image && (
+                        <InfoRow label="Image">
+                            <ImageRef
+                                container={{
+                                    running: image,
+                                    available:
+                                        change?.to && change.to !== change.from
+                                            ? change.to
+                                            : null,
+                                }}
+                                className="flex-1"
+                            />
+                            {change && change.to === change.from && (
+                                <Badge
+                                    variant="outline"
+                                    className="shrink-0"
+                                    title="Same image, new probes, limits or config"
+                                >
+                                    new settings
+                                </Badge>
+                            )}
+                        </InfoRow>
+                    )}
+
+                    {internalDetail && (
+                        <InfoRow label="In-cluster">
+                            <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground select-all">
+                                {internalDetail.value}
                             </span>
-                        )}
-                    </div>
-                ) : null,
-                internalDetail || publicDetail?.value ? (
-                    <div className="flex flex-col gap-1.5">
-                        {internalDetail && (
-                            <button
-                                type="button"
+                            <Button
+                                variant="ghost"
+                                size="xs"
+                                className="size-6 shrink-0 px-0"
                                 onClick={() =>
                                     copyToClipboard(
                                         internalDetail.value || '',
                                         'internal',
                                     )
                                 }
-                                className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-border bg-muted/70 px-2.5 py-1.5 text-left text-xs text-muted-foreground transition hover:border-primary hover:text-foreground"
                                 title={`Copy the in-cluster address ${internalDetail.value ?? ''}`}
+                                aria-label="Copy in-cluster address"
                             >
-                                <Network
-                                    className="size-3.5 shrink-0 text-primary"
-                                    aria-label="In-cluster address"
-                                />
-                                <span className="min-w-0 flex-1 truncate font-mono">
-                                    {internalDetail.value}
-                                </span>
                                 {copiedLabel === 'internal' ? (
-                                    <Check className="size-3 shrink-0 text-emerald-500" />
+                                    <Check className="size-3.5 text-success" />
                                 ) : (
-                                    <Copy className="size-3 shrink-0 text-muted-foreground" />
+                                    <Copy className="size-3.5" />
                                 )}
-                            </button>
-                        )}
+                            </Button>
+                        </InfoRow>
+                    )}
 
-                        {publicDetail && publicDetail.value && (
+                    {publicDetail && publicDetail.value && (
+                        <InfoRow label={publicDetail.label}>
+                            <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground select-all">
+                                {publicDetail.value.replace(/^https?:\/\//, '')}
+                            </span>
                             <ExternalLinkButton
                                 url={publicDetail.value}
-                                className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-border bg-muted/70 px-2.5 py-1.5 text-left text-xs text-muted-foreground transition hover:border-primary hover:text-foreground"
+                                className={buttonClass(
+                                    'ghost',
+                                    'xs',
+                                    'size-6 shrink-0 px-0',
+                                )}
                                 title={`Open the ${publicDetail.label.toLowerCase()} address ${publicDetail.value}`}
+                                aria-label={`Open the ${publicDetail.label.toLowerCase()} address`}
                             >
-                                <Globe
-                                    className="size-3.5 shrink-0 text-primary"
-                                    aria-label={`${publicDetail.label} address`}
-                                />
-                                <span className="min-w-0 flex-1 truncate font-mono">
-                                    {publicDetail.value.replace(
-                                        /^https?:\/\//,
-                                        '',
-                                    )}
-                                </span>
-                                <ExternalLink className="size-3 shrink-0 text-muted-foreground" />
+                                <ExternalLink className="size-3.5" />
                             </ExternalLinkButton>
-                        )}
-                    </div>
-                ) : null,
-                option.needsPublicAddress ? (
-                    <PlexPublicAddress server={server} option={option} />
-                ) : null,
-                companion?.url ? (
-                    <p className="text-xs leading-snug text-muted-foreground">
-                        {companion.name} opens with no connection set up — each
-                        tenant has its own credentials. Find yours in the{' '}
-                        <span className="font-medium text-muted-foreground">
-                            Connect
-                        </span>{' '}
-                        card on your project&apos;s page.
-                    </p>
-                ) : null,
-            ]}
-            links={
-                <>
+                        </InfoRow>
+                    )}
+                </dl>
+            )}
+
+            {option.needsPublicAddress && (
+                <PlexPublicAddress server={server} option={option} />
+            )}
+
+            {companion?.url && (
+                <p className="text-xs leading-snug text-muted-foreground">
+                    {companion.name} opens with no connection set up — each
+                    tenant has its own credentials. Find yours in the{' '}
+                    <span className="font-medium text-foreground">Connect</span>{' '}
+                    card on your project&apos;s page.
+                </p>
+            )}
+
+            <footer className="mt-auto flex flex-wrap items-center gap-2 border-t pt-4">
+                <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => onQuickConnect(option.driver)}
+                    className="text-muted-foreground hover:text-foreground"
+                >
+                    <Code2 className="size-3.5" />
+                    <span>Quick Connect</span>
+                </Button>
+
+                {allocationCount > 0 && (
                     <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => onQuickConnect(option.driver)}
+                        onClick={() => onFilterByEngine(option.driver)}
                         className="text-muted-foreground hover:text-foreground"
                     >
-                        <Code2 className="size-3.5" />
-                        <span>Quick Connect</span>
+                        <Filter className="size-3.5" />
+                        <span>Filter {allocationCount} Tenants</span>
                     </Button>
+                )}
 
-                    {companion?.url && (
-                        <ExternalLinkButton
-                            url={companion.url}
-                            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:bg-muted/50 hover:text-primary"
-                            title={`Opens the shared ${companion.name} tool — it has no connection preset. Add one using your project's own host/user/password, shown in the Connect card on your project's page.`}
-                        >
-                            <ExternalLink className="size-3.5" />
-                            <span>Open in {companion.name}</span>
-                        </ExternalLinkButton>
-                    )}
-                    {allocationCount > 0 && (
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => onFilterByEngine(option.driver)}
-                            className="text-muted-foreground hover:text-primary"
-                        >
-                            <Filter className="size-3.5" />
-                            <span>Filter {allocationCount} Tenants</span>
-                        </Button>
-                    )}
-                </>
-            }
-            actions={
-                <>
+                {companion?.url && (
+                    <ExternalLinkButton
+                        url={companion.url}
+                        className={buttonClass(
+                            'ghost',
+                            'sm',
+                            'text-muted-foreground hover:text-foreground',
+                        )}
+                        title={`Opens the shared ${companion.name} tool — it has no connection preset. Add one using your project's own host/user/password, shown in the Connect card on your project's page.`}
+                    >
+                        <ExternalLink className="size-3.5" />
+                        <span>Open in {companion.name}</span>
+                    </ExternalLinkButton>
+                )}
+
+                <div className="ml-auto flex items-center gap-2">
                     <PlexUpdateButton
                         server={server}
                         changes={changes}
@@ -437,80 +520,8 @@ export default function PlexServiceEngineCard({
                         paused={paused}
                         tenantCount={allocationCount}
                     />
-                </>
-            }
-        >
-            <div className="grid grid-cols-3 divide-x divide-border rounded-xl border border-border bg-muted/40 py-2.5 shadow-2xs">
-                {/* 1. RAM Radial */}
-                <div className="flex flex-col items-center justify-center px-1 text-center">
-                    <RadialGauge
-                        value={ramPercent}
-                        displayValue={
-                            ramPercent !== null ? `${ramPercent}%` : '—'
-                        }
-                        size="xs"
-                        tone={ramTone}
-                        className="p-0"
-                    />
-                    <span className="mt-1.5 text-xs font-medium text-muted-foreground">
-                        RAM
-                    </span>
-                    <span className="text-xs font-medium text-foreground">
-                        {usedMemMiB > 0 ? `${Math.round(usedMemMiB)}Mi` : '—'}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                        {usedMemMiB > 0
-                            ? `${memRemainingMiB}Mi left`
-                            : 'Optimal'}
-                    </span>
                 </div>
-
-                {/* 2. CPU Radial */}
-                <div className="flex flex-col items-center justify-center px-1 text-center">
-                    <RadialGauge
-                        value={cpuPercent}
-                        displayValue={
-                            cpuPercent !== null ? `${cpuPercent}%` : '—'
-                        }
-                        size="xs"
-                        tone={cpuTone}
-                        className="p-0"
-                    />
-                    <span className="mt-1.5 text-xs font-medium text-muted-foreground">
-                        CPU
-                    </span>
-                    <span className="text-xs font-medium text-foreground">
-                        {usedCpuMilli > 0
-                            ? `${Math.round(usedCpuMilli)}m`
-                            : '—'}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                        {usedCpuMilli > 0
-                            ? `${cpuRemainingMilli}m left`
-                            : 'Optimal'}
-                    </span>
-                </div>
-
-                {/* 3. Capacity / Connections Radial */}
-                <div className="flex flex-col items-center justify-center px-1 text-center">
-                    <RadialGauge
-                        value={capPercent}
-                        displayValue={`${usedCapacity}`}
-                        size="xs"
-                        tone={capTone}
-                        className="p-0"
-                    />
-                    <span className="mt-1.5 truncate text-xs font-medium text-muted-foreground">
-                        {spec.capacityLabel}
-                    </span>
-                    <span className="text-xs font-medium text-foreground">
-                        {usedCapacity} / {spec.maxCapacity}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                        {capRemaining} left
-                    </span>
-                </div>
-            </div>
-        </ServiceCard>
+            </footer>
+        </Card>
     );
 }

@@ -12,8 +12,10 @@ import {
     Zap,
 } from 'lucide-react';
 import Button, { buttonClass } from '@/components/button';
-import Card from '@/components/card';
 import ToolLogo from '@/components/tool-logo';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { cn } from '@/lib/utils';
 import {
     evict as evictTenant,
@@ -25,24 +27,20 @@ import type {
     Server,
 } from '@/types/larakube';
 
-const ROTATION_LABEL: Record<
-    string,
-    { label: string; tone: string; bg: string }
-> = {
+const ALL_ENGINES_VALUE = '__all__';
+
+const ROTATION_LABEL: Record<string, { label: string; tone: string }> = {
     manual: {
         label: 'Manual (.env)',
         tone: 'text-muted-foreground',
-        bg: 'bg-muted/50 text-muted-foreground',
     },
     unreachable: {
         label: 'Unreachable',
         tone: 'text-amber-500',
-        bg: 'bg-amber-500/10 text-amber-500',
     },
     managed: {
         label: 'OpenBao-managed',
-        tone: 'text-emerald-500',
-        bg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+        tone: 'text-emerald-600 dark:text-emerald-400',
     },
 };
 
@@ -114,104 +112,110 @@ function TenantRow({
         ? (ROTATION_LABEL[tenant.rotation.state] ?? {
               label: tenant.rotation.state,
               tone: 'text-muted-foreground',
-              bg: 'bg-muted/50 text-muted-foreground',
           })
         : null;
 
     return (
-        <>
-            <div className="flex flex-col justify-between gap-3 rounded-xl border border-border bg-muted/60 p-3.5 text-xs transition hover:border-border/80 hover:bg-muted/50 sm:flex-row sm:items-center">
-                <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                        <span className="truncate font-mono text-sm font-semibold text-foreground">
-                            {tenant.name}
-                        </span>
-                        {rotation && (
-                            <span
-                                className={`rounded px-1.5 py-0.5 font-mono text-xs font-medium ${rotation.bg}`}
-                            >
-                                {rotation.label}
-                            </span>
-                        )}
-                    </div>
-
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
-                        {tenant.database && (
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-card px-2 py-0.5 font-mono text-xs text-foreground">
-                                <Database className="size-3 text-muted-foreground" />
-                                <span>{tenant.database}</span>
-                                {tenant.databaseService && (
-                                    <span className="text-xs text-muted-foreground">
-                                        ({tenant.databaseService})
-                                    </span>
-                                )}
-                            </span>
-                        )}
-
-                        {tenant.redisIndex !== null &&
-                            tenant.redisIndex !== undefined && (
-                                <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-card px-2 py-0.5 font-mono text-xs text-foreground">
-                                    <Zap className="size-3 text-amber-500" />
-                                    <span>Redis DB {tenant.redisIndex}</span>
-                                </span>
-                            )}
-
-                        {tenant.s3Bucket && (
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-card px-2 py-0.5 font-mono text-xs text-foreground">
-                                <HardDrive className="size-3 text-muted-foreground" />
-                                <span>S3 {tenant.s3Bucket}</span>
-                            </span>
-                        )}
-                    </div>
+        <div className="flex flex-wrap items-center gap-4 px-4 py-3 transition hover:bg-muted/40">
+            <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                    <span className="truncate font-mono text-sm font-medium text-foreground">
+                        {tenant.name}
+                    </span>
+                    {rotation && (
+                        <Badge variant="outline" className={rotation.tone}>
+                            {rotation.label}
+                        </Badge>
+                    )}
                 </div>
 
-                <div className="flex shrink-0 items-center gap-1.5 self-end sm:self-center">
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => onQuickConnect(tenant)}
-                        className="text-muted-foreground hover:text-foreground"
-                        title="View .env connection snippets"
-                    >
-                        <Code2 className="size-3.5" />
-                        <span className="hidden sm:inline">Connect</span>
-                    </Button>
-
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                     {tenant.database && (
-                        <Link
-                            href={
-                                rotateTenant({
-                                    server: server.name,
-                                    tenant: tenant.name,
-                                }).url
-                            }
-                            method="post"
-                            as="button"
-                            className={buttonClass(
-                                'ghost',
-                                'sm',
-                                'text-muted-foreground hover:text-foreground',
+                        <span className="inline-flex items-center gap-1.5">
+                            <Database className="size-3" />
+                            <span className="font-mono text-foreground">
+                                {tenant.database}
+                            </span>
+                            {tenant.databaseService && (
+                                <span>({tenant.databaseService})</span>
                             )}
-                            title="Rotate this tenant's database credential"
-                        >
-                            <RotateCw className="size-3.5" />
-                            <span className="hidden sm:inline">Rotate</span>
-                        </Link>
+                        </span>
                     )}
 
-                    <button
-                        type="button"
-                        onClick={() => setConfirmingEvict(true)}
+                    {tenant.redisIndex !== null &&
+                        tenant.redisIndex !== undefined && (
+                            <span className="inline-flex items-center gap-1.5">
+                                <Zap className="size-3" />
+                                <span>
+                                    Redis DB{' '}
+                                    <span className="font-mono text-foreground">
+                                        {tenant.redisIndex}
+                                    </span>
+                                </span>
+                            </span>
+                        )}
+
+                    {tenant.s3Bucket && (
+                        <span className="inline-flex items-center gap-1.5">
+                            <HardDrive className="size-3" />
+                            <span>
+                                S3{' '}
+                                <span className="font-mono text-foreground">
+                                    {tenant.s3Bucket}
+                                </span>
+                            </span>
+                        </span>
+                    )}
+                </div>
+            </div>
+
+            <div className="ml-auto flex shrink-0 items-center gap-1">
+                <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => onQuickConnect(tenant)}
+                    className="text-muted-foreground hover:text-foreground"
+                    title="View .env connection snippets"
+                >
+                    <Code2 className="size-3.5" />
+                    <span>Connect</span>
+                </Button>
+
+                {tenant.database && (
+                    <Link
+                        href={
+                            rotateTenant({
+                                server: server.name,
+                                tenant: tenant.name,
+                            }).url
+                        }
+                        method="post"
+                        as="button"
                         className={buttonClass(
                             'ghost',
                             'sm',
-                            'text-destructive hover:bg-destructive/10',
+                            'text-muted-foreground hover:text-foreground',
                         )}
-                        title="Evict this tenant from the Commons"
+                        title="Rotate this tenant's database credential"
                     >
-                        <Trash2 className="size-3.5" />
-                    </button>
-                </div>
+                        <RotateCw className="size-3.5" />
+                        <span>Rotate</span>
+                    </Link>
+                )}
+
+                <button
+                    type="button"
+                    onClick={() => setConfirmingEvict(true)}
+                    className={buttonClass(
+                        'ghost',
+                        'sm',
+                        'size-8 px-0 text-muted-foreground hover:text-destructive',
+                    )}
+                    title="Evict this tenant from the Commons"
+                    aria-label="Evict this tenant from the Commons"
+                >
+                    <Trash2 className="size-3.5" />
+                </button>
             </div>
 
             {confirmingEvict && (
@@ -221,7 +225,7 @@ function TenantRow({
                     onCancel={() => setConfirmingEvict(false)}
                 />
             )}
-        </>
+        </div>
     );
 }
 
@@ -362,21 +366,21 @@ export default function PlexTenantHub({
     }, [filteredTenants, toolTenants]);
 
     return (
-        <Card className="p-6">
+        <div>
             {/* Header: Title, Total Count, and Actions */}
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div>
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
                         <h2 className="text-lg font-semibold tracking-tight text-foreground">
                             Connected Tenants & Ecosystem
                         </h2>
-                        <span className="rounded-full bg-muted/50 px-2.5 py-0.5 text-xs font-semibold text-muted-foreground ring-1 ring-border">
+                        <Badge variant="secondary">
                             {filteredTenants.length}
                             {filteredTenants.length !== allTenants.length &&
                                 ` of ${allTenants.length}`}
-                        </span>
+                        </Badge>
                     </div>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-1 text-sm text-muted-foreground">
                         Applications, cluster tools, and custom pods sharing
                         this Commons infrastructure.
                     </p>
@@ -386,140 +390,104 @@ export default function PlexTenantHub({
                     variant="secondary"
                     size="sm"
                     onClick={onOpenProvisionModal}
+                    className="shrink-0"
                 >
                     <KeyRound className="size-3.5" />
                     <span>Provision Custom Tenant</span>
                 </Button>
             </div>
 
-            {/* Control Bar: Search Input, Scope Tabs, and Service Filter Chips */}
-            <div className="mt-5 space-y-3.5">
-                <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
-                    {/* Live Search */}
-                    <div className="relative max-w-md flex-1">
-                        <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                        <input
-                            type="text"
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            placeholder="Search by tenant name, tool, database, or bucket..."
-                            className="w-full rounded-lg border border-border bg-muted/60 py-2 pr-8 pl-9 text-xs text-foreground transition outline-none placeholder:text-muted focus:border-primary focus:bg-card focus:ring-1 focus:ring-primary"
-                        />
-                        {search && (
-                            <button
-                                type="button"
-                                onClick={() => setSearch('')}
-                                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                            >
-                                <X className="size-3.5" />
-                            </button>
-                        )}
-                    </div>
-
-                    {/* Scope Tabs */}
-                    <div className="flex items-center rounded-lg border border-border bg-muted/70 p-1 text-xs">
+            {/* Toolbar: Live Search, Engine Filter, and Scope Filter */}
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                {/* Live Search */}
+                <div className="relative w-full sm:w-80">
+                    <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                        type="text"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder="Search by tenant name, tool, database, or bucket..."
+                        className="pr-8 pl-9"
+                    />
+                    {search && (
                         <button
                             type="button"
-                            onClick={() => setScopeTab('all')}
-                            className={cn(
-                                'rounded-md px-3 py-1 font-medium transition',
-                                scopeTab === 'all'
-                                    ? 'bg-card font-semibold text-foreground shadow-xs'
-                                    : 'text-muted-foreground hover:text-foreground',
-                            )}
+                            onClick={() => setSearch('')}
+                            className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                         >
-                            All ({allTenants.length})
+                            <X className="size-3.5" />
                         </button>
-                        <button
-                            type="button"
-                            onClick={() => setScopeTab('tools')}
-                            className={cn(
-                                'rounded-md px-3 py-1 font-medium transition',
-                                scopeTab === 'tools'
-                                    ? 'bg-card font-semibold text-foreground shadow-xs'
-                                    : 'text-muted-foreground hover:text-foreground',
-                            )}
-                        >
-                            Cluster Tools ({toolTenants.length})
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setScopeTab('projects')}
-                            className={cn(
-                                'rounded-md px-3 py-1 font-medium transition',
-                                scopeTab === 'projects'
-                                    ? 'bg-card font-semibold text-foreground shadow-xs'
-                                    : 'text-muted-foreground hover:text-foreground',
-                            )}
-                        >
-                            Project Apps ({projectTenants.length})
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setScopeTab('custom')}
-                            className={cn(
-                                'rounded-md px-3 py-1 font-medium transition',
-                                scopeTab === 'custom'
-                                    ? 'bg-card font-semibold text-foreground shadow-xs'
-                                    : 'text-muted-foreground hover:text-foreground',
-                            )}
-                        >
-                            Custom ({customTenants.length})
-                        </button>
-                    </div>
+                    )}
                 </div>
 
-                {/* Service Filter Chips */}
-                {activeEngines.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-1">
-                        <span className="mr-1 text-xs font-medium text-muted-foreground">
-                            Filter by Engine:
-                        </span>
-                        <button
-                            type="button"
-                            onClick={() => onSelectEngineFilter(null)}
-                            className={cn(
-                                'rounded-md px-2.5 py-1 text-xs font-medium transition',
-                                activeEngineFilter === null
-                                    ? 'bg-primary font-semibold text-primary-foreground shadow-xs'
-                                    : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground',
-                            )}
+                <div className="flex flex-wrap items-center gap-2">
+                    {/* Engine Filter */}
+                    {activeEngines.length > 0 && (
+                        <ToggleGroup
+                            type="single"
+                            variant="outline"
+                            size="sm"
+                            aria-label="Filter by engine"
+                            value={activeEngineFilter ?? ALL_ENGINES_VALUE}
+                            onValueChange={(value) =>
+                                onSelectEngineFilter(
+                                    value && value !== ALL_ENGINES_VALUE
+                                        ? value
+                                        : null,
+                                )
+                            }
                         >
-                            All Engines
-                        </button>
-                        {activeEngines.map((opt) => (
-                            <button
-                                key={opt.driver}
-                                type="button"
-                                onClick={() =>
-                                    onSelectEngineFilter(
-                                        activeEngineFilter === opt.driver
-                                            ? null
-                                            : opt.driver,
-                                    )
-                                }
-                                className={cn(
-                                    'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition',
-                                    activeEngineFilter === opt.driver
-                                        ? 'bg-primary font-semibold text-primary-foreground shadow-xs'
-                                        : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground',
-                                )}
-                            >
-                                <span>{opt.label}</span>
-                            </button>
-                        ))}
-                    </div>
-                )}
+                            <ToggleGroupItem value={ALL_ENGINES_VALUE}>
+                                All Engines
+                            </ToggleGroupItem>
+                            {activeEngines.map((opt) => (
+                                <ToggleGroupItem
+                                    key={opt.driver}
+                                    value={opt.driver}
+                                >
+                                    {opt.label}
+                                </ToggleGroupItem>
+                            ))}
+                        </ToggleGroup>
+                    )}
+
+                    {/* Scope Filter */}
+                    <ToggleGroup
+                        type="single"
+                        variant="outline"
+                        size="sm"
+                        aria-label="Filter by type"
+                        value={scopeTab}
+                        onValueChange={(value) => {
+                            if (value) {
+                                setScopeTab(value as typeof scopeTab);
+                            }
+                        }}
+                    >
+                        <ToggleGroupItem value="all">
+                            All ({allTenants.length})
+                        </ToggleGroupItem>
+                        <ToggleGroupItem value="tools">
+                            Cluster Tools ({toolTenants.length})
+                        </ToggleGroupItem>
+                        <ToggleGroupItem value="projects">
+                            Project Apps ({projectTenants.length})
+                        </ToggleGroupItem>
+                        <ToggleGroupItem value="custom">
+                            Custom ({customTenants.length})
+                        </ToggleGroupItem>
+                    </ToggleGroup>
+                </div>
             </div>
 
-            {/* Tenant Rows / Groups */}
-            <div className="mt-6">
+            {/* Tenant Groups */}
+            <div className="mt-5">
                 {filteredTenants.length === 0 ? (
-                    <div className="rounded-xl border border-dashed border-border p-8 text-center">
-                        <p className="text-sm font-medium text-foreground">
+                    <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+                        <p className="font-medium text-foreground">
                             No tenants match your filters
                         </p>
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        <p className="mt-1">
                             Try adjusting your search terms or clearing the
                             selected engine filter.
                         </p>
@@ -542,74 +510,71 @@ export default function PlexTenantHub({
                         )}
                     </div>
                 ) : (
-                    <div className="space-y-6">
+                    <div className="space-y-4">
                         {/* 1. Grouped Cluster Tools */}
-                        {toolGroups.size > 0 && (
-                            <div className="space-y-4">
-                                {[...toolGroups.entries()].map(
-                                    ([key, group]) => (
-                                        <div
-                                            key={key}
-                                            className="rounded-xl border border-border bg-card p-4 shadow-xs"
-                                        >
-                                            <div className="mb-3 flex items-center gap-3">
-                                                <ToolLogo
-                                                    tool={
-                                                        group.tool ?? {
-                                                            tool: key,
-                                                        }
-                                                    }
-                                                    size="md"
-                                                />
-                                                <div className="flex min-w-0 items-center gap-2">
-                                                    <span className="truncate text-sm font-semibold text-foreground">
-                                                        {group.tool?.name ??
-                                                            key}
-                                                    </span>
-                                                    {group.tool?.tagline && (
-                                                        <span className="rounded bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                                                            {group.tool.tagline}
-                                                        </span>
-                                                    )}
-                                                    <span className="text-xs text-muted-foreground">
-                                                        ({group.tenants.length}{' '}
-                                                        {group.tenants
-                                                            .length === 1
-                                                            ? 'tenant'
-                                                            : 'tenants'}
-                                                        )
-                                                    </span>
-                                                </div>
-                                            </div>
+                        {[...toolGroups.entries()].map(([key, group]) => (
+                            <div
+                                key={key}
+                                className="overflow-hidden rounded-xl border bg-card"
+                            >
+                                <div className="flex items-center gap-3 px-4 py-3">
+                                    <ToolLogo
+                                        tool={
+                                            group.tool ?? {
+                                                tool: key,
+                                            }
+                                        }
+                                        size="sm"
+                                    />
+                                    <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                        <span className="truncate font-medium text-foreground">
+                                            {group.tool?.name ?? key}
+                                        </span>
+                                        {group.tool?.tagline && (
+                                            <span className="text-sm text-muted-foreground">
+                                                {group.tool.tagline}
+                                            </span>
+                                        )}
+                                        <span className="text-xs text-muted-foreground">
+                                            ({group.tenants.length}{' '}
+                                            {group.tenants.length === 1
+                                                ? 'tenant'
+                                                : 'tenants'}
+                                            )
+                                        </span>
+                                    </div>
+                                </div>
 
-                                            <div className="space-y-2">
-                                                {group.tenants.map((tenant) => (
-                                                    <TenantRow
-                                                        key={tenant.name}
-                                                        server={server}
-                                                        tenant={tenant}
-                                                        onQuickConnect={
-                                                            onQuickConnect
-                                                        }
-                                                    />
-                                                ))}
-                                            </div>
-                                        </div>
-                                    ),
-                                )}
+                                <div className="divide-y border-t">
+                                    {group.tenants.map((tenant) => (
+                                        <TenantRow
+                                            key={tenant.name}
+                                            server={server}
+                                            tenant={tenant}
+                                            onQuickConnect={onQuickConnect}
+                                        />
+                                    ))}
+                                </div>
                             </div>
-                        )}
+                        ))}
 
                         {/* 2. Standalone Project & Custom Tenants */}
                         {nonToolFiltered.length > 0 && (
-                            <div className="space-y-3">
+                            <div className="overflow-hidden rounded-xl border bg-card">
                                 {toolGroups.size > 0 && (
-                                    <h3 className="pt-2 text-sm font-medium text-muted-foreground">
-                                        Project & Custom Tenants (
-                                        {nonToolFiltered.length})
-                                    </h3>
+                                    <div className="px-4 py-3">
+                                        <h3 className="text-sm font-medium text-muted-foreground">
+                                            Project & Custom Tenants (
+                                            {nonToolFiltered.length})
+                                        </h3>
+                                    </div>
                                 )}
-                                <div className="space-y-2">
+                                <div
+                                    className={cn(
+                                        'divide-y',
+                                        toolGroups.size > 0 && 'border-t',
+                                    )}
+                                >
                                     {nonToolFiltered.map((tenant) => (
                                         <TenantRow
                                             key={tenant.name}
@@ -624,6 +589,6 @@ export default function PlexTenantHub({
                     </div>
                 )}
             </div>
-        </Card>
+        </div>
     );
 }
