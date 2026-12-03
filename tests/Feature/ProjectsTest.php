@@ -2227,3 +2227,16 @@ test('save and redeploy restarts the deployments on the environment\'s own clust
 
     File::deleteDirectory($sandbox['home']);
 });
+
+test('up refuses a cloud environment, which it would otherwise build on this computer', function () {
+    $sandbox = projectsSandbox();
+    $project = Project::create(['path' => $sandbox['app']]);
+    ChildProcess::fake();
+
+    $this->post(route('projects.up', $project), ['environment' => 'staging'])->assertSessionHasErrors('environment');
+    $this->post(route('projects.groups.up', 'shop'), ['environment' => 'production'])->assertSessionHasErrors('environment');
+
+    expect(Run::count())->toBe(0);
+
+    File::deleteDirectory($sandbox['home']);
+});

@@ -349,26 +349,31 @@ export default function PhpExtensionsCard({
                         <code className="font-mono text-ink">
                             Dockerfile.php
                         </code>
-                        . Rebuild the environment image to apply changes.
+                        .{' '}
+                        {activeEnv === 'local'
+                            ? 'Rebuild the environment image to apply changes.'
+                            : `The new image reaches ${activeEnv} on its next deploy.`}
                     </p>
-                    <div className="mt-2.5">
-                        <Button
-                            type="button"
-                            variant="secondary"
-                            size="sm"
-                            disabled={rebuilding}
-                            onClick={handleRebuild}
-                            className="w-full justify-center gap-1.5 text-xs"
-                            title="Rebuild container image with current extensions"
-                        >
-                            <ArrowUpCircle className="size-3.5 text-brand" />
-                            <span>
-                                {rebuilding
-                                    ? 'Rebuilding…'
-                                    : 'Rebuild / Up Image'}
-                            </span>
-                        </Button>
-                    </div>
+                    {activeEnv === 'local' && (
+                        <div className="mt-2.5">
+                            <Button
+                                type="button"
+                                variant="secondary"
+                                size="sm"
+                                disabled={rebuilding}
+                                onClick={handleRebuild}
+                                className="w-full justify-center gap-1.5 text-xs"
+                                title="Rebuild container image with current extensions"
+                            >
+                                <ArrowUpCircle className="size-3.5 text-brand" />
+                                <span>
+                                    {rebuilding
+                                        ? 'Rebuilding…'
+                                        : 'Rebuild / Up Image'}
+                                </span>
+                            </Button>
+                        </div>
+                    )}
                 </div>
             </div>
 

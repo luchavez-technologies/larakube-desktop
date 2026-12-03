@@ -448,8 +448,9 @@ export default function ProjectFeaturesCard({
                 {/* Sync notice & Rebuild action */}
                 <div className="flex flex-col gap-2 rounded-xl border border-line bg-paper/50 p-3 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-[11px] leading-relaxed text-soft">
-                        Workload manifests are auto-healed on save. Run Rebuild
-                        / Up to start or update pods in your cluster.
+                        {currentEnv.name === 'local'
+                            ? 'Workload manifests are auto-healed on save. Run Rebuild / Up to start or update pods in your cluster.'
+                            : `Workload manifests are auto-healed on save. Changes reach ${currentEnv.name} on its next deploy.`}
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
                         {hasReloadableFeatures && (
@@ -475,26 +476,28 @@ export default function ProjectFeaturesCard({
                                 </span>
                             </Button>
                         )}
-                        <Button
-                            type="button"
-                            variant="secondary"
-                            size="sm"
-                            disabled={rebuilding}
-                            onClick={handleRebuild}
-                            className="h-7 shrink-0 gap-1.5 px-2.5 text-xs"
-                        >
-                            <RotateCw
-                                className={cn(
-                                    'size-3.5 text-brand',
-                                    rebuilding && 'animate-spin',
-                                )}
-                            />
-                            <span>
-                                {rebuilding
-                                    ? 'Rebuilding…'
-                                    : 'Rebuild / Up Project'}
-                            </span>
-                        </Button>
+                        {currentEnv.name === 'local' && (
+                            <Button
+                                type="button"
+                                variant="secondary"
+                                size="sm"
+                                disabled={rebuilding}
+                                onClick={handleRebuild}
+                                className="h-7 shrink-0 gap-1.5 px-2.5 text-xs"
+                            >
+                                <RotateCw
+                                    className={cn(
+                                        'size-3.5 text-brand',
+                                        rebuilding && 'animate-spin',
+                                    )}
+                                />
+                                <span>
+                                    {rebuilding
+                                        ? 'Rebuilding…'
+                                        : 'Rebuild / Up Project'}
+                                </span>
+                            </Button>
+                        )}
                     </div>
                 </div>
             </div>

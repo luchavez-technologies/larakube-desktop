@@ -46,6 +46,10 @@ class ProjectUpTool extends Tool implements Completable
 
         $environment = $request->get('environment') ?? 'local';
 
+        if ($environment !== 'local') {
+            return Response::error("project-up runs this computer's cluster only. Use deploy for '{$environment}'.");
+        }
+
         $run = app(CliRunner::class)->start(
             label: "Up {$project->name} ({$environment})",
             arguments: ['up', $environment, '--no-console', '--no-test'],

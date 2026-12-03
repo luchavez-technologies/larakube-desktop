@@ -1202,6 +1202,12 @@ class ProjectController extends Controller
     public function up(Request $request, Project $project, CliRunner $runner): RedirectResponse
     {
         $environment = (string) $request->input('environment', 'local');
+
+        // up runs this computer's cluster only; given staging it would build staging here, not on its server.
+        if ($environment !== 'local') {
+            return back()->withErrors(['environment' => "Up runs on this computer only. Deploy {$environment} instead."]);
+        }
+
         $args = ['up', $environment, '--no-console', '--no-test'];
 
         return $this->run($runner, $project, RunKind::UpProject, "Up {$this->name($project)} ({$environment})", $args, $environment);
@@ -1642,6 +1648,10 @@ class ProjectController extends Controller
     public function upGroup(Request $request, string $group, CliRunner $runner): RedirectResponse
     {
         $environment = (string) $request->input('environment', 'local');
+
+        if ($environment !== 'local') {
+            return back()->withErrors(['environment' => "Up runs on this computer only. Deploy {$environment} instead."]);
+        }
 
         foreach (Project::query()->visible()->where('group', $group)->get() as $project) {
             $this->run($runner, $project, RunKind::UpProject, "Up {$this->name($project)} ({$environment})", ['up', $environment, '--no-console', '--no-test'], $environment);
