@@ -176,9 +176,9 @@ export default function ProjectGroupSection({
             }}
             className={cn(
                 // backdrop-blur creates a stacking context; lift the section while a card menu inside is open.
-                'group/section relative mb-10 rounded-xl transition-colors has-[[data-open=true]]:z-40 has-[details[open]]:z-40',
-                isDragOver &&
-                    'bg-muted/50 outline-2 outline-offset-8 outline-border outline-dashed',
+                'group/section relative mb-8 rounded-2xl border border-dashed p-4 transition-colors has-[[data-open=true]]:z-40 has-[details[open]]:z-40',
+                classes.frame,
+                isDragOver && 'border-solid bg-muted/50',
             )}
         >
             {/* Header: Title, Controls, and Partner Domain Chips */}
