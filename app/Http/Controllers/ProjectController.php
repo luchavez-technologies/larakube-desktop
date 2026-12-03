@@ -1862,7 +1862,7 @@ class ProjectController extends Controller
     public function addFeature(Request $request, Project $project, CliRunner $runner): RedirectResponse
     {
         $validated = $request->validate([
-            'feature' => ['required', 'string', 'in:queues,horizon,reverb,scheduler,ssr,octane,ai,mcp,boost,scout,meet'],
+            'feature' => ['required', 'string', 'in:queues,horizon,reverb,scheduler,ssr,octane,ai,mcp,boost,scout,meet,seed-on-deploy'],
             'environment' => ['nullable', 'string'],
         ]);
 

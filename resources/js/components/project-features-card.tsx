@@ -13,6 +13,7 @@ import {
     Flame,
     Bot,
     Search,
+    DatabaseZap,
     RotateCw,
     Save,
 } from 'lucide-react';
@@ -29,6 +30,8 @@ type FeatureDefinition = {
     icon: typeof Layers;
     /** Runs a pod of its own, so its status is that pod's; the rest only change what the app does. */
     ownPod?: boolean;
+    /** Only takes effect in cloud environments, so it's offered there and not on Local. */
+    cloudOnly?: boolean;
 };
 
 const AVAILABLE_FEATURES: FeatureDefinition[] = [
@@ -72,6 +75,14 @@ const AVAILABLE_FEATURES: FeatureDefinition[] = [
         label: 'Laravel AI',
         description: 'LLM agent integration runner',
         icon: Bot,
+    },
+    {
+        id: 'seed-on-deploy',
+        label: 'Seed on Deploy',
+        description:
+            'Runs DatabaseSeeder after migrations on every deploy (keep it idempotent)',
+        icon: DatabaseZap,
+        cloudOnly: true,
     },
     {
         id: 'scout',
@@ -122,6 +133,7 @@ export default function ProjectFeaturesCard({
     // Filter inactive features, applying mutex between Horizon and Queues
     const inactiveFeatures = AVAILABLE_FEATURES.filter((f) => {
         if (activeFeatureIds.includes(f.id)) return false;
+        if (f.cloudOnly && environment === 'local') return false;
 
         // Smart Queue Mutex: hide Queues if Horizon is active, and vice versa
         if (f.id === 'queues' && activeFeatureIds.includes('horizon')) {

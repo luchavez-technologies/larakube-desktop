@@ -1511,6 +1511,11 @@ test('projects.features.add and projects.features.remove update .larakube.json',
     $config = json_decode((string) File::get("{$sandbox['app']}/.larakube.json"), true);
     expect($config['features'])->toBe(['horizon']);
 
+    $this->post(route('projects.features.add', $project), ['feature' => 'seed-on-deploy'])->assertSessionHasNoErrors();
+
+    $config = json_decode((string) File::get("{$sandbox['app']}/.larakube.json"), true);
+    expect($config['features'])->toBe(['horizon', 'seed-on-deploy']);
+
     File::deleteDirectory($sandbox['home']);
 });
 
