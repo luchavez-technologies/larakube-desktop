@@ -234,7 +234,7 @@ export default function CreateProject({
             <Link
                 href={index().url}
                 preserveScroll
-                className="mb-3 inline-block text-xs text-soft hover:text-ink"
+                className="mb-3 inline-block text-xs text-muted-foreground hover:text-foreground"
             >
                 ← Projects
             </Link>
@@ -249,10 +249,10 @@ export default function CreateProject({
             >
                 <div className="space-y-3.5">
                     <div className="flex items-center justify-between">
-                        <p className="text-[13px] font-semibold text-ink">
+                        <p className="text-sm font-semibold text-foreground">
                             Framework
                         </p>
-                        <span className="text-xs text-soft">
+                        <span className="text-xs text-muted-foreground">
                             {filteredFrameworks.length}{' '}
                             {filteredFrameworks.length === 1
                                 ? 'framework'
@@ -279,17 +279,17 @@ export default function CreateProject({
                                     className={cn(
                                         'flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs transition-all',
                                         active
-                                            ? 'bg-ink font-semibold text-paper shadow-2xs'
-                                            : 'bg-surface font-medium text-soft ring-1 ring-line/80 hover:bg-badge hover:text-ink',
+                                            ? 'bg-primary font-semibold text-background shadow-2xs'
+                                            : 'bg-card font-medium text-muted-foreground ring-1 ring-border/80 hover:bg-muted hover:text-foreground',
                                     )}
                                 >
                                     <span>{cat.label}</span>
                                     <span
                                         className={cn(
-                                            'py-0.2 rounded-full px-1.5 text-[10px] leading-tight font-medium',
+                                            'py-0.2 rounded-full px-1.5 text-xs leading-tight font-medium',
                                             active
-                                                ? 'bg-paper/20 text-paper'
-                                                : 'bg-paper text-faint ring-1 ring-line/50',
+                                                ? 'bg-muted/20 text-background'
+                                                : 'bg-muted/50 text-muted-foreground ring-1 ring-border/50',
                                         )}
                                     >
                                         {count}
@@ -301,19 +301,19 @@ export default function CreateProject({
 
                     {/* Search filter */}
                     <div className="relative">
-                        <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-faint" />
+                        <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <input
                             type="search"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Filter frameworks, languages, or tools…"
-                            className="h-9 w-full rounded-xl border-0 bg-surface pr-8 pl-9 text-xs ring-1 ring-line transition outline-none placeholder:text-faint focus:ring-2 focus:ring-brand"
+                            className="h-9 w-full rounded-xl border-0 bg-card pr-8 pl-9 text-xs ring-1 ring-border transition outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                         />
                         {searchQuery && (
                             <button
                                 type="button"
                                 onClick={() => setSearchQuery('')}
-                                className="absolute top-1/2 right-2.5 -translate-y-1/2 p-0.5 text-faint transition hover:text-ink"
+                                className="absolute top-1/2 right-2.5 -translate-y-1/2 p-0.5 text-muted-foreground transition hover:text-foreground"
                                 title="Clear search"
                             >
                                 <X className="size-3.5" />
@@ -329,11 +329,11 @@ export default function CreateProject({
                         className="custom-scrollbar h-[520px] max-h-[calc(100vh-260px)] min-h-[380px] space-y-2 overflow-y-auto p-1 pr-2 transition-[mask-image] duration-150"
                     >
                         {filteredFrameworks.length === 0 ? (
-                            <div className="rounded-2xl border border-dashed border-line bg-surface/50 p-8 text-center">
-                                <p className="text-xs font-medium text-ink">
+                            <div className="rounded-xl border border-dashed border-border bg-card/50 p-8 text-center">
+                                <p className="text-xs font-medium text-foreground">
                                     No frameworks match your filter
                                 </p>
-                                <p className="mt-1 text-xs text-soft">
+                                <p className="mt-1 text-xs text-muted-foreground">
                                     Try searching for a different keyword or
                                     reset your filter.
                                 </p>
@@ -371,10 +371,10 @@ export default function CreateProject({
                                         className={cn(
                                             'group relative flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-all',
                                             option.comingSoon || form.processing
-                                                ? 'cursor-not-allowed border-line/50 bg-surface/40 opacity-55'
+                                                ? 'cursor-not-allowed border-border/50 bg-card/40 opacity-55'
                                                 : isSelected
-                                                  ? 'border-brand/60 bg-brand/[0.04] shadow-xs ring-1 ring-brand/40'
-                                                  : 'hover:border-line-hover border-line bg-surface shadow-2xs hover:bg-paper/60',
+                                                  ? 'border-primary/60 bg-primary/[0.04] shadow-xs ring-1 ring-primary/40'
+                                                  : 'border-border bg-card shadow-2xs hover:border-ring hover:bg-muted/60',
                                         )}
                                     >
                                         <FrameworkLogo
@@ -387,26 +387,26 @@ export default function CreateProject({
                                                 <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                                                     <span
                                                         className={cn(
-                                                            'truncate text-[13px]',
+                                                            'truncate text-sm',
                                                             isSelected
-                                                                ? 'font-semibold text-ink'
-                                                                : 'font-medium text-ink transition-colors group-hover:text-brand',
+                                                                ? 'font-semibold text-foreground'
+                                                                : 'font-medium text-foreground transition-colors group-hover:text-primary',
                                                         )}
                                                     >
                                                         {option.label}
                                                     </span>
-                                                    <span className="py-0.2 shrink-0 rounded-md bg-paper px-1.5 text-[10px] font-medium text-soft ring-1 ring-line/70">
+                                                    <span className="py-0.2 shrink-0 rounded-md bg-muted/50 px-1.5 text-xs font-medium text-muted-foreground ring-1 ring-border/70">
                                                         {option.tech}
                                                     </span>
                                                     {option.comingSoon ? (
-                                                        <span className="py-0.2 shrink-0 rounded-full bg-amber-500/15 px-1.5 text-[9px] font-semibold text-amber-600 ring-1 ring-amber-500/25">
+                                                        <span className="py-0.2 shrink-0 rounded-full bg-amber-500/15 px-1.5 text-xs font-semibold text-amber-600 ring-1 ring-amber-500/25">
                                                             Soon
                                                         </span>
                                                     ) : option.category ===
                                                           'cms' &&
                                                       selectedCategory ===
                                                           'all' ? (
-                                                        <span className="py-0.2 shrink-0 rounded-full bg-pink-500/10 px-1.5 text-[9px] font-medium text-pink-600 ring-1 ring-pink-500/20">
+                                                        <span className="py-0.2 shrink-0 rounded-full bg-pink-500/10 px-1.5 text-xs font-medium text-pink-600 ring-1 ring-pink-500/20">
                                                             CMS
                                                         </span>
                                                     ) : null}
@@ -424,8 +424,8 @@ export default function CreateProject({
                                                         className={cn(
                                                             'flex size-4.5 shrink-0 items-center justify-center rounded-full transition-all',
                                                             isSelected
-                                                                ? 'bg-brand text-white shadow-2xs'
-                                                                : 'group-hover:border-line-hover border border-line/80',
+                                                                ? 'bg-primary text-primary-foreground shadow-2xs'
+                                                                : 'border border-border/80 group-hover:border-ring',
                                                         )}
                                                     >
                                                         {isSelected && (
@@ -434,7 +434,7 @@ export default function CreateProject({
                                                     </div>
                                                 )}
                                             </div>
-                                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-soft group-hover:text-soft/90">
+                                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground group-hover:text-muted-foreground/90">
                                                 {option.description}
                                             </p>
                                         </div>
@@ -444,7 +444,7 @@ export default function CreateProject({
                         )}
                     </div>
                     {/* Framework list footer info & scroll hint */}
-                    <div className="flex shrink-0 items-center justify-between px-1 text-[11px] text-faint">
+                    <div className="flex shrink-0 items-center justify-between px-1 text-xs text-muted-foreground">
                         <span>
                             {filteredFrameworks.length === frameworks.length
                                 ? `${filteredFrameworks.length} frameworks`
@@ -459,7 +459,7 @@ export default function CreateProject({
                                         behavior: 'smooth',
                                     });
                                 }}
-                                className="inline-flex cursor-pointer items-center gap-1 font-medium text-soft transition-colors hover:text-ink"
+                                className="inline-flex cursor-pointer items-center gap-1 font-medium text-muted-foreground transition-colors hover:text-foreground"
                             >
                                 <span>More below</span>
                                 <ChevronDown className="size-3 animate-bounce" />
@@ -467,62 +467,62 @@ export default function CreateProject({
                         )}
                     </div>
                     {form.errors.framework && (
-                        <p className="mt-2 shrink-0 text-xs text-accent">
+                        <p className="mt-2 shrink-0 text-xs text-destructive">
                             {form.errors.framework}
                         </p>
                     )}
                 </div>
 
                 <div className="min-w-0">
-                    <div className="rounded-2xl bg-surface shadow-xs ring-1 ring-line ring-inset">
+                    <div className="rounded-xl bg-card shadow-xs ring-1 ring-border ring-inset">
                         {!selectedOption ? (
                             catalog === null ? (
-                                <p className="p-5.5 text-sm text-warn">
+                                <p className="p-5.5 text-sm text-warning">
                                     This LaraKube CLI is too old to list
                                     frameworks. Update it from Setup, then come
                                     back.
                                 </p>
                             ) : (
                                 <div className="animate-pulse">
-                                    <div className="flex items-start gap-4 rounded-t-2xl border-b border-line bg-paper/40 px-6 py-4.5">
-                                        <div className="size-11 shrink-0 rounded-xl bg-paper" />
+                                    <div className="flex items-start gap-4 rounded-t-2xl border-b border-border bg-muted/40 px-6 py-4.5">
+                                        <div className="size-11 shrink-0 rounded-xl bg-muted/50" />
                                         <div className="min-w-0 flex-1 space-y-2">
                                             <div className="flex items-center gap-2">
-                                                <div className="h-4 w-20 rounded bg-paper" />
-                                                <div className="h-5 w-16 rounded-md bg-paper" />
-                                                <div className="h-5 w-14 rounded-md bg-paper" />
+                                                <div className="h-4 w-20 rounded bg-muted/50" />
+                                                <div className="h-5 w-16 rounded-md bg-muted/50" />
+                                                <div className="h-5 w-14 rounded-md bg-muted/50" />
                                             </div>
-                                            <div className="h-3 w-2/3 rounded bg-paper" />
+                                            <div className="h-3 w-2/3 rounded bg-muted/50" />
                                         </div>
                                     </div>
                                     <div className="space-y-5 p-5.5">
                                         <div className="space-y-2">
-                                            <div className="h-3.5 w-40 rounded bg-paper" />
+                                            <div className="h-3.5 w-40 rounded bg-muted/50" />
                                             <div className="grid grid-cols-2 gap-2.5">
-                                                <div className="h-[72px] rounded-xl bg-paper" />
-                                                <div className="h-[72px] rounded-xl bg-paper" />
+                                                <div className="h-[72px] rounded-xl bg-muted/50" />
+                                                <div className="h-[72px] rounded-xl bg-muted/50" />
                                             </div>
                                         </div>
                                         <div className="grid grid-cols-2 gap-4">
                                             <div className="space-y-1.5">
-                                                <div className="h-3 w-16 rounded bg-paper" />
-                                                <div className="h-9 rounded-lg bg-paper" />
+                                                <div className="h-3 w-16 rounded bg-muted/50" />
+                                                <div className="h-9 rounded-lg bg-muted/50" />
                                             </div>
                                             <div className="space-y-1.5">
-                                                <div className="h-3 w-16 rounded bg-paper" />
-                                                <div className="h-9 rounded-lg bg-paper" />
+                                                <div className="h-3 w-16 rounded bg-muted/50" />
+                                                <div className="h-9 rounded-lg bg-muted/50" />
                                             </div>
                                         </div>
                                         <div className="space-y-1.5">
-                                            <div className="h-3 w-20 rounded bg-paper" />
-                                            <div className="h-9 rounded-lg bg-paper" />
+                                            <div className="h-3 w-20 rounded bg-muted/50" />
+                                            <div className="h-9 rounded-lg bg-muted/50" />
                                         </div>
                                     </div>
-                                    <div className="flex items-center justify-between gap-4 rounded-b-2xl border-t border-line bg-paper/60 px-5.5 py-3.5">
-                                        <div className="h-3 w-56 rounded bg-paper" />
+                                    <div className="flex items-center justify-between gap-4 rounded-b-2xl border-t border-border bg-muted/60 px-5.5 py-3.5">
+                                        <div className="h-3 w-56 rounded bg-muted/50" />
                                         <div className="flex gap-2.5">
-                                            <div className="h-7 w-16 rounded-lg bg-paper" />
-                                            <div className="h-7 w-28 rounded-lg bg-paper" />
+                                            <div className="h-7 w-16 rounded-lg bg-muted/50" />
+                                            <div className="h-7 w-28 rounded-lg bg-muted/50" />
                                         </div>
                                     </div>
                                 </div>
@@ -530,7 +530,7 @@ export default function CreateProject({
                         ) : (
                             <>
                                 {/* Header banner showing active framework */}
-                                <div className="flex items-start gap-4 rounded-t-2xl border-b border-line bg-paper/40 px-6 py-4.5">
+                                <div className="flex items-start gap-4 rounded-t-2xl border-b border-border bg-muted/40 px-6 py-4.5">
                                     <FrameworkLogo
                                         slug={selectedOption.slug}
                                         size="md"
@@ -538,24 +538,24 @@ export default function CreateProject({
                                     />
                                     <div className="min-w-0 flex-1">
                                         <div className="flex flex-wrap items-center gap-2">
-                                            <span className="text-base font-semibold text-ink">
+                                            <span className="text-base font-semibold text-foreground">
                                                 {selectedOption.label}
                                             </span>
-                                            <span className="rounded-md bg-surface px-2 py-0.5 text-[11px] font-medium text-soft ring-1 ring-line">
+                                            <span className="rounded-md bg-card px-2 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border">
                                                 {categoryLabel(
                                                     selectedOption.category,
                                                 )}
                                             </span>
-                                            <span className="rounded-md bg-paper px-2 py-0.5 text-[11px] font-medium text-soft ring-1 ring-line">
+                                            <span className="rounded-md bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border">
                                                 {selectedOption.tech}
                                             </span>
                                             {selectedOption.comingSoon && (
-                                                <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-600 ring-1 ring-amber-500/25">
+                                                <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-600 ring-1 ring-amber-500/25">
                                                     Coming soon
                                                 </span>
                                             )}
                                         </div>
-                                        <p className="mt-1 text-xs leading-relaxed text-soft">
+                                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                                             {selectedOption.description}
                                         </p>
                                     </div>
@@ -563,7 +563,7 @@ export default function CreateProject({
                                 {devBoxes.length > 0 && (
                                     <div className="space-y-2 px-5.5 pt-5.5">
                                         <div className="flex flex-wrap items-center gap-1.5">
-                                            <p className="text-[13px] font-semibold text-ink">
+                                            <p className="text-sm font-semibold text-foreground">
                                                 Where do you want to make it?
                                             </p>
                                             {untested.capabilities.includes(
@@ -601,8 +601,8 @@ export default function CreateProject({
                                                             'flex items-center gap-3 rounded-xl px-3.5 py-3 text-left transition',
                                                             form.data.box ===
                                                                 name
-                                                                ? 'bg-ink text-surface shadow-xs'
-                                                                : 'bg-surface text-ink ring-1 ring-line hover:bg-paper',
+                                                                ? 'bg-primary text-primary-foreground shadow-xs'
+                                                                : 'bg-card text-foreground ring-1 ring-border hover:bg-muted/50',
                                                         )}
                                                     >
                                                         <Icon className="size-5 shrink-0" />
@@ -616,8 +616,8 @@ export default function CreateProject({
                                                                     form.data
                                                                         .box ===
                                                                         name
-                                                                        ? 'text-surface/80'
-                                                                        : 'text-soft',
+                                                                        ? 'text-primary-foreground/80'
+                                                                        : 'text-muted-foreground',
                                                                 )}
                                                             >
                                                                 {detail}
@@ -628,7 +628,7 @@ export default function CreateProject({
                                             )}
                                         </div>
                                         {form.errors.box && (
-                                            <p className="text-xs text-accent">
+                                            <p className="text-xs text-destructive">
                                                 {form.errors.box}
                                             </p>
                                         )}
@@ -652,13 +652,13 @@ export default function CreateProject({
                                         afterEssential={
                                             <>
                                                 {onBox && (
-                                                    <p className="rounded-lg bg-paper px-3 py-2 text-xs leading-relaxed text-soft ring-1 ring-line ring-inset">
+                                                    <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground ring-1 ring-border ring-inset">
                                                         Created on{' '}
-                                                        <span className="font-mono text-ink">
+                                                        <span className="font-mono text-foreground">
                                                             {form.data.box}
                                                         </span>{' '}
                                                         in{' '}
-                                                        <span className="font-mono text-ink">
+                                                        <span className="font-mono text-foreground">
                                                             ~/projects/
                                                             {chosenName ||
                                                                 'my-first-app'}
@@ -687,12 +687,12 @@ export default function CreateProject({
                                                         labelled={false}
                                                     >
                                                         <div className="flex items-center gap-2.5">
-                                                            <p className="min-w-0 flex-1 truncate rounded-lg bg-paper px-3 py-2 font-mono text-xs ring-1 ring-line ring-inset">
+                                                            <p className="min-w-0 flex-1 truncate rounded-lg bg-muted/50 px-3 py-2 font-mono text-xs ring-1 ring-border ring-inset">
                                                                 {
                                                                     form.data
                                                                         .parent
                                                                 }
-                                                                <span className="text-faint">
+                                                                <span className="text-muted-foreground">
                                                                     /
                                                                     {chosenName ||
                                                                         'my-first-app'}
@@ -755,8 +755,8 @@ export default function CreateProject({
                             </>
                         )}
 
-                        <div className="flex shrink-0 items-center justify-between gap-4 rounded-b-2xl border-t border-line bg-paper/60 px-5.5 py-3.5">
-                            <p className="text-xs text-soft">
+                        <div className="flex shrink-0 items-center justify-between gap-4 rounded-b-2xl border-t border-border bg-muted/60 px-5.5 py-3.5">
+                            <p className="text-xs text-muted-foreground">
                                 The first one takes a few minutes while the
                                 container images download.
                             </p>
@@ -811,7 +811,7 @@ function Field({
 
     return (
         <Wrapper className="block">
-            <span className="mb-1.5 block text-xs font-medium text-soft">
+            <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                 {label}
             </span>
             {children}
@@ -819,7 +819,7 @@ function Field({
                 <span
                     className={cn(
                         'mt-1 block text-xs',
-                        error ? 'text-accent' : 'text-soft',
+                        error ? 'text-destructive' : 'text-muted-foreground',
                     )}
                 >
                     {error ?? hint}

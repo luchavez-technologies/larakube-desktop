@@ -161,7 +161,7 @@ function UpdatesCard() {
                     <span className="font-medium">
                         Version {status.version}
                     </span>
-                    <span className="text-soft"> · {line}</span>
+                    <span className="text-muted-foreground"> · {line}</span>
                 </p>
             </Card>
         </div>
@@ -247,14 +247,14 @@ function LinuxCard() {
             <div className="space-y-4">
                 <div className="flex items-center justify-between gap-4 text-sm">
                     <div>
-                        <p className="font-medium text-ink">
+                        <p className="font-medium text-foreground">
                             Distro & Toolchain Update
                         </p>
-                        <p className="mt-0.5 text-xs text-soft">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             Updates the LaraKube CLI and cloud tools inside
                             LaraKube Linux. Preserves all your projects and
                             dotfiles in{' '}
-                            <code className="font-mono text-ink">
+                            <code className="font-mono text-foreground">
                                 /home/larakube
                             </code>
                             .
@@ -286,15 +286,15 @@ function LinuxCard() {
                 )}
 
                 {error && !confirming && (
-                    <p className="text-xs text-accent">{error}</p>
+                    <p className="text-xs text-destructive">{error}</p>
                 )}
 
                 {/* Collapsible Danger Zone */}
-                <div className="border-t border-line/70 pt-3.5">
+                <div className="border-t border-border/70 pt-3.5">
                     <button
                         type="button"
                         onClick={() => setDangerOpen(!dangerOpen)}
-                        className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-soft transition-colors hover:text-ink"
+                        className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
                     >
                         {dangerOpen ? (
                             <ChevronDown className="size-3.5" />
@@ -305,25 +305,25 @@ function LinuxCard() {
                     </button>
 
                     {dangerOpen && (
-                        <div className="mt-3 rounded-xl border border-accent/20 bg-accent/[0.03] p-4 text-sm">
+                        <div className="mt-3 rounded-xl border border-destructive/20 bg-primary/[0.03] p-4 text-sm">
                             {confirming ? (
                                 <div className="space-y-3">
-                                    <div className="flex items-start gap-2 text-accent">
+                                    <div className="flex items-start gap-2 text-destructive">
                                         <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                                         <div>
                                             <p className="text-xs font-semibold">
                                                 Factory Reset Confirmation
                                             </p>
-                                            <p className="mt-1 text-xs text-soft">
+                                            <p className="mt-1 text-xs text-muted-foreground">
                                                 This deletes LaraKube Linux (the{' '}
-                                                <code className="font-mono text-ink">
+                                                <code className="font-mono text-foreground">
                                                     larakube-ubuntu
                                                 </code>{' '}
                                                 WSL distro). As a safety
                                                 guarantee, your projects will
                                                 automatically be backed up to
                                                 your Windows{' '}
-                                                <code className="font-mono text-ink">
+                                                <code className="font-mono text-foreground">
                                                     %LOCALAPPDATA%\LaraKube\backups\
                                                 </code>{' '}
                                                 directory before unregistering.
@@ -358,7 +358,7 @@ function LinuxCard() {
                                         </Button>
                                     </div>
                                     {error && (
-                                        <p className="text-xs text-accent">
+                                        <p className="text-xs text-destructive">
                                             {error}
                                         </p>
                                     )}
@@ -366,10 +366,10 @@ function LinuxCard() {
                             ) : (
                                 <div className="flex items-center justify-between gap-4">
                                     <div>
-                                        <p className="text-xs font-semibold text-ink">
+                                        <p className="text-xs font-semibold text-foreground">
                                             Reset LaraKube Linux
                                         </p>
-                                        <p className="mt-0.5 text-xs text-soft">
+                                        <p className="mt-0.5 text-xs text-muted-foreground">
                                             Removes LaraKube Linux to start over
                                             fresh. Automatically backs up
                                             existing projects first.
@@ -380,7 +380,7 @@ function LinuxCard() {
                                         variant="secondary"
                                         onClick={() => setConfirming(true)}
                                     >
-                                        <Trash2 className="size-3.5 text-accent" />
+                                        <Trash2 className="size-3.5 text-destructive" />
                                         <span>Reset LaraKube Linux…</span>
                                     </Button>
                                 </div>
@@ -455,7 +455,7 @@ function DiagnosticsCard() {
                     {report}
                 </pre>
             ) : (
-                <p className="text-sm text-soft">
+                <p className="text-sm text-muted-foreground">
                     The details someone needs to help with a problem: versions,
                     LaraKube Linux, the CLI, the last failed runs and the end of
                     the app log. Passwords and tokens are removed.

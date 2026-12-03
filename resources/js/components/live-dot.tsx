@@ -25,11 +25,11 @@ export default function LiveDot({
         >
             <span
                 className={cn(
-                    'absolute animate-ping rounded-full bg-brand opacity-75',
+                    'absolute animate-ping rounded-full bg-primary opacity-75',
                     dot,
                 )}
             />
-            <span className={cn('relative rounded-full bg-brand', dot)} />
+            <span className={cn('relative rounded-full bg-primary', dot)} />
         </span>
     );
 }

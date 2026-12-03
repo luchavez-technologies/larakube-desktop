@@ -31,8 +31,8 @@ const ROTATION_LABEL: Record<
 > = {
     manual: {
         label: 'Manual (.env)',
-        tone: 'text-soft',
-        bg: 'bg-paper text-soft',
+        tone: 'text-muted-foreground',
+        bg: 'bg-muted/50 text-muted-foreground',
     },
     unreachable: {
         label: 'Unreachable',
@@ -57,19 +57,19 @@ function EvictConfirmDialog({
 }) {
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6 backdrop-blur-xs"
             onClick={onCancel}
         >
             <div
                 role="dialog"
                 aria-modal="true"
-                className="w-full max-w-[440px] rounded-2xl bg-surface p-7 shadow-2xl ring-1 ring-line"
+                className="w-full max-w-[440px] rounded-xl bg-card p-7 shadow-2xl ring-1 ring-border"
                 onClick={(event) => event.stopPropagation()}
             >
-                <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">
+                <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
                     Evict {tenant.name}?
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-soft">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     Frees its database, S3 bucket, and Redis index on this
                     Commons. A safety backup is taken first. For the
                     orphaned-tenant case — if the project still exists, use{' '}
@@ -113,22 +113,22 @@ function TenantRow({
     const rotation = tenant.rotation
         ? (ROTATION_LABEL[tenant.rotation.state] ?? {
               label: tenant.rotation.state,
-              tone: 'text-soft',
-              bg: 'bg-paper text-soft',
+              tone: 'text-muted-foreground',
+              bg: 'bg-muted/50 text-muted-foreground',
           })
         : null;
 
     return (
         <>
-            <div className="flex flex-col justify-between gap-3 rounded-xl border border-line bg-paper/60 p-3.5 text-xs transition hover:border-line/80 hover:bg-paper sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-3 rounded-xl border border-border bg-muted/60 p-3.5 text-xs transition hover:border-border/80 hover:bg-muted/50 sm:flex-row sm:items-center">
                 <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                        <span className="truncate font-mono text-[13px] font-semibold text-ink">
+                        <span className="truncate font-mono text-sm font-semibold text-foreground">
                             {tenant.name}
                         </span>
                         {rotation && (
                             <span
-                                className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-medium ${rotation.bg}`}
+                                className={`rounded px-1.5 py-0.5 font-mono text-xs font-medium ${rotation.bg}`}
                             >
                                 {rotation.label}
                             </span>
@@ -137,11 +137,11 @@ function TenantRow({
 
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                         {tenant.database && (
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-line/80 bg-surface px-2 py-0.5 font-mono text-[11px] text-ink">
-                                <Database className="size-3 text-soft" />
+                            <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-card px-2 py-0.5 font-mono text-xs text-foreground">
+                                <Database className="size-3 text-muted-foreground" />
                                 <span>{tenant.database}</span>
                                 {tenant.databaseService && (
-                                    <span className="text-[10px] text-soft">
+                                    <span className="text-xs text-muted-foreground">
                                         ({tenant.databaseService})
                                     </span>
                                 )}
@@ -150,15 +150,15 @@ function TenantRow({
 
                         {tenant.redisIndex !== null &&
                             tenant.redisIndex !== undefined && (
-                                <span className="inline-flex items-center gap-1.5 rounded-md border border-line/80 bg-surface px-2 py-0.5 font-mono text-[11px] text-ink">
+                                <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-card px-2 py-0.5 font-mono text-xs text-foreground">
                                     <Zap className="size-3 text-amber-500" />
                                     <span>Redis DB {tenant.redisIndex}</span>
                                 </span>
                             )}
 
                         {tenant.s3Bucket && (
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-line/80 bg-surface px-2 py-0.5 font-mono text-[11px] text-ink">
-                                <HardDrive className="size-3 text-soft" />
+                            <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-card px-2 py-0.5 font-mono text-xs text-foreground">
+                                <HardDrive className="size-3 text-muted-foreground" />
                                 <span>S3 {tenant.s3Bucket}</span>
                             </span>
                         )}
@@ -170,7 +170,7 @@ function TenantRow({
                         variant="ghost"
                         size="sm"
                         onClick={() => onQuickConnect(tenant)}
-                        className="text-soft hover:text-ink"
+                        className="text-muted-foreground hover:text-foreground"
                         title="View .env connection snippets"
                     >
                         <Code2 className="size-3.5" />
@@ -190,7 +190,7 @@ function TenantRow({
                             className={buttonClass(
                                 'ghost',
                                 'sm',
-                                'text-soft hover:text-ink',
+                                'text-muted-foreground hover:text-foreground',
                             )}
                             title="Rotate this tenant's database credential"
                         >
@@ -205,7 +205,7 @@ function TenantRow({
                         className={buttonClass(
                             'ghost',
                             'sm',
-                            'text-accent hover:bg-accent-tint',
+                            'text-destructive hover:bg-destructive/10',
                         )}
                         title="Evict this tenant from the Commons"
                     >
@@ -367,16 +367,16 @@ export default function PlexTenantHub({
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                     <div className="flex items-center gap-2.5">
-                        <h2 className="text-lg font-semibold tracking-tight text-ink">
+                        <h2 className="text-lg font-semibold tracking-tight text-foreground">
                             Connected Tenants & Ecosystem
                         </h2>
-                        <span className="rounded-full bg-paper px-2.5 py-0.5 font-mono text-xs font-semibold text-soft ring-1 ring-line">
+                        <span className="rounded-full bg-muted/50 px-2.5 py-0.5 text-xs font-semibold text-muted-foreground ring-1 ring-border">
                             {filteredTenants.length}
                             {filteredTenants.length !== allTenants.length &&
                                 ` of ${allTenants.length}`}
                         </span>
                     </div>
-                    <p className="mt-1 text-xs text-soft">
+                    <p className="mt-1 text-xs text-muted-foreground">
                         Applications, cluster tools, and custom pods sharing
                         this Commons infrastructure.
                     </p>
@@ -397,19 +397,19 @@ export default function PlexTenantHub({
                 <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
                     {/* Live Search */}
                     <div className="relative max-w-md flex-1">
-                        <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" />
+                        <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                         <input
                             type="text"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search by tenant name, tool, database, or bucket..."
-                            className="placeholder:text-muted w-full rounded-lg border border-line bg-paper/60 py-2 pr-8 pl-9 text-xs text-ink transition outline-none focus:border-brand focus:bg-surface focus:ring-1 focus:ring-brand"
+                            className="w-full rounded-lg border border-border bg-muted/60 py-2 pr-8 pl-9 text-xs text-foreground transition outline-none placeholder:text-muted focus:border-primary focus:bg-card focus:ring-1 focus:ring-primary"
                         />
                         {search && (
                             <button
                                 type="button"
                                 onClick={() => setSearch('')}
-                                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-faint hover:text-ink"
+                                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                             >
                                 <X className="size-3.5" />
                             </button>
@@ -417,15 +417,15 @@ export default function PlexTenantHub({
                     </div>
 
                     {/* Scope Tabs */}
-                    <div className="flex items-center rounded-lg border border-line bg-paper/70 p-1 text-xs">
+                    <div className="flex items-center rounded-lg border border-border bg-muted/70 p-1 text-xs">
                         <button
                             type="button"
                             onClick={() => setScopeTab('all')}
                             className={cn(
                                 'rounded-md px-3 py-1 font-medium transition',
                                 scopeTab === 'all'
-                                    ? 'bg-surface font-semibold text-ink shadow-xs'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-card font-semibold text-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             All ({allTenants.length})
@@ -436,8 +436,8 @@ export default function PlexTenantHub({
                             className={cn(
                                 'rounded-md px-3 py-1 font-medium transition',
                                 scopeTab === 'tools'
-                                    ? 'bg-surface font-semibold text-ink shadow-xs'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-card font-semibold text-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             Cluster Tools ({toolTenants.length})
@@ -448,8 +448,8 @@ export default function PlexTenantHub({
                             className={cn(
                                 'rounded-md px-3 py-1 font-medium transition',
                                 scopeTab === 'projects'
-                                    ? 'bg-surface font-semibold text-ink shadow-xs'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-card font-semibold text-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             Project Apps ({projectTenants.length})
@@ -460,8 +460,8 @@ export default function PlexTenantHub({
                             className={cn(
                                 'rounded-md px-3 py-1 font-medium transition',
                                 scopeTab === 'custom'
-                                    ? 'bg-surface font-semibold text-ink shadow-xs'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-card font-semibold text-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             Custom ({customTenants.length})
@@ -471,8 +471,8 @@ export default function PlexTenantHub({
 
                 {/* Service Filter Chips */}
                 {activeEngines.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2 border-t border-line/60 pt-1">
-                        <span className="mr-1 text-[11px] font-medium tracking-wider text-soft uppercase">
+                    <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-1">
+                        <span className="mr-1 text-xs font-medium text-muted-foreground">
                             Filter by Engine:
                         </span>
                         <button
@@ -481,8 +481,8 @@ export default function PlexTenantHub({
                             className={cn(
                                 'rounded-md px-2.5 py-1 text-xs font-medium transition',
                                 activeEngineFilter === null
-                                    ? 'bg-ink font-semibold text-surface shadow-xs'
-                                    : 'bg-paper text-soft hover:bg-badge hover:text-ink',
+                                    ? 'bg-primary font-semibold text-primary-foreground shadow-xs'
+                                    : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground',
                             )}
                         >
                             All Engines
@@ -501,8 +501,8 @@ export default function PlexTenantHub({
                                 className={cn(
                                     'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition',
                                     activeEngineFilter === opt.driver
-                                        ? 'bg-brand font-semibold text-white shadow-xs'
-                                        : 'bg-paper text-soft hover:bg-badge hover:text-ink',
+                                        ? 'bg-primary font-semibold text-primary-foreground shadow-xs'
+                                        : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground',
                                 )}
                             >
                                 <span>{opt.label}</span>
@@ -515,11 +515,11 @@ export default function PlexTenantHub({
             {/* Tenant Rows / Groups */}
             <div className="mt-6">
                 {filteredTenants.length === 0 ? (
-                    <div className="rounded-xl border border-dashed border-line p-8 text-center">
-                        <p className="text-sm font-medium text-ink">
+                    <div className="rounded-xl border border-dashed border-border p-8 text-center">
+                        <p className="text-sm font-medium text-foreground">
                             No tenants match your filters
                         </p>
-                        <p className="mt-1 text-xs text-soft">
+                        <p className="mt-1 text-xs text-muted-foreground">
                             Try adjusting your search terms or clearing the
                             selected engine filter.
                         </p>
@@ -550,7 +550,7 @@ export default function PlexTenantHub({
                                     ([key, group]) => (
                                         <div
                                             key={key}
-                                            className="rounded-xl border border-line bg-surface p-4 shadow-xs"
+                                            className="rounded-xl border border-border bg-card p-4 shadow-xs"
                                         >
                                             <div className="mb-3 flex items-center gap-3">
                                                 <ToolLogo
@@ -562,16 +562,16 @@ export default function PlexTenantHub({
                                                     size="md"
                                                 />
                                                 <div className="flex min-w-0 items-center gap-2">
-                                                    <span className="truncate text-sm font-semibold text-ink">
+                                                    <span className="truncate text-sm font-semibold text-foreground">
                                                         {group.tool?.name ??
                                                             key}
                                                     </span>
                                                     {group.tool?.tagline && (
-                                                        <span className="rounded bg-paper px-2 py-0.5 text-[10px] font-medium text-soft">
+                                                        <span className="rounded bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                                             {group.tool.tagline}
                                                         </span>
                                                     )}
-                                                    <span className="font-mono text-[11px] text-soft">
+                                                    <span className="text-xs text-muted-foreground">
                                                         ({group.tenants.length}{' '}
                                                         {group.tenants
                                                             .length === 1
@@ -604,7 +604,7 @@ export default function PlexTenantHub({
                         {nonToolFiltered.length > 0 && (
                             <div className="space-y-3">
                                 {toolGroups.size > 0 && (
-                                    <h3 className="pt-2 text-xs font-semibold tracking-wider text-soft uppercase">
+                                    <h3 className="pt-2 text-sm font-medium text-muted-foreground">
                                         Project & Custom Tenants (
                                         {nonToolFiltered.length})
                                     </h3>

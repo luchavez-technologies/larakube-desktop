@@ -670,7 +670,7 @@ export default function ToolsIndex({
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
                         <div className="flex flex-wrap items-center gap-3">
                             <div className="relative">
-                                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" />
+                                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                                 <input
                                     type="search"
                                     value={query}
@@ -678,11 +678,11 @@ export default function ToolsIndex({
                                         handleQueryChange(event.target.value)
                                     }
                                     placeholder="Search 30+ apps (wiki, s3, chat, analytics…)"
-                                    className="h-9.5 w-72 rounded-xl border-0 bg-surface pr-3 pl-9 text-[13px] ring-1 ring-line transition outline-none placeholder:text-faint focus:ring-2 focus:ring-tools"
+                                    className="h-9.5 w-72 rounded-xl border-0 bg-card pr-3 pl-9 text-sm ring-1 ring-border transition outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                                 />
                             </div>
                             <div
-                                className="flex h-9.5 items-center rounded-xl bg-badge/70 p-1 ring-1 ring-line/50"
+                                className="flex h-9.5 items-center rounded-xl bg-muted/70 p-1 ring-1 ring-border/50"
                                 role="tablist"
                             >
                                 {(
@@ -721,13 +721,13 @@ export default function ToolsIndex({
                                         }
                                         className={
                                             filter === value
-                                                ? 'flex h-7.5 items-center gap-1.5 rounded-lg bg-surface px-3 text-[13px] font-medium text-ink shadow-xs ring-1 ring-line/50 transition'
-                                                : 'flex h-7.5 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-soft transition hover:text-ink'
+                                                ? 'flex h-7.5 items-center gap-1.5 rounded-lg bg-card px-3 text-sm font-medium text-foreground shadow-xs ring-1 ring-border/50 transition'
+                                                : 'flex h-7.5 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition hover:text-foreground'
                                         }
                                     >
                                         <span>{label}</span>{' '}
                                         <span
-                                            className={`text-xs ${filter === value ? 'font-semibold text-tools' : 'text-faint'}`}
+                                            className={`text-xs ${filter === value ? 'font-semibold text-primary' : 'text-muted-foreground'}`}
                                         >
                                             {count}
                                         </span>
@@ -735,7 +735,7 @@ export default function ToolsIndex({
                                 ))}
                             </div>
                             {facets && facets.community > 0 && (
-                                <div className="flex h-9.5 items-center rounded-xl bg-badge/70 p-1 ring-1 ring-line/50">
+                                <div className="flex h-9.5 items-center rounded-xl bg-muted/70 p-1 ring-1 ring-border/50">
                                     {(
                                         [
                                             ['all', 'All Sources', facets.all],
@@ -759,12 +759,12 @@ export default function ToolsIndex({
                                             }
                                             className={
                                                 selectedSource === src
-                                                    ? 'flex h-7.5 items-center gap-1.5 rounded-lg bg-surface px-2.5 text-xs font-medium text-ink shadow-xs ring-1 ring-line/50 transition'
-                                                    : 'flex h-7.5 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-soft transition hover:text-ink'
+                                                    ? 'flex h-7.5 items-center gap-1.5 rounded-lg bg-card px-2.5 text-xs font-medium text-foreground shadow-xs ring-1 ring-border/50 transition'
+                                                    : 'flex h-7.5 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted-foreground transition hover:text-foreground'
                                             }
                                         >
                                             <span>{label}</span>
-                                            <span className="text-[11px] text-faint">
+                                            <span className="text-xs text-muted-foreground">
                                                 {count}
                                             </span>
                                         </button>
@@ -805,16 +805,16 @@ export default function ToolsIndex({
                                     }
                                     className={`flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition ${
                                         isActive
-                                            ? 'bg-tools text-white shadow-xs'
-                                            : 'bg-badge/60 text-soft ring-1 ring-line/50 hover:bg-badge hover:text-ink'
+                                            ? 'bg-primary text-primary-foreground shadow-xs'
+                                            : 'bg-muted/60 text-muted-foreground ring-1 ring-border/50 hover:bg-muted hover:text-foreground'
                                     }`}
                                 >
                                     <span>{cat.label}</span>
                                     <span
-                                        className={`text-[10px] ${
+                                        className={`text-xs ${
                                             isActive
                                                 ? 'text-white/80'
-                                                : 'text-faint'
+                                                : 'text-muted-foreground'
                                         }`}
                                     >
                                         {count}
@@ -881,21 +881,21 @@ export default function ToolsIndex({
                         <div className="space-y-7">
                             {filter !== 'available' && (
                                 <section>
-                                    <h2 className="mb-3 text-[11px] font-semibold tracking-[0.06em] text-soft uppercase">
+                                    <h2 className="mb-3 text-sm font-medium text-muted-foreground">
                                         Installed on {server.name}{' '}
-                                        <span className="font-normal text-faint">
+                                        <span className="font-normal text-muted-foreground">
                                             · {installed.length}
                                         </span>
                                     </h2>
                                     {installed.length === 0 ? (
-                                        <p className="rounded-2xl bg-surface px-5 py-5 text-sm text-soft ring-1 ring-line ring-inset">
+                                        <p className="rounded-xl bg-card px-5 py-5 text-sm text-muted-foreground ring-1 ring-border ring-inset">
                                             Nothing here.
                                         </p>
                                     ) : (
-                                        <div className="overflow-hidden rounded-2xl bg-surface px-5.5 ring-1 ring-line ring-inset">
+                                        <div className="overflow-hidden rounded-xl bg-card px-5.5 ring-1 ring-border ring-inset">
                                             <table className="w-full text-left text-sm">
                                                 <thead>
-                                                    <tr className="text-[11px] tracking-[0.06em] text-soft uppercase">
+                                                    <tr className="text-xs text-muted-foreground">
                                                         <th className="py-3 font-medium">
                                                             Tool
                                                         </th>
@@ -934,7 +934,7 @@ export default function ToolsIndex({
                                                         return (
                                                             <tr
                                                                 key={`${tool.tool}-${tool.host || 'default'}`}
-                                                                className="border-t border-line transition-colors hover:bg-paper/30"
+                                                                className="border-t border-border transition-colors hover:bg-muted/30"
                                                             >
                                                                 <td className="py-3.5 font-medium">
                                                                     <div className="flex items-center gap-3">
@@ -953,14 +953,14 @@ export default function ToolsIndex({
                                                                                             tool,
                                                                                         )
                                                                                     }
-                                                                                    className="cursor-pointer text-left font-semibold text-ink hover:underline"
+                                                                                    className="cursor-pointer text-left font-semibold text-foreground hover:underline"
                                                                                 >
                                                                                     {
                                                                                         name
                                                                                     }
                                                                                 </button>
                                                                             </div>
-                                                                            <span className="max-w-[220px] truncate text-xs text-soft">
+                                                                            <span className="max-w-[220px] truncate text-xs text-muted-foreground">
                                                                                 {
                                                                                     tagline
                                                                                 }
@@ -968,10 +968,10 @@ export default function ToolsIndex({
                                                                         </div>
                                                                     </div>
                                                                 </td>
-                                                                <td className="py-3.5 text-xs text-soft">
+                                                                <td className="py-3.5 text-xs text-muted-foreground">
                                                                     {stack.length >
                                                                     0 ? (
-                                                                        <div className="flex flex-wrap items-center gap-1 font-mono text-[11px] text-ink/80">
+                                                                        <div className="flex flex-wrap items-center gap-1 font-mono text-xs text-foreground/80">
                                                                             {stack.map(
                                                                                 (
                                                                                     item,
@@ -991,7 +991,7 @@ export default function ToolsIndex({
                                                                                         {idx <
                                                                                             stack.length -
                                                                                                 1 && (
-                                                                                            <span className="mx-1 text-faint/60">
+                                                                                            <span className="mx-1 text-muted-foreground/60">
                                                                                                 ·
                                                                                             </span>
                                                                                         )}
@@ -1000,7 +1000,7 @@ export default function ToolsIndex({
                                                                             )}
                                                                         </div>
                                                                     ) : (
-                                                                        <span className="text-faint">
+                                                                        <span className="text-muted-foreground">
                                                                             —
                                                                         </span>
                                                                     )}
@@ -1026,7 +1026,7 @@ export default function ToolsIndex({
                                                                                                 cat,
                                                                                             )
                                                                                         }
-                                                                                        className="rounded-md bg-badge px-1.5 py-0.5 text-[10px] font-medium text-soft capitalize transition hover:bg-tools/15 hover:text-tools"
+                                                                                        className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground capitalize transition hover:bg-primary/15 hover:text-primary"
                                                                                     >
                                                                                         {categoryLabel(
                                                                                             cat,
@@ -1036,7 +1036,7 @@ export default function ToolsIndex({
                                                                             )}
                                                                         {cats.length >
                                                                             2 && (
-                                                                            <span className="self-center text-[10px] text-faint">
+                                                                            <span className="self-center text-xs text-muted-foreground">
                                                                                 +
                                                                                 {cats.length -
                                                                                     2}
@@ -1044,7 +1044,7 @@ export default function ToolsIndex({
                                                                         )}
                                                                     </div>
                                                                 </td>
-                                                                <td className="py-3.5 font-mono text-[12px] text-soft">
+                                                                <td className="py-3.5 font-mono text-xs text-muted-foreground">
                                                                     {tool.host ? (
                                                                         <div className="flex flex-wrap items-center gap-2">
                                                                             {url ? (
@@ -1058,7 +1058,7 @@ export default function ToolsIndex({
                                                                                         url,
                                                                                     }}
                                                                                     as="button"
-                                                                                    className="inline-flex items-center gap-1 text-left hover:text-ink hover:underline"
+                                                                                    className="inline-flex items-center gap-1 text-left hover:text-foreground hover:underline"
                                                                                     title="Open in browser"
                                                                                 >
                                                                                     <span className="max-w-[180px] truncate">
@@ -1066,7 +1066,7 @@ export default function ToolsIndex({
                                                                                             tool.host
                                                                                         }
                                                                                     </span>
-                                                                                    <ExternalLink className="size-3 shrink-0 text-faint" />
+                                                                                    <ExternalLink className="size-3 shrink-0 text-muted-foreground" />
                                                                                 </Link>
                                                                             ) : (
                                                                                 <span className="max-w-[180px] truncate">
@@ -1082,7 +1082,7 @@ export default function ToolsIndex({
                                                                             />
                                                                         </div>
                                                                     ) : (
-                                                                        <span className="text-faint">
+                                                                        <span className="text-muted-foreground">
                                                                             No
                                                                             public
                                                                             address
@@ -1106,7 +1106,7 @@ export default function ToolsIndex({
                                                                                         tool,
                                                                                     )
                                                                                 }
-                                                                                className="inline-flex items-center gap-1 text-xs text-soft transition hover:text-ink"
+                                                                                className="inline-flex items-center gap-1 text-xs text-muted-foreground transition hover:text-foreground"
                                                                                 title="Deploy an additional instance"
                                                                             >
                                                                                 <Plus className="size-3" />
@@ -1123,7 +1123,7 @@ export default function ToolsIndex({
                                                                                     tool,
                                                                                 )
                                                                             }
-                                                                            className="inline-flex cursor-pointer items-center gap-1 text-sm font-medium text-brand hover:underline"
+                                                                            className="inline-flex cursor-pointer items-center gap-1 text-sm font-medium text-primary hover:underline"
                                                                             aria-label={`Manage ${name}`}
                                                                         >
                                                                             <span>
@@ -1145,21 +1145,21 @@ export default function ToolsIndex({
 
                             {filter !== 'installed' && filter !== 'updates' && (
                                 <section>
-                                    <h2 className="mb-3 text-[11px] font-semibold tracking-[0.06em] text-soft uppercase">
+                                    <h2 className="mb-3 text-sm font-medium text-muted-foreground">
                                         Available{' '}
-                                        <span className="font-normal text-faint">
+                                        <span className="font-normal text-muted-foreground">
                                             · {available.length}
                                         </span>
                                     </h2>
                                     {available.length === 0 ? (
-                                        <p className="rounded-2xl bg-surface px-5 py-5 text-sm text-soft ring-1 ring-line ring-inset">
+                                        <p className="rounded-xl bg-card px-5 py-5 text-sm text-muted-foreground ring-1 ring-border ring-inset">
                                             Nothing here.
                                         </p>
                                     ) : (
-                                        <div className="overflow-hidden rounded-2xl bg-surface px-5.5 ring-1 ring-line ring-inset">
+                                        <div className="overflow-hidden rounded-xl bg-card px-5.5 ring-1 ring-border ring-inset">
                                             <table className="w-full text-left text-sm">
                                                 <thead>
-                                                    <tr className="text-[11px] tracking-[0.06em] text-soft uppercase">
+                                                    <tr className="text-xs text-muted-foreground">
                                                         <th className="py-3 font-medium">
                                                             Tool
                                                         </th>
@@ -1198,7 +1198,7 @@ export default function ToolsIndex({
                                                         return (
                                                             <tr
                                                                 key={tool.tool}
-                                                                className="border-t border-line transition-colors hover:bg-paper/30"
+                                                                className="border-t border-border transition-colors hover:bg-muted/30"
                                                             >
                                                                 <td className="py-3.5 font-medium">
                                                                     <div className="flex items-center gap-3">
@@ -1208,14 +1208,14 @@ export default function ToolsIndex({
                                                                             }
                                                                             size="md"
                                                                         />
-                                                                        <span className="font-semibold text-ink">
+                                                                        <span className="font-semibold text-foreground">
                                                                             {
                                                                                 name
                                                                             }
                                                                         </span>
                                                                     </div>
                                                                 </td>
-                                                                <td className="max-w-sm py-3.5 text-xs text-soft">
+                                                                <td className="max-w-sm py-3.5 text-xs text-muted-foreground">
                                                                     <div>
                                                                         {tagline ||
                                                                             summary ||
@@ -1223,8 +1223,8 @@ export default function ToolsIndex({
                                                                     </div>
                                                                     {stack.length >
                                                                         0 && (
-                                                                        <div className="mt-1 flex flex-wrap items-center gap-1 font-mono text-[11px] text-ink/70">
-                                                                            <span className="font-sans text-[10px] tracking-wider text-faint uppercase">
+                                                                        <div className="mt-1 flex flex-wrap items-center gap-1 font-mono text-xs text-foreground/70">
+                                                                            <span className="font-sans text-xs text-muted-foreground">
                                                                                 Stack:
                                                                             </span>
                                                                             {stack.map(
@@ -1246,7 +1246,7 @@ export default function ToolsIndex({
                                                                                         {idx <
                                                                                             stack.length -
                                                                                                 1 && (
-                                                                                            <span className="mx-1 text-faint/60">
+                                                                                            <span className="mx-1 text-muted-foreground/60">
                                                                                                 ·
                                                                                             </span>
                                                                                         )}
@@ -1277,7 +1277,7 @@ export default function ToolsIndex({
                                                                                                 cat,
                                                                                             )
                                                                                         }
-                                                                                        className="rounded-md bg-badge px-1.5 py-0.5 text-[10px] font-medium text-soft capitalize transition hover:bg-tools/15 hover:text-tools"
+                                                                                        className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground capitalize transition hover:bg-primary/15 hover:text-primary"
                                                                                     >
                                                                                         {categoryLabel(
                                                                                             cat,
@@ -1287,7 +1287,7 @@ export default function ToolsIndex({
                                                                             )}
                                                                         {cats.length >
                                                                             2 && (
-                                                                            <span className="self-center text-[10px] text-faint">
+                                                                            <span className="self-center text-xs text-muted-foreground">
                                                                                 +
                                                                                 {cats.length -
                                                                                     2}
@@ -1330,7 +1330,7 @@ export default function ToolsIndex({
                                                                                     tool,
                                                                                 );
                                                                             }}
-                                                                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-tools/25 bg-tools/10 px-3 text-xs font-semibold text-tools shadow-2xs transition-all duration-150 hover:border-tools hover:bg-tools hover:text-white hover:shadow-xs disabled:pointer-events-none disabled:opacity-50"
+                                                                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/10 px-3 text-xs font-semibold text-primary shadow-2xs transition-all duration-150 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-xs disabled:pointer-events-none disabled:opacity-50"
                                                                         >
                                                                             <ArrowDownToLine className="size-3.5" />
                                                                             <span>
@@ -1354,7 +1354,7 @@ export default function ToolsIndex({
                         filter !== 'updates' &&
                         catalog &&
                         catalog.meta.last_page > 1 && (
-                            <div className="mt-6 flex items-center justify-between border-t border-line/60 pt-4 text-xs text-soft">
+                            <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4 text-xs text-muted-foreground">
                                 <span>
                                     Page {catalog.meta.current_page} of{' '}
                                     {catalog.meta.last_page} ·{' '}
@@ -1403,7 +1403,7 @@ export default function ToolsIndex({
                         )}
                 </>
             ) : (
-                <p className="text-sm text-soft">
+                <p className="text-sm text-muted-foreground">
                     Couldn't read Cluster Apps from {server.name}. Check that
                     the server is reachable, then Refresh.
                 </p>
@@ -1451,12 +1451,14 @@ function Section({
 }) {
     return (
         <section className="mb-9">
-            <h2 className="mb-3.5 text-[11px] font-semibold tracking-[0.06em] text-soft uppercase">
+            <h2 className="mb-3.5 text-sm font-medium text-muted-foreground">
                 {title}{' '}
-                <span className="font-normal text-faint">· {count}</span>
+                <span className="font-normal text-muted-foreground">
+                    · {count}
+                </span>
             </h2>
             {count === 0 ? (
-                <p className="rounded-2xl bg-surface px-5 py-6 text-sm text-soft ring-1 ring-line">
+                <p className="rounded-xl bg-card px-5 py-6 text-sm text-muted-foreground ring-1 ring-border">
                     Nothing here.
                 </p>
             ) : (
@@ -1485,7 +1487,11 @@ function VerifyStatus({
     // Re-checking a list we already have is quiet; only a first check, with
     // nothing verified yet, gets the pill.
     if (verifying && hasLastCheck) {
-        return <span className="text-xs text-soft">Checking for changes…</span>;
+        return (
+            <span className="text-xs text-muted-foreground">
+                Checking for changes…
+            </span>
+        );
     }
 
     if (verifying) {
@@ -1518,13 +1524,17 @@ function CheckedAgo({ checkedAt }: { checkedAt: string | null }) {
     }, []);
 
     if (checkedAt === null) {
-        return <span className="text-xs text-soft">Checked just now</span>;
+        return (
+            <span className="text-xs text-muted-foreground">
+                Checked just now
+            </span>
+        );
     }
 
     const minutes = Math.floor((now - new Date(checkedAt).getTime()) / 60_000);
 
     return (
-        <span className="text-xs text-soft">
+        <span className="text-xs text-muted-foreground">
             {minutes < 1 ? 'Checked just now' : `Checked ${minutes} min ago`}
         </span>
     );
@@ -1601,7 +1611,7 @@ function InstalledCard({
     }
 
     return (
-        <article className="group relative flex flex-col justify-between rounded-2xl bg-surface p-5 shadow-2xs ring-1 ring-line transition-all duration-150 hover:shadow-md hover:ring-line/80">
+        <article className="group relative flex flex-col justify-between rounded-xl bg-card p-5 shadow-2xs ring-1 ring-border transition-all duration-150 hover:shadow-md hover:ring-border/80">
             <div className="space-y-3.5">
                 <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3.5">
@@ -1612,14 +1622,14 @@ function InstalledCard({
                                     <button
                                         type="button"
                                         onClick={() => onManage(tool)}
-                                        className="cursor-pointer truncate text-left text-[15px] font-semibold text-ink hover:underline"
+                                        className="cursor-pointer truncate text-left text-base font-semibold text-foreground hover:underline"
                                     >
                                         {name}
                                     </button>
                                 ) : (
                                     <Link
                                         href={href}
-                                        className="truncate text-[15px] font-semibold text-ink hover:underline"
+                                        className="truncate text-base font-semibold text-foreground hover:underline"
                                     >
                                         {name}
                                     </Link>
@@ -1628,7 +1638,7 @@ function InstalledCard({
                                     <ExperimentalBadge />
                                 )}
                             </div>
-                            <p className="mt-0.5 truncate text-xs text-soft">
+                            <p className="mt-0.5 truncate text-xs text-muted-foreground">
                                 {tagline}
                             </p>
                             {cats.length > 0 && (
@@ -1641,7 +1651,7 @@ function InstalledCard({
                                                 e.stopPropagation();
                                                 onCategoryClick?.(cat);
                                             }}
-                                            className="inline-flex items-center rounded-md bg-badge/80 px-1.5 py-0.5 text-[10px] font-medium text-soft capitalize ring-1 ring-line/40 transition hover:bg-tools/15 hover:text-tools hover:ring-tools/30"
+                                            className="inline-flex items-center rounded-md bg-muted/80 px-1.5 py-0.5 text-xs font-medium text-muted-foreground capitalize ring-1 ring-border/40 transition hover:bg-primary/15 hover:text-primary hover:ring-primary/30"
                                         >
                                             {categoryLabel(cat)}
                                         </button>
@@ -1670,9 +1680,9 @@ function InstalledCard({
                     )}
                 </div>
 
-                <div className="space-y-2 rounded-xl bg-badge/50 px-3.5 py-2.5 text-xs ring-1 ring-line/60">
+                <div className="space-y-2 rounded-xl bg-muted/50 px-3.5 py-2.5 text-xs ring-1 ring-border/60">
                     <div className="flex items-center justify-between gap-2">
-                        <span className="truncate font-mono text-[11px] text-soft select-all">
+                        <span className="truncate font-mono text-xs text-muted-foreground select-all">
                             {tool.host
                                 ? `https://${tool.host}`
                                 : 'No public ingress address'}
@@ -1686,7 +1696,7 @@ function InstalledCard({
                                 />
                                 <ExternalLinkButton
                                     url={url}
-                                    className="inline-flex cursor-pointer items-center gap-1 font-medium text-brand hover:underline"
+                                    className="inline-flex cursor-pointer items-center gap-1 font-medium text-primary hover:underline"
                                     title="Open in default browser"
                                 >
                                     <span>Visit</span>
@@ -1699,11 +1709,11 @@ function InstalledCard({
                         <DomainStatusPills
                             host={tool.host}
                             showDetail
-                            className="w-full border-t border-line/50 pt-2"
+                            className="w-full border-t border-border/50 pt-2"
                         />
                     )}
                     {primaryContainer && (
-                        <div className="flex items-center gap-2 border-t border-line/50 pt-2">
+                        <div className="flex items-center gap-2 border-t border-border/50 pt-2">
                             <ImageRef
                                 container={primaryContainer}
                                 className="flex-1"
@@ -1712,7 +1722,7 @@ function InstalledCard({
                                 <button
                                     type="button"
                                     onClick={() => onManage(tool)}
-                                    className="shrink-0 cursor-pointer text-[11px] font-medium text-brand hover:underline"
+                                    className="shrink-0 cursor-pointer text-xs font-medium text-primary hover:underline"
                                     title="See every container and its image in Manage"
                                 >
                                     +{containers.length - 1} more
@@ -1733,7 +1743,7 @@ function InstalledCard({
                 )}
             </div>
 
-            <div className="mt-4 flex items-center justify-end gap-1.5 border-t border-line/60 pt-3.5 text-xs">
+            <div className="mt-4 flex items-center justify-end gap-1.5 border-t border-border/60 pt-3.5 text-xs">
                 <button
                     type="button"
                     disabled={
@@ -1872,54 +1882,54 @@ function AvailableCard({
     const canMulti = isMultiInstance(tool);
 
     return (
-        <article className="group relative flex flex-col justify-between rounded-2xl bg-surface p-5 shadow-2xs ring-1 ring-line transition-all duration-150 hover:shadow-md hover:ring-line/80">
+        <article className="group relative flex flex-col justify-between rounded-xl bg-card p-5 shadow-2xs ring-1 ring-border transition-all duration-150 hover:shadow-md hover:ring-border/80">
             <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3.5">
                         <ToolLogo tool={tool} size="lg" />
                         <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                                <h3 className="truncate text-[15px] font-semibold text-ink">
+                                <h3 className="truncate text-base font-semibold text-foreground">
                                     {name}
                                 </h3>
                                 {untested.tools.includes(tool.tool) && (
                                     <ExperimentalBadge />
                                 )}
                             </div>
-                            <p className="mt-0.5 truncate text-xs text-soft">
+                            <p className="mt-0.5 truncate text-xs text-muted-foreground">
                                 {tagline}
                             </p>
                         </div>
                     </div>
                     {canMulti && (
-                        <span className="shrink-0 rounded-md bg-badge px-2 py-0.5 text-[10px] font-medium text-faint">
+                        <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                             Multi-instance
                         </span>
                     )}
                 </div>
 
-                <p className="line-clamp-2 min-h-[32px] text-xs leading-relaxed text-soft">
+                <p className="line-clamp-2 min-h-[32px] text-xs leading-relaxed text-muted-foreground">
                     {summary || tagline}
                 </p>
 
                 {tool.footprint && (
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                        <span className="font-mono text-soft">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span className="text-muted-foreground">
                             Needs ~
                             {formatMemoryBytes(tool.footprint.memory_bytes)} RAM
                         </span>
                         {fit === 'fits' && (
-                            <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-500">
+                            <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-xs font-medium text-emerald-500">
                                 Fits
                             </span>
                         )}
                         {fit === 'tight' && (
-                            <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-500">
+                            <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-xs font-medium text-amber-500">
                                 Tight
                             </span>
                         )}
                         {fit === 'wont_fit' && (
-                            <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-500">
+                            <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-xs font-medium text-rose-500">
                                 Won&apos;t fit
                             </span>
                         )}
@@ -1936,7 +1946,7 @@ function AvailableCard({
                                     e.stopPropagation();
                                     onCategoryClick?.(cat);
                                 }}
-                                className="inline-flex items-center rounded-md bg-badge/80 px-1.5 py-0.5 text-[10px] font-medium text-soft capitalize ring-1 ring-line/40 transition hover:bg-tools/15 hover:text-tools hover:ring-tools/30"
+                                className="inline-flex items-center rounded-md bg-muted/80 px-1.5 py-0.5 text-xs font-medium text-muted-foreground capitalize ring-1 ring-border/40 transition hover:bg-primary/15 hover:text-primary hover:ring-primary/30"
                             >
                                 {categoryLabel(cat)}
                             </button>
@@ -1953,14 +1963,14 @@ function AvailableCard({
                 )}
             </div>
 
-            <div className="mt-4 flex items-center justify-between border-t border-line/60 pt-3.5 text-xs">
+            <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3.5 text-xs">
                 <div className="min-w-0 pr-2">
                     {stack.length > 0 ? (
                         <div
-                            className="flex items-center gap-1.5 truncate font-mono text-[11px] text-soft"
+                            className="flex items-center gap-1.5 truncate font-mono text-xs text-muted-foreground"
                             title={`Stack: ${stack.join(' · ')}`}
                         >
-                            <span className="font-sans text-[10px] font-medium tracking-wider text-faint uppercase">
+                            <span className="font-sans text-xs font-medium text-muted-foreground">
                                 Stack:
                             </span>
                             <span className="truncate">
@@ -1968,7 +1978,7 @@ function AvailableCard({
                             </span>
                         </div>
                     ) : (
-                        <span className="text-[11px] text-faint">
+                        <span className="text-xs text-muted-foreground">
                             Cluster App
                         </span>
                     )}
@@ -1988,7 +1998,7 @@ function AvailableCard({
                                     : undefined
                             }
                             onClick={onInstall}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-tools/25 bg-tools/10 px-3.5 text-xs font-semibold text-tools shadow-2xs transition-all duration-150 hover:border-tools hover:bg-tools hover:text-white hover:shadow-xs disabled:pointer-events-none disabled:opacity-50"
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/10 px-3.5 text-xs font-semibold text-primary shadow-2xs transition-all duration-150 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-xs disabled:pointer-events-none disabled:opacity-50"
                         >
                             <ArrowDownToLine className="size-3.5" />
                             <span>Install</span>
@@ -2323,14 +2333,14 @@ function InstallDialog({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex justify-end bg-ink/45 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
             onClick={closeDrawer}
         >
             <div
                 role="dialog"
                 aria-modal="true"
                 className={cn(
-                    'flex h-full w-full max-w-[480px] flex-col overflow-hidden bg-surface shadow-2xl transition-transform duration-300 ease-out',
+                    'flex h-full w-full max-w-[480px] flex-col overflow-hidden bg-card shadow-2xl transition-transform duration-300 ease-out',
                     slidIn ? 'translate-x-0' : 'translate-x-full',
                 )}
                 onClick={(event) => event.stopPropagation()}
@@ -2341,12 +2351,12 @@ function InstallDialog({
                             {isMulti ? `Deploy ${name}` : `Install ${name}`}
                         </h2>
                         {tagline && (
-                            <span className="text-sm text-soft">
+                            <span className="text-sm text-muted-foreground">
                                 · {tagline}
                             </span>
                         )}
                     </div>
-                    <p className="mt-1.5 text-sm text-soft">
+                    <p className="mt-1.5 text-sm text-muted-foreground">
                         {isMulti
                             ? `Deploy an additional, isolated ${name} deployment on ${server.name}.`
                             : `On ${server.name}. It gets its own address under your domain.`}
@@ -2391,8 +2401,8 @@ function InstallDialog({
                             <>
                                 <div className="flex-1 space-y-4 overflow-y-auto px-7 pt-5 pb-7">
                                     {activeMatches.length > 0 && (
-                                        <div className="flex items-start gap-3 rounded-xl bg-ok-tint p-3 text-xs text-ok ring-1 ring-ok/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30">
-                                            <Sparkles className="mt-0.5 size-4 shrink-0 text-ok dark:text-emerald-400" />
+                                        <div className="flex items-start gap-3 rounded-xl bg-success-soft p-3 text-xs text-success ring-1 ring-success/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30">
+                                            <Sparkles className="mt-0.5 size-4 shrink-0 text-success dark:text-emerald-400" />
                                             <div className="space-y-0.5">
                                                 <p className="font-semibold text-emerald-950 dark:text-emerald-200">
                                                     Active Commons detected:{' '}
@@ -2445,14 +2455,14 @@ function InstallDialog({
                                             label="Domain / Host Address"
                                         />
                                         {errors.domain && (
-                                            <span className="mt-1 block text-xs text-accent">
+                                            <span className="mt-1 block text-xs text-destructive">
                                                 {errors.domain}
                                             </span>
                                         )}
                                     </div>
                                     {needsAdminEmail && (
                                         <label className="block">
-                                            <span className="mb-1.5 block text-xs font-medium text-soft">
+                                            <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                                                 Admin Email
                                             </span>
                                             <input
@@ -2471,18 +2481,18 @@ function InstallDialog({
                                                 placeholder={`e.g. admin@${domain || 'example.com'}`}
                                                 spellCheck={false}
                                                 required
-                                                className={`w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 outline-none placeholder:text-faint focus:ring-2 ${
+                                                className={`w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 outline-none placeholder:text-muted-foreground focus:ring-2 ${
                                                     invalid('admin_email')
-                                                        ? 'ring-accent focus:ring-accent'
-                                                        : 'ring-line focus:ring-tools'
+                                                        ? 'ring-destructive focus:ring-destructive'
+                                                        : 'ring-border focus:ring-primary'
                                                 }`}
                                             />
                                             {errors.admin_email ? (
-                                                <span className="mt-1 block text-xs text-accent">
+                                                <span className="mt-1 block text-xs text-destructive">
                                                     {errors.admin_email}
                                                 </span>
                                             ) : (
-                                                <span className="mt-1 block text-xs text-soft">
+                                                <span className="mt-1 block text-xs text-muted-foreground">
                                                     Primary administrator
                                                     account for {name}.
                                                 </span>
@@ -2556,7 +2566,7 @@ function InstallDialog({
                                         label="Allow shared Commons services (e.g. Redis) to restart if required"
                                     />
                                 </div>
-                                <div className="flex items-center justify-end gap-2.5 border-t border-line px-7 py-4">
+                                <div className="flex items-center justify-end gap-2.5 border-t border-border px-7 py-4">
                                     <Button
                                         variant="secondary"
                                         onClick={onClose}
@@ -2587,13 +2597,13 @@ function InstallDialog({
 
 function Checkbox({ name, label }: { name: string; label: string }) {
     return (
-        <label className="flex items-center gap-2.5 text-[13px]">
+        <label className="flex items-center gap-2.5 text-sm">
             <input
                 type="checkbox"
                 name={name}
                 value="1"
                 defaultChecked
-                className="size-4 accent-tools"
+                className="size-4 accent-primary"
             />
             {label}
         </label>
@@ -2603,7 +2613,7 @@ function Checkbox({ name, label }: { name: string; label: string }) {
 function Loading({ server }: { server: string }) {
     return (
         <div>
-            <p className="mb-3 text-[13px] text-soft">
+            <p className="mb-3 text-sm text-muted-foreground">
                 Checking what's installed on {server}. This can take up to a
                 minute the first time.
             </p>
@@ -2611,7 +2621,7 @@ function Loading({ server }: { server: string }) {
                 {Array.from({ length: 9 }, (_, index) => (
                     <div
                         key={index}
-                        className="h-20 animate-pulse rounded-xl bg-surface ring-1 ring-line"
+                        className="h-20 animate-pulse rounded-xl bg-card ring-1 ring-border"
                     />
                 ))}
             </div>

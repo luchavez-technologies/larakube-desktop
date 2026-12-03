@@ -231,17 +231,17 @@ export default function ProjectsIndex({
                 }
             />
             {errors.path && (
-                <p className="mb-4 rounded-lg bg-accent-tint px-3 py-2 text-sm text-accent">
+                <p className="mb-4 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
                     {errors.path}
                 </p>
             )}
             {localAsleep && !box && (
-                <div className="mb-4 flex items-center justify-between gap-4 rounded-xl bg-paper px-4 py-3 ring-1 ring-line ring-inset">
+                <div className="mb-4 flex items-center justify-between gap-4 rounded-xl bg-muted/50 px-4 py-3 ring-1 ring-border ring-inset">
                     <div>
-                        <p className="text-sm font-medium text-ink">
+                        <p className="text-sm font-medium text-foreground">
                             LaraKube Linux is asleep
                         </p>
-                        <p className="text-xs text-soft">
+                        <p className="text-xs text-muted-foreground">
                             WSL stopped it while idle, so your local projects
                             are offline. Waking it starts k3s again and keeps it
                             awake while LaraKube Desktop is open.
@@ -259,7 +259,7 @@ export default function ProjectsIndex({
                 <Deferred
                     data="boxProjects"
                     fallback={
-                        <div className="h-40 animate-pulse rounded-2xl bg-surface ring-1 ring-line" />
+                        <div className="h-40 animate-pulse rounded-xl bg-card ring-1 ring-border" />
                     }
                 >
                     <BoxProjectList
@@ -269,11 +269,11 @@ export default function ProjectsIndex({
                     />
                 </Deferred>
             ) : projects.length === 0 ? (
-                <div className="rounded-2xl bg-surface px-8 py-14 text-center ring-1 ring-line ring-inset">
+                <div className="rounded-xl bg-card px-8 py-14 text-center ring-1 ring-border ring-inset">
                     <p className="text-lg font-semibold tracking-[-0.015em]">
                         No projects yet
                     </p>
-                    <p className="mx-auto mt-1.5 max-w-sm text-sm text-soft">
+                    <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
                         Start a new Laravel, Next.js, Vite, Astro or Docusaurus
                         app, or add the folder of one you already have.
                     </p>
@@ -316,10 +316,10 @@ export default function ProjectsIndex({
                         <div>
                             {grouped.size > 0 && (
                                 <div className="mb-3 flex items-center justify-between">
-                                    <h3 className="text-sm font-semibold tracking-[-0.01em] text-soft">
+                                    <h3 className="text-sm font-semibold tracking-[-0.01em] text-muted-foreground">
                                         Standalone Codebases
                                     </h3>
-                                    <span className="text-xs text-faint">
+                                    <span className="text-xs text-muted-foreground">
                                         Drag onto another card or group to link
                                         them
                                     </span>
@@ -347,10 +347,10 @@ export default function ProjectsIndex({
                 </div>
             ) : (
                 /* Table View */
-                <div className="overflow-x-auto rounded-2xl bg-surface px-5.5 ring-1 ring-line ring-inset">
+                <div className="overflow-x-auto rounded-xl bg-card px-5.5 ring-1 ring-border ring-inset">
                     <table className="w-full text-left text-sm">
                         <thead>
-                            <tr className="text-[11px] tracking-[0.06em] text-soft uppercase">
+                            <tr className="text-xs text-muted-foreground">
                                 {[
                                     'Name',
                                     'Group',
@@ -389,7 +389,7 @@ export default function ProjectsIndex({
                                 return (
                                     <tr
                                         key={project.id}
-                                        className="border-t border-line"
+                                        className="border-t border-border"
                                     >
                                         <td className="py-3.5 pr-3 pl-0 font-medium">
                                             <div className="flex max-w-[320px] min-w-0 flex-col gap-1">
@@ -405,7 +405,7 @@ export default function ProjectsIndex({
                                                     </Link>
                                                     {statusLabel ===
                                                     'Running' ? (
-                                                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
+                                                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
                                                             <span className="relative flex size-1.5">
                                                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                                                                 <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
@@ -414,21 +414,21 @@ export default function ProjectsIndex({
                                                         </span>
                                                     ) : statusTone ===
                                                       'busy' ? (
-                                                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-600 ring-1 ring-amber-500/20 dark:text-amber-400">
+                                                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-600 ring-1 ring-amber-500/20 dark:text-amber-400">
                                                             <RotateCw className="size-2.5 animate-spin" />
                                                             {statusLabel}
                                                         </span>
                                                     ) : (
                                                         <StatusPill
                                                             tone={statusTone}
-                                                            className="shrink-0 px-2 py-0.5 text-[11px]"
+                                                            className="shrink-0 px-2 py-0.5 text-xs"
                                                         >
                                                             {statusLabel}
                                                         </StatusPill>
                                                     )}
                                                 </div>
-                                                <div className="flex min-w-0 items-center gap-1.5 font-mono text-[11px] text-faint">
-                                                    <Folder className="size-3 shrink-0 text-faint" />
+                                                <div className="flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                                                    <Folder className="size-3 shrink-0 text-muted-foreground" />
                                                     <span
                                                         className="truncate font-mono"
                                                         title={project.path}
@@ -441,7 +441,7 @@ export default function ProjectsIndex({
                                                         copiedLabel=""
                                                         size="xs"
                                                         variant="ghost"
-                                                        className="h-5 w-5 shrink-0 p-0 text-faint hover:text-ink"
+                                                        className="h-5 w-5 shrink-0 p-0 text-muted-foreground hover:text-foreground"
                                                         title="Copy path"
                                                     />
                                                 </div>
@@ -469,19 +469,19 @@ export default function ProjectsIndex({
                                         <td className="px-3 py-3.5 whitespace-nowrap">
                                             <FrameworkBadge slug={framework} />
                                         </td>
-                                        <td className="max-w-[260px] px-3 py-3.5 font-mono text-[12px] text-soft">
+                                        <td className="max-w-[260px] px-3 py-3.5 font-mono text-xs text-muted-foreground">
                                             {project.webHost ||
                                             serverDisplay ? (
                                                 <div className="flex max-w-[240px] min-w-0 flex-col gap-0.5">
                                                     {project.webHost ? (
                                                         <div className="flex min-w-0 items-center justify-between gap-1.5">
                                                             <div className="flex min-w-0 items-center gap-1.5 truncate">
-                                                                <Globe className="size-3 shrink-0 text-brand" />
+                                                                <Globe className="size-3 shrink-0 text-primary" />
                                                                 <a
                                                                     href={`https://${project.webHost}`}
                                                                     target="_blank"
                                                                     rel="noreferrer"
-                                                                    className="truncate hover:text-brand hover:underline"
+                                                                    className="truncate hover:text-primary hover:underline"
                                                                     title={`https://${project.webHost}`}
                                                                 >
                                                                     https://
@@ -499,12 +499,12 @@ export default function ProjectsIndex({
                                                             />
                                                         </div>
                                                     ) : (
-                                                        <span className="text-xs text-faint">
+                                                        <span className="text-xs text-muted-foreground">
                                                             —
                                                         </span>
                                                     )}
                                                     {serverDisplay ? (
-                                                        <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-soft">
+                                                        <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
                                                             <ProviderLogo
                                                                 provider={
                                                                     project.serverProvider
@@ -519,7 +519,7 @@ export default function ProjectsIndex({
                                                                             serverTarget,
                                                                         ).url
                                                                     }
-                                                                    className="truncate text-soft hover:text-brand hover:underline"
+                                                                    className="truncate text-muted-foreground hover:text-primary hover:underline"
                                                                     title={
                                                                         project.serverName
                                                                             ? `Server: ${project.serverName}`
@@ -541,7 +541,7 @@ export default function ProjectsIndex({
                                                     ) : null}
                                                 </div>
                                             ) : (
-                                                <span className="text-xs text-faint">
+                                                <span className="text-xs text-muted-foreground">
                                                     —
                                                 </span>
                                             )}
@@ -559,7 +559,7 @@ export default function ProjectsIndex({
                                                     showFullLabel
                                                 />
                                             ) : (
-                                                <span className="text-xs text-faint">
+                                                <span className="text-xs text-muted-foreground">
                                                     —
                                                 </span>
                                             )}
@@ -567,7 +567,7 @@ export default function ProjectsIndex({
                                         <td className="py-3.5 pr-0 pl-3 text-right whitespace-nowrap">
                                             <Link
                                                 href={show(project.id).url}
-                                                className="inline-flex p-1 text-faint transition-colors hover:text-ink"
+                                                className="inline-flex p-1 text-muted-foreground transition-colors hover:text-foreground"
                                                 aria-label={`Open ${project.name}`}
                                             >
                                                 <ChevronRight className="size-4" />
@@ -614,11 +614,11 @@ function LocationSwitch({
 
     if (devBoxes.length > 3) {
         return (
-            <div className="mb-4 inline-flex items-center gap-2 rounded-xl bg-surface px-3 py-1.5 ring-1 ring-line ring-inset">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-xl bg-card px-3 py-1.5 ring-1 ring-border ring-inset">
                 {box ? (
-                    <Server className="size-4 text-soft" />
+                    <Server className="size-4 text-muted-foreground" />
                 ) : (
-                    <Laptop className="size-4 text-soft" />
+                    <Laptop className="size-4 text-muted-foreground" />
                 )}
                 <SelectMenu
                     value={box ?? ''}
@@ -645,7 +645,7 @@ function LocationSwitch({
 
     return (
         <div
-            className="mb-4 inline-flex flex-wrap gap-1 rounded-xl bg-surface p-1 ring-1 ring-line ring-inset"
+            className="mb-4 inline-flex flex-wrap gap-1 rounded-xl bg-card p-1 ring-1 ring-border ring-inset"
             role="tablist"
             aria-label="Where the projects are"
         >
@@ -660,8 +660,8 @@ function LocationSwitch({
                     className={cn(
                         'inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-medium transition',
                         box === name
-                            ? 'bg-ink text-surface shadow-xs'
-                            : 'text-soft hover:bg-paper hover:text-ink',
+                            ? 'bg-primary text-primary-foreground shadow-xs'
+                            : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground',
                     )}
                 >
                     <Icon className="size-4" />
@@ -684,7 +684,7 @@ function BoxProjectList({
 }) {
     if (projects == null) {
         return (
-            <p className="rounded-2xl bg-surface px-8 py-10 text-center text-sm text-soft ring-1 ring-line ring-inset">
+            <p className="rounded-xl bg-card px-8 py-10 text-center text-sm text-muted-foreground ring-1 ring-border ring-inset">
                 {box} did not answer, so its projects can&apos;t be listed now.
                 Check the box is running, then reload.
             </p>
@@ -693,11 +693,11 @@ function BoxProjectList({
 
     if (projects.length === 0) {
         return (
-            <div className="rounded-2xl bg-surface px-8 py-14 text-center ring-1 ring-line ring-inset">
+            <div className="rounded-xl bg-card px-8 py-14 text-center ring-1 ring-border ring-inset">
                 <p className="text-lg font-semibold tracking-[-0.015em]">
                     No projects on {box} yet
                 </p>
-                <p className="mx-auto mt-1.5 max-w-sm text-sm text-soft">
+                <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
                     Create one with New project. Apps outside ~/projects on the
                     box are not listed.
                 </p>
@@ -720,10 +720,10 @@ function BoxProjectList({
     }
 
     return (
-        <div className="overflow-hidden rounded-2xl bg-surface px-5.5 ring-1 ring-line ring-inset">
+        <div className="overflow-hidden rounded-xl bg-card px-5.5 ring-1 ring-border ring-inset">
             <table className="w-full text-left text-sm">
                 <thead>
-                    <tr className="text-[11px] tracking-[0.06em] text-soft uppercase">
+                    <tr className="text-xs text-muted-foreground">
                         {['Name', 'Framework', 'Host', 'Quick actions', ''].map(
                             (heading, i) => (
                                 <th
@@ -747,7 +747,7 @@ function BoxProjectList({
                         return (
                             <tr
                                 key={project.path}
-                                className="border-t border-line"
+                                className="border-t border-border"
                             >
                                 <td className="py-3.5 pr-3 pl-0 font-medium">
                                     <div className="flex max-w-[280px] min-w-0 flex-col gap-0.5">
@@ -768,13 +768,13 @@ function BoxProjectList({
                                                 tone={
                                                     boxProjectStatus(project)[1]
                                                 }
-                                                className="shrink-0 px-2 py-0.5 text-[11px]"
+                                                className="shrink-0 px-2 py-0.5 text-xs"
                                             >
                                                 {boxProjectStatus(project)[0]}
                                             </StatusPill>
                                         </div>
-                                        <div className="flex min-w-0 items-center gap-1.5 font-mono text-[11px] text-faint">
-                                            <Folder className="size-3 shrink-0 text-faint" />
+                                        <div className="flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                                            <Folder className="size-3 shrink-0 text-muted-foreground" />
                                             <span
                                                 className="truncate font-mono"
                                                 title={project.path}
@@ -787,7 +787,7 @@ function BoxProjectList({
                                                 copiedLabel=""
                                                 size="xs"
                                                 variant="ghost"
-                                                className="h-5 w-5 shrink-0 p-0 text-faint hover:text-ink"
+                                                className="h-5 w-5 shrink-0 p-0 text-muted-foreground hover:text-foreground"
                                                 title="Copy path"
                                             />
                                         </div>
@@ -796,11 +796,11 @@ function BoxProjectList({
                                 <td className="px-3 py-3.5 whitespace-nowrap">
                                     <FrameworkBadge slug={project.framework} />
                                 </td>
-                                <td className="max-w-[260px] px-3 py-3.5 font-mono text-[12px] text-soft">
+                                <td className="max-w-[260px] px-3 py-3.5 font-mono text-xs text-muted-foreground">
                                     <div className="flex max-w-[240px] min-w-0 flex-col gap-0.5">
                                         {host ? (
                                             <div className="flex min-w-0 items-center gap-1.5">
-                                                <Globe className="size-3 shrink-0 text-brand" />
+                                                <Globe className="size-3 shrink-0 text-primary" />
                                                 <span
                                                     className="truncate font-mono"
                                                     title={host}
@@ -809,11 +809,11 @@ function BoxProjectList({
                                                 </span>
                                             </div>
                                         ) : (
-                                            <span className="text-xs text-faint">
+                                            <span className="text-xs text-muted-foreground">
                                                 —
                                             </span>
                                         )}
-                                        <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-soft">
+                                        <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
                                             <ProviderLogo
                                                 provider="vps"
                                                 size="xs"
@@ -821,7 +821,7 @@ function BoxProjectList({
                                             />
                                             <Link
                                                 href={showDevBox({ box }).url}
-                                                className="truncate text-soft hover:text-brand hover:underline"
+                                                className="truncate text-muted-foreground hover:text-primary hover:underline"
                                                 title={`Dev Box: ${box}`}
                                             >
                                                 {box}
@@ -843,7 +843,7 @@ function BoxProjectList({
                                                 project: project.name,
                                             }).url
                                         }
-                                        className="inline-flex p-1 text-faint transition-colors hover:text-ink"
+                                        className="inline-flex p-1 text-muted-foreground transition-colors hover:text-foreground"
                                         aria-label={`Open ${project.name}`}
                                     >
                                         <ChevronRight className="size-4" />
@@ -950,28 +950,28 @@ function ProjectCard({
                 // An open IDE menu (<details open>) or group combobox (data-open) lifts the
                 // whole card above its neighbours: the hover transform makes each card its
                 // own stacking context, so a z-index on the dropdown alone can't escape it.
-                'group relative flex cursor-grab flex-col justify-between rounded-2xl bg-surface p-5 shadow-2xs ring-1 ring-line transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-faint active:cursor-grabbing has-[[data-open=true]]:z-40 has-[details[open]]:z-40',
+                'group relative flex cursor-grab flex-col justify-between rounded-xl bg-card p-5 shadow-2xs ring-1 ring-border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-border active:cursor-grabbing has-[[data-open=true]]:z-40 has-[details[open]]:z-40',
                 isDragOver &&
-                    'bg-brand/5 shadow-md ring-2 ring-brand ring-offset-2',
+                    'bg-primary/5 shadow-md ring-2 ring-primary ring-offset-2',
             )}
         >
             <div>
                 {/* Header: Framework Logo, Project Name, and Status */}
                 <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-paper/60 p-2 shadow-2xs ring-1 ring-line/60 transition-transform group-hover:scale-105">
+                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-muted/60 p-2 shadow-2xs ring-1 ring-border/60 transition-transform group-hover:scale-105">
                             <FrameworkLogo slug={frameworkSlug} size="md" />
                         </div>
                         <div className="min-w-0">
                             <div className="flex items-center gap-1.5 truncate">
                                 <Link
                                     href={show(project.id).url}
-                                    className="block truncate text-base font-semibold text-ink transition-colors group-hover:text-brand"
+                                    className="block truncate text-base font-semibold text-foreground transition-colors group-hover:text-primary"
                                 >
                                     {project.name}
                                 </Link>
                             </div>
-                            <span className="block truncate text-xs text-soft">
+                            <span className="block truncate text-xs text-muted-foreground">
                                 {resolveFrameworkLabel(frameworkSlug)}
                             </span>
                         </div>
@@ -999,14 +999,14 @@ function ProjectCard({
 
                 {/* Host Preview Strip */}
                 {effectiveHost ? (
-                    <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-paper/60 px-3 py-2 ring-1 ring-line/60 transition group-hover:bg-paper/80">
-                        <div className="flex min-w-0 items-center gap-2 truncate font-mono text-xs font-medium text-ink">
-                            <Globe className="size-3.5 shrink-0 text-brand" />
+                    <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-muted/60 px-3 py-2 ring-1 ring-border/60 transition group-hover:bg-muted/80">
+                        <div className="flex min-w-0 items-center gap-2 truncate font-mono text-xs font-medium text-foreground">
+                            <Globe className="size-3.5 shrink-0 text-primary" />
                             <a
                                 href={`https://${effectiveHost}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="truncate hover:text-brand hover:underline"
+                                className="truncate hover:text-primary hover:underline"
                                 title={`Open https://${effectiveHost}`}
                             >
                                 https://{effectiveHost}
@@ -1022,7 +1022,7 @@ function ProjectCard({
                                 href={`https://${effectiveHost}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="rounded p-1 text-soft transition hover:bg-surface hover:text-ink"
+                                className="rounded p-1 text-muted-foreground transition hover:bg-card hover:text-foreground"
                                 title="Open in browser"
                             >
                                 <ExternalLink className="size-3.5" />
@@ -1033,8 +1033,8 @@ function ProjectCard({
 
                 {/* Path and Git Repo */}
                 <div className="mt-3 flex items-center justify-between gap-2 text-xs">
-                    <div className="flex min-w-0 items-center gap-1.5 truncate font-mono text-[11px] text-faint">
-                        <Folder className="size-3.5 shrink-0 text-faint" />
+                    <div className="flex min-w-0 items-center gap-1.5 truncate font-mono text-xs text-muted-foreground">
+                        <Folder className="size-3.5 shrink-0 text-muted-foreground" />
                         <span className="truncate" title={project.path}>
                             {project.path}
                         </span>
@@ -1044,16 +1044,16 @@ function ProjectCard({
                             copiedLabel=""
                             size="xs"
                             variant="ghost"
-                            className="h-5 w-5 shrink-0 p-0 text-faint opacity-0 transition-opacity group-hover:opacity-100 hover:text-ink"
+                            className="h-5 w-5 shrink-0 p-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
                             title="Copy path"
                         />
                     </div>
                     {project.git?.repoSlug && (
                         <span
-                            className="inline-flex shrink-0 items-center gap-1 rounded-md bg-paper px-1.5 py-0.5 font-mono text-[10px] text-soft ring-1 ring-line/50"
+                            className="inline-flex shrink-0 items-center gap-1 rounded-md bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground ring-1 ring-border/50"
                             title={`Repository: ${project.git.repoSlug}`}
                         >
-                            <GitBranch className="size-2.5 text-soft" />
+                            <GitBranch className="size-2.5 text-muted-foreground" />
                             <span className="max-w-[110px] truncate">
                                 {project.git.repoSlug}
                             </span>
@@ -1063,7 +1063,7 @@ function ProjectCard({
 
                 {/* Server info if assigned */}
                 {(project.serverName || project.serverIp) && (
-                    <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-soft">
+                    <div className="mt-2.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                         <ProviderLogo
                             provider={project.serverProvider}
                             size="xs"
@@ -1077,7 +1077,7 @@ function ProjectCard({
                                         '',
                                 ).url
                             }
-                            className="truncate font-mono text-[11px] text-soft hover:text-brand hover:underline"
+                            className="truncate font-mono text-xs text-muted-foreground hover:text-primary hover:underline"
                             title={
                                 project.serverName
                                     ? `Server: ${project.serverName}`
@@ -1096,28 +1096,28 @@ function ProjectCard({
                     <div className="mt-3 flex flex-wrap items-center gap-1.5">
                         {project.database && (
                             <span
-                                className="inline-flex items-center gap-1 rounded-md bg-paper px-2 py-0.5 text-[11px] font-medium text-soft capitalize ring-1 ring-line/50"
+                                className="inline-flex items-center gap-1 rounded-md bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground capitalize ring-1 ring-border/50"
                                 title={`Database: ${project.database}`}
                             >
-                                <Database className="size-3 text-faint" />
+                                <Database className="size-3 text-muted-foreground" />
                                 {project.database}
                             </span>
                         )}
                         {project.cacheDriver && (
                             <span
-                                className="inline-flex items-center gap-1 rounded-md bg-paper px-2 py-0.5 text-[11px] font-medium text-soft capitalize ring-1 ring-line/50"
+                                className="inline-flex items-center gap-1 rounded-md bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground capitalize ring-1 ring-border/50"
                                 title={`Cache: ${project.cacheDriver}`}
                             >
-                                <Zap className="size-3 text-faint" />
+                                <Zap className="size-3 text-muted-foreground" />
                                 {project.cacheDriver}
                             </span>
                         )}
                         {project.objectStorage && (
                             <span
-                                className="inline-flex items-center gap-1 rounded-md bg-paper px-2 py-0.5 text-[11px] font-medium text-soft capitalize ring-1 ring-line/50"
+                                className="inline-flex items-center gap-1 rounded-md bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground capitalize ring-1 ring-border/50"
                                 title={`Storage: ${project.objectStorage}`}
                             >
-                                <HardDrive className="size-3 text-faint" />
+                                <HardDrive className="size-3 text-muted-foreground" />
                                 {project.objectStorage}
                             </span>
                         )}
@@ -1126,12 +1126,12 @@ function ProjectCard({
             </div>
 
             {/* Footer: Quick Actions + Group Button + Manage Link */}
-            <div className="mt-4 flex items-center justify-between border-t border-line/70 pt-3">
+            <div className="mt-4 flex items-center justify-between border-t border-border/70 pt-3">
                 <div className="flex items-center gap-1.5">
                     {project.exists && project.initialized ? (
                         <ProjectActions project={project} compact />
                     ) : (
-                        <span className="text-[11px] text-soft">
+                        <span className="text-xs text-muted-foreground">
                             {!project.exists
                                 ? 'Folder missing'
                                 : 'Setup needed'}
@@ -1161,7 +1161,7 @@ function ProjectCard({
                                 e.stopPropagation();
                                 onOpenGroupModal(project);
                             }}
-                            className="rounded-lg p-1.5 text-soft transition hover:bg-paper hover:text-ink"
+                            className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                             title={
                                 project.group
                                     ? `Group: ${project.group} (Click to change)`
@@ -1174,7 +1174,7 @@ function ProjectCard({
                 </div>
                 <Link
                     href={show(project.id).url}
-                    className="ml-auto inline-flex shrink-0 rounded-lg p-1 text-faint transition-colors hover:bg-paper hover:text-ink"
+                    className="ml-auto inline-flex shrink-0 rounded-lg p-1 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
                     aria-label={`Open ${project.name}`}
                 >
                     <ChevronRight className="size-4" />
@@ -1196,12 +1196,12 @@ function BoxProjectCard({
     const host = project.environments?.[0]?.host;
 
     return (
-        <div className="group relative flex flex-col justify-between rounded-2xl bg-surface p-5 shadow-2xs ring-1 ring-line transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-faint">
+        <div className="group relative flex flex-col justify-between rounded-xl bg-card p-5 shadow-2xs ring-1 ring-border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-border">
             <div>
                 {/* Header: Framework Logo, Project Name, and Status */}
                 <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-paper/60 p-2 shadow-2xs ring-1 ring-line/60 transition-transform group-hover:scale-105">
+                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-muted/60 p-2 shadow-2xs ring-1 ring-border/60 transition-transform group-hover:scale-105">
                             <FrameworkLogo slug={frameworkSlug} size="md" />
                         </div>
                         <div className="min-w-0">
@@ -1212,11 +1212,11 @@ function BoxProjectCard({
                                         project: project.name,
                                     }).url
                                 }
-                                className="block truncate text-base font-semibold text-ink transition-colors group-hover:text-brand"
+                                className="block truncate text-base font-semibold text-foreground transition-colors group-hover:text-primary"
                             >
                                 {project.name}
                             </Link>
-                            <span className="block truncate text-xs text-soft">
+                            <span className="block truncate text-xs text-muted-foreground">
                                 {resolveFrameworkLabel(frameworkSlug)}
                             </span>
                         </div>
@@ -1239,14 +1239,14 @@ function BoxProjectCard({
 
                 {/* Host Preview Strip */}
                 {host ? (
-                    <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-paper/60 px-3 py-2 ring-1 ring-line/60 transition group-hover:bg-paper/80">
-                        <div className="flex min-w-0 items-center gap-2 truncate font-mono text-xs font-medium text-ink">
-                            <Globe className="size-3.5 shrink-0 text-brand" />
+                    <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-muted/60 px-3 py-2 ring-1 ring-border/60 transition group-hover:bg-muted/80">
+                        <div className="flex min-w-0 items-center gap-2 truncate font-mono text-xs font-medium text-foreground">
+                            <Globe className="size-3.5 shrink-0 text-primary" />
                             <a
                                 href={`https://${host}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="truncate hover:text-brand hover:underline"
+                                className="truncate hover:text-primary hover:underline"
                                 title={`Open https://${host}`}
                             >
                                 https://{host}
@@ -1262,7 +1262,7 @@ function BoxProjectCard({
                                 href={`https://${host}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="rounded p-1 text-soft transition hover:bg-surface hover:text-ink"
+                                className="rounded p-1 text-muted-foreground transition hover:bg-card hover:text-foreground"
                                 title="Open in browser"
                             >
                                 <ExternalLink className="size-3.5" />
@@ -1273,8 +1273,8 @@ function BoxProjectCard({
 
                 {/* Path and Dev Box info */}
                 <div className="mt-3 flex items-center justify-between gap-2 text-xs">
-                    <div className="flex min-w-0 items-center gap-1.5 truncate font-mono text-[11px] text-faint">
-                        <Folder className="size-3.5 shrink-0 text-faint" />
+                    <div className="flex min-w-0 items-center gap-1.5 truncate font-mono text-xs text-muted-foreground">
+                        <Folder className="size-3.5 shrink-0 text-muted-foreground" />
                         <span className="truncate" title={project.path}>
                             {project.path}
                         </span>
@@ -1284,19 +1284,19 @@ function BoxProjectCard({
                             copiedLabel=""
                             size="xs"
                             variant="ghost"
-                            className="h-5 w-5 shrink-0 p-0 text-faint opacity-0 transition-opacity group-hover:opacity-100 hover:text-ink"
+                            className="h-5 w-5 shrink-0 p-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
                             title="Copy path"
                         />
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-paper px-1.5 py-0.5 font-mono text-[10px] text-soft ring-1 ring-line/50">
-                        <Server className="size-2.5 text-soft" />
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground ring-1 ring-border/50">
+                        <Server className="size-2.5 text-muted-foreground" />
                         <span>{box}</span>
                     </span>
                 </div>
             </div>
 
             {/* Footer: Quick Actions + Manage Link */}
-            <div className="mt-4 flex items-center justify-between border-t border-line/70 pt-3">
+            <div className="mt-4 flex items-center justify-between border-t border-border/70 pt-3">
                 <BoxProjectActions box={box} project={project} compact />
                 <Link
                     href={
@@ -1305,7 +1305,7 @@ function BoxProjectCard({
                             project: project.name,
                         }).url
                     }
-                    className="ml-auto inline-flex shrink-0 rounded-lg p-1 text-faint transition-colors hover:bg-paper hover:text-ink"
+                    className="ml-auto inline-flex shrink-0 rounded-lg p-1 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
                     aria-label={`Open ${project.name}`}
                 >
                     <ChevronRight className="size-4" />

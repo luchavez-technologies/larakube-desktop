@@ -145,11 +145,11 @@ export default function DomainStatusPills({
         status?.https.detail ?? "Checking Traefik Let's Encrypt certificate...";
 
     const pillBase =
-        'inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium leading-none tracking-tight';
+        'inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium leading-none tracking-tight';
     const okClass =
-        'bg-ok-tint text-ok ring-1 ring-ok/30 dark:bg-emerald-500/15 dark:text-emerald-400 dark:ring-emerald-500/30';
+        'bg-success-soft text-success ring-1 ring-success/30 dark:bg-emerald-500/15 dark:text-emerald-400 dark:ring-emerald-500/30';
     const warnClass =
-        'bg-warn-tint text-warn ring-1 ring-warn/30 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30';
+        'bg-warning-soft text-warning ring-1 ring-warning/30 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30';
 
     let summaryText = 'Checking DNS & HTTPS...';
     if (status) {
@@ -185,7 +185,7 @@ export default function DomainStatusPills({
                     ) : dnsReady ? (
                         <Check className="size-2.5" />
                     ) : (
-                        <span className="size-1.5 animate-pulse rounded-full bg-warn" />
+                        <span className="size-1.5 animate-pulse rounded-full bg-warning" />
                     )}
                     DNS
                 </span>
@@ -197,13 +197,13 @@ export default function DomainStatusPills({
                     ) : httpsReady ? (
                         <Lock className="size-2.5" />
                     ) : (
-                        <span className="size-1.5 animate-pulse rounded-full bg-warn" />
+                        <span className="size-1.5 animate-pulse rounded-full bg-warning" />
                     )}
                     HTTPS
                 </span>
             </span>
             {showDetail && (
-                <span className="min-w-0 flex-1 truncate font-sans text-[11px] text-soft">
+                <span className="min-w-0 flex-1 truncate font-sans text-xs text-muted-foreground">
                     {summaryText}
                 </span>
             )}

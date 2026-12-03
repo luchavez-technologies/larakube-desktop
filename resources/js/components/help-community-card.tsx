@@ -31,7 +31,7 @@ const GET_HELP: HelpLink[] = [
         label: 'Documentation',
         detail: 'Guides, tutorials, and CLI references',
         href: 'https://docs.larakube.app',
-        icon: <BookOpen className="size-4 text-soft" />,
+        icon: <BookOpen className="size-4 text-muted-foreground" />,
     },
     {
         label: 'Discord',
@@ -49,7 +49,7 @@ const GET_HELP: HelpLink[] = [
         label: 'help@luchtech.dev',
         detail: 'General / company inquiries',
         href: 'mailto:help@luchtech.dev',
-        icon: <Mail className="size-4 text-soft" />,
+        icon: <Mail className="size-4 text-muted-foreground" />,
     },
 ];
 
@@ -58,13 +58,13 @@ const SOURCE: HelpLink[] = [
         label: 'larakube-desktop-releases',
         detail: 'Downloads, releases & issues',
         href: 'https://github.com/luchavez-technologies/larakube-desktop-releases',
-        icon: <SiGithub className="size-4 text-soft" />,
+        icon: <SiGithub className="size-4 text-muted-foreground" />,
     },
     {
         label: 'larakube-cli',
         detail: 'The CLI it runs',
         href: 'https://github.com/luchavez-technologies/larakube-cli',
-        icon: <SiGithub className="size-4 text-soft" />,
+        icon: <SiGithub className="size-4 text-muted-foreground" />,
     },
 ];
 
@@ -100,19 +100,19 @@ function HelpLinkRow({ link }: { link: HelpLink }) {
         link.href.startsWith('http://') || link.href.startsWith('https://');
 
     return (
-        <div className="group flex w-full items-center justify-between rounded-lg transition hover:bg-paper">
+        <div className="group flex w-full items-center justify-between rounded-lg transition hover:bg-muted/50">
             <ExternalLinkButton
                 url={link.href}
                 className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 px-2.5 py-2 text-left"
             >
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-badge">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted">
                     {link.icon}
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-medium text-ink">
+                    <span className="block truncate text-xs font-medium text-foreground">
                         {link.label}
                     </span>
-                    <span className="block truncate text-[10px] text-soft">
+                    <span className="block truncate text-xs text-muted-foreground">
                         {link.detail}
                     </span>
                 </span>
@@ -136,23 +136,23 @@ export default function HelpCommunityCard() {
         <Card label="Help & Community">
             <div className="space-y-3">
                 <div>
-                    <p className="mb-1 px-2.5 text-[10px] font-semibold tracking-wider text-faint uppercase">
+                    <p className="mb-1 px-2.5 text-xs font-medium text-muted-foreground">
                         Get help
                     </p>
                     {GET_HELP.map((link) => (
                         <HelpLinkRow key={link.label} link={link} />
                     ))}
                 </div>
-                <div className="border-t border-line/60 pt-2">
-                    <p className="mb-1 px-2.5 text-[10px] font-semibold tracking-wider text-faint uppercase">
+                <div className="border-t border-border/60 pt-2">
+                    <p className="mb-1 px-2.5 text-xs font-medium text-muted-foreground">
                         Source code
                     </p>
                     {SOURCE.map((link) => (
                         <HelpLinkRow key={link.label} link={link} />
                     ))}
                 </div>
-                <div className="border-t border-line/60 pt-2">
-                    <p className="mb-1 px-2.5 text-[10px] font-semibold tracking-wider text-faint uppercase">
+                <div className="border-t border-border/60 pt-2">
+                    <p className="mb-1 px-2.5 text-xs font-medium text-muted-foreground">
                         Follow us
                     </p>
                     {FOLLOW.map((link) => (

@@ -70,7 +70,7 @@ function HowToVideoThumbnail({
             onClick={onPlay}
             className="group block w-full cursor-pointer text-left"
         >
-            <span className="relative block aspect-video w-full overflow-hidden rounded-xl bg-paper ring-1 ring-line">
+            <span className="relative block aspect-video w-full overflow-hidden rounded-xl bg-muted/50 ring-1 ring-border">
                 <img
                     src={youtubeThumbnailUrl(video.youtubeId)}
                     alt={video.title}
@@ -83,11 +83,11 @@ function HowToVideoThumbnail({
                     </span>
                 </span>
             </span>
-            <span className="mt-2 line-clamp-1 block text-xs font-medium text-ink transition group-hover:text-brand">
+            <span className="mt-2 line-clamp-1 block text-xs font-medium text-foreground transition group-hover:text-primary">
                 {video.title}
             </span>
             {video.description ? (
-                <span className="mt-0.5 line-clamp-2 block text-[11px] text-soft">
+                <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">
                     {video.description}
                 </span>
             ) : null}
@@ -97,12 +97,12 @@ function HowToVideoThumbnail({
 
 function HowToVideosEmptyState() {
     return (
-        <div className="flex flex-col items-center justify-center gap-2 rounded-xl bg-paper px-4 py-10 text-center">
-            <SiYoutube className="size-7 text-faint" />
-            <p className="text-xs font-medium text-ink">
+        <div className="flex flex-col items-center justify-center gap-2 rounded-xl bg-muted/50 px-4 py-10 text-center">
+            <SiYoutube className="size-7 text-muted-foreground" />
+            <p className="text-xs font-medium text-foreground">
                 Video walkthroughs are coming soon
             </p>
-            <p className="max-w-xs text-[11px] text-soft">
+            <p className="max-w-xs text-xs text-muted-foreground">
                 We're filming a &quot;How To&apos;s&quot; playlist covering
                 common LaraKube workflows. This space will fill in as videos go
                 live.
@@ -175,16 +175,16 @@ export default function HelpVideosCard({
                     onClick={() => setPlayingVideo(null)}
                 >
                     <div
-                        className="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-paper shadow-2xl ring-1 ring-line"
+                        className="relative w-full max-w-3xl overflow-hidden rounded-xl bg-muted/50 shadow-2xl ring-1 ring-border"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="flex items-center justify-between border-b border-line px-4 py-3">
+                        <div className="flex items-center justify-between border-b border-border px-4 py-3">
                             <div className="min-w-0 flex-1 pr-4">
-                                <h3 className="truncate text-sm font-semibold text-ink">
+                                <h3 className="truncate text-sm font-semibold text-foreground">
                                     {playingVideo.title}
                                 </h3>
                                 {playingVideo.description && (
-                                    <p className="truncate text-xs text-soft">
+                                    <p className="truncate text-xs text-muted-foreground">
                                         {playingVideo.description}
                                     </p>
                                 )}
@@ -202,7 +202,7 @@ export default function HelpVideosCard({
                                 <button
                                     type="button"
                                     onClick={() => setPlayingVideo(null)}
-                                    className="hover:bg-hover cursor-pointer rounded-lg p-1 text-soft transition hover:text-ink"
+                                    className="hover:bg-hover cursor-pointer rounded-lg p-1 text-muted-foreground transition hover:text-foreground"
                                     aria-label="Close"
                                 >
                                     <X className="size-5" />

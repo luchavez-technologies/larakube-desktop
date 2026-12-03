@@ -152,15 +152,15 @@ export default function GcpPolicyHelper({
 
     return (
         <div
-            className={`space-y-3 rounded-xl border border-line bg-paper/60 p-3.5 text-xs text-soft ${
+            className={`space-y-3 rounded-xl border border-border bg-muted/60 p-3.5 text-xs text-muted-foreground ${
                 className ?? ''
             }`}
         >
             <div className="flex items-center justify-between gap-2">
-                <div className="text-foreground flex items-center gap-1.5 font-medium">
+                <div className="flex items-center gap-1.5 font-medium text-foreground">
                     <ShieldCheck className="size-4 text-emerald-500" />
                     <span>Google Cloud IAM Permissions</span>
-                    <span className="rounded-full bg-badge px-2 py-0.5 text-[10px] text-soft">
+                    <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                         {badgeLabel()}
                     </span>
                 </div>
@@ -179,17 +179,17 @@ export default function GcpPolicyHelper({
                         className={cn(
                             'flex cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 py-1.5 text-center text-xs font-medium ring-1 transition select-none',
                             compute
-                                ? 'text-foreground bg-surface shadow-xs ring-servers dark:bg-badge'
-                                : 'hover:text-foreground bg-surface/30 text-soft ring-line hover:bg-surface',
+                                ? 'bg-card text-foreground shadow-xs ring-primary dark:bg-muted'
+                                : 'bg-card/30 text-muted-foreground ring-border hover:bg-card hover:text-foreground',
                         )}
                     >
                         <input
                             type="checkbox"
                             checked={compute}
                             onChange={toggleCompute}
-                            className="size-3.5 rounded border-line text-servers focus:ring-servers"
+                            className="size-3.5 rounded border-border text-primary focus:ring-primary"
                         />
-                        <Server className="size-3.5 shrink-0 text-soft" />
+                        <Server className="size-3.5 shrink-0 text-muted-foreground" />
                         <span className="truncate">Compute Engine (GCE)</span>
                     </label>
 
@@ -198,17 +198,17 @@ export default function GcpPolicyHelper({
                         className={cn(
                             'flex cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 py-1.5 text-center text-xs font-medium ring-1 transition select-none',
                             gke
-                                ? 'text-foreground bg-surface shadow-xs ring-servers dark:bg-badge'
-                                : 'hover:text-foreground bg-surface/30 text-soft ring-line hover:bg-surface',
+                                ? 'bg-card text-foreground shadow-xs ring-primary dark:bg-muted'
+                                : 'bg-card/30 text-muted-foreground ring-border hover:bg-card hover:text-foreground',
                         )}
                     >
                         <input
                             type="checkbox"
                             checked={gke}
                             onChange={toggleGke}
-                            className="size-3.5 rounded border-line text-servers focus:ring-servers"
+                            className="size-3.5 rounded border-border text-primary focus:ring-primary"
                         />
-                        <Layers className="size-3.5 shrink-0 text-soft" />
+                        <Layers className="size-3.5 shrink-0 text-muted-foreground" />
                         <span className="truncate">
                             Kubernetes Engine (GKE)
                         </span>
@@ -219,31 +219,31 @@ export default function GcpPolicyHelper({
                         className={cn(
                             'flex cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 py-1.5 text-center text-xs font-medium ring-1 transition select-none',
                             dns
-                                ? 'text-foreground bg-surface shadow-xs ring-servers dark:bg-badge'
-                                : 'hover:text-foreground bg-surface/30 text-soft ring-line hover:bg-surface',
+                                ? 'bg-card text-foreground shadow-xs ring-primary dark:bg-muted'
+                                : 'bg-card/30 text-muted-foreground ring-border hover:bg-card hover:text-foreground',
                         )}
                     >
                         <input
                             type="checkbox"
                             checked={dns}
                             onChange={toggleDns}
-                            className="size-3.5 rounded border-line text-servers focus:ring-servers"
+                            className="size-3.5 rounded border-border text-primary focus:ring-primary"
                         />
-                        <Globe className="size-3.5 shrink-0 text-soft" />
+                        <Globe className="size-3.5 shrink-0 text-muted-foreground" />
                         <span className="truncate">Cloud DNS</span>
                     </label>
                 </div>
             )}
 
             {/* Compact Predefined Roles */}
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] leading-normal">
-                <span className="text-foreground font-medium">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs leading-normal">
+                <span className="font-medium text-foreground">
                     Grant IAM roles:
                 </span>
                 {activeRoles.map((r) => (
                     <code
                         key={r.id}
-                        className="text-foreground rounded bg-badge px-1.5 py-0.5 font-mono text-[11px] ring-1 ring-line"
+                        className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground ring-1 ring-border"
                         title={r.name}
                     >
                         {r.id}
@@ -253,26 +253,26 @@ export default function GcpPolicyHelper({
 
             {/* Specific scenarios */}
             {!compute && dns ? (
-                <p className="text-[11px] leading-relaxed text-soft">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                     Grants hosted zone and record set management permissions for
                     external-dns and cert-manager — ideal when compute runs on
                     DigitalOcean, Hetzner, or bare metal while domains &amp; SSL
                     remain on Google Cloud DNS.
                 </p>
             ) : compute && dns ? (
-                <p className="text-[11px] leading-relaxed text-soft">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                     Combines GCE VM and firewall provisioning with automated
                     Cloud DNS record management. Ensure both Compute Engine and
                     Cloud DNS APIs are enabled in your project.
                 </p>
             ) : gke ? (
-                <p className="text-[11px] leading-relaxed text-soft">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                     Grants cluster and nodegroup lifecycle administration on
                     Google Kubernetes Engine. Ensure the Kubernetes Engine API
                     is enabled in your project.
                 </p>
             ) : (
-                <p className="text-[11px] leading-relaxed text-soft">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                     Grants virtual machine and firewall provisioning permissions
                     on Compute Engine. Ensure the Compute Engine API is enabled
                     in your project.

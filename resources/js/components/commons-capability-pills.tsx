@@ -189,18 +189,18 @@ export default function CommonsCapabilityPills({
                         className={cn(
                             'inline-flex items-center gap-1 rounded-md font-medium transition-colors',
                             compact
-                                ? 'px-1.5 py-0.5 text-[10px]'
+                                ? 'px-1.5 py-0.5 text-xs'
                                 : 'px-2 py-0.5 text-xs',
                             pill.isActive
-                                ? 'bg-ok-tint font-semibold text-ok ring-1 ring-ok/30 dark:bg-emerald-500/15 dark:text-emerald-400 dark:ring-emerald-500/30'
-                                : 'bg-badge/70 text-soft ring-1 ring-line/50',
+                                ? 'bg-success-soft font-semibold text-success ring-1 ring-success/30 dark:bg-emerald-500/15 dark:text-emerald-400 dark:ring-emerald-500/30'
+                                : 'bg-muted/70 text-muted-foreground ring-1 ring-border/50',
                         )}
                         title={title}
                     >
                         {pill.isActive ? (
-                            <Check className="size-3 text-ok dark:text-emerald-400" />
+                            <Check className="size-3 text-success dark:text-emerald-400" />
                         ) : (
-                            <Icon className="size-3 text-soft" />
+                            <Icon className="size-3 text-muted-foreground" />
                         )}
                         <span>
                             {pill.isActive ? pill.activeLabel : pill.label}

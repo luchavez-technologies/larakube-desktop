@@ -198,7 +198,7 @@ export default function Readiness({
                             <Deferred
                                 data="providers"
                                 fallback={
-                                    <p className="flex items-center gap-2 py-3 text-sm text-soft">
+                                    <p className="flex items-center gap-2 py-3 text-sm text-muted-foreground">
                                         <RefreshCw className="size-4 animate-spin" />
                                         Checking logins…
                                     </p>
@@ -276,7 +276,7 @@ export default function Readiness({
                                                 </div>
                                             </ListRow>
                                         ))}
-                                        <p className="mt-2 text-xs leading-relaxed text-soft">
+                                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                                             AWS & Google Cloud connect natively
                                             without terminal. Tokens for
                                             DigitalOcean & Hetzner can also be
@@ -284,7 +284,7 @@ export default function Readiness({
                                         </p>
                                     </>
                                 ) : (
-                                    <p className="py-3 text-sm text-soft">
+                                    <p className="py-3 text-sm text-muted-foreground">
                                         Couldn't read cloud providers. Update
                                         the LaraKube CLI.
                                     </p>
@@ -373,7 +373,9 @@ function LocalDevelopment({ cluster }: { cluster?: Props['localCluster'] }) {
                     />
                 </ListRow>
                 {errors.local && (
-                    <p className="mt-2 text-xs text-accent">{errors.local}</p>
+                    <p className="mt-2 text-xs text-destructive">
+                        {errors.local}
+                    </p>
                 )}
             </Card>
             <ConfirmModal
@@ -498,8 +500,8 @@ function AwsCredentialsModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-            <div className="w-full max-w-lg rounded-2xl bg-surface p-6 shadow-xl ring-1 ring-line">
-                <div className="flex items-center justify-between border-b border-line pb-3">
+            <div className="w-full max-w-lg rounded-xl bg-card p-6 shadow-xl ring-1 ring-border">
+                <div className="flex items-center justify-between border-b border-border pb-3">
                     <h3 className="text-base font-semibold">
                         {isConfigured
                             ? 'Update AWS Credentials'
@@ -508,14 +510,14 @@ function AwsCredentialsModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="hover:text-foreground rounded-lg p-1.5 text-soft transition hover:bg-badge"
+                        className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
                     >
                         <X className="size-4" />
                     </button>
                 </div>
 
                 <form onSubmit={submit} className="mt-4 space-y-4">
-                    <p className="text-xs leading-relaxed text-soft">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                         Credentials will be saved securely to{' '}
                         <code className="text-foreground">
                             ~/.aws/credentials
@@ -526,7 +528,7 @@ function AwsCredentialsModal({
                     <AwsPolicyHelper />
 
                     <div>
-                        <label className="text-foreground mb-1 block text-xs font-medium">
+                        <label className="mb-1 block text-xs font-medium text-foreground">
                             AWS Access Key ID
                         </label>
                         <input
@@ -537,17 +539,17 @@ function AwsCredentialsModal({
                             onChange={(e) =>
                                 form.setData('access_key_id', e.target.value)
                             }
-                            className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+                            className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                         />
                         {form.errors.access_key_id && (
-                            <p className="mt-1 text-xs text-accent">
+                            <p className="mt-1 text-xs text-destructive">
                                 {form.errors.access_key_id}
                             </p>
                         )}
                     </div>
 
                     <div>
-                        <label className="text-foreground mb-1 block text-xs font-medium">
+                        <label className="mb-1 block text-xs font-medium text-foreground">
                             AWS Secret Access Key
                         </label>
                         <input
@@ -561,17 +563,17 @@ function AwsCredentialsModal({
                                     e.target.value,
                                 )
                             }
-                            className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+                            className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                         />
                         {form.errors.secret_access_key && (
-                            <p className="mt-1 text-xs text-accent">
+                            <p className="mt-1 text-xs text-destructive">
                                 {form.errors.secret_access_key}
                             </p>
                         )}
                     </div>
 
                     <div>
-                        <label className="text-foreground mb-1 block text-xs font-medium">
+                        <label className="mb-1 block text-xs font-medium text-foreground">
                             Default Region
                         </label>
                         <SelectMenu
@@ -580,14 +582,14 @@ function AwsCredentialsModal({
                             options={regions}
                         />
                         {form.errors.region && (
-                            <p className="mt-1 text-xs text-accent">
+                            <p className="mt-1 text-xs text-destructive">
                                 {form.errors.region}
                             </p>
                         )}
                     </div>
 
                     {form.errors.aws && (
-                        <div className="bg-bad-tint flex items-start gap-2 rounded-lg p-3 text-xs text-accent">
+                        <div className="bg-bad-tint flex items-start gap-2 rounded-lg p-3 text-xs text-destructive">
                             <AlertCircle className="mt-0.5 size-4 shrink-0" />
                             <span>{form.errors.aws}</span>
                         </div>

@@ -163,12 +163,12 @@ export default function LocalGuiTunnelRunner({
     return (
         <div className="space-y-4">
             {/* Header controls */}
-            <div className="flex items-center justify-between rounded-xl border border-line bg-paper/60 px-4 py-2.5">
+            <div className="flex items-center justify-between rounded-xl border border-border bg-muted/60 px-4 py-2.5">
                 <div>
-                    <h3 className="text-xs font-semibold text-ink">
+                    <h3 className="text-xs font-semibold text-foreground">
                         Local GUI Tunnels
                     </h3>
-                    <p className="text-[11px] text-soft">
+                    <p className="text-xs text-muted-foreground">
                         Connect local desktop clients (TablePlus, DBeaver,
                         RedisInsight) to cluster services.
                     </p>
@@ -215,7 +215,7 @@ export default function LocalGuiTunnelRunner({
                                 'flex flex-col justify-between gap-3 rounded-xl border p-3.5 transition-all duration-150 sm:flex-row sm:items-center',
                                 running
                                     ? 'border-emerald-500/30 bg-emerald-500/5'
-                                    : 'border-line bg-surface',
+                                    : 'border-border bg-card',
                             )}
                         >
                             <div className="flex items-start gap-3">
@@ -224,18 +224,18 @@ export default function LocalGuiTunnelRunner({
                                         'mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg ring-1',
                                         running
                                             ? 'bg-emerald-500/10 text-emerald-500 ring-emerald-500/30'
-                                            : 'bg-paper text-soft ring-line',
+                                            : 'bg-muted/50 text-muted-foreground ring-border',
                                     )}
                                 >
                                     <Icon className="size-4" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <span className="text-xs font-semibold text-ink">
+                                        <span className="text-xs font-semibold text-foreground">
                                             {item.label}
                                         </span>
                                         {running ? (
-                                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                                                 <span className="relative flex size-1.5">
                                                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
                                                     <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500"></span>
@@ -243,12 +243,12 @@ export default function LocalGuiTunnelRunner({
                                                 127.0.0.1:{item.localPort}
                                             </span>
                                         ) : (
-                                            <span className="rounded-full bg-line/60 px-2 py-0.5 text-[10px] text-soft">
+                                            <span className="rounded-full bg-border/60 px-2 py-0.5 text-xs text-muted-foreground">
                                                 Offline
                                             </span>
                                         )}
                                     </div>
-                                    <div className="mt-0.5 font-mono text-[11px] text-soft">
+                                    <div className="mt-0.5 font-mono text-xs text-muted-foreground">
                                         svc/{item.service} ↔ 127.0.0.1:
                                         {item.localPort}
                                     </div>
@@ -282,7 +282,7 @@ export default function LocalGuiTunnelRunner({
                                     className={buttonClass(
                                         'ghost',
                                         'sm',
-                                        'gap-1.5 text-soft',
+                                        'gap-1.5 text-muted-foreground',
                                     )}
                                     title="Copy local host and port"
                                 >
@@ -337,11 +337,11 @@ export default function LocalGuiTunnelRunner({
             </div>
 
             {/* Collapsible raw CLI snippet for terminal power-users */}
-            <div className="rounded-xl border border-line bg-paper/40 p-3">
+            <div className="rounded-xl border border-border bg-muted/40 p-3">
                 <button
                     type="button"
                     onClick={() => setShowRaw((prev) => !prev)}
-                    className="flex w-full items-center justify-between text-left text-xs font-medium text-soft hover:text-ink"
+                    className="flex w-full items-center justify-between text-left text-xs font-medium text-muted-foreground hover:text-foreground"
                 >
                     <div className="flex items-center gap-1.5">
                         <Terminal className="size-3.5" />
@@ -358,7 +358,7 @@ export default function LocalGuiTunnelRunner({
                 </button>
                 {showRaw && (
                     <div className="relative mt-3">
-                        <pre className="custom-scrollbar max-h-48 overflow-x-auto rounded-lg border border-term-line bg-term p-3 font-mono text-[11px] leading-relaxed text-term-bright">
+                        <pre className="custom-scrollbar max-h-48 overflow-x-auto rounded-lg border border-term-line bg-term p-3 font-mono text-xs leading-relaxed text-term-bright">
                             {items.map((i) => i.rawCommand).join('\n\n')}
                         </pre>
                         <button
@@ -369,7 +369,7 @@ export default function LocalGuiTunnelRunner({
                                     'all_raw',
                                 )
                             }
-                            className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-md border border-term-line bg-term/90 px-2 py-1 text-[10px] text-term-text transition hover:border-brand hover:text-white"
+                            className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-md border border-term-line bg-term/90 px-2 py-1 text-xs text-term-text transition hover:border-primary hover:text-white"
                         >
                             {copiedKey === 'all_raw' ? (
                                 <>

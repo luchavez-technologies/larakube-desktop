@@ -91,7 +91,7 @@ export default function ToolLogo({
 
     return (
         <span
-            className={`flex shrink-0 items-center justify-center bg-tools/10 text-tools ring-1 ring-tools/25 ${sizeClass} ${className}`}
+            className={`flex shrink-0 items-center justify-center bg-primary/10 text-primary ring-1 ring-primary/25 ${sizeClass} ${className}`}
         >
             {tool?.icon ?? '🛠️'}
         </span>

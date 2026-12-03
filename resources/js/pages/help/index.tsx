@@ -39,15 +39,15 @@ export default function Help({ howToVideos }: HelpProps) {
                             </span>
                             <div className="min-w-0 flex-1 space-y-1">
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <h3 className="text-sm font-semibold text-ink">
+                                    <h3 className="text-sm font-semibold text-foreground">
                                         Life of a Request Simulator
                                     </h3>
-                                    <span className="inline-flex items-center gap-1 rounded-full bg-ok/15 px-2 py-0.5 text-[10px] font-semibold text-ok">
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 text-xs font-semibold text-success">
                                         <Sparkles className="size-3" />
                                         Interactive
                                     </span>
                                 </div>
-                                <p className="text-xs leading-relaxed text-soft">
+                                <p className="text-xs leading-relaxed text-muted-foreground">
                                     Step through how an incoming HTTP request
                                     travels from a browser through DNS,
                                     Cloudflare, Traefik Ingress, FrankenPHP /

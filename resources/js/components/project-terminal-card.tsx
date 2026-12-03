@@ -32,16 +32,16 @@ export default function ProjectTerminalCard({ run }: { run: ProjectRun }) {
 
     return (
         <Card>
-            <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+            <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
                 <div className="flex min-w-0 items-center gap-2">
                     <span className="relative flex size-6 shrink-0 items-center justify-center rounded-lg bg-term text-white shadow-2xs">
-                        <Terminal className="size-3 text-brand" />
+                        <Terminal className="size-3 text-primary" />
                         {running && (
-                            <span className="absolute -top-0.5 -right-0.5 size-2 animate-ping rounded-full bg-brand" />
+                            <span className="absolute -top-0.5 -right-0.5 size-2 animate-ping rounded-full bg-primary" />
                         )}
                     </span>
                     <span
-                        className="truncate text-xs font-semibold text-ink"
+                        className="truncate text-xs font-semibold text-foreground"
                         title={run.label}
                     >
                         {run.label}
@@ -55,14 +55,14 @@ export default function ProjectTerminalCard({ run }: { run: ProjectRun }) {
                             href={cancel(run.id).url}
                             method="post"
                             as="button"
-                            className="text-xs font-medium text-accent hover:underline"
+                            className="text-xs font-medium text-destructive hover:underline"
                         >
                             Cancel
                         </Link>
                     )}
                     <Link
                         href={showRun(run.id).url}
-                        className="inline-flex items-center gap-1 text-xs text-soft hover:text-ink hover:underline"
+                        className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground hover:underline"
                         title="View in Activity"
                     >
                         <span>Activity</span>
@@ -71,7 +71,7 @@ export default function ProjectTerminalCard({ run }: { run: ProjectRun }) {
                     <button
                         type="button"
                         onClick={() => setCollapsed(!collapsed)}
-                        className="ml-1 inline-flex cursor-pointer items-center gap-1 text-xs text-soft transition-colors hover:text-ink"
+                        className="ml-1 inline-flex cursor-pointer items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
                         title={
                             collapsed
                                 ? 'Expand terminal output'

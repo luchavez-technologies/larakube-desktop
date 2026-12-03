@@ -218,17 +218,15 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                     onClick={() => setStatusFilter('all')}
                     className={`rounded-xl p-3 text-left ring-1 transition-all ${
                         statusFilter === 'all'
-                            ? 'bg-surface shadow-xs ring-2 ring-ink'
-                            : 'bg-surface ring-line hover:ring-soft'
+                            ? 'bg-card shadow-xs ring-2 ring-foreground'
+                            : 'bg-card ring-border hover:ring-border'
                     }`}
                 >
-                    <div className="mb-1 flex items-center justify-between text-soft">
-                        <span className="text-[11px] font-medium tracking-[0.06em] uppercase">
-                            Total Runs
-                        </span>
+                    <div className="mb-1 flex items-center justify-between text-muted-foreground">
+                        <span className="text-xs font-medium">Total Runs</span>
                         <Activity className="size-4" />
                     </div>
-                    <span className="text-xl font-semibold text-ink">
+                    <span className="text-xl font-semibold text-foreground">
                         {runs.length}
                     </span>
                 </button>
@@ -242,17 +240,15 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                     }
                     className={`rounded-xl p-3 text-left ring-1 transition-all ${
                         statusFilter === 'succeeded'
-                            ? 'bg-ok-tint/30 shadow-xs ring-2 ring-ok'
-                            : 'bg-surface ring-line hover:ring-ok/50'
+                            ? 'bg-success-soft/30 shadow-xs ring-2 ring-success'
+                            : 'bg-card ring-border hover:ring-success/50'
                     }`}
                 >
-                    <div className="mb-1 flex items-center justify-between text-ok">
-                        <span className="text-[11px] font-medium tracking-[0.06em] uppercase">
-                            Succeeded
-                        </span>
+                    <div className="mb-1 flex items-center justify-between text-success">
+                        <span className="text-xs font-medium">Succeeded</span>
                         <CheckCircle2 className="size-4" />
                     </div>
-                    <span className="text-xl font-semibold text-ok">
+                    <span className="text-xl font-semibold text-success">
                         {statusCounts.succeeded}
                     </span>
                 </button>
@@ -266,17 +262,15 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                     }
                     className={`rounded-xl p-3 text-left ring-1 transition-all ${
                         statusFilter === 'failed'
-                            ? 'bg-accent-tint/30 shadow-xs ring-2 ring-accent'
-                            : 'bg-surface ring-line hover:ring-accent/50'
+                            ? 'bg-destructive/30 shadow-xs ring-2 ring-destructive'
+                            : 'bg-card ring-border hover:ring-destructive/50'
                     }`}
                 >
-                    <div className="mb-1 flex items-center justify-between text-accent">
-                        <span className="text-[11px] font-medium tracking-[0.06em] uppercase">
-                            Failed
-                        </span>
+                    <div className="mb-1 flex items-center justify-between text-destructive">
+                        <span className="text-xs font-medium">Failed</span>
                         <AlertCircle className="size-4" />
                     </div>
-                    <span className="text-xl font-semibold text-accent">
+                    <span className="text-xl font-semibold text-destructive">
                         {statusCounts.failed}
                     </span>
                 </button>
@@ -290,19 +284,17 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                     }
                     className={`rounded-xl p-3 text-left ring-1 transition-all ${
                         statusFilter === 'running'
-                            ? 'bg-brand-tint/30 shadow-xs ring-2 ring-brand'
-                            : 'bg-surface ring-line hover:ring-brand/50'
+                            ? 'bg-muted/30 shadow-xs ring-2 ring-primary'
+                            : 'bg-card ring-border hover:ring-primary/50'
                     }`}
                 >
-                    <div className="mb-1 flex items-center justify-between text-brand">
-                        <span className="text-[11px] font-medium tracking-[0.06em] uppercase">
-                            Active
-                        </span>
+                    <div className="mb-1 flex items-center justify-between text-primary">
+                        <span className="text-xs font-medium">Active</span>
                         <Clock
                             className={`size-4 ${statusCounts.running > 0 ? 'animate-spin' : ''}`}
                         />
                     </div>
-                    <span className="text-xl font-semibold text-brand">
+                    <span className="text-xl font-semibold text-primary">
                         {statusCounts.running}
                     </span>
                 </button>
@@ -317,14 +309,14 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search activity, projects, servers, status…"
-                        className="h-9 w-full rounded-lg border border-line bg-surface pr-8 pl-9 text-[13px] text-ink placeholder:text-soft focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-border bg-card pr-8 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                     />
-                    <Search className="pointer-events-none absolute top-2.5 left-3 size-4 text-soft" />
+                    <Search className="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
                     {search && (
                         <button
                             type="button"
                             onClick={() => setSearch('')}
-                            className="absolute top-2.5 right-2.5 text-soft hover:text-ink"
+                            className="absolute top-2.5 right-2.5 text-muted-foreground hover:text-foreground"
                             aria-label="Clear search"
                         >
                             <X className="size-4" />
@@ -335,7 +327,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                 {/* Target & Status Filter Groups */}
                 <div className="flex flex-wrap items-center gap-2">
                     {/* Target Types */}
-                    <div className="inline-flex h-9 items-center rounded-lg border border-line bg-surface p-1 text-xs">
+                    <div className="inline-flex h-9 items-center rounded-lg border border-border bg-card p-1 text-xs">
                         {(['all', 'project', 'server', 'tool'] as const).map(
                             (type) => (
                                 <button
@@ -344,8 +336,8 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                     onClick={() => setTargetFilter(type)}
                                     className={`flex h-7 items-center rounded-md px-2.5 font-medium capitalize transition-colors ${
                                         targetFilter === type
-                                            ? 'bg-ink text-surface shadow-xs'
-                                            : 'text-soft hover:text-ink'
+                                            ? 'bg-primary text-primary-foreground shadow-xs'
+                                            : 'text-muted-foreground hover:text-foreground'
                                     }`}
                                 >
                                     <span>
@@ -370,7 +362,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                     </div>
 
                     {/* Status Filter */}
-                    <div className="inline-flex h-9 items-center rounded-lg border border-line bg-surface p-1 text-xs">
+                    <div className="inline-flex h-9 items-center rounded-lg border border-border bg-card p-1 text-xs">
                         {(
                             ['all', 'succeeded', 'failed', 'running'] as const
                         ).map((status) => (
@@ -380,8 +372,8 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                 onClick={() => setStatusFilter(status)}
                                 className={`flex h-7 items-center rounded-md px-2.5 font-medium capitalize transition-colors ${
                                     statusFilter === status
-                                        ? 'bg-ink text-surface shadow-xs'
-                                        : 'text-soft hover:text-ink'
+                                        ? 'bg-primary text-primary-foreground shadow-xs'
+                                        : 'text-muted-foreground hover:text-foreground'
                                 }`}
                             >
                                 <span>
@@ -398,7 +390,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
             </div>
 
             {/* Results Counter / Filter Notice */}
-            <div className="mb-4 flex items-center justify-between text-xs text-soft">
+            <div className="mb-4 flex items-center justify-between text-xs text-muted-foreground">
                 <span>
                     Showing {filteredRuns.length} of {runs.length} runs
                 </span>
@@ -406,7 +398,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                     <button
                         type="button"
                         onClick={clearFilters}
-                        className="font-medium text-brand hover:underline"
+                        className="font-medium text-primary hover:underline"
                     >
                         Reset filters
                     </button>
@@ -415,11 +407,11 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
 
             {/* Activity List */}
             {filteredRuns.length === 0 ? (
-                <div className="rounded-2xl bg-surface px-6 py-12 text-center ring-1 ring-line ring-inset">
-                    <p className="text-sm font-medium text-ink">
+                <div className="rounded-xl bg-card px-6 py-12 text-center ring-1 ring-border ring-inset">
+                    <p className="text-sm font-medium text-foreground">
                         No matching activity
                     </p>
-                    <p className="mt-1 text-xs text-soft">
+                    <p className="mt-1 text-xs text-muted-foreground">
                         {hasActiveFilters
                             ? 'Try clearing your filters or search terms.'
                             : 'Nothing has run on this machine yet.'}
@@ -428,7 +420,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                         <button
                             type="button"
                             onClick={clearFilters}
-                            className="mt-3 inline-block text-xs font-medium text-brand hover:underline"
+                            className="mt-3 inline-block text-xs font-medium text-primary hover:underline"
                         >
                             Clear all filters
                         </button>
@@ -439,19 +431,19 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                     {dateGroups.map((group) => (
                         <div key={group.title}>
                             <div className="mb-2 flex items-center justify-between px-1">
-                                <h3 className="text-[11px] font-medium tracking-[0.06em] text-soft uppercase">
+                                <h3 className="text-sm font-medium text-muted-foreground">
                                     {group.title}
                                 </h3>
-                                <span className="font-mono text-xs text-faint">
+                                <span className="text-xs text-muted-foreground">
                                     {group.runs.length}{' '}
                                     {group.runs.length === 1 ? 'run' : 'runs'}
                                 </span>
                             </div>
 
-                            <div className="overflow-hidden rounded-2xl bg-surface shadow-xs ring-1 ring-line ring-inset">
+                            <div className="overflow-hidden rounded-xl bg-card shadow-xs ring-1 ring-border ring-inset">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
-                                        <tr className="border-b border-line bg-paper/40 text-[11px] font-medium tracking-[0.06em] text-soft uppercase">
+                                        <tr className="border-b border-border bg-muted/40 text-xs font-medium text-muted-foreground">
                                             <th className="w-28 py-2.5 pr-3 pl-4">
                                                 Status
                                             </th>
@@ -473,7 +465,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                             <th className="w-9 py-2.5 pr-4 pl-1"></th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-line text-[13px]">
+                                    <tbody className="divide-y divide-border text-sm">
                                         {group.runs.map((run) => {
                                             const [label, tone] =
                                                 runStatus[run.status];
@@ -497,7 +489,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                                             show(run.id).url,
                                                         )
                                                     }
-                                                    className="group cursor-pointer transition-colors hover:bg-paper/60"
+                                                    className="group cursor-pointer transition-colors hover:bg-muted/60"
                                                 >
                                                     {/* Status */}
                                                     <td className="py-3 pr-3 pl-4 align-middle whitespace-nowrap">
@@ -509,10 +501,10 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                                     {/* Activity */}
                                                     <td className="px-3 py-3 align-middle">
                                                         <div className="min-w-0">
-                                                            <span className="block max-w-md truncate font-medium text-ink transition-colors group-hover:text-brand">
+                                                            <span className="block max-w-md truncate font-medium text-foreground transition-colors group-hover:text-primary">
                                                                 {run.label}
                                                             </span>
-                                                            <span className="font-mono text-[11px] text-faint">
+                                                            <span className="font-mono text-xs text-muted-foreground">
                                                                 #{run.id} ·{' '}
                                                                 {run.kind ??
                                                                     'cli'}
@@ -536,11 +528,11 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                                                     className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium transition-colors ${
                                                                         run.targetType ===
                                                                         'project'
-                                                                            ? 'bg-brand-tint/60 text-brand hover:underline'
+                                                                            ? 'bg-muted/60 text-primary hover:underline'
                                                                             : run.targetType ===
                                                                                 'server'
-                                                                              ? 'bg-ok-tint/60 text-ok hover:underline'
-                                                                              : 'bg-tools-tint/60 text-tools hover:underline'
+                                                                              ? 'bg-success-soft/60 text-success hover:underline'
+                                                                              : 'bg-muted/60 text-primary hover:underline'
                                                                     }`}
                                                                 >
                                                                     {run.targetType ===
@@ -555,7 +547,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                                                         'tool' && (
                                                                         <Wrench className="size-3.5 shrink-0" />
                                                                     )}
-                                                                    <span className="max-w-[130px] truncate font-mono text-[11px]">
+                                                                    <span className="max-w-[130px] truncate font-mono text-xs">
                                                                         {
                                                                             run.targetName
                                                                         }
@@ -566,11 +558,11 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                                                     className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium ${
                                                                         run.targetType ===
                                                                         'project'
-                                                                            ? 'bg-brand-tint/60 text-brand'
+                                                                            ? 'bg-muted/60 text-primary'
                                                                             : run.targetType ===
                                                                                 'server'
-                                                                              ? 'bg-ok-tint/60 text-ok'
-                                                                              : 'bg-tools-tint/60 text-tools'
+                                                                              ? 'bg-success-soft/60 text-success'
+                                                                              : 'bg-muted/60 text-primary'
                                                                     }`}
                                                                 >
                                                                     {run.targetType ===
@@ -585,7 +577,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                                                         'tool' && (
                                                                         <Wrench className="size-3.5 shrink-0" />
                                                                     )}
-                                                                    <span className="max-w-[130px] truncate font-mono text-[11px]">
+                                                                    <span className="max-w-[130px] truncate font-mono text-xs">
                                                                         {
                                                                             run.targetName
                                                                         }
@@ -593,9 +585,9 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                                                 </span>
                                                             )
                                                         ) : (
-                                                            <span className="inline-flex items-center gap-1.5 rounded-md bg-paper px-2 py-0.5 text-[11px] font-medium text-soft">
+                                                            <span className="inline-flex items-center gap-1.5 rounded-md bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                                                 <Settings className="size-3.5 shrink-0" />
-                                                                <span className="font-mono">
+                                                                <span>
                                                                     System
                                                                 </span>
                                                             </span>
@@ -605,27 +597,27 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                                     {/* Environment */}
                                                     <td className="hidden px-3 py-3 align-middle whitespace-nowrap md:table-cell">
                                                         {run.environment ? (
-                                                            <span className="rounded border border-line bg-paper px-1.5 py-0.5 font-mono text-[11px] text-soft uppercase">
+                                                            <span className="rounded border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
                                                                 {
                                                                     run.environment
                                                                 }
                                                             </span>
                                                         ) : (
-                                                            <span className="text-faint">
+                                                            <span className="text-muted-foreground">
                                                                 —
                                                             </span>
                                                         )}
                                                     </td>
 
                                                     {/* Duration */}
-                                                    <td className="hidden px-3 py-3 text-right align-middle font-mono text-xs whitespace-nowrap text-soft sm:table-cell">
+                                                    <td className="hidden px-3 py-3 text-right align-middle text-xs whitespace-nowrap text-muted-foreground sm:table-cell">
                                                         {duration}
                                                     </td>
 
                                                     {/* Time */}
                                                     <td className="px-3 py-3 text-right align-middle whitespace-nowrap">
                                                         <span
-                                                            className="block font-mono text-xs text-ink"
+                                                            className="block font-mono text-xs text-foreground"
                                                             title={
                                                                 run.startedAt
                                                                     ? new Date(
@@ -637,7 +629,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
                                                             {relTime}
                                                         </span>
                                                         {timeStr && (
-                                                            <span className="block font-mono text-[10px] text-faint">
+                                                            <span className="block text-xs text-muted-foreground">
                                                                 {timeStr}
                                                             </span>
                                                         )}
@@ -645,7 +637,7 @@ export default function RunsIndex({ runs }: { runs: RunSummary[] }) {
 
                                                     {/* Details Arrow */}
                                                     <td className="py-3 pr-4 pl-1 text-right align-middle">
-                                                        <ChevronRight className="ml-auto size-4 text-faint transition-all group-hover:translate-x-0.5 group-hover:text-ink" />
+                                                        <ChevronRight className="ml-auto size-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-foreground" />
                                                     </td>
                                                 </tr>
                                             );

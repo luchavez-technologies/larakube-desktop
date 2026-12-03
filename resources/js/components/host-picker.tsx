@@ -534,16 +534,16 @@ export default function HostPicker({
             {/* Header / Actions Row */}
             {!hideLabel && (
                 <div className="flex flex-wrap items-center justify-between gap-1">
-                    <label className="text-xs font-medium text-soft">
+                    <label className="text-xs font-medium text-muted-foreground">
                         {label}
                     </label>
                     <div className="flex items-center gap-2">
                         {loadingDomains ? (
-                            <span className="text-[11px] text-faint">
+                            <span className="text-xs text-muted-foreground">
                                 Detecting DNS zones…
                             </span>
                         ) : hasExternalDns ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ok dark:text-emerald-400">
+                            <span className="inline-flex items-center gap-1 text-xs font-medium text-success dark:text-emerald-400">
                                 <Sparkles className="size-3" />
                                 <span>ExternalDNS Auto-Sync</span>
                             </span>
@@ -555,7 +555,7 @@ export default function HostPicker({
                                     setBaseDomain(activeLocalTld);
                                     setUseCustomDomain(false);
                                 }}
-                                className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-brand hover:underline disabled:opacity-45"
+                                className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-primary hover:underline disabled:opacity-45"
                             >
                                 <Zap className="size-3" />
                                 <span>Use local .{activeLocalTld}</span>
@@ -566,7 +566,7 @@ export default function HostPicker({
                             type="button"
                             disabled={disabled}
                             onClick={handleToggleCustomDomain}
-                            className="cursor-pointer text-[11px] font-medium text-brand hover:underline disabled:opacity-45"
+                            className="cursor-pointer text-xs font-medium text-primary hover:underline disabled:opacity-45"
                         >
                             {useCustomDomain
                                 ? activeDomains.length > 0
@@ -595,10 +595,10 @@ export default function HostPicker({
                             )
                         }
                         placeholder="app.example.com"
-                        className="w-full rounded-xl border-0 bg-surface py-2.5 pr-3 pl-9 font-mono text-sm text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-brand disabled:opacity-45"
+                        className="w-full rounded-xl border-0 bg-card py-2.5 pr-3 pl-9 font-mono text-sm text-foreground ring-1 ring-border outline-none focus:ring-2 focus:ring-primary disabled:opacity-45"
                         required
                     />
-                    <Globe className="pointer-events-none absolute top-3 left-3 size-4 text-soft" />
+                    <Globe className="pointer-events-none absolute top-3 left-3 size-4 text-muted-foreground" />
                 </div>
             ) : (
                 <div className="flex items-center gap-2">
@@ -616,13 +616,13 @@ export default function HostPicker({
                                 )
                             }
                             placeholder={defaultSubdomain}
-                            className="w-full rounded-xl border-0 bg-surface py-2.5 pr-2 pl-9 font-mono text-sm text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-brand disabled:opacity-45"
+                            className="w-full rounded-xl border-0 bg-card py-2.5 pr-2 pl-9 font-mono text-sm text-foreground ring-1 ring-border outline-none focus:ring-2 focus:ring-primary disabled:opacity-45"
                             required
                         />
-                        <Globe className="pointer-events-none absolute top-3 left-3 size-4 text-soft" />
+                        <Globe className="pointer-events-none absolute top-3 left-3 size-4 text-muted-foreground" />
                     </div>
 
-                    <span className="shrink-0 text-sm font-semibold text-soft">
+                    <span className="shrink-0 text-sm font-semibold text-muted-foreground">
                         .
                     </span>
 
@@ -638,10 +638,10 @@ export default function HostPicker({
                                     setDomainDropdownOpen((prev) => !prev)
                                 }
                                 className={cn(
-                                    'flex h-[42px] cursor-pointer items-center justify-between gap-2 rounded-xl bg-surface px-3.5 font-mono text-xs text-ink ring-1 transition outline-none disabled:cursor-not-allowed disabled:opacity-45',
+                                    'flex h-[42px] cursor-pointer items-center justify-between gap-2 rounded-xl bg-card px-3.5 font-mono text-xs text-foreground ring-1 transition outline-none disabled:cursor-not-allowed disabled:opacity-45',
                                     domainDropdownOpen
-                                        ? 'bg-brand/5 shadow-xs ring-2 ring-brand'
-                                        : 'ring-line hover:bg-badge/30 hover:ring-brand/50',
+                                        ? 'bg-primary/5 shadow-xs ring-2 ring-primary'
+                                        : 'ring-border hover:bg-muted/30 hover:ring-primary/50',
                                 )}
                             >
                                 <div className="flex min-w-0 items-center gap-1.5">
@@ -649,7 +649,7 @@ export default function HostPicker({
                                         {baseDomain || 'Select domain'}
                                     </span>
                                     {selectedDomainMeta?.externalDns ? (
-                                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-medium text-emerald-700 dark:text-emerald-300">
+                                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                                             <Sparkles className="size-2.5" />
                                             {selectedDomainMeta.dnsProvider ===
                                             'route53'
@@ -657,23 +657,23 @@ export default function HostPicker({
                                                 : 'Cloudflare'}
                                         </span>
                                     ) : selectedDomainMeta?.tls ? (
-                                        <span className="shrink-0 rounded-full bg-blue-500/10 px-1.5 py-0.5 text-[9px] font-medium text-blue-700 dark:text-blue-300">
+                                        <span className="shrink-0 rounded-full bg-blue-500/10 px-1.5 py-0.5 text-xs font-medium text-blue-700 dark:text-blue-300">
                                             TLS
                                         </span>
                                     ) : null}
                                 </div>
                                 <ChevronDown
                                     className={cn(
-                                        'size-3.5 shrink-0 text-soft transition-transform duration-200',
+                                        'size-3.5 shrink-0 text-muted-foreground transition-transform duration-200',
                                         domainDropdownOpen &&
-                                            'rotate-180 text-brand',
+                                            'rotate-180 text-primary',
                                     )}
                                 />
                             </button>
 
                             {domainDropdownOpen && (
-                                <div className="animate-in fade-in zoom-in-95 absolute top-full right-0 z-50 mt-1.5 w-72 overflow-hidden rounded-2xl bg-surface p-1.5 shadow-2xl ring-1 ring-line duration-100 sm:w-80">
-                                    <div className="px-2.5 py-1.5 text-[10px] font-semibold tracking-wider text-faint uppercase">
+                                <div className="absolute top-full right-0 z-50 mt-1.5 w-72 animate-in overflow-hidden rounded-xl bg-card p-1.5 shadow-2xl ring-1 ring-border duration-100 zoom-in-95 fade-in sm:w-80">
+                                    <div className="px-2.5 py-1.5 text-xs font-medium text-muted-foreground">
                                         Cluster Domains & Zones
                                     </div>
                                     <div className="flex flex-col gap-0.5">
@@ -696,8 +696,8 @@ export default function HostPicker({
                                                     className={cn(
                                                         'flex cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition',
                                                         isSelected
-                                                            ? 'bg-brand/10 font-semibold text-brand'
-                                                            : 'text-ink hover:bg-badge/60',
+                                                            ? 'bg-primary/10 font-semibold text-primary'
+                                                            : 'text-foreground hover:bg-muted/60',
                                                     )}
                                                 >
                                                     <div className="flex min-w-0 items-center gap-2">
@@ -705,25 +705,25 @@ export default function HostPicker({
                                                             {d.domain}
                                                         </span>
                                                         {d.externalDns ? (
-                                                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+                                                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                                                                 <Sparkles className="size-2.5" />
                                                                 ExternalDNS
                                                             </span>
                                                         ) : d.tls ? (
-                                                            <span className="shrink-0 rounded-full bg-blue-500/10 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 dark:text-blue-300">
+                                                            <span className="shrink-0 rounded-full bg-blue-500/10 px-1.5 py-0.5 text-xs font-medium text-blue-700 dark:text-blue-300">
                                                                 TLS
                                                             </span>
                                                         ) : null}
                                                     </div>
                                                     {isSelected && (
-                                                        <Check className="size-3.5 shrink-0 text-brand" />
+                                                        <Check className="size-3.5 shrink-0 text-primary" />
                                                     )}
                                                 </button>
                                             );
                                         })}
                                     </div>
 
-                                    <div className="my-1 border-t border-line/60" />
+                                    <div className="my-1 border-t border-border/60" />
 
                                     <button
                                         type="button"
@@ -732,9 +732,9 @@ export default function HostPicker({
                                             setCustomDomain(resolvedDomain);
                                             setDomainDropdownOpen(false);
                                         }}
-                                        className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs text-soft transition hover:bg-badge hover:text-ink"
+                                        className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs text-muted-foreground transition hover:bg-muted hover:text-foreground"
                                     >
-                                        <Plus className="size-3.5 text-soft" />
+                                        <Plus className="size-3.5 text-muted-foreground" />
                                         <span>Enter custom full domain…</span>
                                     </button>
                                 </div>
@@ -749,7 +749,7 @@ export default function HostPicker({
                             placeholder={
                                 isLocalServer ? activeLocalTld : 'example.com'
                             }
-                            className="w-48 rounded-xl border-0 bg-surface px-3 py-2.5 font-mono text-sm text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-brand disabled:opacity-45"
+                            className="w-48 rounded-xl border-0 bg-card px-3 py-2.5 font-mono text-sm text-foreground ring-1 ring-border outline-none focus:ring-2 focus:ring-primary disabled:opacity-45"
                             required
                         />
                     )}
@@ -757,21 +757,23 @@ export default function HostPicker({
             )}
 
             {/* Live Address & Indicator */}
-            <div className="mt-1 flex items-center justify-between text-[11px] text-faint">
+            <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
                 <span className="truncate">
                     Live address:{' '}
-                    <span className="font-mono font-semibold text-ink">
+                    <span className="font-mono font-semibold text-foreground">
                         https://{resolvedDomain || '…'}
                     </span>
                 </span>
                 {hasExternalDns ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 font-medium text-ok dark:text-emerald-400">
+                    <span className="inline-flex shrink-0 items-center gap-1 font-medium text-success dark:text-emerald-400">
                         <Check className="size-3" /> ExternalDNS Auto-Sync
                     </span>
                 ) : checkDns && dnsStatus.checking ? (
-                    <span className="shrink-0 text-faint">Checking DNS…</span>
+                    <span className="shrink-0 text-muted-foreground">
+                        Checking DNS…
+                    </span>
                 ) : checkDns && dnsStatus.checked && dnsStatus.matches ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 font-medium text-ok dark:text-emerald-400">
+                    <span className="inline-flex shrink-0 items-center gap-1 font-medium text-success dark:text-emerald-400">
                         <Check className="size-3" /> A record points to{' '}
                         {serverIp}
                     </span>
@@ -782,10 +784,10 @@ export default function HostPicker({
             {showBanners && (
                 <>
                     {hasExternalDns ? (
-                        <div className="mt-2.5 rounded-xl border border-ok/30 bg-ok-tint/70 p-3.5 text-xs ring-1 ring-ok/20 dark:bg-emerald-500/10 dark:text-emerald-200 dark:ring-emerald-500/30">
+                        <div className="mt-2.5 rounded-xl border border-success/30 bg-success-soft/70 p-3.5 text-xs ring-1 ring-success/20 dark:bg-emerald-500/10 dark:text-emerald-200 dark:ring-emerald-500/30">
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-1.5 font-semibold text-emerald-950 dark:text-emerald-200">
-                                    <Sparkles className="size-3.5 text-ok dark:text-emerald-400" />
+                                    <Sparkles className="size-3.5 text-success dark:text-emerald-400" />
                                     <span>
                                         ExternalDNS Auto-Sync (
                                         {matchedExternalDnsDomain?.dnsProvider ===
@@ -795,11 +797,11 @@ export default function HostPicker({
                                         ) Active
                                     </span>
                                 </div>
-                                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300">
+                                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                                     Zero Config
                                 </span>
                             </div>
-                            <p className="mt-1.5 text-[11px] leading-relaxed text-emerald-800/90 dark:text-emerald-300/80">
+                            <p className="mt-1.5 text-xs leading-relaxed text-emerald-800/90 dark:text-emerald-300/80">
                                 This cluster manages{' '}
                                 <strong className="font-mono text-emerald-950 dark:text-emerald-100">
                                     {matchedExternalDnsDomain?.domain ??
@@ -818,10 +820,10 @@ export default function HostPicker({
                       !['127.0.0.1', 'localhost', 'local'].includes(
                           serverIp,
                       ) ? (
-                        <div className="mt-2.5 rounded-xl border border-line bg-paper/60 p-3 text-xs">
+                        <div className="mt-2.5 rounded-xl border border-border bg-muted/60 p-3 text-xs">
                             <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-1.5 font-medium text-ink">
-                                    <Globe className="size-3.5 text-soft" />
+                                <div className="flex items-center gap-1.5 font-medium text-foreground">
+                                    <Globe className="size-3.5 text-muted-foreground" />
                                     <span>
                                         DNS for GoDaddy, Namecheap &amp;
                                         External Registrars
@@ -830,16 +832,16 @@ export default function HostPicker({
                                 <CopyButton
                                     value={serverIp}
                                     label="Copy Server IP"
-                                    className="text-[11px] font-medium text-brand hover:underline"
+                                    className="text-xs font-medium text-primary hover:underline"
                                 />
                             </div>
-                            <p className="mt-1.5 text-[11px] leading-relaxed text-soft">
+                            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                                 {checkDns &&
                                 dnsStatus.checked &&
                                 dnsStatus.matches ? (
                                     <>
                                         Traffic already resolves to{' '}
-                                        <strong className="font-mono text-ink">
+                                        <strong className="font-mono text-foreground">
                                             <Redactable
                                                 value={serverIp}
                                                 kind="ip"
@@ -850,15 +852,15 @@ export default function HostPicker({
                                 ) : (
                                     <>
                                         Create an{' '}
-                                        <strong className="text-ink">
+                                        <strong className="text-foreground">
                                             A-record
                                         </strong>{' '}
                                         for{' '}
-                                        <strong className="font-mono text-ink">
+                                        <strong className="font-mono text-foreground">
                                             {resolvedDomain || 'your host'}
                                         </strong>{' '}
                                         pointing to{' '}
-                                        <strong className="font-mono text-ink">
+                                        <strong className="font-mono text-foreground">
                                             {serverIp}
                                         </strong>
                                         .

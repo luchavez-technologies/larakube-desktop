@@ -72,7 +72,7 @@ export default function ShowDevBox({
             <Link
                 href={index().url}
                 preserveScroll
-                className="mb-3 inline-block text-xs text-soft hover:text-ink"
+                className="mb-3 inline-block text-xs text-muted-foreground hover:text-foreground"
             >
                 ← Dev Boxes
             </Link>
@@ -121,7 +121,7 @@ export default function ShowDevBox({
                         <Deferred
                             data="projects"
                             fallback={
-                                <p className="text-xs text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     Asking the box…
                                 </p>
                             }
@@ -144,7 +144,7 @@ export default function ShowDevBox({
                             />
                         ) : (
                             <Card label="Plex Commons">
-                                <p className="text-sm text-soft">
+                                <p className="text-sm text-muted-foreground">
                                     Could not open the tunnel to the box&apos;s
                                     cluster, so Plex Commons can not be shown.
                                     Check the box is running, then reload.
@@ -172,7 +172,7 @@ export default function ShowDevBox({
                         <Deferred
                             data="collaborators"
                             fallback={
-                                <p className="text-xs text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     Checking authorized collaborator keys…
                                 </p>
                             }
@@ -194,7 +194,7 @@ export default function ShowDevBox({
                                     <>
                                         Opens a shell on the box. Point VS Code
                                         Remote-SSH or JetBrains Gateway at{' '}
-                                        <code className="font-mono text-ink">
+                                        <code className="font-mono text-foreground">
                                             {box.name}
                                         </code>{' '}
                                         to edit there.
@@ -208,11 +208,11 @@ export default function ShowDevBox({
                                 detail={
                                     <>
                                         Then run{' '}
-                                        <code className="font-mono text-ink">
+                                        <code className="font-mono text-foreground">
                                             larakube up
                                         </code>{' '}
                                         in its folder. Only apps in{' '}
-                                        <code className="font-mono text-ink">
+                                        <code className="font-mono text-foreground">
                                             ~/projects
                                         </code>{' '}
                                         are listed here.
@@ -226,7 +226,7 @@ export default function ShowDevBox({
                                 detail={
                                     <>
                                         Press{' '}
-                                        <span className="inline-flex items-center gap-1 font-medium text-ink">
+                                        <span className="inline-flex items-center gap-1 font-medium text-foreground">
                                             <Share2 className="size-3" />
                                             Share
                                         </span>{' '}
@@ -347,13 +347,13 @@ export default function ShowDevBox({
                                 />
                             )}
 
-                            <div className="mt-3 rounded-xl bg-accent-tint/40 p-3 ring-1 ring-accent-line ring-inset">
+                            <div className="mt-3 rounded-xl bg-destructive/40 p-3 ring-1 ring-destructive/30 ring-inset">
                                 <div className="flex items-center justify-between gap-3">
                                     <div className="min-w-0">
-                                        <div className="text-sm font-medium text-accent">
+                                        <div className="text-sm font-medium text-destructive">
                                             Destroy dev box
                                         </div>
-                                        <p className="mt-0.5 text-xs leading-relaxed text-soft">
+                                        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                                             Deletes the server and everything on
                                             it. This cannot be undone.
                                         </p>
@@ -423,13 +423,15 @@ function Step({
 }) {
     return (
         <li className="flex gap-3">
-            <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-badge text-[11px] font-semibold text-soft">
+            <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold text-muted-foreground">
                 {n}
             </span>
             <div className="min-w-0 flex-1">
-                <div className="text-sm font-medium text-ink">{title}</div>
+                <div className="text-sm font-medium text-foreground">
+                    {title}
+                </div>
                 {command && <CommandSnippet command={command} />}
-                <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                     {detail}
                 </p>
             </div>
@@ -442,9 +444,9 @@ function CommandSnippet({ command }: { command: string }) {
     const [copied, setCopied] = useState(false);
 
     return (
-        <div className="mt-1.5 flex items-center gap-2 rounded-lg bg-paper py-1.5 pr-1.5 pl-3 ring-1 ring-line ring-inset">
-            <span className="text-faint select-none">$</span>
-            <code className="min-w-0 flex-1 truncate font-mono text-xs text-ink">
+        <div className="mt-1.5 flex items-center gap-2 rounded-lg bg-muted/50 py-1.5 pr-1.5 pl-3 ring-1 ring-border ring-inset">
+            <span className="text-muted-foreground select-none">$</span>
+            <code className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
                 {command}
             </code>
             <button
@@ -454,7 +456,7 @@ function CommandSnippet({ command }: { command: string }) {
                     setCopied(true);
                     window.setTimeout(() => setCopied(false), 1500);
                 }}
-                className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md px-2 text-[11px] font-medium text-soft transition hover:bg-badge hover:text-ink"
+                className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"
                 aria-label={`Copy ${command}`}
             >
                 {copied ? (
@@ -481,13 +483,17 @@ function ActionRow({
     action: ReactNode;
 }) {
     return (
-        <div className="flex items-center gap-3 border-t border-line py-3 first:border-t-0 first:pt-1">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-badge text-soft">
+        <div className="flex items-center gap-3 border-t border-border py-3 first:border-t-0 first:pt-1">
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                 <Icon className="size-4" />
             </div>
             <div className="min-w-0 flex-1">
-                <div className="text-sm font-medium text-ink">{title}</div>
-                <p className="text-xs leading-relaxed text-soft">{detail}</p>
+                <div className="text-sm font-medium text-foreground">
+                    {title}
+                </div>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                    {detail}
+                </p>
             </div>
             <div className="shrink-0">{action}</div>
         </div>
@@ -504,7 +510,7 @@ function BoxProjects({
 }) {
     if (projects == null) {
         return (
-            <p className="py-2 text-xs text-soft">
+            <p className="py-2 text-xs text-muted-foreground">
                 The box did not answer, so its projects can&apos;t be listed
                 now.
             </p>
@@ -514,11 +520,11 @@ function BoxProjects({
     if (projects.length === 0) {
         return (
             <div className="py-6 text-center">
-                <FolderGit2 className="mx-auto mb-2 size-8 text-faint" />
-                <p className="text-sm font-medium text-ink">
+                <FolderGit2 className="mx-auto mb-2 size-8 text-muted-foreground" />
+                <p className="text-sm font-medium text-foreground">
                     No projects on this box yet
                 </p>
-                <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-soft">
+                <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
                     Create one with New project and choose this box. Apps
                     outside ~/projects are not listed.
                 </p>
@@ -536,7 +542,7 @@ function BoxProjects({
     }
 
     return (
-        <div className="divide-y divide-line">
+        <div className="divide-y divide-border">
             {projects.map((project) => (
                 <div
                     key={project.path}
@@ -555,21 +561,21 @@ function BoxProjects({
                             >
                                 {project.name}
                             </Link>
-                            <span className="rounded bg-paper px-2 py-0.5 text-[11px] font-medium text-soft capitalize">
+                            <span className="rounded bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground capitalize">
                                 {project.framework ?? 'unknown'}
                             </span>
                             {project.environments.map((environment) => (
                                 <span
                                     key={environment.name}
-                                    className="rounded bg-paper px-1.5 py-0.5 font-mono text-[10px] text-soft"
+                                    className="rounded bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground"
                                 >
                                     {environment.name}
                                 </span>
                             ))}
                         </div>
-                        <div className="mt-0.5 flex items-center gap-3 text-xs text-soft">
+                        <div className="mt-0.5 flex items-center gap-3 text-xs text-muted-foreground">
                             {project.environments[0]?.host ? (
-                                <span className="font-mono text-ink">
+                                <span className="font-mono text-foreground">
                                     {project.environments[0].host}
                                 </span>
                             ) : (
@@ -621,7 +627,7 @@ function CollaboratorList({
 
     if (collaborators == null) {
         return (
-            <p className="py-2 text-xs text-soft">
+            <p className="py-2 text-xs text-muted-foreground">
                 Could not read collaborator keys from this box.
             </p>
         );
@@ -629,7 +635,7 @@ function CollaboratorList({
 
     if (collaborators.length === 0) {
         return (
-            <p className="py-2 text-xs text-soft">
+            <p className="py-2 text-xs text-muted-foreground">
                 No collaborators authorized yet. Grant access to allow teammates
                 to connect over SSH without sharing root keys.
             </p>
@@ -656,7 +662,7 @@ function CollaboratorList({
 
     return (
         <>
-            <div className="divide-y divide-line">
+            <div className="divide-y divide-border">
                 {collaborators.map((collab) => {
                     const isGithub = collab.type === 'github';
                     const keySnippet =
@@ -670,7 +676,7 @@ function CollaboratorList({
                             className="flex items-center justify-between py-2.5 first:pt-1 last:pb-1"
                         >
                             <div className="flex items-center gap-2.5">
-                                <div className="flex size-7 items-center justify-center rounded-lg bg-badge text-soft">
+                                <div className="flex size-7 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                                     {isGithub ? (
                                         <SiGithub className="size-3.5" />
                                     ) : (
@@ -679,16 +685,16 @@ function CollaboratorList({
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-1.5">
-                                        <span className="text-xs font-semibold text-ink">
+                                        <span className="text-xs font-semibold text-foreground">
                                             {isGithub
                                                 ? `@${collab.name}`
                                                 : collab.name}
                                         </span>
-                                        <span className="rounded bg-paper px-1 py-0.5 font-mono text-[9px] text-soft uppercase">
+                                        <span className="rounded bg-muted/50 px-1 py-0.5 font-mono text-xs text-muted-foreground">
                                             {collab.type}
                                         </span>
                                     </div>
-                                    <p className="font-mono text-[11px] text-faint">
+                                    <p className="font-mono text-xs text-muted-foreground">
                                         {keySnippet}
                                     </p>
                                 </div>

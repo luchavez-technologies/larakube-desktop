@@ -128,7 +128,7 @@ export default function RecentRunsCard({
                 <button
                     type="button"
                     onClick={() => setFilterByEnv(!filterByEnv)}
-                    className="cursor-pointer text-[11px] text-soft transition-colors hover:text-ink"
+                    className="cursor-pointer text-xs text-muted-foreground transition-colors hover:text-foreground"
                     title={
                         filterByEnv
                             ? 'Show all project runs'
@@ -140,7 +140,7 @@ export default function RecentRunsCard({
             }
         >
             {filteredRuns.length === 0 ? (
-                <p className="py-2 text-xs text-soft">
+                <p className="py-2 text-xs text-muted-foreground">
                     {filterByEnv
                         ? `No recent runs for ${activeEnv}.`
                         : 'Nothing yet.'}
@@ -153,16 +153,16 @@ export default function RecentRunsCard({
                         <Link
                             key={run.id}
                             href={showRun(run.id).url}
-                            className="-mx-1 flex items-center justify-between gap-3 rounded border-t border-line px-1 py-2 transition-colors first:border-t-0 hover:bg-paper"
+                            className="-mx-1 flex items-center justify-between gap-3 rounded border-t border-border px-1 py-2 transition-colors first:border-t-0 hover:bg-muted/50"
                         >
                             <div className="min-w-0 flex-1">
-                                <span className="block truncate text-[13px] text-ink">
+                                <span className="block truncate text-sm text-foreground">
                                     {run.label}
                                 </span>
                                 <time
                                     dateTime={run.created_at || undefined}
                                     title={timestamp.title}
-                                    className="mt-0.5 block font-mono text-[11px] text-soft"
+                                    className="mt-0.5 block font-mono text-xs text-muted-foreground"
                                 >
                                     {timestamp.text}
                                 </time>

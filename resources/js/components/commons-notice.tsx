@@ -86,13 +86,13 @@ export default function CommonsNotice({
     }
 
     return (
-        <div className="flex gap-3 rounded-lg bg-paper p-3.5 text-xs leading-relaxed ring-1 ring-line ring-inset">
-            <Database className="mt-0.5 size-4 shrink-0 text-soft" />
+        <div className="flex gap-3 rounded-lg bg-muted/50 p-3.5 text-xs leading-relaxed ring-1 ring-border ring-inset">
+            <Database className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
             <div>
-                <p className="font-medium text-ink">{title}</p>
-                {body && <p className="mt-0.5 text-soft">{body}</p>}
+                <p className="font-medium text-foreground">{title}</p>
+                {body && <p className="mt-0.5 text-muted-foreground">{body}</p>}
                 {!selfContained && (
-                    <p className="mt-1 text-soft">
+                    <p className="mt-1 text-muted-foreground">
                         Prefer the app to be on its own? Tick &ldquo;
                         {optOut.label}&rdquo;.
                     </p>

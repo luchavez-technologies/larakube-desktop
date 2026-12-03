@@ -1,6 +1,14 @@
-import { type ReactNode, useEffect } from 'react';
+import type { ReactNode } from 'react';
 import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react';
 import Button from '@/components/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 
 export type ConfirmModalTone = 'brand' | 'warn' | 'danger';
@@ -22,18 +30,19 @@ export type ConfirmModalProps = {
 
 const toneStyles: Record<
     ConfirmModalTone,
-    { badge: string; defaultIcon: ReactNode }
+    { badge: string; defaultIcon: ReactNode; confirmClassName?: string }
 > = {
     brand: {
-        badge: 'bg-brand/10 text-brand ring-1 ring-brand/20',
+        badge: 'bg-primary/10 text-primary',
         defaultIcon: <Info className="size-5" />,
     },
     warn: {
-        badge: 'bg-amber-500/10 text-amber-500 ring-1 ring-amber-500/20',
+        badge: 'bg-warning-soft text-warning',
         defaultIcon: <AlertTriangle className="size-5" />,
+        confirmClassName: 'bg-warning text-white hover:bg-warning/90',
     },
     danger: {
-        badge: 'bg-accent-tint text-accent ring-1 ring-accent-line',
+        badge: 'bg-destructive/10 text-destructive',
         defaultIcon: <AlertTriangle className="size-5" />,
     },
 };
@@ -52,40 +61,19 @@ export default function ConfirmModal({
     confirmIcon,
     processing = false,
 }: ConfirmModalProps) {
-    useEffect(() => {
-        if (!isOpen) return;
-
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape' && !processing) {
-                onClose();
-            }
-        };
-
-        window.addEventListener('keydown', onKeyDown);
-
-        return () => window.removeEventListener('keydown', onKeyDown);
-    }, [isOpen, onClose, processing]);
-
-    if (!isOpen) {
-        return null;
-    }
-
     const styles = toneStyles[tone];
 
     return (
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
-            onClick={(e) => {
-                if (e.target === e.currentTarget && !processing) {
+        <Dialog
+            open={isOpen}
+            onOpenChange={(open) => {
+                if (!open && !processing) {
                     onClose();
                 }
             }}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="confirm-modal-title"
         >
-            <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl">
-                <div className="flex items-start gap-3.5">
+            <DialogContent className="max-w-md">
+                <DialogHeader className="flex-row items-start gap-3.5 text-left">
                     <div
                         className={cn(
                             'flex size-10 shrink-0 items-center justify-center rounded-xl',
@@ -94,28 +82,27 @@ export default function ConfirmModal({
                     >
                         {icon ?? styles.defaultIcon}
                     </div>
-                    <div className="min-w-0 flex-1">
-                        <h3
-                            id="confirm-modal-title"
-                            className="text-base font-semibold text-ink"
-                        >
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                        <DialogTitle className="text-base font-semibold">
                             {title}
-                        </h3>
-                        <div className="mt-1.5 text-xs leading-relaxed text-soft">
-                            {description}
-                        </div>
+                        </DialogTitle>
+                        <DialogDescription asChild>
+                            <div className="text-sm leading-relaxed text-muted-foreground">
+                                {description}
+                            </div>
+                        </DialogDescription>
                         {notice && (
-                            <div className="mt-3 rounded-lg border border-warn/30 bg-warn-tint/60 p-2.5 text-xs leading-relaxed font-medium text-ink">
+                            <div className="rounded-md border border-warning-border bg-warning-soft p-2.5 text-sm leading-relaxed text-foreground">
                                 {notice}
                             </div>
                         )}
                     </div>
-                </div>
+                </DialogHeader>
 
-                <div className="mt-6 flex items-center justify-end gap-2.5">
+                <DialogFooter className="gap-2 sm:flex-row sm:justify-end">
                     <Button
                         type="button"
-                        variant="ghost"
+                        variant="secondary"
                         size="sm"
                         disabled={processing}
                         onClick={onClose}
@@ -127,14 +114,15 @@ export default function ConfirmModal({
                         type="button"
                         variant={tone === 'danger' ? 'dangerFill' : 'primary'}
                         size="sm"
+                        className={styles.confirmClassName}
                         disabled={processing}
                         onClick={onConfirm}
                     >
                         {confirmIcon ?? <CheckCircle2 className="size-3.5" />}
                         <span>{confirmLabel}</span>
                     </Button>
-                </div>
-            </div>
-        </div>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
     );
 }

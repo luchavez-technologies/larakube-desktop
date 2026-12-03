@@ -36,7 +36,7 @@ export default function PlexPublicAddress({
 
     return (
         <>
-            <div className="flex items-start gap-2 rounded-lg bg-amber-500/10 px-2.5 py-2 text-[11px] leading-snug text-amber-800 ring-1 ring-amber-500/25 dark:text-amber-300">
+            <div className="flex items-start gap-2 rounded-lg bg-amber-500/10 px-2.5 py-2 text-xs leading-snug text-amber-800 ring-1 ring-amber-500/25 dark:text-amber-300">
                 <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
                 <span className="flex-1">
                     No public address. Apps can store files, but links to them
@@ -54,28 +54,28 @@ export default function PlexPublicAddress({
 
             {open && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6 backdrop-blur-xs"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6 backdrop-blur-xs"
                     onClick={() => setOpen(false)}
                 >
                     <div
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="plex-public-address-title"
-                        className="w-full max-w-lg rounded-2xl bg-surface p-6 shadow-2xl ring-1 ring-line"
+                        className="w-full max-w-lg rounded-xl bg-card p-6 shadow-2xl ring-1 ring-border"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <div className="flex items-start gap-3.5">
-                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20">
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
                                 <Globe className="size-5" />
                             </div>
                             <div className="min-w-0 flex-1">
                                 <h3
                                     id="plex-public-address-title"
-                                    className="text-base font-semibold text-ink"
+                                    className="text-base font-semibold text-foreground"
                                 >
                                     Public address for {option.label}
                                 </h3>
-                                <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                                     Apps on this Commons will hand browsers file
                                     links on this address. The engine and its
                                     files stay as they are; this only adds the
@@ -110,11 +110,11 @@ export default function PlexPublicAddress({
                                         disabled={processing}
                                     />
                                     {errors.host && (
-                                        <p className="mt-1.5 text-xs text-accent">
+                                        <p className="mt-1.5 text-xs text-destructive">
                                             {errors.host}
                                         </p>
                                     )}
-                                    <p className="mt-2 text-[11px] text-soft">
+                                    <p className="mt-2 text-xs text-muted-foreground">
                                         Apps that joined before this keep their
                                         old links until they join again.
                                     </p>

@@ -589,7 +589,7 @@ export default function EnvironmentSecretsCard({
                 <div className="flex items-center gap-2">
                     {isOpenBaoActive && (
                         <span
-                            className="bg-brand-tint inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium text-brand"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-primary"
                             title="OpenBao Vault is active on this cluster. Secrets are synced directly to app-secrets."
                         >
                             <Shield className="size-3" />
@@ -635,14 +635,14 @@ export default function EnvironmentSecretsCard({
         >
             <div className="flex flex-col gap-4">
                 {/* Subheader summary & context */}
-                <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-soft">
+                <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
                     <div className="flex items-center gap-2">
-                        <FileText className="size-4 text-ink" />
-                        <span className="font-mono font-semibold text-ink">
+                        <FileText className="size-4 text-foreground" />
+                        <span className="font-mono font-semibold text-foreground">
                             {envFilename}
                         </span>
                         <span>↔</span>
-                        <span className="font-mono text-ink">
+                        <span className="font-mono text-foreground">
                             {isStaticCloud
                                 ? `${ciPlatformLabel} (${buildSecretName})`
                                 : data?.namespace
@@ -653,7 +653,7 @@ export default function EnvironmentSecretsCard({
                             <button
                                 type="button"
                                 onClick={onOpenPipelineSettings}
-                                className="cursor-pointer text-[11px] font-medium text-brand hover:underline"
+                                className="cursor-pointer text-xs font-medium text-primary hover:underline"
                                 title="Change target Git Remote or Git Forge platform"
                             >
                                 Change
@@ -678,7 +678,7 @@ export default function EnvironmentSecretsCard({
                                     ) {
                                         return (
                                             <span
-                                                className="inline-flex items-center gap-1 rounded-full bg-warn-tint px-2 py-0.5 text-[11px] font-medium text-warn"
+                                                className="inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning"
                                                 title={`${buildSecretName} was not found in ${ciPlatformLabel} Actions secrets yet`}
                                             >
                                                 <Clock className="size-3" />
@@ -695,7 +695,7 @@ export default function EnvironmentSecretsCard({
                                     ) {
                                         return (
                                             <span
-                                                className="inline-flex items-center gap-1 rounded-full bg-warn-tint px-2 py-0.5 text-[11px] font-medium text-warn"
+                                                className="inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning"
                                                 title={`${envFilename} was modified on disk after the last recorded push (${pushedDisplay.title})`}
                                             >
                                                 <Clock className="size-3" />
@@ -710,7 +710,7 @@ export default function EnvironmentSecretsCard({
                                     if (pushedDisplay) {
                                         return (
                                             <span
-                                                className="inline-flex items-center gap-1 rounded-full bg-ok-tint px-2 py-0.5 text-[11px] font-medium text-ok"
+                                                className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-xs font-medium text-success"
                                                 title={`Last pushed to ${ciPlatformLabel} (${buildSecretName}): ${pushedDisplay.title}`}
                                             >
                                                 <CheckCircle2 className="size-3" />
@@ -725,7 +725,7 @@ export default function EnvironmentSecretsCard({
                                     if (pushMeta.existsOnCi === true) {
                                         return (
                                             <span
-                                                className="inline-flex items-center gap-1 rounded-full bg-ok-tint px-2 py-0.5 text-[11px] font-medium text-ok"
+                                                className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-xs font-medium text-success"
                                                 title={`${buildSecretName} exists in ${ciPlatformLabel} Actions secrets (write-only; values cannot be read back)`}
                                             >
                                                 <CheckCircle2 className="size-3" />
@@ -738,7 +738,7 @@ export default function EnvironmentSecretsCard({
                                 } else if (!isLocalEnv && pushedDisplay) {
                                     return (
                                         <span
-                                            className="inline-flex items-center gap-1 rounded-full bg-paper px-2 py-0.5 text-[11px] font-medium text-soft ring-1 ring-line"
+                                            className="inline-flex items-center gap-1 rounded-full bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border"
                                             title={`Last pushed for ${activeEnv}: ${pushedDisplay.title}`}
                                         >
                                             <Clock className="size-3" />
@@ -756,19 +756,19 @@ export default function EnvironmentSecretsCard({
                             {summary &&
                                 (isStaticCloud ? (
                                     <span
-                                        className="font-medium text-ink"
+                                        className="font-medium text-foreground"
                                         title={`Variables synced from ${envFilename} into ${buildSecretName} on ${ciPlatformLabel} for image builds`}
                                     >
                                         {tableRows.length} build-time (.env)
                                     </span>
                                 ) : (
                                     <>
-                                        <span className="font-medium text-ok">
+                                        <span className="font-medium text-success">
                                             {summary.inSync} in sync
                                         </span>
                                         {mountedLocalCount > 0 && (
                                             <span
-                                                className="font-medium text-ok"
+                                                className="font-medium text-success"
                                                 title="Variables read directly from your mounted .env file in Local Dev"
                                             >
                                                 {mountedLocalCount} mounted
@@ -776,17 +776,17 @@ export default function EnvironmentSecretsCard({
                                             </span>
                                         )}
                                         {summary.drift > 0 && (
-                                            <span className="font-medium text-warn">
+                                            <span className="font-medium text-warning">
                                                 {summary.drift} drifted
                                             </span>
                                         )}
                                         {unpushedLocalCount > 0 && (
-                                            <span className="font-medium text-warn">
+                                            <span className="font-medium text-warning">
                                                 {unpushedLocalCount} local only
                                             </span>
                                         )}
                                         {summary.rotated > 0 && (
-                                            <span className="font-medium text-brand">
+                                            <span className="font-medium text-primary">
                                                 {summary.rotated} rotated by
                                                 Vault
                                             </span>
@@ -799,16 +799,18 @@ export default function EnvironmentSecretsCard({
 
                 {/* Local Dev .env mount advisory banner */}
                 {isLocalEnv && (
-                    <div className="flex items-center gap-2 rounded-xl border border-line bg-paper/60 px-3 py-2 text-xs text-soft">
-                        <Info className="size-3.5 shrink-0 text-brand" />
+                    <div className="flex items-center gap-2 rounded-xl border border-border bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
+                        <Info className="size-3.5 shrink-0 text-primary" />
                         <span>
                             <strong>Local Dev Mount:</strong> Your{' '}
-                            <code className="font-mono text-ink">.env</code>{' '}
+                            <code className="font-mono text-foreground">
+                                .env
+                            </code>{' '}
                             file is mounted directly into local pods
                             {isStaticSpa ? (
                                 <>
                                     , so variables stay live from disk (
-                                    <strong className="text-ink">
+                                    <strong className="text-foreground">
                                         Mounted
                                     </strong>
                                     ). No cluster secret push needed.
@@ -816,11 +818,11 @@ export default function EnvironmentSecretsCard({
                             ) : (
                                 <>
                                     , so non-secret keys stay live from disk (
-                                    <strong className="text-ink">
+                                    <strong className="text-foreground">
                                         Mounted
                                     </strong>
                                     ). Secret keys are synced to{' '}
-                                    <code className="font-mono text-ink">
+                                    <code className="font-mono text-foreground">
                                         app-secrets
                                     </code>
                                     .
@@ -832,8 +834,8 @@ export default function EnvironmentSecretsCard({
 
                 {/* Static SPA advisory banner */}
                 {isStaticSpa && (
-                    <div className="flex items-center gap-2 rounded-xl border border-line bg-paper/60 px-3 py-2 text-xs text-soft">
-                        <Info className="size-3.5 shrink-0 text-brand" />
+                    <div className="flex items-center gap-2 rounded-xl border border-border bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
+                        <Info className="size-3.5 shrink-0 text-primary" />
                         <span>
                             <strong>Static SPA Notice:</strong> Static sites are
                             compiled into bundles at image build time and served
@@ -842,11 +844,11 @@ export default function EnvironmentSecretsCard({
                                 <>
                                     {' '}
                                     Pushing syncs{' '}
-                                    <code className="font-mono text-ink">
+                                    <code className="font-mono text-foreground">
                                         {envFilename}
                                     </code>{' '}
                                     to{' '}
-                                    <code className="font-mono text-ink">
+                                    <code className="font-mono text-foreground">
                                         {buildSecretName}
                                     </code>{' '}
                                     in {ciPlatformLabel}.
@@ -862,20 +864,20 @@ export default function EnvironmentSecretsCard({
                 {isStaticCloud &&
                     ciPlatform === 'forgejo' &&
                     activeEnvConfig?.ci?.teaLoggedIn === false && (
-                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-warn/30 bg-warn-tint/50 px-3 py-2 text-xs text-ink">
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-warning/30 bg-warning-soft/50 px-3 py-2 text-xs text-foreground">
                             <div className="flex items-center gap-2">
-                                <AlertTriangle className="size-3.5 shrink-0 text-warn" />
+                                <AlertTriangle className="size-3.5 shrink-0 text-warning" />
                                 <span>
                                     <strong>Forgejo CLI not logged in:</strong>{' '}
                                     Connect{' '}
-                                    <code className="font-mono text-ink">
+                                    <code className="font-mono text-foreground">
                                         tea
                                     </code>{' '}
                                     {activeEnvConfig?.ci?.forgejoHost
                                         ? `to ${activeEnvConfig.ci.forgejoHost}`
                                         : 'to your Forgejo instance'}{' '}
                                     before pushing{' '}
-                                    <code className="font-mono text-ink">
+                                    <code className="font-mono text-foreground">
                                         {buildSecretName}
                                     </code>
                                     .
@@ -888,7 +890,7 @@ export default function EnvironmentSecretsCard({
                                     size="sm"
                                     onClick={onOpenPipelineSettings}
                                 >
-                                    <Key className="size-3.5 text-ink" />
+                                    <Key className="size-3.5 text-foreground" />
                                     <span>Connect Forgejo (tea)</span>
                                 </Button>
                             )}
@@ -901,11 +903,11 @@ export default function EnvironmentSecretsCard({
                         className={cn(
                             'flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs',
                             message.type === 'ok' &&
-                                'border-ok/30 bg-ok-tint text-ok',
+                                'border-success/30 bg-success-soft text-success',
                             message.type === 'warn' &&
-                                'border-warn/30 bg-warn-tint text-warn',
+                                'border-warning/30 bg-warning-soft text-warning',
                             message.type === 'error' &&
-                                'border-accent/30 bg-accent-tint text-accent',
+                                'border-destructive/30 bg-destructive/10 text-destructive',
                         )}
                     >
                         <span>{message.text}</span>
@@ -972,21 +974,21 @@ export default function EnvironmentSecretsCard({
                 />
 
                 {/* Bottom Action Footer */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
-                    <div className="text-xs text-soft">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+                    <div className="text-xs text-muted-foreground">
                         {hasStagedChanges ? (
-                            <span className="font-medium text-warn">
+                            <span className="font-medium text-warning">
                                 ⚠ {stagedCount} unsaved change
                                 {stagedCount === 1 ? '' : 's'} staged.
                             </span>
                         ) : isStaticCloud ? (
                             <span>
                                 Build-time variables are synced to{' '}
-                                <span className="font-medium text-ink">
+                                <span className="font-medium text-foreground">
                                     {ciPlatformLabel}
                                 </span>{' '}
                                 (
-                                <code className="font-mono text-ink">
+                                <code className="font-mono text-foreground">
                                     {buildSecretName}
                                 </code>
                                 ) and mounted during image builds.
@@ -994,7 +996,7 @@ export default function EnvironmentSecretsCard({
                         ) : (
                             <span>
                                 Secrets synced directly to{' '}
-                                <code className="font-mono text-ink">
+                                <code className="font-mono text-foreground">
                                     app-secrets
                                 </code>{' '}
                                 or OpenBao. No sensitive credentials reach CI.
@@ -1055,7 +1057,7 @@ export default function EnvironmentSecretsCard({
                                                     }
                                                     disabled={saving}
                                                 >
-                                                    <ArrowUpCircle className="size-3.5 text-ink" />
+                                                    <ArrowUpCircle className="size-3.5 text-foreground" />
                                                     <span>
                                                         {saving
                                                             ? 'Saving…'
@@ -1118,7 +1120,7 @@ export default function EnvironmentSecretsCard({
                                         disabled={pushing || pushBlocked}
                                         onClick={handlePush}
                                     >
-                                        <ArrowUpCircle className="size-3.5 text-ink" />
+                                        <ArrowUpCircle className="size-3.5 text-foreground" />
                                         <span>
                                             {pushing
                                                 ? 'Pushing…'
@@ -1146,7 +1148,7 @@ export default function EnvironmentSecretsCard({
                                             disabled={pushing || pushBlocked}
                                             onClick={handlePush}
                                         >
-                                            <ArrowUpCircle className="size-3.5 text-ink" />
+                                            <ArrowUpCircle className="size-3.5 text-foreground" />
                                             <span>
                                                 {pushing
                                                     ? 'Pushing…'
@@ -1173,7 +1175,7 @@ export default function EnvironmentSecretsCard({
                                             disabled={pulling}
                                             onClick={handlePull}
                                         >
-                                            <ArrowDownCircle className="size-3.5 text-ink" />
+                                            <ArrowDownCircle className="size-3.5 text-foreground" />
                                             <span>
                                                 {pulling
                                                     ? 'Pulling…'
@@ -1201,7 +1203,7 @@ export default function EnvironmentSecretsCard({
                                                 disabled={saving}
                                                 onClick={() => handleSave(true)}
                                             >
-                                                <RotateCw className="size-3.5 text-ink" />
+                                                <RotateCw className="size-3.5 text-foreground" />
                                                 <span>Redeploy Pods</span>
                                             </Button>
                                         }
@@ -1230,11 +1232,11 @@ export default function EnvironmentSecretsCard({
                     isStaticCloud ? (
                         <>
                             Uploads build-time variables from your local{' '}
-                            <code className="rounded bg-paper px-1 py-0.5 font-mono text-ink">
+                            <code className="rounded bg-muted/50 px-1 py-0.5 font-mono text-foreground">
                                 {envFilename}
                             </code>{' '}
                             to{' '}
-                            <code className="rounded bg-paper px-1 py-0.5 font-mono text-ink">
+                            <code className="rounded bg-muted/50 px-1 py-0.5 font-mono text-foreground">
                                 {buildSecretName}
                             </code>{' '}
                             in <strong>{ciPlatformLabel}</strong> so CI image
@@ -1243,7 +1245,7 @@ export default function EnvironmentSecretsCard({
                     ) : (
                         <>
                             Pushes secret variables from your local{' '}
-                            <code className="rounded bg-paper px-1 py-0.5 font-mono text-ink">
+                            <code className="rounded bg-muted/50 px-1 py-0.5 font-mono text-foreground">
                                 {envFilename}
                             </code>{' '}
                             into the cluster secrets for{' '}
@@ -1275,7 +1277,7 @@ export default function EnvironmentSecretsCard({
                     <>
                         Pull secret variables from the{' '}
                         <strong>{activeEnv}</strong> cluster into your local{' '}
-                        <code className="rounded bg-paper px-1 py-0.5 font-mono text-ink">
+                        <code className="rounded bg-muted/50 px-1 py-0.5 font-mono text-foreground">
                             {envFilename}
                         </code>{' '}
                         file. Existing lines matching cluster keys will be

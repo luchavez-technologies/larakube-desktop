@@ -17,7 +17,7 @@ export function ListRow({
         return (
             <div
                 className={cn(
-                    'border-t border-line py-2.5 first-of-type:border-t-0',
+                    'border-t border-border py-2.5 first-of-type:border-t-0',
                     className,
                 )}
             >
@@ -34,7 +34,7 @@ export function ListRow({
     return (
         <div
             className={cn(
-                'flex items-center justify-between gap-4 border-t border-line py-2.5 first-of-type:border-t-0',
+                'flex items-center justify-between gap-4 border-t border-border py-2.5 first-of-type:border-t-0',
                 className,
             )}
         >
@@ -66,7 +66,7 @@ export function TwoLine({
             {detail && (
                 <div
                     className={cn(
-                        'text-xs text-soft',
+                        'text-xs text-muted-foreground',
                         truncate ? 'truncate' : 'break-all',
                         mono && 'font-mono',
                     )}

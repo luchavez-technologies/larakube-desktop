@@ -39,13 +39,13 @@ function Shell({
 
     const content = (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6 whitespace-normal"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6 whitespace-normal"
             onClick={onClose}
         >
             <div
                 role="dialog"
                 aria-modal="true"
-                className="w-full max-w-[460px] rounded-2xl bg-surface p-7 break-words whitespace-normal shadow-2xl"
+                className="w-full max-w-[460px] rounded-xl bg-card p-7 break-words whitespace-normal shadow-2xl"
                 onClick={(event) => event.stopPropagation()}
             >
                 {children}
@@ -72,10 +72,10 @@ export function DestroyServerDialog({
 
     return (
         <Shell onClose={onClose}>
-            <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
                 Destroy {server.name}?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed break-words whitespace-normal text-soft">
+            <p className="mt-2 text-sm leading-relaxed break-words whitespace-normal text-muted-foreground">
                 This deletes the {provider} server
                 {server.ip && (
                     <>
@@ -90,7 +90,7 @@ export function DestroyServerDialog({
                 {({ errors, processing }) => (
                     <>
                         <label className="block">
-                            <span className="mb-1.5 block text-xs font-medium text-soft">
+                            <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                                 Type {server.name} to confirm
                             </span>
                             <input
@@ -102,10 +102,10 @@ export function DestroyServerDialog({
                                 autoFocus
                                 autoComplete="off"
                                 spellCheck={false}
-                                className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                             />
                             {errors.confirm && (
-                                <span className="mt-1 block text-xs text-accent">
+                                <span className="mt-1 block text-xs text-destructive">
                                     {errors.confirm}
                                 </span>
                             )}
@@ -160,14 +160,14 @@ export function ForgetServerDialog({
 
     return (
         <Shell onClose={onClose}>
-            <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
                 Forget {server.name}?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-soft">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 LaraKube stops tracking this server and removes its saved state,
                 SSH key and kubectl context from this computer.
             </p>
-            <div className="mt-3 flex gap-2.5 rounded-lg bg-amber-500/10 p-3 text-[13px] leading-relaxed text-ink ring-1 ring-amber-500/25">
+            <div className="mt-3 flex gap-2.5 rounded-lg bg-amber-500/10 p-3 text-sm leading-relaxed text-foreground ring-1 ring-amber-500/25">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" />
                 <div className="min-w-0">
                     <p>
@@ -178,7 +178,9 @@ export function ForgetServerDialog({
                     <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
                         {whereItLives.map((row) => (
                             <div key={row.label} className="contents">
-                                <dt className="text-soft">{row.label}</dt>
+                                <dt className="text-muted-foreground">
+                                    {row.label}
+                                </dt>
                                 <dd className="min-w-0 truncate font-mono">
                                     {row.kind ? (
                                         <Redactable
@@ -198,7 +200,7 @@ export function ForgetServerDialog({
                 {({ errors, processing }) => (
                     <>
                         <label className="block">
-                            <span className="mb-1.5 block text-xs font-medium text-soft">
+                            <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                                 Type {server.name} to confirm
                             </span>
                             <input
@@ -210,10 +212,10 @@ export function ForgetServerDialog({
                                 autoFocus
                                 autoComplete="off"
                                 spellCheck={false}
-                                className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                             />
                             {errors.confirm && (
-                                <span className="mt-1 block text-xs text-accent">
+                                <span className="mt-1 block text-xs text-destructive">
                                     {errors.confirm}
                                 </span>
                             )}
@@ -252,7 +254,7 @@ export function RestartServerDialog({
             <h2 className="text-xl font-semibold tracking-[-0.02em]">
                 Restart {server.name}?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-soft">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 LaraKube reboots the server over SSH and waits until it is
                 serving again. Everything on it is unavailable for a minute or
                 two, then comes back on its own.
@@ -292,7 +294,7 @@ export function RepairServerDialog({
             <h2 className="text-xl font-semibold tracking-[-0.02em]">
                 Repair {server.name}?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-soft">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 LaraKube re-hardens the server, reinstalls k3s, re-syncs the
                 kubeconfig, and redeploys Traefik if it's missing — over SSH,
                 without destroying the server. Anything already fine is left
@@ -339,18 +341,18 @@ export function ResizeServerDialog({
             <h2 className="text-xl font-semibold tracking-[-0.02em]">
                 Resize {server.name}?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-soft">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Changes the server's CPU and RAM live through your provider.
                 Many providers reboot the server to apply it — LaraKube waits
                 until it's serving again before finishing.
             </p>
             {!provider ? (
-                <p className="mt-4 text-sm text-soft">
+                <p className="mt-4 text-sm text-muted-foreground">
                     Loading available sizes…
                 </p>
             ) : (
                 <div className="mt-4">
-                    <span className="mb-1.5 block text-xs font-medium text-soft">
+                    <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                         New size
                     </span>
                     <SelectMenu
@@ -400,11 +402,13 @@ export function RemoveContextDialog({
             <h2 className="text-xl font-semibold tracking-[-0.02em]">
                 Remove {server.name}?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-soft">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 This cluster does not answer any more. Removing it only deletes
                 its entry (the context, cluster and user) from your{' '}
-                <code className="font-mono text-ink">~/.kube/config</code>.
-                Nothing is deleted on any server.
+                <code className="font-mono text-foreground">
+                    ~/.kube/config
+                </code>
+                . Nothing is deleted on any server.
             </p>
             <Form
                 action={removeContext()}
@@ -491,7 +495,7 @@ export function ServerActions({
     }
 
     const small =
-        'inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] font-medium ring-1 ring-inset transition';
+        'inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs font-medium ring-1 ring-inset transition';
 
     return (
         <>
@@ -505,7 +509,7 @@ export function ServerActions({
                         type="button"
                         onClick={setUp}
                         title="Set up: add Traefik ingress and local DNS so LaraKube can deploy onto this cluster"
-                        className={`${small} text-soft ring-line hover:bg-paper hover:text-ink`}
+                        className={`${small} text-muted-foreground ring-border hover:bg-muted/50 hover:text-foreground`}
                     >
                         <Wrench className="size-3.5" />
                         <span>Set up</span>
@@ -516,7 +520,7 @@ export function ServerActions({
                         type="button"
                         onClick={() => setDialog('restart')}
                         title="Restart: reboot the server"
-                        className={`${small} text-soft ring-line hover:bg-paper hover:text-ink`}
+                        className={`${small} text-muted-foreground ring-border hover:bg-muted/50 hover:text-foreground`}
                     >
                         <RotateCw className="size-3.5" />
                         <span>Restart</span>
@@ -527,7 +531,7 @@ export function ServerActions({
                         type="button"
                         onClick={() => setDialog('forget')}
                         title="Forget: stop tracking this server without deleting anything at the provider"
-                        className={`${small} text-soft ring-line hover:bg-paper hover:text-ink`}
+                        className={`${small} text-muted-foreground ring-border hover:bg-muted/50 hover:text-foreground`}
                     >
                         <Unplug className="size-3.5" />
                         <span>Forget</span>
@@ -542,7 +546,7 @@ export function ServerActions({
                                 ? 'Destroy: delete the server and everything on it'
                                 : 'Destroy what was left over'
                         }
-                        className={`${small} text-accent ring-accent-line hover:bg-accent-tint`}
+                        className={`${small} text-destructive ring-destructive/30 hover:bg-destructive/10`}
                     >
                         <Trash2 className="size-3.5" />
                         <span>
@@ -557,7 +561,7 @@ export function ServerActions({
                         type="button"
                         onClick={() => setDialog('remove')}
                         title="Remove this unreachable cluster from your kubeconfig"
-                        className={`${small} text-accent ring-accent-line hover:bg-accent-tint`}
+                        className={`${small} text-destructive ring-destructive/30 hover:bg-destructive/10`}
                     >
                         <Unplug className="size-3.5" />
                         <span>Remove</span>

@@ -162,36 +162,36 @@ export default function PlexQuickConnectModal({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-6 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-6 backdrop-blur-xs"
             onClick={onClose}
         >
             <div
                 role="dialog"
                 aria-modal="true"
-                className="w-full max-w-[620px] rounded-2xl bg-surface p-7 shadow-2xl ring-1 ring-line"
+                className="w-full max-w-[620px] rounded-xl bg-card p-7 shadow-2xl ring-1 ring-border"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4">
                     <div>
                         <div className="flex items-center gap-2">
-                            <Code2 className="size-5 text-brand" />
-                            <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">
+                            <Code2 className="size-5 text-primary" />
+                            <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
                                 Quick Connect &amp; Connection Snippets
                             </h2>
                         </div>
-                        <p className="mt-1 text-xs text-soft">
+                        <p className="mt-1 text-xs text-muted-foreground">
                             {tenant ? (
                                 <>
                                     Connection variables configured for{' '}
-                                    <span className="font-mono font-semibold text-ink">
+                                    <span className="font-mono font-semibold text-foreground">
                                         {tenant.name}
                                     </span>
                                 </>
                             ) : (
                                 <>
                                     Cluster-internal endpoints for{' '}
-                                    <span className="font-semibold text-ink capitalize">
+                                    <span className="font-semibold text-foreground capitalize">
                                         {driver ?? 'Commons'}
                                     </span>
                                 </>
@@ -202,21 +202,21 @@ export default function PlexQuickConnectModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1 text-faint transition hover:bg-paper hover:text-ink"
+                        className="rounded-lg p-1 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                     >
                         <X className="size-5" />
                     </button>
                 </div>
 
                 {/* Tabs */}
-                <div className="mt-5 flex items-center border-b border-line text-xs">
+                <div className="mt-5 flex items-center border-b border-border text-xs">
                     <button
                         type="button"
                         onClick={() => setTab('laravel')}
                         className={`flex items-center gap-1.5 border-b-2 px-3.5 py-2 font-medium transition ${
                             tab === 'laravel'
-                                ? 'border-brand font-semibold text-brand'
-                                : 'border-transparent text-soft hover:text-ink'
+                                ? 'border-primary font-semibold text-primary'
+                                : 'border-transparent text-muted-foreground hover:text-foreground'
                         }`}
                     >
                         <Code2 className="size-3.5" />
@@ -228,8 +228,8 @@ export default function PlexQuickConnectModal({
                         onClick={() => setTab('uri')}
                         className={`flex items-center gap-1.5 border-b-2 px-3.5 py-2 font-medium transition ${
                             tab === 'uri'
-                                ? 'border-brand font-semibold text-brand'
-                                : 'border-transparent text-soft hover:text-ink'
+                                ? 'border-primary font-semibold text-primary'
+                                : 'border-transparent text-muted-foreground hover:text-foreground'
                         }`}
                     >
                         <Database className="size-3.5" />
@@ -241,8 +241,8 @@ export default function PlexQuickConnectModal({
                         onClick={() => setTab('tunnel')}
                         className={`flex items-center gap-1.5 border-b-2 px-3.5 py-2 font-medium transition ${
                             tab === 'tunnel'
-                                ? 'border-brand font-semibold text-brand'
-                                : 'border-transparent text-soft hover:text-ink'
+                                ? 'border-primary font-semibold text-primary'
+                                : 'border-transparent text-muted-foreground hover:text-foreground'
                         }`}
                     >
                         <Terminal className="size-3.5" />
@@ -269,7 +269,7 @@ export default function PlexQuickConnectModal({
                             <button
                                 type="button"
                                 onClick={copySnippet}
-                                className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-term-line bg-term/90 px-2.5 py-1 text-xs text-term-text transition hover:border-brand hover:text-white"
+                                className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-term-line bg-term/90 px-2.5 py-1 text-xs text-term-text transition hover:border-primary hover:text-white"
                                 title="Copy to clipboard"
                             >
                                 {copied ? (
@@ -289,7 +289,7 @@ export default function PlexQuickConnectModal({
                         </div>
 
                         {/* Callout */}
-                        <div className="mt-4 rounded-xl border border-line bg-paper/60 p-3 text-xs text-soft">
+                        <div className="mt-4 rounded-xl border border-border bg-muted/60 p-3 text-xs text-muted-foreground">
                             <p>
                                 💡 <strong>In-Cluster Networking:</strong> These
                                 addresses resolve automatically from inside pods

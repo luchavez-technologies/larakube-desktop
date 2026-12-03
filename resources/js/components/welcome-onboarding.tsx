@@ -155,10 +155,10 @@ function FitBadge({ fit }: { fit: ReturnType<typeof bestFit> }) {
     return (
         <span
             className={cn(
-                'rounded px-1.5 py-0.5 text-[10px] font-medium',
+                'rounded px-1.5 py-0.5 text-xs font-medium',
                 fit.fit === 'fits'
-                    ? 'bg-ok/10 text-ok'
-                    : 'bg-warn/10 text-warn',
+                    ? 'bg-success/10 text-success'
+                    : 'bg-warning/10 text-warning',
             )}
         >
             {fit.fit === 'fits'
@@ -263,9 +263,9 @@ export default function WelcomeOnboarding({
 
     if (dismissed) {
         return (
-            <div className="mb-6 flex items-center justify-between rounded-xl border border-line bg-surface/80 px-4 py-2.5 shadow-2xs">
-                <div className="flex items-center gap-2 text-xs text-soft">
-                    <Sparkles className="size-3.5 text-brand" />
+            <div className="mb-6 flex items-center justify-between rounded-xl border border-border bg-card/80 px-4 py-2.5 shadow-2xs">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Sparkles className="size-3.5 text-primary" />
                     <span>
                         New to LaraKube? 1-Click deploy cluster apps or follow
                         the quickstart journey.
@@ -283,7 +283,7 @@ export default function WelcomeOnboarding({
                             'larakube_onboarding_dismissed',
                         );
                     }}
-                    className="text-xs font-medium text-brand hover:underline"
+                    className="text-xs font-medium text-primary hover:underline"
                 >
                     Show quickstart guide
                 </button>
@@ -320,20 +320,20 @@ export default function WelcomeOnboarding({
                     />
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
-                            <h3 className="truncate text-xs font-semibold text-ink">
+                            <h3 className="truncate text-xs font-semibold text-foreground">
                                 {app.name}
                             </h3>
                             {untested.tools.includes(app.id) && (
                                 <ExperimentalBadge />
                             )}
                         </div>
-                        <p className="truncate text-[10px] text-faint">
+                        <p className="truncate text-xs text-muted-foreground">
                             {app.tagline}
                         </p>
                     </div>
                 </div>
 
-                <p className="line-clamp-2 min-h-[30px] text-[11px] text-soft">
+                <p className="line-clamp-2 min-h-[30px] text-xs text-muted-foreground">
                     {app.description}
                 </p>
 
@@ -344,7 +344,7 @@ export default function WelcomeOnboarding({
                         compact
                     />
                     {footprints[app.id] && (
-                        <span className="bg-surface-muted rounded px-1.5 py-0.5 text-[10px] font-medium text-faint">
+                        <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                             Needs ~
                             {formatMemoryBytes(footprints[app.id].memory_bytes)}{' '}
                             RAM
@@ -354,7 +354,7 @@ export default function WelcomeOnboarding({
                 </div>
             </div>
 
-            <div className="mt-3.5 space-y-2 border-t border-line/60 pt-2.5">
+            <div className="mt-3.5 space-y-2 border-t border-border/60 pt-2.5">
                 {footerExtra}
                 <Button
                     type="button"
@@ -371,14 +371,14 @@ export default function WelcomeOnboarding({
     );
 
     return (
-        <div className="relative mb-6 overflow-hidden rounded-2xl border border-line bg-surface shadow-xs">
+        <div className="relative mb-6 overflow-hidden rounded-xl border border-border bg-card shadow-xs">
             {/* Ambient Background Glows */}
-            <div className="pointer-events-none absolute -top-24 -left-24 size-72 animate-pulse rounded-full bg-brand/10 blur-3xl" />
+            <div className="pointer-events-none absolute -top-24 -left-24 size-72 animate-pulse rounded-full bg-primary/10 blur-3xl" />
             <div
-                className="pointer-events-none absolute -right-24 -bottom-24 size-72 animate-pulse rounded-full bg-tools/10 blur-3xl"
+                className="pointer-events-none absolute -right-24 -bottom-24 size-72 animate-pulse rounded-full bg-primary/10 blur-3xl"
                 style={{ animationDelay: '1s' }}
             />
-            <div className="pointer-events-none absolute top-1/2 left-1/3 size-64 rounded-full bg-servers/10 blur-3xl" />
+            <div className="pointer-events-none absolute top-1/2 left-1/3 size-64 rounded-full bg-primary/10 blur-3xl" />
 
             <div className="relative p-5 sm:p-6">
                 {/* Dismiss Button */}
@@ -386,7 +386,7 @@ export default function WelcomeOnboarding({
                     type="button"
                     onClick={handleDismiss}
                     aria-label="Dismiss guide"
-                    className="absolute top-4 right-4 rounded-lg p-1.5 text-soft transition hover:bg-paper hover:text-ink"
+                    className="absolute top-4 right-4 rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                 >
                     <X className="size-4" />
                 </button>
@@ -394,7 +394,7 @@ export default function WelcomeOnboarding({
                 {/* Hero Header */}
                 <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                     {/* 4-Cube Animated Emblem */}
-                    <div className="relative flex size-14 shrink-0 items-center justify-center rounded-xl bg-paper shadow-2xs ring-1 ring-line/80">
+                    <div className="relative flex size-14 shrink-0 items-center justify-center rounded-xl bg-muted/50 shadow-2xs ring-1 ring-border/80">
                         <div className="grid grid-cols-2 gap-1 p-1.5">
                             <div
                                 className="size-4 animate-bounce rounded-xs bg-[#5683e0] shadow-2xs transition-all duration-700 hover:scale-110"
@@ -426,18 +426,18 @@ export default function WelcomeOnboarding({
 
                     <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-semibold text-brand">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
                                 <Sparkles className="size-3" />
                                 <span>Quickstart Journey</span>
                             </span>
-                            <span className="text-xs text-soft">
+                            <span className="text-xs text-muted-foreground">
                                 1-Click Cluster Apps & Infrastructure
                             </span>
                         </div>
-                        <h2 className="mt-1 text-lg font-bold tracking-tight text-ink sm:text-xl">
+                        <h2 className="mt-1 text-lg font-bold tracking-tight text-foreground sm:text-xl">
                             Get started with your Kubernetes fleet
                         </h2>
-                        <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-soft">
+                        <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-muted-foreground">
                             {hideProjects
                                 ? 'Launch production-grade cluster applications with instant wildcard DNS, shared Commons, and high-availability storage.'
                                 : 'Launch production-grade cluster applications with instant wildcard DNS and shared Commons, or provision clusters and deploy Laravel apps.'}
@@ -468,13 +468,13 @@ export default function WelcomeOnboarding({
 
                 {/* Quick Launch: tools for everyone, projects (dev-only) via a mode switch */}
                 <div className="mt-5 flex items-center justify-between">
-                    <p className="text-xs font-semibold text-ink">
+                    <p className="text-xs font-semibold text-foreground">
                         {mode === 'tools'
                             ? '1-Click Cluster Apps'
                             : 'Quick Launch Projects'}
                     </p>
                     {!hideProjects && (
-                        <div className="inline-flex items-center rounded-lg bg-paper p-0.5 ring-1 ring-line">
+                        <div className="inline-flex items-center rounded-lg bg-muted/50 p-0.5 ring-1 ring-border">
                             {(
                                 [
                                     { id: 'tools', label: 'Cluster Apps' },
@@ -486,10 +486,10 @@ export default function WelcomeOnboarding({
                                     type="button"
                                     onClick={() => setMode(tab.id)}
                                     className={cn(
-                                        'rounded-md px-2.5 py-1 text-[11px] font-medium transition',
+                                        'rounded-md px-2.5 py-1 text-xs font-medium transition',
                                         mode === tab.id
-                                            ? 'bg-surface text-ink shadow-2xs'
-                                            : 'text-soft hover:text-ink',
+                                            ? 'bg-card text-foreground shadow-2xs'
+                                            : 'text-muted-foreground hover:text-foreground',
                                     )}
                                 >
                                     {tab.label}
@@ -510,7 +510,7 @@ export default function WelcomeOnboarding({
                                           ref={flipToBackRef}
                                           type="button"
                                           onClick={() => flipTo(true)}
-                                          className="inline-flex w-full items-center justify-between rounded-md px-1.5 py-1 text-left text-[11px] font-medium text-amber-600 transition hover:bg-amber-500/10 dark:text-amber-400"
+                                          className="inline-flex w-full items-center justify-between rounded-md px-1.5 py-1 text-left text-xs font-medium text-amber-600 transition hover:bg-amber-500/10 dark:text-amber-400"
                                       >
                                           <span>
                                               {noServerFits
@@ -526,7 +526,7 @@ export default function WelcomeOnboarding({
                                           ref={flipToFrontRef}
                                           type="button"
                                           onClick={() => flipTo(false)}
-                                          className="hover:bg-surface-muted inline-flex w-full items-center gap-1 rounded-md px-1.5 py-1 text-left text-[11px] font-medium text-soft transition hover:text-ink"
+                                          className="inline-flex w-full items-center gap-1 rounded-md px-1.5 py-1 text-left text-xs font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"
                                       >
                                           <ArrowLeft className="size-3 shrink-0" />
                                           <span>Back to Supabase</span>
@@ -555,7 +555,7 @@ export default function WelcomeOnboarding({
                                                           ? true
                                                           : undefined
                                                   }
-                                                  className="col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-line bg-paper/60 p-4 transition duration-150 hover:border-brand/40 hover:bg-surface hover:shadow-xs"
+                                                  className="col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-border bg-muted/60 p-4 transition duration-150 hover:border-primary/40 hover:bg-card hover:shadow-xs"
                                               >
                                                   {renderAppCardContent(
                                                       app,
@@ -578,7 +578,7 @@ export default function WelcomeOnboarding({
                                                           ? true
                                                           : undefined
                                                   }
-                                                  className="col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-line bg-paper/60 p-4 transition duration-150 hover:border-brand/40 hover:bg-surface hover:shadow-xs"
+                                                  className="col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-border bg-muted/60 p-4 transition duration-150 hover:border-primary/40 hover:bg-card hover:shadow-xs"
                                               >
                                                   {renderAppCardContent(
                                                       POCKETBASE_FLIP_APP,
@@ -622,7 +622,7 @@ export default function WelcomeOnboarding({
                                                       backfaceVisibility:
                                                           'hidden',
                                                   }}
-                                                  className="col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-line bg-paper/60 p-4 transition duration-150 hover:border-brand/40 hover:bg-surface hover:shadow-xs"
+                                                  className="col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-border bg-muted/60 p-4 transition duration-150 hover:border-primary/40 hover:bg-card hover:shadow-xs"
                                               >
                                                   {renderAppCardContent(
                                                       app,
@@ -644,7 +644,7 @@ export default function WelcomeOnboarding({
                                                       transform:
                                                           'rotateY(180deg)',
                                                   }}
-                                                  className="col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-line bg-paper/60 p-4 transition duration-150 hover:border-brand/40 hover:bg-surface hover:shadow-xs"
+                                                  className="col-start-1 row-start-1 flex flex-col justify-between rounded-xl border border-border bg-muted/60 p-4 transition duration-150 hover:border-primary/40 hover:bg-card hover:shadow-xs"
                                               >
                                                   {renderAppCardContent(
                                                       POCKETBASE_FLIP_APP,
@@ -659,7 +659,7 @@ export default function WelcomeOnboarding({
                               return (
                                   <div
                                       key={app.id}
-                                      className="flex flex-col justify-between rounded-xl border border-line bg-paper/60 p-4 transition duration-150 hover:border-brand/40 hover:bg-surface hover:shadow-xs"
+                                      className="flex flex-col justify-between rounded-xl border border-border bg-muted/60 p-4 transition duration-150 hover:border-primary/40 hover:bg-card hover:shadow-xs"
                                   >
                                       {renderAppCardContent(app)}
                                   </div>
@@ -671,13 +671,13 @@ export default function WelcomeOnboarding({
                               : [0, 1, 2].map((i) => (
                                     <div
                                         key={i}
-                                        className="h-[170px] animate-pulse rounded-xl bg-paper"
+                                        className="h-[170px] animate-pulse rounded-xl bg-muted/50"
                                     />
                                 ))
                           : quickLaunchFrameworks.map((option) => (
                                 <div
                                     key={option.slug}
-                                    className="flex flex-col justify-between rounded-xl border border-line bg-paper/60 p-4 transition duration-150 hover:border-brand/40 hover:bg-surface hover:shadow-xs"
+                                    className="flex flex-col justify-between rounded-xl border border-border bg-muted/60 p-4 transition duration-150 hover:border-primary/40 hover:bg-card hover:shadow-xs"
                                 >
                                     <div className="space-y-2">
                                         <div className="flex items-center gap-2.5">
@@ -687,25 +687,25 @@ export default function WelcomeOnboarding({
                                             />
                                             <div className="min-w-0">
                                                 <div className="flex flex-wrap items-center gap-1.5">
-                                                    <h3 className="truncate text-xs font-semibold text-ink">
+                                                    <h3 className="truncate text-xs font-semibold text-foreground">
                                                         {option.label}
                                                     </h3>
                                                     {untested.frameworks.includes(
                                                         option.slug,
                                                     ) && <ExperimentalBadge />}
                                                 </div>
-                                                <p className="truncate text-[10px] text-faint">
+                                                <p className="truncate text-xs text-muted-foreground">
                                                     {option.tech}
                                                 </p>
                                             </div>
                                         </div>
 
-                                        <p className="line-clamp-2 min-h-[30px] text-[11px] text-soft">
+                                        <p className="line-clamp-2 min-h-[30px] text-xs text-muted-foreground">
                                             {option.description}
                                         </p>
                                     </div>
 
-                                    <div className="mt-3.5 border-t border-line/60 pt-2.5">
+                                    <div className="mt-3.5 border-t border-border/60 pt-2.5">
                                         <Button
                                             type="button"
                                             variant="secondary"
@@ -726,7 +726,7 @@ export default function WelcomeOnboarding({
                 </div>
 
                 {/* Helpful Footnote */}
-                <div className="mt-3.5 flex items-center justify-between text-[11px] text-soft">
+                <div className="mt-3.5 flex items-center justify-between text-xs text-muted-foreground">
                     <span>
                         💡 Once deployed, manage and inspect all cluster apps,
                         mailboxes, and routing in the Apps page.

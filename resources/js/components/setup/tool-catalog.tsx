@@ -28,10 +28,12 @@ export type CatalogEntry = Omit<Tool, 'installed' | 'path' | 'version'>;
 function InstallingBar() {
     return (
         <div className="flex items-center gap-2">
-            <div className="h-1.5 w-20 overflow-hidden rounded-full bg-badge">
-                <div className="h-full w-1/3 animate-indeterminate rounded-full bg-brand" />
+            <div className="h-1.5 w-20 overflow-hidden rounded-full bg-muted">
+                <div className="h-full w-1/3 animate-indeterminate rounded-full bg-primary" />
             </div>
-            <span className="text-xs font-medium text-faint">Installing…</span>
+            <span className="text-xs font-medium text-muted-foreground">
+                Installing…
+            </span>
         </div>
     );
 }
@@ -51,13 +53,13 @@ function CopyablePath({ path }: { path: string }) {
             onClick={copy}
             title={copied ? 'Copied location' : `Copy path: ${path}`}
             aria-label={copied ? 'Copied location' : `Copy path ${path}`}
-            className="group -mx-1 mt-0.5 inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded px-1 py-0.5 text-left font-mono text-[11px] text-faint transition-colors hover:bg-badge/60 hover:text-ink"
+            className="group -mx-1 mt-0.5 inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded px-1 py-0.5 text-left font-mono text-xs text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
         >
             <span className="truncate">{path}</span>
             {copied ? (
                 <>
-                    <Check className="size-3 shrink-0 text-ok" />
-                    <span className="font-sans text-[10px] font-medium text-ok">
+                    <Check className="size-3 shrink-0 text-success" />
+                    <span className="font-sans text-xs font-medium text-success">
                         Copied
                     </span>
                 </>
@@ -71,7 +73,7 @@ function CopyablePath({ path }: { path: string }) {
 /** Marks a tool that exists on both Windows and LaraKube Linux. */
 export function AlsoOnBadge({ label }: { label: string }) {
     return (
-        <span className="inline-flex shrink-0 items-center rounded-md bg-badge px-1.5 py-0.5 text-[10px] font-medium text-soft ring-1 ring-line">
+        <span className="inline-flex shrink-0 items-center rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border">
             {label}
         </span>
     );
@@ -119,7 +121,7 @@ export function ToolRow({
             className={cn(
                 'transition-all duration-500',
                 highlight &&
-                    'my-1 rounded-xl bg-brand/5 px-2.5 shadow-xs ring-2 ring-brand/60 ring-offset-2 ring-offset-surface',
+                    'ring-offset-surface my-1 rounded-xl bg-primary/5 px-2.5 shadow-xs ring-2 ring-primary/60 ring-offset-2',
             )}
         >
             <ListRow
@@ -129,7 +131,7 @@ export function ToolRow({
                     ) : tool && !checking ? (
                         <ToolState tool={tool} channel={channel} />
                     ) : (
-                        <RefreshCw className="size-4 animate-spin text-faint" />
+                        <RefreshCw className="size-4 animate-spin text-muted-foreground" />
                     )
                 }
             >
@@ -147,7 +149,7 @@ export function ToolRow({
                                     {entry.environment && !hideEnvironment && (
                                         <span
                                             className={cn(
-                                                'inline-flex shrink-0 items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold ring-1',
+                                                'inline-flex shrink-0 items-center rounded-md px-1.5 py-0.5 text-xs font-semibold ring-1',
                                                 entry.environment === 'windows'
                                                     ? 'bg-sky-500/10 text-sky-600 ring-sky-500/20 dark:text-sky-400'
                                                     : 'bg-amber-500/10 text-amber-600 ring-amber-500/20 dark:text-amber-400',
@@ -185,7 +187,7 @@ export function ToolRow({
                                     )}
                                     {alsoOn && <AlsoOnBadge label={alsoOn} />}
                                     {highlight && !tool?.installed && (
-                                        <span className="inline-flex shrink-0 animate-pulse items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-semibold text-brand ring-1 ring-brand/20">
+                                        <span className="inline-flex shrink-0 animate-pulse items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary ring-1 ring-primary/20">
                                             Recommended for Observability
                                         </span>
                                     )}
@@ -194,7 +196,7 @@ export function ToolRow({
                             detail={
                                 isCorrupted ? (
                                     <span
-                                        className="text-accent"
+                                        className="text-destructive"
                                         title={tool?.diagnostic ?? undefined}
                                     >
                                         Corrupted or unreadable binary — click
@@ -280,7 +282,7 @@ function ToolState({ tool, channel }: { tool: Tool; channel: string }) {
         if (tool.managed === false && !isLaraKubeCli) {
             return (
                 <span
-                    className="text-muted-foreground text-xs"
+                    className="text-xs text-muted-foreground"
                     title={`${tool.path ?? tool.label} was installed by ${ownerLabel(tool.channel)}. Update it there.`}
                 >
                     Managed by {ownerLabel(tool.channel)}
@@ -500,8 +502,8 @@ function InstallAllButton({
     };
 
     return (
-        <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-3">
-            <p className="text-xs text-soft">
+        <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3">
+            <p className="text-xs text-muted-foreground">
                 Installs any tool above that is still missing.
             </p>
             <Button

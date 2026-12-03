@@ -244,7 +244,7 @@ export default function ShowServer({
             <Link
                 href={index().url}
                 preserveScroll
-                className="mb-3 inline-block text-xs text-soft hover:text-ink"
+                className="mb-3 inline-block text-xs text-muted-foreground hover:text-foreground"
             >
                 ← Servers
             </Link>
@@ -266,7 +266,7 @@ export default function ShowServer({
                             key="account"
                             className="inline-flex items-center gap-1.5"
                         >
-                            <Users className="size-3 text-soft" />
+                            <Users className="size-3 text-muted-foreground" />
                             <Redactable value={server.account} kind="account" />
                         </span>
                     ),
@@ -288,10 +288,10 @@ export default function ShowServer({
 
             {!ready && (
                 <Card tone="warn" className="mb-4">
-                    <p className="text-sm font-semibold text-warn">
+                    <p className="text-sm font-semibold text-warning">
                         This server never finished setting up
                     </p>
-                    <p className="mt-1 text-[13px] leading-relaxed">
+                    <p className="mt-1 text-sm leading-relaxed">
                         Anything the provider already created is tracked by
                         LaraKube. Destroy it to stop billing, then create the
                         server again.
@@ -299,7 +299,7 @@ export default function ShowServer({
                 </Card>
             )}
 
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border">
                 <div
                     role="tablist"
                     aria-label={`${server.name} sections`}
@@ -313,10 +313,10 @@ export default function ShowServer({
                             aria-selected={activeTab === item.key}
                             onClick={() => handleSelectTab(item.key)}
                             className={cn(
-                                '-mb-px cursor-pointer border-b-2 px-3 py-2.5 text-[13px] font-medium transition',
+                                '-mb-px cursor-pointer border-b-2 px-3 py-2.5 text-sm font-medium transition',
                                 activeTab === item.key
-                                    ? 'border-brand text-ink'
-                                    : 'border-transparent text-soft hover:text-ink',
+                                    ? 'border-primary text-foreground'
+                                    : 'border-transparent text-muted-foreground hover:text-foreground',
                             )}
                         >
                             {item.label}
@@ -416,12 +416,12 @@ export default function ShowServer({
                                 >
                                     {!projects || projects.length === 0 ? (
                                         <div className="py-6 text-center">
-                                            <FolderGit2 className="mx-auto mb-2 size-8 text-faint" />
-                                            <p className="text-sm font-medium text-ink">
+                                            <FolderGit2 className="mx-auto mb-2 size-8 text-muted-foreground" />
+                                            <p className="text-sm font-medium text-foreground">
                                                 No projects hosted on this
                                                 server yet
                                             </p>
-                                            <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-soft">
+                                            <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
                                                 Deploy an app from your
                                                 workspace or create a new one
                                                 and link it to {server.name}.
@@ -458,7 +458,7 @@ export default function ShowServer({
                                             )}
                                         </div>
                                     ) : (
-                                        <div className="divide-y divide-line">
+                                        <div className="divide-y divide-border">
                                             {projects.map((project) => {
                                                 const matchingEnvs =
                                                     Object.values(
@@ -493,7 +493,7 @@ export default function ShowServer({
                                                                         project.name
                                                                     }
                                                                 </Link>
-                                                                <span className="rounded bg-paper px-2 py-0.5 text-[11px] font-medium text-soft capitalize">
+                                                                <span className="rounded bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground capitalize">
                                                                     {project.framework ??
                                                                         'laravel'}
                                                                 </span>
@@ -503,7 +503,7 @@ export default function ShowServer({
                                                                             key={
                                                                                 env.name
                                                                             }
-                                                                            className="rounded bg-paper px-1.5 py-0.5 font-mono text-[10px] text-soft"
+                                                                            className="rounded bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground"
                                                                         >
                                                                             {
                                                                                 env.name
@@ -512,10 +512,10 @@ export default function ShowServer({
                                                                     ),
                                                                 )}
                                                             </div>
-                                                            <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-soft">
+                                                            <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                                                                 {project.webHost ? (
                                                                     <>
-                                                                        <span className="font-mono text-ink">
+                                                                        <span className="font-mono text-foreground">
                                                                             {
                                                                                 project.webHost
                                                                             }
@@ -578,11 +578,11 @@ export default function ShowServer({
                                     <CheckingRow title="Checking cluster tools…" />
                                 ) : installedTools.length === 0 ? (
                                     <div className="py-6 text-center">
-                                        <Wrench className="mx-auto mb-2 size-8 text-faint" />
-                                        <p className="text-sm font-medium text-ink">
+                                        <Wrench className="mx-auto mb-2 size-8 text-muted-foreground" />
+                                        <p className="text-sm font-medium text-foreground">
                                             No cluster tools installed yet
                                         </p>
-                                        <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-soft">
+                                        <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
                                             Equip your server with Stalwart
                                             Mail, Authentik SSO, NetBird VPN,
                                             Vaultwarden, GlitchTip, and more in
@@ -609,7 +609,7 @@ export default function ShowServer({
                                         )}
                                     </div>
                                 ) : (
-                                    <div className="divide-y divide-line">
+                                    <div className="divide-y divide-border">
                                         {installedTools.map((tool) => {
                                             const url =
                                                 tool.url?.split(' ')[0] ?? null;
@@ -648,17 +648,17 @@ export default function ShowServer({
                                                                     {name}
                                                                 </Link>
                                                                 {tagline && (
-                                                                    <span className="max-w-[200px] truncate rounded bg-paper px-1.5 py-0.5 text-[10px] font-medium text-soft">
+                                                                    <span className="max-w-[200px] truncate rounded bg-muted/50 px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                                                                         {
                                                                             tagline
                                                                         }
                                                                     </span>
                                                                 )}
                                                             </div>
-                                                            <div className="flex flex-wrap items-center gap-2 truncate text-xs text-soft">
+                                                            <div className="flex flex-wrap items-center gap-2 truncate text-xs text-muted-foreground">
                                                                 {tool.host ? (
                                                                     <>
-                                                                        <span className="font-mono text-ink">
+                                                                        <span className="font-mono text-foreground">
                                                                             {
                                                                                 tool.host
                                                                             }
@@ -714,7 +714,7 @@ export default function ShowServer({
                             {ready && (
                                 <Card label="Connection">
                                     {errors?.terminal && (
-                                        <p className="border-b border-line px-4 py-2 text-xs text-accent">
+                                        <p className="border-b border-border px-4 py-2 text-xs text-destructive">
                                             {errors.terminal}
                                         </p>
                                     )}
@@ -933,7 +933,7 @@ export default function ShowServer({
                                 // Rare maintenance that takes everything on the server offline: here, each with
                                 // its cost spelled out, rather than next to the title where it reads as routine.
                                 <Card label="Operations">
-                                    <div className="divide-y divide-line">
+                                    <div className="divide-y divide-border">
                                         <OperationRow
                                             title="Restart server"
                                             detail="Reboots the server. Every app and project on it is offline for 1–2 minutes, then comes back on its own."
@@ -956,7 +956,7 @@ export default function ShowServer({
                                 </Card>
                             )}
                         <Card label="Danger zone" tone="danger">
-                            <p className="mt-1 mb-3 text-[13px] leading-relaxed text-soft">
+                            <p className="mt-1 mb-3 text-sm leading-relaxed text-muted-foreground">
                                 {ready
                                     ? 'Destroying deletes the server, its firewall rules and everything on it. Billing stops.'
                                     : 'Removes whatever the unfinished setup created so you stop being billed.'}
@@ -1044,8 +1044,8 @@ function OperationRow({
     return (
         <div className="flex items-start justify-between gap-4 py-3 first:pt-1 last:pb-1">
             <div className="min-w-0">
-                <p className="text-[13px] font-medium text-ink">{title}</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-soft">
+                <p className="text-sm font-medium text-foreground">{title}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                     {detail}
                 </p>
             </div>
@@ -1053,7 +1053,7 @@ function OperationRow({
                 variant="secondary"
                 size="sm"
                 onClick={onClick}
-                className="shrink-0 text-warn ring-warn/40 hover:bg-warn-tint"
+                className="shrink-0 text-warning ring-warning/40 hover:bg-warning-soft"
             >
                 {icon}
                 <span>{action}</span>
@@ -1088,13 +1088,13 @@ function NodeMetricsCard({
     if (!metrics.available) {
         return (
             <Card label="Cluster Hardware & Capacity">
-                <div className="flex items-center gap-3 py-2 text-soft">
-                    <Activity className="size-5 shrink-0 text-faint" />
+                <div className="flex items-center gap-3 py-2 text-muted-foreground">
+                    <Activity className="size-5 shrink-0 text-muted-foreground" />
                     <div className="min-w-0">
-                        <p className="text-xs font-medium text-ink">
+                        <p className="text-xs font-medium text-foreground">
                             Hardware telemetry warming up
                         </p>
-                        <p className="mt-0.5 text-[11px] text-faint">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             Metrics Server collects hardware utilization data
                             every 60 seconds. Telemetry will appear
                             automatically once ready.
@@ -1110,7 +1110,7 @@ function NodeMetricsCard({
             label="Cluster Hardware & Capacity"
             action={
                 <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-[10px] text-faint">
+                    <span className="text-xs text-muted-foreground">
                         Updated{' '}
                         {new Date(metrics.updatedAt).toLocaleTimeString([], {
                             hour: '2-digit',
@@ -1126,7 +1126,7 @@ function NodeMetricsCard({
                 </div>
             }
         >
-            <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 <div className="flex flex-col items-center justify-center p-2">
                     <RadialGauge
                         value={metrics.cpuPercent}
@@ -1156,16 +1156,16 @@ function NodeMetricsCard({
                 </div>
 
                 <div className="flex flex-col items-center justify-center p-2 text-center">
-                    <div className="flex size-[92px] flex-col items-center justify-center rounded-full border border-line bg-surface/50">
-                        <HardDrive className="size-6 text-brand" />
-                        <span className="mt-1 font-mono text-xs font-semibold text-ink">
+                    <div className="flex size-[92px] flex-col items-center justify-center rounded-full border border-border bg-card/50">
+                        <HardDrive className="size-6 text-primary" />
+                        <span className="mt-1 font-mono text-xs font-semibold text-foreground">
                             {metrics.pvcCapacity ?? 'RWO'}
                         </span>
                     </div>
-                    <p className="mt-2 text-xs font-medium text-ink">
+                    <p className="mt-2 text-xs font-medium text-foreground">
                         Persistent Storage
                     </p>
-                    <p className="font-mono text-[11px] text-faint">
+                    <p className="text-xs text-muted-foreground">
                         {metrics.pvcCount} attached{' '}
                         {metrics.pvcCount === 1 ? 'volume' : 'volumes'}
                     </p>
@@ -1175,8 +1175,8 @@ function NodeMetricsCard({
             {capacity && <MemoryBreakdownBar capacity={capacity} />}
 
             {metrics.nodes.length > 1 && (
-                <div className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface/40 p-2.5">
-                    <p className="mb-2 text-[11px] font-semibold tracking-wider text-soft uppercase">
+                <div className="mt-3 divide-y divide-border rounded-lg border border-border bg-card/40 p-2.5">
+                    <p className="mb-2 text-xs font-medium text-muted-foreground">
                         Per-Node Allocation
                     </p>
                     {metrics.nodes.map((node) => (
@@ -1184,20 +1184,20 @@ function NodeMetricsCard({
                             key={node.name}
                             className="flex items-center justify-between py-1.5 text-xs"
                         >
-                            <span className="max-w-[200px] truncate font-mono font-medium text-ink">
+                            <span className="max-w-[200px] truncate font-mono font-medium text-foreground">
                                 {node.name}
                             </span>
-                            <div className="flex items-center gap-4 font-mono text-[11px] text-soft">
+                            <div className="flex items-center gap-4 font-mono text-xs text-muted-foreground">
                                 <span>
                                     CPU:{' '}
-                                    <strong className="text-ink">
+                                    <strong className="text-foreground">
                                         {node.cpu}
                                     </strong>{' '}
                                     ({node.cpuPercent}%)
                                 </span>
                                 <span>
                                     RAM:{' '}
-                                    <strong className="text-ink">
+                                    <strong className="text-foreground">
                                         {node.memory}
                                     </strong>{' '}
                                     ({node.memoryPercent}%)
@@ -1279,16 +1279,16 @@ function MemoryBreakdownBar({ capacity }: { capacity: CapacityAssessment }) {
     ];
 
     return (
-        <div className="mt-3 rounded-lg border border-line bg-surface/40 p-3">
+        <div className="mt-3 rounded-lg border border-border bg-card/40 p-3">
             <div className="mb-2 flex items-center justify-between text-xs">
-                <span className="font-medium text-ink">
+                <span className="font-medium text-foreground">
                     Memory Breakdown ({formatMemoryBytes(total)} allocatable)
                 </span>
-                <span className="font-mono text-[11px] text-faint">
+                <span className="font-mono text-xs text-muted-foreground">
                     basis: {capacity.node.basis}
                 </span>
             </div>
-            <div className="flex h-3 w-full overflow-hidden rounded-full bg-surface">
+            <div className="flex h-3 w-full overflow-hidden rounded-full bg-card">
                 {segments.map((seg) => {
                     const pct = Math.max(0, (seg.bytes / total) * 100);
                     if (pct <= 0) return null;
@@ -1303,7 +1303,7 @@ function MemoryBreakdownBar({ capacity }: { capacity: CapacityAssessment }) {
                     );
                 })}
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-soft">
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                 {segments.map((seg) => (
                     <span
                         key={seg.key}
@@ -1317,13 +1317,13 @@ function MemoryBreakdownBar({ capacity }: { capacity: CapacityAssessment }) {
                             )}
                         />
                         <span>{seg.label}:</span>
-                        <span className="font-mono font-medium text-ink">
+                        <span className="font-medium text-foreground">
                             {formatMemoryBytes(seg.bytes)}
                         </span>
                     </span>
                 ))}
             </div>
-            <p className="mt-1.5 text-[11px] text-faint">
+            <p className="mt-1.5 text-xs text-muted-foreground">
                 k3s and the OS reserve ~{formatMemoryBytes(reserveBytes)} before
                 any app runs
             </p>
@@ -1397,7 +1397,7 @@ function DomainRow({
     const providerLabel = dnsProviderLabel(groups[0]?.provider);
 
     return (
-        <div className="border-t border-line py-2.5 first-of-type:border-t-0">
+        <div className="border-t border-border py-2.5 first-of-type:border-t-0">
             <div className="flex items-center justify-between gap-4">
                 <TwoLine
                     title="Connect a domain"
@@ -1424,19 +1424,19 @@ function DomainRow({
                 {groups.map((group) => (
                     <li
                         key={group.group}
-                        className="flex items-center justify-between gap-3 rounded-lg bg-paper px-3 py-2"
+                        className="flex items-center justify-between gap-3 rounded-lg bg-muted/50 px-3 py-2"
                     >
                         <div className="flex min-w-0 flex-1 items-center gap-2">
-                            <span className="font-mono text-xs font-semibold text-ink">
+                            <span className="font-mono text-xs font-semibold text-foreground">
                                 {group.zones.join(', ')}
                             </span>
-                            <span className="rounded bg-line/60 px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-soft uppercase">
+                            <span className="rounded bg-border/60 px-1.5 py-0.5 text-xs text-muted-foreground">
                                 {dnsProviderLabel(group.provider)}
                             </span>
                             {group.group &&
                                 group.group !==
                                     group.zones[0]?.replace(/\./g, '-') && (
-                                    <span className="rounded bg-badge px-1.5 py-0.5 font-mono text-[10px] text-faint">
+                                    <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
                                         group: {group.group}
                                     </span>
                                 )}
@@ -1458,7 +1458,7 @@ function DomainRow({
                                 }
                                 onClick={() => handleDisconnect(group)}
                                 title={`Disconnect ${group.group}`}
-                                className="text-soft hover:text-red-500"
+                                className="text-muted-foreground hover:text-red-500"
                             >
                                 <Trash2 className="size-3.5" />
                                 <span className="sr-only">
@@ -1478,7 +1478,7 @@ function DomainRow({
                     <>
                         DNS reconciliation on <strong>{server.name}</strong>{' '}
                         will stop for:{' '}
-                        <span className="font-mono text-ink">
+                        <span className="font-mono text-foreground">
                             {groupToDisconnect?.zones.join(', ')}
                         </span>
                         .
@@ -1529,7 +1529,7 @@ function SslRow({
     };
 
     return (
-        <div className="border-t border-line py-2.5">
+        <div className="border-t border-border py-2.5">
             <div className="flex items-center justify-between gap-4">
                 <TwoLine
                     title="Automatic SSL certificates"
@@ -1576,17 +1576,17 @@ function SslRow({
                 </div>
             </div>
             {blocked.length > 0 && (
-                <p className="mt-2 rounded-lg bg-warn-tint px-3 py-2 text-xs text-warn">
+                <p className="mt-2 rounded-lg bg-warning-soft px-3 py-2 text-xs text-warning">
                     These can't renew because they're outside {providerLabel}'s
                     managed domains: {blocked.join(', ')}.
                 </p>
             )}
             {unused.length > 0 && (
-                <div className="mt-2 flex items-center justify-between gap-3 rounded-lg bg-paper px-3 py-2 text-xs text-soft">
+                <div className="mt-2 flex items-center justify-between gap-3 rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
                     <span>
                         Unused certificate{unused.length > 1 ? 's' : ''} in
                         Traefik:{' '}
-                        <span className="font-mono text-ink">
+                        <span className="font-mono text-foreground">
                             {unused.join(', ')}
                         </span>
                     </span>
@@ -1610,7 +1610,7 @@ function SslRow({
                     <>
                         Unused certificates to remove from Traefik on{' '}
                         <strong>{server.name}</strong>:{' '}
-                        <span className="font-mono text-ink">
+                        <span className="font-mono text-foreground">
                             {unused.join(', ')}
                         </span>
                     </>
@@ -1757,7 +1757,7 @@ function ConfigureDnsTlsDialog({
                 role="dialog"
                 aria-modal="true"
                 className={cn(
-                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-surface shadow-2xl ring-1 ring-line transition-transform duration-300 ease-out md:max-w-2xl',
+                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-card shadow-2xl ring-1 ring-border transition-transform duration-300 ease-out md:max-w-2xl',
                     slidIn ? 'translate-x-0' : 'translate-x-full',
                 )}
                 onClick={(event) => event.stopPropagation()}
@@ -1769,9 +1769,9 @@ function ConfigureDnsTlsDialog({
                     {({ errors, processing }) => (
                         <>
                             {/* Header */}
-                            <div className="flex shrink-0 items-center justify-between border-b border-line px-6 py-4">
+                            <div className="flex shrink-0 items-center justify-between border-b border-border px-6 py-4">
                                 <div className="flex items-center gap-3">
-                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-servers/10 text-servers">
+                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                         {mode === 'ssl' ||
                                         (!hasDnsGroups && values.enable_tls) ? (
                                             <ShieldCheck className="size-5" />
@@ -1780,7 +1780,7 @@ function ConfigureDnsTlsDialog({
                                         )}
                                     </div>
                                     <div>
-                                        <h3 className="text-base font-semibold text-ink">
+                                        <h3 className="text-base font-semibold text-foreground">
                                             {!hasDnsGroups
                                                 ? 'Configure Domain & SSL'
                                                 : mode === 'ssl'
@@ -1789,7 +1789,7 @@ function ConfigureDnsTlsDialog({
                                                       : 'Automatic SSL certificates'
                                                   : 'Connect a domain'}
                                         </h3>
-                                        <p className="text-xs text-soft">
+                                        <p className="text-xs text-muted-foreground">
                                             {server.name}
                                             {server.ip ? ` (${server.ip})` : ''}
                                         </p>
@@ -1798,7 +1798,7 @@ function ConfigureDnsTlsDialog({
                                 <button
                                     type="button"
                                     onClick={handleClose}
-                                    className="rounded-lg p-1.5 text-soft transition hover:bg-badge hover:text-ink"
+                                    className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
                                     aria-label="Close"
                                 >
                                     <X className="size-4" />
@@ -1807,7 +1807,7 @@ function ConfigureDnsTlsDialog({
 
                             {/* Mode Sub-Tabs (if DNS groups already configured) */}
                             {hasDnsGroups && (
-                                <div className="flex shrink-0 border-b border-line px-6">
+                                <div className="flex shrink-0 border-b border-border px-6">
                                     <button
                                         type="button"
                                         onClick={() => {
@@ -1817,8 +1817,8 @@ function ConfigureDnsTlsDialog({
                                         className={cn(
                                             'border-b-2 px-3 py-2.5 text-xs font-medium transition',
                                             mode === 'ssl'
-                                                ? 'border-servers text-servers'
-                                                : 'border-transparent text-soft hover:text-ink',
+                                                ? 'border-primary text-primary'
+                                                : 'border-transparent text-muted-foreground hover:text-foreground',
                                         )}
                                     >
                                         SSL Certificates
@@ -1829,8 +1829,8 @@ function ConfigureDnsTlsDialog({
                                         className={cn(
                                             'border-b-2 px-3 py-2.5 text-xs font-medium transition',
                                             mode === 'domain'
-                                                ? 'border-servers text-servers'
-                                                : 'border-transparent text-soft hover:text-ink',
+                                                ? 'border-primary text-primary'
+                                                : 'border-transparent text-muted-foreground hover:text-foreground',
                                         )}
                                     >
                                         Add Domain Group
@@ -1840,7 +1840,7 @@ function ConfigureDnsTlsDialog({
 
                             {/* Scrollable Body */}
                             <div className="flex-1 [scrollbar-width:thin] space-y-4 overflow-y-auto p-6">
-                                <p className="text-sm leading-relaxed text-soft">
+                                <p className="text-sm leading-relaxed text-muted-foreground">
                                     {!hasDnsGroups
                                         ? `LaraKube automates DNS records on ${server.name} and issues Let's Encrypt certificates using DNS-01 challenges against your authoritative DNS provider.`
                                         : mode === 'ssl'
@@ -1849,11 +1849,11 @@ function ConfigureDnsTlsDialog({
                                 </p>
 
                                 {hasDnsGroups && mode === 'ssl' && (
-                                    <div className="space-y-2 rounded-xl bg-paper p-3.5">
-                                        <span className="block text-xs font-semibold tracking-wider text-soft uppercase">
+                                    <div className="space-y-2 rounded-xl bg-muted/50 p-3.5">
+                                        <span className="block text-xs font-medium text-muted-foreground">
                                             Credentials Source
                                         </span>
-                                        <label className="flex cursor-pointer items-start gap-2.5 text-xs text-ink">
+                                        <label className="flex cursor-pointer items-start gap-2.5 text-xs text-foreground">
                                             <input
                                                 type="radio"
                                                 name="reuse_option"
@@ -1861,14 +1861,14 @@ function ConfigureDnsTlsDialog({
                                                 onChange={() =>
                                                     setReuseStored(true)
                                                 }
-                                                className="mt-0.5 text-servers focus:ring-servers"
+                                                className="mt-0.5 text-primary focus:ring-primary"
                                             />
                                             <div>
                                                 <span className="font-medium">
                                                     Reuse stored credentials
                                                     from ExternalDNS
                                                 </span>
-                                                <p className="text-soft">
+                                                <p className="text-muted-foreground">
                                                     Uses the{' '}
                                                     {dnsProviderLabel(
                                                         activeDnsProvider,
@@ -1878,7 +1878,7 @@ function ConfigureDnsTlsDialog({
                                                 </p>
                                             </div>
                                         </label>
-                                        <label className="flex cursor-pointer items-start gap-2.5 text-xs text-ink">
+                                        <label className="flex cursor-pointer items-start gap-2.5 text-xs text-foreground">
                                             <input
                                                 type="radio"
                                                 name="reuse_option"
@@ -1886,14 +1886,14 @@ function ConfigureDnsTlsDialog({
                                                 onChange={() =>
                                                     setReuseStored(false)
                                                 }
-                                                className="mt-0.5 text-servers focus:ring-servers"
+                                                className="mt-0.5 text-primary focus:ring-primary"
                                             />
                                             <div>
                                                 <span className="font-medium">
                                                     Provide separate or updated
                                                     credentials
                                                 </span>
-                                                <p className="text-soft">
+                                                <p className="text-muted-foreground">
                                                     Provide fresh credentials
                                                     for{' '}
                                                     {dnsProviderLabel(
@@ -1925,7 +1925,7 @@ function ConfigureDnsTlsDialog({
                                         />
                                         {dnsGroups && dnsGroups.length > 1 && (
                                             <div className="block">
-                                                <label className="mb-1.5 block text-xs font-medium text-soft">
+                                                <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
                                                     Select ExternalDNS Group
                                                 </label>
                                                 <SelectMenu
@@ -1984,7 +1984,7 @@ function ConfigureDnsTlsDialog({
                                             }
                                         />
                                         {hasDnsGroups && mode === 'domain' && (
-                                            <div className="rounded-lg bg-surface/40 p-2.5 ring-1 ring-line/50">
+                                            <div className="rounded-lg bg-card/40 p-2.5 ring-1 ring-border/50">
                                                 <input
                                                     type="hidden"
                                                     name="enable_tls"
@@ -1994,7 +1994,7 @@ function ConfigureDnsTlsDialog({
                                                             : '0'
                                                     }
                                                 />
-                                                <label className="flex cursor-pointer items-center gap-2 text-ink">
+                                                <label className="flex cursor-pointer items-center gap-2 text-foreground">
                                                     <input
                                                         type="checkbox"
                                                         checked={
@@ -2007,7 +2007,7 @@ function ConfigureDnsTlsDialog({
                                                                     .checked,
                                                             )
                                                         }
-                                                        className="rounded border-line text-servers focus:ring-servers"
+                                                        className="rounded border-border text-primary focus:ring-primary"
                                                     />
                                                     <span className="text-xs">
                                                         Also update automatic
@@ -2020,7 +2020,7 @@ function ConfigureDnsTlsDialog({
                                     </>
                                 )}
 
-                                <p className="rounded-lg bg-paper px-3 py-2 text-xs text-soft">
+                                <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
                                     Credentials travel securely over the run
                                     environment and are stored inside your
                                     cluster as Kubernetes secrets. They are
@@ -2029,7 +2029,7 @@ function ConfigureDnsTlsDialog({
                             </div>
 
                             {/* Footer */}
-                            <div className="flex shrink-0 items-center justify-end gap-2.5 border-t border-line bg-surface px-6 py-4">
+                            <div className="flex shrink-0 items-center justify-end gap-2.5 border-t border-border bg-card px-6 py-4">
                                 <Button
                                     variant="secondary"
                                     onClick={handleClose}
@@ -2114,11 +2114,11 @@ function TeamAccessCard({
         >
             {userList.length === 0 ? (
                 <div className="py-5 text-center">
-                    <ShieldCheck className="mx-auto mb-2 size-7 text-faint" />
-                    <p className="text-sm font-medium text-ink">
+                    <ShieldCheck className="mx-auto mb-2 size-7 text-muted-foreground" />
+                    <p className="text-sm font-medium text-foreground">
                         No collaborators granted access yet
                     </p>
-                    <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-soft">
+                    <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
                         Generate scoped, secure kubeconfig files for your
                         teammates with edit, read, or admin permissions.
                     </p>
@@ -2136,7 +2136,7 @@ function TeamAccessCard({
                     </div>
                 </div>
             ) : (
-                <div className="divide-y divide-line">
+                <div className="divide-y divide-border">
                     {userList.map((user) => {
                         const hasDistinctPerson = Boolean(
                             user.person &&
@@ -2153,32 +2153,32 @@ function TeamAccessCard({
                                 className="flex items-center justify-between gap-3 py-2.5 first:pt-1 last:pb-1"
                             >
                                 <div className="flex min-w-0 items-center gap-2.5">
-                                    <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                                    <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                                         <ShieldCheck className="size-4" />
                                     </div>
                                     <div className="min-w-0 flex-1">
                                         <div className="flex min-w-0 items-center gap-1.5">
-                                            <span className="truncate text-xs font-semibold text-ink">
+                                            <span className="truncate text-xs font-semibold text-foreground">
                                                 {hasDistinctPerson
                                                     ? user.person
                                                     : user.name}
                                             </span>
                                             {hasDistinctPerson && (
-                                                <span className="shrink-0 rounded bg-paper px-1.5 py-0.5 font-mono text-[10px] text-soft">
+                                                <span className="shrink-0 rounded bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
                                                     @{user.name}
                                                 </span>
                                             )}
                                             <span
-                                                className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-medium whitespace-nowrap ${
+                                                className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-xs font-medium whitespace-nowrap ${
                                                     user.isCluster
-                                                        ? 'bg-brand/10 text-brand ring-1 ring-brand/20'
-                                                        : 'bg-line/60 text-soft'
+                                                        ? 'bg-primary/10 text-primary ring-1 ring-primary/20'
+                                                        : 'bg-border/60 text-muted-foreground'
                                                 }`}
                                             >
                                                 {roleLabel}
                                             </span>
                                         </div>
-                                        <p className="mt-0.5 truncate font-mono text-[11px] text-faint">
+                                        <p className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
                                             {user.isCluster
                                                 ? 'Cluster-wide (all namespaces)'
                                                 : `namespaces: ${user.scope || (user.namespaces && user.namespaces.length ? user.namespaces.join(', ') : 'all')}`}
@@ -2220,49 +2220,51 @@ function RevokeAccessDialog({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6 backdrop-blur-xs"
             onClick={onClose}
         >
             <div
                 role="dialog"
                 aria-modal="true"
-                className="w-full max-w-[460px] rounded-2xl bg-surface p-7 shadow-2xl ring-1 ring-line"
+                className="w-full max-w-[460px] rounded-xl bg-card p-7 shadow-2xl ring-1 ring-border"
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex items-center gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-tint text-accent">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive">
                         <Trash2 className="size-5" />
                     </div>
                     <div>
-                        <h2 className="text-lg font-semibold tracking-[-0.02em] text-ink">
+                        <h2 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
                             Revoke access for {user.name}?
                         </h2>
-                        <p className="text-xs text-soft">
+                        <p className="text-xs text-muted-foreground">
                             Off-board teammate from {server.name}
                         </p>
                     </div>
                 </div>
 
-                <p className="mt-3.5 text-xs leading-relaxed text-soft">
+                <p className="mt-3.5 text-xs leading-relaxed text-muted-foreground">
                     This deletes the ServiceAccount and RoleBindings for{' '}
-                    <span className="font-semibold text-ink">
+                    <span className="font-semibold text-foreground">
                         {displayName}
                     </span>
                     , and invalidates their active kubeconfig credentials on{' '}
-                    <span className="font-medium text-ink">{server.name}</span>.
-                    They will immediately lose access to cluster resources.
+                    <span className="font-medium text-foreground">
+                        {server.name}
+                    </span>
+                    . They will immediately lose access to cluster resources.
                 </p>
 
-                <div className="mt-4 rounded-xl border border-line bg-paper/60 p-3 text-xs">
+                <div className="mt-4 rounded-xl border border-border bg-muted/60 p-3 text-xs">
                     <div className="flex items-center justify-between">
-                        <span className="font-medium text-ink">
+                        <span className="font-medium text-foreground">
                             {user.person || user.name}
                         </span>
                         <span
-                            className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-medium ${
+                            className={`rounded px-1.5 py-0.5 font-mono text-xs font-medium ${
                                 user.isCluster
-                                    ? 'bg-brand/10 text-brand ring-1 ring-brand/20'
-                                    : 'bg-line/60 text-soft'
+                                    ? 'bg-primary/10 text-primary ring-1 ring-primary/20'
+                                    : 'bg-border/60 text-muted-foreground'
                             }`}
                         >
                             {user.isCluster
@@ -2270,7 +2272,7 @@ function RevokeAccessDialog({
                                 : user.role || 'edit'}
                         </span>
                     </div>
-                    <p className="mt-1 font-mono text-[11px] text-faint">
+                    <p className="mt-1 font-mono text-xs text-muted-foreground">
                         {user.isCluster
                             ? 'Scope: Cluster-wide (all namespaces)'
                             : `Namespaces: ${user.scope || (user.namespaces && user.namespaces.length ? user.namespaces.join(', ') : 'all')}`}
@@ -2331,14 +2333,17 @@ function GrantAccessDialog({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-            <div className="w-full max-w-md rounded-2xl bg-surface p-6 shadow-xl ring-1 ring-line">
-                <h3 className="text-lg font-semibold text-ink">
+            <div className="w-full max-w-md rounded-xl bg-card p-6 shadow-xl ring-1 ring-border">
+                <h3 className="text-lg font-semibold text-foreground">
                     Grant Teammate Access
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-soft">
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     Mints a scoped ServiceAccount, RoleBinding, and standalone
                     kubeconfig for a collaborator on{' '}
-                    <span className="font-medium text-ink">{server.name}</span>.
+                    <span className="font-medium text-foreground">
+                        {server.name}
+                    </span>
+                    .
                 </p>
 
                 <Form
@@ -2349,7 +2354,7 @@ function GrantAccessDialog({
                     {({ processing, errors }) => (
                         <>
                             <label className="block">
-                                <span className="mb-1.5 block text-xs font-medium text-soft">
+                                <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                                     Teammate Identifier
                                 </span>
                                 <input
@@ -2359,17 +2364,17 @@ function GrantAccessDialog({
                                     placeholder="e.g. alice, bob-dev"
                                     autoFocus
                                     required
-                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                 />
                                 {errors.name && (
-                                    <span className="mt-1 block text-xs text-accent">
+                                    <span className="mt-1 block text-xs text-destructive">
                                         {errors.name}
                                     </span>
                                 )}
                             </label>
 
                             <div>
-                                <span className="mb-1.5 block text-xs font-medium text-soft">
+                                <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                                     Permission Role
                                 </span>
                                 <div className="grid grid-cols-3 gap-2">
@@ -2388,8 +2393,8 @@ function GrantAccessDialog({
                                             onClick={() => setRole(r as any)}
                                             className={`rounded-lg p-2.5 text-left ring-1 transition ${
                                                 role === r
-                                                    ? 'bg-tools-tint text-ink ring-tools'
-                                                    : 'bg-paper text-soft ring-line hover:text-ink'
+                                                    ? 'bg-muted text-foreground ring-primary'
+                                                    : 'bg-muted/50 text-muted-foreground ring-border hover:text-foreground'
                                             }`}
                                         >
                                             <input
@@ -2405,7 +2410,7 @@ function GrantAccessDialog({
                                             <p className="text-xs font-semibold">
                                                 {title}
                                             </p>
-                                            <p className="mt-0.5 text-[10px] leading-tight opacity-80">
+                                            <p className="mt-0.5 text-xs leading-tight opacity-80">
                                                 {desc}
                                             </p>
                                         </button>
@@ -2423,9 +2428,9 @@ function GrantAccessDialog({
                                         onChange={(e) =>
                                             setIsCluster(e.target.checked)
                                         }
-                                        className="rounded border-line text-brand focus:ring-brand"
+                                        className="rounded border-border text-primary focus:ring-primary"
                                     />
-                                    <span className="text-xs font-medium text-ink">
+                                    <span className="text-xs font-medium text-foreground">
                                         Cluster-wide access (all namespaces)
                                     </span>
                                 </label>
@@ -2433,7 +2438,7 @@ function GrantAccessDialog({
 
                             {!isCluster && (
                                 <label className="block">
-                                    <span className="mb-1.5 block text-xs font-medium text-soft">
+                                    <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                                         Scoped Namespaces (comma-separated)
                                     </span>
                                     <input
@@ -2443,7 +2448,7 @@ function GrantAccessDialog({
                                             setScope(e.target.value)
                                         }
                                         placeholder="e.g. production, staging"
-                                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+                                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                     />
                                 </label>
                             )}
@@ -2536,7 +2541,7 @@ function TofuR2StateCard({
                         <div className="flex items-center gap-2">
                             <StatusPill tone="ok">Connected · R2</StatusPill>
                             {r2Bucket && (
-                                <span className="font-mono text-xs text-soft">
+                                <span className="font-mono text-xs text-muted-foreground">
                                     {r2Bucket}
                                 </span>
                             )}
@@ -2551,8 +2556,8 @@ function TofuR2StateCard({
                             </ExternalLinkButton>
                         )}
                     </div>
-                    <div className="flex items-center justify-between gap-2 rounded-lg bg-paper px-3 py-1.5 ring-1 ring-line/60">
-                        <code className="truncate font-mono text-[11px] text-soft">
+                    <div className="flex items-center justify-between gap-2 rounded-lg bg-muted/50 px-3 py-1.5 ring-1 ring-border/60">
+                        <code className="truncate font-mono text-xs text-muted-foreground">
                             tofu-state/{serverName}/terraform.tfstate
                         </code>
                         <CopyButton
@@ -2563,7 +2568,7 @@ function TofuR2StateCard({
                 </div>
             ) : (
                 <>
-                    <p className="mt-1 mb-3 text-[13px] leading-relaxed text-soft">
+                    <p className="mt-1 mb-3 text-sm leading-relaxed text-muted-foreground">
                         This cluster currently stores its encrypted OpenTofu
                         state locally on this machine. Migrate it to Cloudflare
                         R2 so you can recover or manage the server from another
@@ -2584,7 +2589,7 @@ function TofuR2StateCard({
                         </Button>
                     ) : (
                         <div className="space-y-3">
-                            <div className="flex items-center justify-between text-xs text-soft">
+                            <div className="flex items-center justify-between text-xs text-muted-foreground">
                                 <span>
                                     Requires a Cloudflare token with{' '}
                                     <strong>
@@ -2595,7 +2600,7 @@ function TofuR2StateCard({
                                 <ExternalLinkButton
                                     url="https://dash.cloudflare.com/profile/api-tokens"
                                     showIcon
-                                    className="inline-flex cursor-pointer items-center gap-1 font-medium text-servers hover:underline"
+                                    className="inline-flex cursor-pointer items-center gap-1 font-medium text-primary hover:underline"
                                 >
                                     Cloudflare API Tokens
                                 </ExternalLinkButton>
@@ -2610,7 +2615,7 @@ function TofuR2StateCard({
                                     }}
                                     placeholder="Paste Cloudflare API token"
                                     autoComplete="off"
-                                    className="min-w-[240px] flex-1 rounded-lg border-0 bg-paper px-3 py-2 font-mono text-xs ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                    className="min-w-[240px] flex-1 rounded-lg border-0 bg-muted/50 px-3 py-2 font-mono text-xs ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                 />
                                 <Button
                                     type="button"
@@ -2633,7 +2638,9 @@ function TofuR2StateCard({
                                 </Button>
                             </div>
                             {error && (
-                                <p className="text-xs text-accent">{error}</p>
+                                <p className="text-xs text-destructive">
+                                    {error}
+                                </p>
                             )}
                         </div>
                     )}

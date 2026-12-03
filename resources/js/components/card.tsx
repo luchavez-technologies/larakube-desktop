@@ -1,18 +1,19 @@
 import type { ReactNode } from 'react';
+import { Card as UiCard, CardContent, CardHeader } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
 const tones = {
-    default: 'bg-surface ring-line',
-    danger: 'bg-surface ring-accent-line',
-    error: 'bg-accent-tint ring-accent-line',
-    warn: 'bg-warn-tint ring-warn-line',
+    default: '',
+    danger: 'border-destructive/30',
+    error: 'border-destructive/30 bg-destructive/10',
+    warn: 'border-warning-border bg-warning-soft',
 } as const;
 
 const labelTones = {
-    default: 'text-soft',
-    danger: 'text-accent',
-    error: 'text-accent',
-    warn: 'text-warn',
+    default: 'text-foreground',
+    danger: 'text-destructive',
+    error: 'text-destructive',
+    warn: 'text-warning',
 } as const;
 
 export default function Card({
@@ -29,19 +30,13 @@ export default function Card({
     children: ReactNode;
 }) {
     return (
-        <section
-            className={cn(
-                'rounded-2xl px-5.5 py-4 ring-1 ring-inset',
-                tones[tone],
-                className,
-            )}
-        >
+        <UiCard className={cn('gap-4 py-4', tones[tone], className)}>
             {(label || action) && (
-                <div className="mb-2 flex items-center justify-between gap-3">
+                <CardHeader className="flex-row items-center justify-between gap-3 px-5">
                     {label ? (
                         <h2
                             className={cn(
-                                'text-[11px] font-medium tracking-[0.06em] uppercase',
+                                'text-base leading-none font-semibold',
                                 labelTones[tone],
                             )}
                         >
@@ -51,9 +46,9 @@ export default function Card({
                         <div />
                     )}
                     {action}
-                </div>
+                </CardHeader>
             )}
-            {children}
-        </section>
+            <CardContent className="px-5">{children}</CardContent>
+        </UiCard>
     );
 }

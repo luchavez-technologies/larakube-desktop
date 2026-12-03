@@ -269,19 +269,19 @@ export default function PlexEmptyState({
     return (
         <div className="space-y-6">
             {/* 1. Hero Header Banner */}
-            <div className="rounded-2xl border border-line bg-surface/60 p-6 backdrop-blur-xs md:p-8">
+            <div className="rounded-xl border border-border bg-card/60 p-6 backdrop-blur-xs md:p-8">
                 <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                     <div className="max-w-2xl">
-                        <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tools-tint text-tools ring-1 ring-tools/20">
+                        <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-muted text-primary ring-1 ring-primary/20">
                             <Layers className="h-5 w-5" />
                         </div>
                         <h2
                             id={headingId}
-                            className="text-xl font-semibold tracking-tight text-ink"
+                            className="text-xl font-semibold tracking-tight text-foreground"
                         >
                             Initialize Plex Commons on {server.name}
                         </h2>
-                        <p className="mt-1.5 text-[14px] leading-relaxed text-soft">
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                             Configure the cluster-wide backing engines
                             (database, cache, and S3 object storage) that all
                             tenant applications and companion tools will share.
@@ -290,8 +290,8 @@ export default function PlexEmptyState({
                     </div>
 
                     {/* Preset Picker Pills */}
-                    <div className="flex shrink-0 flex-wrap items-center gap-1.5 rounded-xl border border-line bg-surface p-1.5">
-                        <span className="px-2 text-[11px] font-medium tracking-wider text-soft uppercase">
+                    <div className="flex shrink-0 flex-wrap items-center gap-1.5 rounded-xl border border-border bg-card p-1.5">
+                        <span className="px-2 text-xs font-medium text-muted-foreground">
                             Presets:
                         </span>
                         <button
@@ -300,8 +300,8 @@ export default function PlexEmptyState({
                             className={cn(
                                 'flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition',
                                 activePreset === 'modern'
-                                    ? 'bg-tools text-white shadow-xs'
-                                    : 'text-soft hover:bg-line/40 hover:text-ink',
+                                    ? 'bg-primary text-primary-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:bg-border/40 hover:text-foreground',
                             )}
                         >
                             <Sparkles className="size-3.5" />
@@ -313,8 +313,8 @@ export default function PlexEmptyState({
                             className={cn(
                                 'flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition',
                                 activePreset === 'laravel-classic'
-                                    ? 'bg-tools text-white shadow-xs'
-                                    : 'text-soft hover:bg-line/40 hover:text-ink',
+                                    ? 'bg-primary text-primary-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:bg-border/40 hover:text-foreground',
                             )}
                         >
                             <Database className="size-3.5" />
@@ -326,8 +326,8 @@ export default function PlexEmptyState({
                             className={cn(
                                 'flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition',
                                 activePreset === 'minimal'
-                                    ? 'bg-tools text-white shadow-xs'
-                                    : 'text-soft hover:bg-line/40 hover:text-ink',
+                                    ? 'bg-primary text-primary-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:bg-border/40 hover:text-foreground',
                             )}
                         >
                             <Cpu className="size-3.5" />
@@ -339,8 +339,8 @@ export default function PlexEmptyState({
                             className={cn(
                                 'flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition',
                                 activePreset === 'full'
-                                    ? 'bg-tools text-white shadow-xs'
-                                    : 'text-soft hover:bg-line/40 hover:text-ink',
+                                    ? 'bg-primary text-primary-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:bg-border/40 hover:text-foreground',
                             )}
                         >
                             <Zap className="size-3.5" />
@@ -353,19 +353,19 @@ export default function PlexEmptyState({
             {/* 2. Interactive Setup Form */}
             <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Step 1: Database Engine Selection */}
-                <div className="rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-xs">
+                <div className="rounded-xl border border-border bg-card/70 p-6 backdrop-blur-xs">
                     <div className="mb-4 flex items-center justify-between">
                         <div>
                             <div className="flex items-center gap-2">
-                                <Database className="size-4 text-tools" />
-                                <h3 className="text-sm font-semibold tracking-tight text-ink">
+                                <Database className="size-4 text-primary" />
+                                <h3 className="text-sm font-semibold tracking-tight text-foreground">
                                     1. Primary Relational Database
                                 </h3>
-                                <span className="rounded-md bg-tools-tint px-2 py-0.5 text-[10px] font-semibold tracking-wide text-tools uppercase">
+                                <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-primary">
                                     Required
                                 </span>
                             </div>
-                            <p className="mt-1 text-xs text-soft">
+                            <p className="mt-1 text-xs text-muted-foreground">
                                 Shared relational database instance. Tenants
                                 receive isolated databases and credentials on
                                 join.
@@ -374,13 +374,13 @@ export default function PlexEmptyState({
                     </div>
 
                     {compatibilityTools.length > 0 && (
-                        <div className="mb-4 rounded-xl border border-line bg-paper/70 p-3.5">
+                        <div className="mb-4 rounded-xl border border-border bg-muted/70 p-3.5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div>
-                                    <div className="text-xs font-semibold text-ink">
+                                    <div className="text-xs font-semibold text-foreground">
                                         Plan apps you expect to install
                                     </div>
-                                    <p className="text-[11px] text-soft">
+                                    <p className="text-xs text-muted-foreground">
                                         Select Cluster Apps to highlight the
                                         most compatible relational database
                                         engine.
@@ -390,14 +390,14 @@ export default function PlexEmptyState({
                                     <button
                                         type="button"
                                         onClick={() => setPlannedAppSlugs([])}
-                                        className="text-[11px] font-medium text-soft underline-offset-2 hover:text-ink hover:underline"
+                                        className="text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
                                     >
                                         Clear ({plannedAppSlugs.length})
                                     </button>
                                 )}
                             </div>
                             <div className="relative mt-2.5">
-                                <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-soft" />
+                                <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                                 <input
                                     type="search"
                                     value={plannedAppQuery}
@@ -405,7 +405,7 @@ export default function PlexEmptyState({
                                         setPlannedAppQuery(e.target.value)
                                     }
                                     placeholder="Filter apps (e.g. n8n, ghost, wordpress)..."
-                                    className="w-full rounded-lg border border-line bg-surface py-1.5 pr-3 pl-8 text-xs text-ink placeholder:text-faint focus:border-tools focus:outline-none"
+                                    className="w-full rounded-lg border border-border bg-card py-1.5 pr-3 pl-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
                                 />
                             </div>
                             <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -422,10 +422,10 @@ export default function PlexEmptyState({
                                                 togglePlannedApp(tool.slug)
                                             }
                                             className={cn(
-                                                'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium ring-1 transition',
+                                                'inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium ring-1 transition',
                                                 active
-                                                    ? 'bg-tools-tint text-tools ring-tools/40'
-                                                    : 'bg-surface text-soft ring-line hover:text-ink',
+                                                    ? 'bg-muted text-primary ring-primary/40'
+                                                    : 'bg-card text-muted-foreground ring-border hover:text-foreground',
                                             )}
                                         >
                                             {active && (
@@ -484,10 +484,10 @@ export default function PlexEmptyState({
                                     className={cn(
                                         'group relative flex cursor-pointer flex-col justify-between rounded-xl border p-4 transition',
                                         dbEngine === card.engine
-                                            ? 'border-tools bg-tools-tint/30 ring-1 ring-tools'
+                                            ? 'border-primary bg-muted/30 ring-1 ring-primary'
                                             : isBestFit
-                                              ? 'border-emerald-500/50 bg-emerald-500/[0.04] hover:border-tools/40'
-                                              : 'border-line bg-surface hover:border-tools/40 hover:bg-paper',
+                                              ? 'border-emerald-500/50 bg-emerald-500/[0.04] hover:border-primary/40'
+                                              : 'border-border bg-card hover:border-primary/40 hover:bg-muted/50',
                                     )}
                                 >
                                     <div>
@@ -497,38 +497,38 @@ export default function PlexEmptyState({
                                                 size="sm"
                                             />
                                             {dbEngine === card.engine ? (
-                                                <CheckCircle2 className="size-4 text-tools" />
+                                                <CheckCircle2 className="size-4 text-primary" />
                                             ) : (
-                                                <div className="size-4 rounded-full border border-line" />
+                                                <div className="size-4 rounded-full border border-border" />
                                             )}
                                         </div>
                                         <div className="mt-3">
                                             <div className="flex flex-wrap items-center gap-1.5">
-                                                <span className="text-sm font-semibold text-ink">
+                                                <span className="text-sm font-semibold text-foreground">
                                                     {card.title}
                                                 </span>
                                                 <span
                                                     className={cn(
-                                                        'rounded px-1.5 py-0.5 text-[10px] font-medium',
+                                                        'rounded px-1.5 py-0.5 text-xs font-medium',
                                                         card.badgeClass,
                                                     )}
                                                 >
                                                     {card.badge}
                                                 </span>
                                                 {isBestFit && (
-                                                    <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                                                    <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                                                         Best Fit
                                                     </span>
                                                 )}
                                             </div>
-                                            <p className="mt-1 text-xs leading-relaxed text-soft">
+                                            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                                                 {card.description}
                                             </p>
                                         </div>
                                     </div>
 
                                     {(planned.total > 0 || matrixEntry) && (
-                                        <div className="mt-3 border-t border-line/70 pt-2.5 text-[11px]">
+                                        <div className="mt-3 border-t border-border/70 pt-2.5 text-xs">
                                             {planned.total > 0 ? (
                                                 <div className="space-y-1">
                                                     <div
@@ -539,8 +539,8 @@ export default function PlexEmptyState({
                                                                 ? 'text-emerald-700 dark:text-emerald-300'
                                                                 : planned.matched >
                                                                     0
-                                                                  ? 'text-ink'
-                                                                  : 'text-soft',
+                                                                  ? 'text-foreground'
+                                                                  : 'text-muted-foreground',
                                                         )}
                                                     >
                                                         Matches{' '}
@@ -550,7 +550,7 @@ export default function PlexEmptyState({
                                                     {planned
                                                         .standaloneFallbackNames
                                                         .length > 0 && (
-                                                        <div className="text-[10px] text-soft">
+                                                        <div className="text-xs text-muted-foreground">
                                                             Standalone SQLite
                                                             fallback:{' '}
                                                             {planned.standaloneFallbackNames.join(
@@ -560,7 +560,7 @@ export default function PlexEmptyState({
                                                     )}
                                                     {planned.incompatibleNames
                                                         .length > 0 && (
-                                                        <div className="text-[10px] text-amber-600 dark:text-amber-400">
+                                                        <div className="text-xs text-amber-600 dark:text-amber-400">
                                                             Incompatible:{' '}
                                                             {planned.incompatibleNames.join(
                                                                 ', ',
@@ -571,10 +571,10 @@ export default function PlexEmptyState({
                                             ) : (
                                                 matrixEntry && (
                                                     <div className="space-y-1.5">
-                                                        <div className="flex items-center justify-between text-soft">
+                                                        <div className="flex items-center justify-between text-muted-foreground">
                                                             <span>
                                                                 Supports{' '}
-                                                                <strong className="font-semibold text-ink">
+                                                                <strong className="font-semibold text-foreground">
                                                                     {
                                                                         matrixEntry
                                                                             .counts
@@ -586,7 +586,7 @@ export default function PlexEmptyState({
                                                             {matrixEntry.counts
                                                                 .community >
                                                                 0 && (
-                                                                <span className="text-[10px]">
+                                                                <span className="text-xs">
                                                                     {
                                                                         matrixEntry
                                                                             .counts
@@ -615,7 +615,7 @@ export default function PlexEmptyState({
                                                                                 key={
                                                                                     app.slug
                                                                                 }
-                                                                                className="rounded bg-badge px-1.5 py-0.5 text-[10px] text-soft"
+                                                                                className="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground"
                                                                             >
                                                                                 {
                                                                                     app.name
@@ -637,19 +637,19 @@ export default function PlexEmptyState({
                 </div>
 
                 {/* Step 2: Cache & In-Memory Store */}
-                <div className="rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-xs">
+                <div className="rounded-xl border border-border bg-card/70 p-6 backdrop-blur-xs">
                     <div className="mb-4 flex items-center justify-between">
                         <div>
                             <div className="flex items-center gap-2">
-                                <Zap className="size-4 text-tools" />
-                                <h3 className="text-sm font-semibold tracking-tight text-ink">
+                                <Zap className="size-4 text-primary" />
+                                <h3 className="text-sm font-semibold tracking-tight text-foreground">
                                     2. In-Memory Cache & Message Broker
                                 </h3>
-                                <span className="rounded-md bg-tools-tint px-2 py-0.5 text-[10px] font-semibold tracking-wide text-tools uppercase">
+                                <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-primary">
                                     Recommended
                                 </span>
                             </div>
-                            <p className="mt-1 text-xs text-soft">
+                            <p className="mt-1 text-xs text-muted-foreground">
                                 Shared Valkey 8.0 instance (100% drop-in Redis
                                 replacement). Tenants receive isolated database
                                 indexes (DB 0–15) or key prefixes.
@@ -662,25 +662,25 @@ export default function PlexEmptyState({
                         className={cn(
                             'group relative flex cursor-pointer items-start justify-between rounded-xl border p-4 transition',
                             enableRedis
-                                ? 'border-tools bg-tools-tint/30 ring-1 ring-tools'
-                                : 'border-line bg-surface hover:border-tools/40 hover:bg-paper',
+                                ? 'border-primary bg-muted/30 ring-1 ring-primary'
+                                : 'border-border bg-card hover:border-primary/40 hover:bg-muted/50',
                         )}
                     >
                         <div className="flex items-start gap-3.5">
                             <ToolLogo slug="valkey" size="sm" />
                             <div>
                                 <div className="flex items-center gap-1.5">
-                                    <span className="text-sm font-semibold text-ink">
+                                    <span className="text-sm font-semibold text-foreground">
                                         Valkey 8.0
                                     </span>
-                                    <span className="rounded bg-sky-500/10 px-1.5 py-0.5 text-[10px] font-medium text-sky-600 dark:text-sky-400">
+                                    <span className="rounded bg-sky-500/10 px-1.5 py-0.5 text-xs font-medium text-sky-600 dark:text-sky-400">
                                         Redis-Compatible
                                     </span>
-                                    <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-600 dark:text-rose-400">
+                                    <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                                         Port 6379
                                     </span>
                                 </div>
-                                <p className="mt-1 text-xs text-soft">
+                                <p className="mt-1 text-xs text-muted-foreground">
                                     The Linux Foundation's high-performance,
                                     open-source Redis fork. Wire-compatible with
                                     all Laravel Redis drivers, cache, session
@@ -691,30 +691,30 @@ export default function PlexEmptyState({
 
                         <div className="shrink-0 pt-1">
                             {enableRedis ? (
-                                <div className="flex size-5 items-center justify-center rounded-md bg-tools text-white">
+                                <div className="flex size-5 items-center justify-center rounded-md bg-primary text-primary-foreground">
                                     <Check className="size-3.5" />
                                 </div>
                             ) : (
-                                <div className="size-5 rounded-md border border-line" />
+                                <div className="size-5 rounded-md border border-border" />
                             )}
                         </div>
                     </div>
                 </div>
 
                 {/* Step 3: S3 Object Storage */}
-                <div className="rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-xs">
+                <div className="rounded-xl border border-border bg-card/70 p-6 backdrop-blur-xs">
                     <div className="mb-4 flex items-center justify-between">
                         <div>
                             <div className="flex items-center gap-2">
-                                <HardDrive className="size-4 text-tools" />
-                                <h3 className="text-sm font-semibold tracking-tight text-ink">
+                                <HardDrive className="size-4 text-primary" />
+                                <h3 className="text-sm font-semibold tracking-tight text-foreground">
                                     3. S3-Compatible Object Storage
                                 </h3>
-                                <span className="rounded-md bg-line px-2 py-0.5 text-[10px] font-medium tracking-wide text-soft uppercase">
+                                <span className="rounded-md bg-border px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                     Optional
                                 </span>
                             </div>
-                            <p className="mt-1 text-xs text-soft">
+                            <p className="mt-1 text-xs text-muted-foreground">
                                 Shared blob storage. Tenants get dedicated S3
                                 buckets without spinning up redundant storage
                                 pods.
@@ -729,28 +729,28 @@ export default function PlexEmptyState({
                             className={cn(
                                 'group relative cursor-pointer rounded-xl border p-4 transition',
                                 storageEngine === 'seaweedfs'
-                                    ? 'border-tools bg-tools-tint/30 ring-1 ring-tools'
-                                    : 'border-line bg-surface hover:border-tools/40 hover:bg-paper',
+                                    ? 'border-primary bg-muted/30 ring-1 ring-primary'
+                                    : 'border-border bg-card hover:border-primary/40 hover:bg-muted/50',
                             )}
                         >
                             <div className="flex items-start justify-between">
                                 <ToolLogo slug="seaweedfs" size="sm" />
                                 {storageEngine === 'seaweedfs' ? (
-                                    <CheckCircle2 className="size-4 text-tools" />
+                                    <CheckCircle2 className="size-4 text-primary" />
                                 ) : (
-                                    <div className="size-4 rounded-full border border-line" />
+                                    <div className="size-4 rounded-full border border-border" />
                                 )}
                             </div>
                             <div className="mt-3">
                                 <div className="flex items-center gap-1.5">
-                                    <span className="text-sm font-semibold text-ink">
+                                    <span className="text-sm font-semibold text-foreground">
                                         SeaweedFS
                                     </span>
-                                    <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                                    <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                                         Fast & Lean
                                     </span>
                                 </div>
-                                <p className="mt-1 text-xs leading-relaxed text-soft">
+                                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                                     High-performance S3 storage with minimal RAM
                                     usage (~256MB). Recommended for VPS.
                                 </p>
@@ -763,25 +763,25 @@ export default function PlexEmptyState({
                             className={cn(
                                 'group relative cursor-pointer rounded-xl border p-4 transition',
                                 storageEngine === 'none'
-                                    ? 'border-tools bg-tools-tint/30 ring-1 ring-tools'
-                                    : 'border-line bg-surface hover:border-tools/40 hover:bg-paper',
+                                    ? 'border-primary bg-muted/30 ring-1 ring-primary'
+                                    : 'border-border bg-card hover:border-primary/40 hover:bg-muted/50',
                             )}
                         >
                             <div className="flex items-start justify-between">
-                                <div className="flex size-8 items-center justify-center rounded-lg bg-line/60 text-soft">
+                                <div className="flex size-8 items-center justify-center rounded-lg bg-border/60 text-muted-foreground">
                                     <XCircle className="size-4" />
                                 </div>
                                 {storageEngine === 'none' ? (
-                                    <CheckCircle2 className="size-4 text-tools" />
+                                    <CheckCircle2 className="size-4 text-primary" />
                                 ) : (
-                                    <div className="size-4 rounded-full border border-line" />
+                                    <div className="size-4 rounded-full border border-border" />
                                 )}
                             </div>
                             <div className="mt-3">
-                                <span className="text-sm font-semibold text-ink">
+                                <span className="text-sm font-semibold text-foreground">
                                     No Shared S3
                                 </span>
-                                <p className="mt-1 text-xs leading-relaxed text-soft">
+                                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                                     Skip object storage on Commons. Tenants will
                                     use external cloud S3 (AWS or Cloudflare
                                     R2).
@@ -792,18 +792,18 @@ export default function PlexEmptyState({
                 </div>
 
                 {/* Step 4: Companion Acceleration Engines */}
-                <div className="rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-xs">
+                <div className="rounded-xl border border-border bg-card/70 p-6 backdrop-blur-xs">
                     <div className="mb-4">
                         <div className="flex items-center gap-2">
-                            <ServerIcon className="size-4 text-tools" />
-                            <h3 className="text-sm font-semibold tracking-tight text-ink">
+                            <ServerIcon className="size-4 text-primary" />
+                            <h3 className="text-sm font-semibold tracking-tight text-foreground">
                                 4. Optional Companion Acceleration Engines
                             </h3>
-                            <span className="rounded-md bg-line px-2 py-0.5 text-[10px] font-medium tracking-wide text-soft uppercase">
+                            <span className="rounded-md bg-border px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                 Opt-in
                             </span>
                         </div>
-                        <p className="mt-1 text-xs text-soft">
+                        <p className="mt-1 text-xs text-muted-foreground">
                             Specialized services shared by all applications on
                             this cluster. You can also add these later anytime.
                         </p>
@@ -818,19 +818,19 @@ export default function PlexEmptyState({
                             className={cn(
                                 'group relative flex cursor-pointer items-start justify-between rounded-xl border p-4 transition',
                                 enableMeilisearch
-                                    ? 'border-tools bg-tools-tint/30 ring-1 ring-tools'
-                                    : 'border-line bg-surface hover:border-tools/40 hover:bg-paper',
+                                    ? 'border-primary bg-muted/30 ring-1 ring-primary'
+                                    : 'border-border bg-card hover:border-primary/40 hover:bg-muted/50',
                             )}
                         >
                             <div className="flex items-start gap-3">
                                 <ToolLogo slug="meilisearch" size="sm" />
                                 <div>
                                     <div className="flex items-center gap-1.5">
-                                        <span className="text-sm font-semibold text-ink">
+                                        <span className="text-sm font-semibold text-foreground">
                                             Meilisearch Search Engine
                                         </span>
                                     </div>
-                                    <p className="mt-1 text-xs text-soft">
+                                    <p className="mt-1 text-xs text-muted-foreground">
                                         Typo-tolerant, lightning-fast full-text
                                         search for Laravel Scout. Port 7700.
                                     </p>
@@ -838,11 +838,11 @@ export default function PlexEmptyState({
                             </div>
                             <div className="shrink-0 pt-1">
                                 {enableMeilisearch ? (
-                                    <div className="flex size-5 items-center justify-center rounded-md bg-tools text-white">
+                                    <div className="flex size-5 items-center justify-center rounded-md bg-primary text-primary-foreground">
                                         <Check className="size-3.5" />
                                     </div>
                                 ) : (
-                                    <div className="size-5 rounded-md border border-line" />
+                                    <div className="size-5 rounded-md border border-border" />
                                 )}
                             </div>
                         </div>
@@ -853,19 +853,19 @@ export default function PlexEmptyState({
                             className={cn(
                                 'group relative flex cursor-pointer items-start justify-between rounded-xl border p-4 transition',
                                 enableChrome
-                                    ? 'border-tools bg-tools-tint/30 ring-1 ring-tools'
-                                    : 'border-line bg-surface hover:border-tools/40 hover:bg-paper',
+                                    ? 'border-primary bg-muted/30 ring-1 ring-primary'
+                                    : 'border-border bg-card hover:border-primary/40 hover:bg-muted/50',
                             )}
                         >
                             <div className="flex items-start gap-3">
                                 <ToolLogo slug="headless-shell" size="sm" />
                                 <div>
                                     <div className="flex items-center gap-1.5">
-                                        <span className="text-sm font-semibold text-ink">
+                                        <span className="text-sm font-semibold text-foreground">
                                             Headless Chrome (Renderer)
                                         </span>
                                     </div>
-                                    <p className="mt-1 text-xs text-soft">
+                                    <p className="mt-1 text-xs text-muted-foreground">
                                         Chromium rendering container for PDF
                                         generation, Puppeteer, and Browsershot.
                                         Port 9222.
@@ -874,11 +874,11 @@ export default function PlexEmptyState({
                             </div>
                             <div className="shrink-0 pt-1">
                                 {enableChrome ? (
-                                    <div className="flex size-5 items-center justify-center rounded-md bg-tools text-white">
+                                    <div className="flex size-5 items-center justify-center rounded-md bg-primary text-primary-foreground">
                                         <Check className="size-3.5" />
                                     </div>
                                 ) : (
-                                    <div className="size-5 rounded-md border border-line" />
+                                    <div className="size-5 rounded-md border border-border" />
                                 )}
                             </div>
                         </div>
@@ -886,11 +886,11 @@ export default function PlexEmptyState({
                 </div>
 
                 {/* 3. Review & Launch Action Bar */}
-                <div className="rounded-2xl border border-line bg-paper/60 p-6">
+                <div className="rounded-xl border border-border bg-muted/60 p-6">
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div className="space-y-2">
                             <div className="flex items-center gap-2">
-                                <span className="text-xs font-semibold tracking-wider text-ink uppercase">
+                                <span className="text-xs font-medium text-foreground">
                                     Configured Engines (
                                     {selectedServices.length}
                                     ):
@@ -899,7 +899,7 @@ export default function PlexEmptyState({
                                     {selectedServices.map((service) => (
                                         <span
                                             key={service}
-                                            className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-0.5 text-xs font-medium text-ink"
+                                            className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-xs font-medium text-foreground"
                                         >
                                             <span className="size-1.5 rounded-full bg-emerald-500" />
                                             {service}
@@ -908,9 +908,9 @@ export default function PlexEmptyState({
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-3 text-xs text-soft">
+                            <div className="flex items-center gap-3 text-xs text-muted-foreground">
                                 <span className="flex items-center gap-1">
-                                    <Cpu className="size-3.5 text-tools" />
+                                    <Cpu className="size-3.5 text-primary" />
                                     Estimated Memory: {estimatedMemory}
                                 </span>
                                 <span>•</span>
@@ -918,8 +918,8 @@ export default function PlexEmptyState({
                             </div>
 
                             {/* CLI Equivalent Preview */}
-                            <div className="flex items-center gap-2 font-mono text-[11px] text-soft">
-                                <Terminal className="size-3.5 shrink-0 text-soft" />
+                            <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+                                <Terminal className="size-3.5 shrink-0 text-muted-foreground" />
                                 <span className="truncate">
                                     {commandPreview}
                                 </span>

@@ -146,7 +146,7 @@ export default function WorkersQueuesCard() {
             }
         >
             {!open ? (
-                <p className="text-sm text-soft">
+                <p className="text-sm text-muted-foreground">
                     Live NativePHP child processes (<code>
                         queue_default
                     </code>,{' '}
@@ -155,16 +155,16 @@ export default function WorkersQueuesCard() {
                     controls.
                 </p>
             ) : !snapshot ? (
-                <p className="text-sm text-soft">
+                <p className="text-sm text-muted-foreground">
                     Loading runtime workers &amp; queues…
                 </p>
             ) : (
                 <div className="space-y-5">
                     <div>
-                        <p className="mb-2 text-xs font-medium tracking-wider text-soft uppercase">
+                        <p className="mb-2 text-xs font-medium text-muted-foreground">
                             Child Processes ({snapshot.processes.length})
                         </p>
-                        <div className="divide-y divide-line rounded-xl border border-line">
+                        <div className="divide-y divide-border rounded-xl border border-border">
                             {snapshot.processes.map((proc) => (
                                 <div
                                     key={proc.alias}
@@ -179,16 +179,16 @@ export default function WorkersQueuesCard() {
                                                     : 'bg-rose-500',
                                             )}
                                         />
-                                        <code className="truncate font-mono text-xs text-ink">
+                                        <code className="truncate font-mono text-xs text-foreground">
                                             {proc.alias}
                                         </code>
-                                        <span className="rounded bg-surface px-1.5 py-0.5 text-[11px] text-soft">
+                                        <span className="rounded bg-card px-1.5 py-0.5 text-xs text-muted-foreground">
                                             {proc.kind === 'system'
                                                 ? 'worker'
                                                 : 'cli run'}
                                         </span>
                                         {proc.pid !== null && (
-                                            <span className="font-mono text-[11px] text-soft">
+                                            <span className="font-mono text-xs text-muted-foreground">
                                                 PID {proc.pid}
                                             </span>
                                         )}
@@ -238,35 +238,35 @@ export default function WorkersQueuesCard() {
                     </div>
 
                     <div>
-                        <p className="mb-2 text-xs font-medium tracking-wider text-soft uppercase">
+                        <p className="mb-2 text-xs font-medium text-muted-foreground">
                             Queued Jobs ({snapshot.pending.total})
                         </p>
                         {snapshot.pending.items.length === 0 ? (
-                            <p className="rounded-xl border border-line px-3 py-2 text-xs text-soft">
+                            <p className="rounded-xl border border-border px-3 py-2 text-xs text-muted-foreground">
                                 No pending jobs in the queue.
                             </p>
                         ) : (
-                            <div className="divide-y divide-line rounded-xl border border-line">
+                            <div className="divide-y divide-border rounded-xl border border-border">
                                 {snapshot.pending.items.map((job) => (
                                     <div
                                         key={job.id}
                                         className="flex items-center justify-between gap-3 px-3 py-2 text-xs"
                                     >
                                         <div className="min-w-0">
-                                            <p className="truncate font-mono text-ink">
+                                            <p className="truncate font-mono text-foreground">
                                                 {job.name}
                                             </p>
-                                            <p className="text-soft">
+                                            <p className="text-muted-foreground">
                                                 queue: {job.queue} · attempts:{' '}
                                                 {job.attempts}
                                             </p>
                                         </div>
                                         <span
                                             className={cn(
-                                                'shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium',
+                                                'shrink-0 rounded px-1.5 py-0.5 text-xs font-medium',
                                                 job.reserved
                                                     ? 'bg-amber-500/15 text-amber-600'
-                                                    : 'bg-surface text-soft',
+                                                    : 'bg-card text-muted-foreground',
                                             )}
                                         >
                                             {job.reserved
@@ -281,7 +281,7 @@ export default function WorkersQueuesCard() {
 
                     <div>
                         <div className="mb-2 flex items-center justify-between gap-2">
-                            <p className="text-xs font-medium tracking-wider text-soft uppercase">
+                            <p className="text-xs font-medium text-muted-foreground">
                                 Failed Jobs ({snapshot.failed.total})
                             </p>
                             {snapshot.failed.total > 0 && (
@@ -320,11 +320,11 @@ export default function WorkersQueuesCard() {
                             )}
                         </div>
                         {snapshot.failed.items.length === 0 ? (
-                            <p className="rounded-xl border border-line px-3 py-2 text-xs text-soft">
+                            <p className="rounded-xl border border-border px-3 py-2 text-xs text-muted-foreground">
                                 No failed jobs.
                             </p>
                         ) : (
-                            <div className="divide-y divide-line rounded-xl border border-line">
+                            <div className="divide-y divide-border rounded-xl border border-border">
                                 {snapshot.failed.items.map((job) => {
                                     const expanded = Boolean(
                                         expandedFailed[job.uuid],
@@ -344,18 +344,18 @@ export default function WorkersQueuesCard() {
                                                     className="flex min-w-0 flex-1 items-start gap-1.5 text-left"
                                                 >
                                                     {expanded ? (
-                                                        <ChevronDown className="mt-0.5 size-3.5 shrink-0 text-soft" />
+                                                        <ChevronDown className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                                                     ) : (
-                                                        <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-soft" />
+                                                        <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                                                     )}
                                                     <div className="min-w-0">
-                                                        <p className="truncate font-mono text-ink">
+                                                        <p className="truncate font-mono text-foreground">
                                                             {job.name}
                                                         </p>
                                                         <p className="truncate text-rose-600">
                                                             {job.summary}
                                                         </p>
-                                                        <p className="text-[11px] text-soft">
+                                                        <p className="text-xs text-muted-foreground">
                                                             queue: {job.queue} ·{' '}
                                                             {job.failedAt}
                                                         </p>
@@ -381,7 +381,7 @@ export default function WorkersQueuesCard() {
                                                 </Button>
                                             </div>
                                             {expanded && (
-                                                <pre className="mt-2 max-h-48 overflow-auto rounded-lg bg-term p-2 font-mono text-[11px] whitespace-pre-wrap text-term-bright">
+                                                <pre className="mt-2 max-h-48 overflow-auto rounded-lg bg-term p-2 font-mono text-xs whitespace-pre-wrap text-term-bright">
                                                     {job.exception}
                                                 </pre>
                                             )}

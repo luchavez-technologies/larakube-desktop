@@ -124,7 +124,7 @@ export default function ManageToolDrawer({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex justify-end bg-ink/45 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
             onClick={onClose}
         >
             <div
@@ -132,18 +132,18 @@ export default function ManageToolDrawer({
                 aria-modal="true"
                 aria-label={`Manage ${name}`}
                 className={cn(
-                    'flex h-full w-full max-w-[500px] flex-col overflow-hidden bg-surface shadow-2xl transition-transform duration-300 ease-out',
+                    'flex h-full w-full max-w-[500px] flex-col overflow-hidden bg-card shadow-2xl transition-transform duration-300 ease-out',
                     slidIn ? 'translate-x-0' : 'translate-x-full',
                 )}
                 onClick={(event) => event.stopPropagation()}
             >
                 {/* Header */}
-                <div className="flex items-start justify-between border-b border-line/60 px-6 py-5">
+                <div className="flex items-start justify-between border-b border-border/60 px-6 py-5">
                     <div className="flex min-w-0 items-start gap-3.5">
                         <ToolLogo tool={tool} size="lg" />
                         <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                                <h2 className="truncate text-base font-semibold text-ink">
+                                <h2 className="truncate text-base font-semibold text-foreground">
                                     {name}
                                 </h2>
                                 <StatusPill
@@ -155,19 +155,19 @@ export default function ManageToolDrawer({
                                 </StatusPill>
                             </div>
                             {tagline && (
-                                <p className="mt-0.5 line-clamp-1 text-xs text-soft">
+                                <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
                                     {tagline}
                                 </p>
                             )}
                             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                                <span className="inline-flex items-center gap-1 rounded-md bg-badge px-2 py-0.5 text-[10px] font-medium text-soft">
+                                <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                     <Server className="size-2.5" />
                                     {server.name}
                                 </span>
                                 {cats.map((cat) => (
                                     <span
                                         key={cat}
-                                        className="rounded-md bg-badge/80 px-1.5 py-0.5 text-[10px] font-medium text-soft capitalize ring-1 ring-line/40"
+                                        className="rounded-md bg-muted/80 px-1.5 py-0.5 text-xs font-medium text-muted-foreground capitalize ring-1 ring-border/40"
                                     >
                                         {categoryLabel(cat)}
                                     </span>
@@ -178,7 +178,7 @@ export default function ManageToolDrawer({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1 text-soft transition hover:bg-paper hover:text-ink"
+                        className="rounded-lg p-1 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                         title="Close panel"
                     >
                         <X className="size-4" />
@@ -201,7 +201,7 @@ export default function ManageToolDrawer({
                                 <ExternalLink className="size-4" />
                                 <span>Open {name}</span>
                             </ExternalLinkButton>
-                            <div className="shrink-0 rounded-xl bg-badge p-1 ring-1 ring-line/60">
+                            <div className="shrink-0 rounded-xl bg-muted p-1 ring-1 ring-border/60">
                                 <QrCodePopover
                                     url={url}
                                     title={name}
@@ -212,13 +212,13 @@ export default function ManageToolDrawer({
                     )}
 
                     {/* Access Card */}
-                    <div className="rounded-2xl bg-surface p-4 ring-1 ring-line">
+                    <div className="rounded-xl bg-card p-4 ring-1 ring-border">
                         <div className="mb-3 flex items-center justify-between">
-                            <span className="text-[11px] font-semibold tracking-wider text-faint uppercase">
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Access
                             </span>
                             {tool.host && (
-                                <span className="text-[10px] text-faint">
+                                <span className="text-xs text-muted-foreground">
                                     Public Ingress
                                 </span>
                             )}
@@ -226,11 +226,11 @@ export default function ManageToolDrawer({
                         <div className="space-y-3 text-xs">
                             {url ? (
                                 isRebinding ? (
-                                    <div className="space-y-3.5 rounded-xl border border-line bg-paper/60 p-3.5">
+                                    <div className="space-y-3.5 rounded-xl border border-border bg-muted/60 p-3.5">
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-1.5">
-                                                <ArrowRightLeft className="size-3.5 text-ink" />
-                                                <span className="text-xs font-semibold text-ink">
+                                                <ArrowRightLeft className="size-3.5 text-foreground" />
+                                                <span className="text-xs font-semibold text-foreground">
                                                     Change Host
                                                 </span>
                                             </div>
@@ -239,17 +239,17 @@ export default function ManageToolDrawer({
                                             </StatusPill>
                                         </div>
 
-                                        <p className="text-[11px] leading-relaxed text-soft">
+                                        <p className="text-xs leading-relaxed text-muted-foreground">
                                             Re-points Ingress routing and TLS
                                             without recreating databases,
                                             persistent volumes, or deployments.
                                         </p>
 
-                                        <div className="rounded-lg bg-surface/80 p-2.5 ring-1 ring-line/50">
-                                            <span className="block text-[10px] font-medium text-faint uppercase">
+                                        <div className="rounded-lg bg-card/80 p-2.5 ring-1 ring-border/50">
+                                            <span className="block text-xs font-medium text-muted-foreground">
                                                 Current Address
                                             </span>
-                                            <span className="block truncate font-mono text-xs text-soft line-through select-all">
+                                            <span className="block truncate font-mono text-xs text-muted-foreground line-through select-all">
                                                 {url}
                                             </span>
                                         </div>
@@ -310,12 +310,12 @@ export default function ManageToolDrawer({
                                                     />
 
                                                     {errors.new_host && (
-                                                        <p className="text-xs text-accent">
+                                                        <p className="text-xs text-destructive">
                                                             {errors.new_host}
                                                         </p>
                                                     )}
                                                     {errors.current_host && (
-                                                        <p className="text-xs text-accent">
+                                                        <p className="text-xs text-destructive">
                                                             {
                                                                 errors.current_host
                                                             }
@@ -323,7 +323,7 @@ export default function ManageToolDrawer({
                                                     )}
 
                                                     {tool.sso === 'wired' && (
-                                                        <div className="rounded-xl border border-line/70 bg-badge/40 p-3">
+                                                        <div className="rounded-xl border border-border/70 bg-muted/40 p-3">
                                                             <label className="flex cursor-pointer items-start gap-2.5">
                                                                 <input
                                                                     type="checkbox"
@@ -339,10 +339,10 @@ export default function ManageToolDrawer({
                                                                                 .checked,
                                                                         )
                                                                     }
-                                                                    className="mt-0.5 size-4 rounded border-line text-ink focus:ring-ink"
+                                                                    className="mt-0.5 size-4 rounded border-border text-foreground focus:ring-foreground"
                                                                 />
                                                                 <div className="space-y-0.5">
-                                                                    <span className="block text-xs font-medium text-ink">
+                                                                    <span className="block text-xs font-medium text-foreground">
                                                                         Automatically
                                                                         update
                                                                         Zitadel
@@ -350,7 +350,7 @@ export default function ManageToolDrawer({
                                                                         callback
                                                                         URI
                                                                     </span>
-                                                                    <span className="block text-[11px] leading-normal text-soft">
+                                                                    <span className="block text-xs leading-normal text-muted-foreground">
                                                                         Your
                                                                         Zitadel
                                                                         project,
@@ -412,12 +412,12 @@ export default function ManageToolDrawer({
                                     </div>
                                 ) : (
                                     <>
-                                        <div className="flex items-center justify-between gap-2 rounded-xl bg-badge/60 p-2.5 ring-1 ring-line/50">
+                                        <div className="flex items-center justify-between gap-2 rounded-xl bg-muted/60 p-2.5 ring-1 ring-border/50">
                                             <div className="min-w-0 flex-1">
-                                                <span className="block text-[10px] font-medium text-faint uppercase">
+                                                <span className="block text-xs font-medium text-muted-foreground">
                                                     Address
                                                 </span>
-                                                <span className="block truncate font-mono text-xs text-ink select-all">
+                                                <span className="block truncate font-mono text-xs text-foreground select-all">
                                                     {url}
                                                 </span>
                                             </div>
@@ -425,7 +425,7 @@ export default function ManageToolDrawer({
                                                 <CopyButton value={url} />
                                                 <ExternalLinkButton
                                                     url={url}
-                                                    className="rounded-md p-1.5 text-soft transition hover:bg-paper hover:text-ink"
+                                                    className="rounded-md p-1.5 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                                                     title="Open address"
                                                 >
                                                     <ExternalLink className="size-3.5" />
@@ -448,11 +448,11 @@ export default function ManageToolDrawer({
                                     </>
                                 )
                             ) : (
-                                <div className="rounded-xl bg-badge/40 p-2.5 text-soft">
-                                    <span className="font-medium text-ink">
+                                <div className="rounded-xl bg-muted/40 p-2.5 text-muted-foreground">
+                                    <span className="font-medium text-foreground">
                                         Cluster Service
                                     </span>
-                                    <p className="mt-0.5 text-[11px]">
+                                    <p className="mt-0.5 text-xs">
                                         Runs internally without public ingress
                                         address.
                                     </p>
@@ -460,19 +460,19 @@ export default function ManageToolDrawer({
                             )}
 
                             <div className="grid grid-cols-2 gap-3 pt-1">
-                                <div className="rounded-xl bg-paper p-2.5">
-                                    <span className="block text-[10px] font-medium text-faint uppercase">
+                                <div className="rounded-xl bg-muted/50 p-2.5">
+                                    <span className="block text-xs font-medium text-muted-foreground">
                                         Namespace
                                     </span>
-                                    <span className="mt-0.5 block truncate font-mono text-xs text-ink select-all">
+                                    <span className="mt-0.5 block truncate font-mono text-xs text-foreground select-all">
                                         {tool.namespace}
                                     </span>
                                 </div>
-                                <div className="rounded-xl bg-paper p-2.5">
-                                    <span className="block text-[10px] font-medium text-faint uppercase">
+                                <div className="rounded-xl bg-muted/50 p-2.5">
+                                    <span className="block text-xs font-medium text-muted-foreground">
                                         Installed
                                     </span>
-                                    <span className="mt-0.5 block truncate text-xs text-ink">
+                                    <span className="mt-0.5 block truncate text-xs text-foreground">
                                         {tool.installedAt
                                             ? new Date(
                                                   tool.installedAt,
@@ -490,11 +490,11 @@ export default function ManageToolDrawer({
 
                     {/* Integrations Card */}
                     {integrations.length > 0 && (
-                        <div className="rounded-2xl bg-surface p-4 ring-1 ring-line">
-                            <span className="mb-3 block text-[11px] font-semibold tracking-wider text-faint uppercase">
+                        <div className="rounded-xl bg-card p-4 ring-1 ring-border">
+                            <span className="mb-3 block text-xs font-medium text-muted-foreground">
                                 Integrations
                             </span>
-                            <div className="divide-y divide-line/60">
+                            <div className="divide-y divide-border/60">
                                 {integrations.map(
                                     ([title, detail, value, Icon]) => (
                                         <div
@@ -502,14 +502,14 @@ export default function ManageToolDrawer({
                                             className="flex items-center justify-between py-2.5 first:pt-0 last:pb-0"
                                         >
                                             <div className="flex items-center gap-2.5">
-                                                <div className="flex size-7 items-center justify-center rounded-lg bg-badge text-soft">
+                                                <div className="flex size-7 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                                                     <Icon className="size-3.5" />
                                                 </div>
                                                 <div>
-                                                    <span className="block text-xs font-medium text-ink">
+                                                    <span className="block text-xs font-medium text-foreground">
                                                         {title}
                                                     </span>
-                                                    <span className="block text-[10px] text-soft">
+                                                    <span className="block text-xs text-muted-foreground">
                                                         {detail}
                                                     </span>
                                                 </div>
@@ -523,13 +523,13 @@ export default function ManageToolDrawer({
                     )}
                     {/* Deploy Another (Multi-instance) */}
                     {canMulti && onDeployAnother && (
-                        <div className="rounded-2xl border border-line bg-paper/50 p-4">
+                        <div className="rounded-xl border border-border bg-muted/50 p-4">
                             <div className="flex items-center justify-between gap-3">
                                 <div>
-                                    <h4 className="text-xs font-semibold text-ink">
+                                    <h4 className="text-xs font-semibold text-foreground">
                                         Multi-Instance Tool
                                     </h4>
-                                    <p className="mt-0.5 text-[11px] text-soft">
+                                    <p className="mt-0.5 text-xs text-muted-foreground">
                                         You can run multiple isolated instances
                                         of {name} on this server.
                                     </p>
@@ -552,7 +552,7 @@ export default function ManageToolDrawer({
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center justify-end gap-2 border-t border-line px-6 py-3.5">
+                <div className="flex items-center justify-end gap-2 border-t border-border px-6 py-3.5">
                     <Button variant="secondary" size="sm" onClick={onClose}>
                         <XCircle className="size-3.5" />
                         <span>Close</span>

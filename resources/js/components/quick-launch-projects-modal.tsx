@@ -134,28 +134,28 @@ export default function QuickLaunchProjectsModal({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex justify-end bg-ink/45 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
             onClick={onClose}
         >
             <div
                 role="dialog"
                 aria-modal="true"
                 className={cn(
-                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-surface shadow-2xl ring-1 ring-line transition-transform duration-300 ease-out',
+                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-card shadow-2xl ring-1 ring-border transition-transform duration-300 ease-out',
                     slidIn ? 'translate-x-0' : 'translate-x-full',
                 )}
                 onClick={(event) => event.stopPropagation()}
             >
-                <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
+                <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
                     <div className="flex items-center gap-2.5">
-                        <div className="flex size-9 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                        <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                             <Rocket className="size-5" />
                         </div>
                         <div>
-                            <h2 className="text-base font-semibold text-ink">
+                            <h2 className="text-base font-semibold text-foreground">
                                 Quick Launch Projects
                             </h2>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 Scaffold a new app in seconds
                             </p>
                         </div>
@@ -163,7 +163,7 @@ export default function QuickLaunchProjectsModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1.5 text-soft transition hover:bg-paper hover:text-ink"
+                        className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                     >
                         <X className="size-4" />
                     </button>
@@ -175,14 +175,14 @@ export default function QuickLaunchProjectsModal({
                 >
                     <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
                         {catalog === null ? (
-                            <p className="text-sm text-warn">
+                            <p className="text-sm text-warning">
                                 This LaraKube CLI is too old to list frameworks.
                                 Update it from Setup, then come back.
                             </p>
                         ) : (
                             <>
                                 <div>
-                                    <p className="mb-1.5 text-xs font-medium text-soft">
+                                    <p className="mb-1.5 text-xs font-medium text-muted-foreground">
                                         Framework
                                     </p>
                                     <div className="grid grid-cols-3 gap-2.5">
@@ -200,15 +200,15 @@ export default function QuickLaunchProjectsModal({
                                                     'flex flex-col items-center gap-2 rounded-xl border p-3 text-center transition',
                                                     option.slug ===
                                                         form.data.framework
-                                                        ? 'border-brand/60 bg-brand/[0.04] ring-1 ring-brand/40'
-                                                        : 'border-line bg-surface hover:bg-paper/60',
+                                                        ? 'border-primary/60 bg-primary/[0.04] ring-1 ring-primary/40'
+                                                        : 'border-border bg-card hover:bg-muted/60',
                                                 )}
                                             >
                                                 <FrameworkLogo
                                                     slug={option.slug}
                                                     size="md"
                                                 />
-                                                <span className="text-xs font-semibold text-ink">
+                                                <span className="text-xs font-semibold text-foreground">
                                                     {option.label}
                                                 </span>
                                                 {untested.frameworks.includes(
@@ -218,7 +218,7 @@ export default function QuickLaunchProjectsModal({
                                         ))}
                                     </div>
                                     {form.errors.framework && (
-                                        <p className="mt-1.5 text-xs text-accent">
+                                        <p className="mt-1.5 text-xs text-destructive">
                                             {form.errors.framework}
                                         </p>
                                     )}
@@ -226,14 +226,14 @@ export default function QuickLaunchProjectsModal({
 
                                 {selected && (
                                     <>
-                                        <p className="text-xs leading-relaxed text-soft">
+                                        <p className="text-xs leading-relaxed text-muted-foreground">
                                             {selected.description}
                                         </p>
 
                                         {devBoxes.length > 0 && (
                                             <div className="space-y-2">
                                                 <div className="flex flex-wrap items-center gap-1.5">
-                                                    <p className="text-xs font-medium text-soft">
+                                                    <p className="text-xs font-medium text-muted-foreground">
                                                         Where do you want to
                                                         make it?
                                                     </p>
@@ -275,8 +275,8 @@ export default function QuickLaunchProjectsModal({
                                                                     form.data
                                                                         .box ===
                                                                         name
-                                                                        ? 'bg-ink text-surface'
-                                                                        : 'bg-surface text-ink ring-1 ring-line hover:bg-paper',
+                                                                        ? 'bg-primary text-primary-foreground'
+                                                                        : 'bg-card text-foreground ring-1 ring-border hover:bg-muted/50',
                                                                 )}
                                                             >
                                                                 <Icon className="size-4 shrink-0" />
@@ -288,7 +288,7 @@ export default function QuickLaunchProjectsModal({
                                                     )}
                                                 </div>
                                                 {form.errors.box && (
-                                                    <p className="text-xs text-accent">
+                                                    <p className="text-xs text-destructive">
                                                         {form.errors.box}
                                                     </p>
                                                 )}
@@ -311,15 +311,15 @@ export default function QuickLaunchProjectsModal({
                                             autoFocus
                                         />
 
-                                        <p className="rounded-lg bg-paper px-3 py-2 text-xs leading-relaxed text-soft ring-1 ring-line ring-inset">
+                                        <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground ring-1 ring-border ring-inset">
                                             {onBox ? (
                                                 <>
                                                     Created on{' '}
-                                                    <span className="font-mono text-ink">
+                                                    <span className="font-mono text-foreground">
                                                         {form.data.box}
                                                     </span>{' '}
                                                     in{' '}
-                                                    <span className="font-mono text-ink">
+                                                    <span className="font-mono text-foreground">
                                                         ~/projects/
                                                         {chosenName ||
                                                             'my-first-app'}
@@ -330,7 +330,7 @@ export default function QuickLaunchProjectsModal({
                                             ) : (
                                                 <>
                                                     Created in{' '}
-                                                    <span className="font-mono text-ink">
+                                                    <span className="font-mono text-foreground">
                                                         {defaultParent}/
                                                         {chosenName ||
                                                             'my-first-app'}
@@ -347,8 +347,8 @@ export default function QuickLaunchProjectsModal({
                         )}
                     </div>
 
-                    <div className="flex shrink-0 items-center justify-between gap-4 border-t border-line bg-paper/60 px-5 py-3.5 sm:px-6">
-                        <p className="text-xs text-soft">
+                    <div className="flex shrink-0 items-center justify-between gap-4 border-t border-border bg-muted/60 px-5 py-3.5 sm:px-6">
+                        <p className="text-xs text-muted-foreground">
                             The first one takes a few minutes while container
                             images download.
                         </p>

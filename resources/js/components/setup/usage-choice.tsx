@@ -40,8 +40,8 @@ const USAGES: {
 ];
 
 const ACCENT_BADGE: Record<string, string> = {
-    tools: 'bg-tools/10 text-tools',
-    brand: 'bg-brand/10 text-brand',
+    tools: 'bg-primary/10 text-primary',
+    brand: 'bg-primary/10 text-primary',
 };
 
 /** "What will you use LaraKube Desktop for?" Shared by the Setup page and the onboarding wizard's persona step — both post to the same `/setup/usage` endpoint, which also derives whether Projects/Dev Boxes stay in the sidebar. */
@@ -57,7 +57,7 @@ export default function UsageChoice({
             <p className="mb-2 text-sm font-medium">
                 {prompt}
                 {usage === null && (
-                    <span className="ml-2 font-normal text-accent">
+                    <span className="ml-2 font-normal text-destructive">
                         Choose one
                     </span>
                 )}
@@ -101,8 +101,8 @@ export default function UsageChoice({
                             className={cn(
                                 'flex cursor-pointer items-start gap-3 rounded-xl border-2 p-4 text-left transition',
                                 selected
-                                    ? 'border-accent bg-accent-tint'
-                                    : 'border-line bg-surface hover:border-faint hover:bg-paper',
+                                    ? 'border-destructive bg-destructive/10'
+                                    : 'border-border bg-card hover:border-muted-foreground hover:bg-muted/50',
                             )}
                         >
                             <span
@@ -117,10 +117,10 @@ export default function UsageChoice({
                                 <span className="block text-sm font-semibold">
                                     {option.title}
                                 </span>
-                                <span className="mt-1 block text-xs leading-relaxed text-soft">
+                                <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
                                     {option.detail}
                                 </span>
-                                <ul className="mt-2.5 space-y-1 text-xs text-soft">
+                                <ul className="mt-2.5 space-y-1 text-xs text-muted-foreground">
                                     {option.highlights.map((item) => (
                                         <li
                                             key={item}
@@ -131,7 +131,7 @@ export default function UsageChoice({
                                         </li>
                                     ))}
                                 </ul>
-                                <span className="mt-2.5 block text-[11px] text-faint">
+                                <span className="mt-2.5 block text-xs text-muted-foreground">
                                     {option.footnote}
                                 </span>
                             </span>
@@ -140,8 +140,8 @@ export default function UsageChoice({
                                 className={cn(
                                     'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2',
                                     selected
-                                        ? 'border-accent bg-accent text-white'
-                                        : 'border-faint bg-surface',
+                                        ? 'border-destructive bg-primary text-primary-foreground'
+                                        : 'border-muted-foreground bg-card',
                                 )}
                             >
                                 {selected && <Check className="size-3" />}

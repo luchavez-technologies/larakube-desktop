@@ -31,10 +31,10 @@ const SCENARIO_LABELS: Record<string, string> = {
 
 function getScenarioIcon(scenario: SimulatorScenario) {
     if (scenario.id === 'cached_asset') {
-        return <RotateCw className="size-3 text-brand" />;
+        return <RotateCw className="size-3 text-primary" />;
     }
     if (scenario.id === 'healthy_api') {
-        return <Zap className="size-3 text-brand" />;
+        return <Zap className="size-3 text-primary" />;
     }
     if (scenario.id === 'fault_database') {
         return <Flame className="size-3 text-rose-500" />;
@@ -45,7 +45,7 @@ function getScenarioIcon(scenario: SimulatorScenario) {
     if (scenario.id === 'not_found') {
         return <HelpCircle className="size-3 text-amber-500" />;
     }
-    return <CheckCircle2 className="size-3 text-ok" />;
+    return <CheckCircle2 className="size-3 text-success" />;
 }
 
 export default function SimulatorControls({
@@ -84,16 +84,16 @@ export default function SimulatorControls({
     onPrev: () => void;
 }) {
     return (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface/90 px-3.5 py-2.5 shadow-md backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card/90 px-3.5 py-2.5 shadow-md backdrop-blur-md">
             {/* Left: Target App / Preset Selector */}
             <div className="flex items-center gap-2">
-                <span className="text-[10px] font-semibold tracking-wider text-soft uppercase">
+                <span className="text-xs font-medium text-muted-foreground">
                     Workload:
                 </span>
                 <select
                     value={selectedTargetId}
                     onChange={(e) => onSelectTarget(e.target.value)}
-                    className="rounded-lg border border-line bg-paper px-2.5 py-1 text-xs font-semibold text-ink transition focus:border-brand focus:outline-hidden"
+                    className="rounded-lg border border-border bg-muted/50 px-2.5 py-1 text-xs font-semibold text-foreground transition focus:border-primary focus:outline-hidden"
                 >
                     <optgroup label="Educational Presets">
                         {presets.map((p) => (
@@ -116,7 +116,7 @@ export default function SimulatorControls({
             </div>
 
             {/* Middle: Dynamic Scenarios for Active Workload */}
-            <div className="flex items-center gap-1 rounded-xl bg-badge p-1">
+            <div className="flex items-center gap-1 rounded-xl bg-muted p-1">
                 {scenarios.map((sc) => {
                     const isSelected = currentScenarioKey === sc.id;
                     const label = SCENARIO_LABELS[sc.id] ?? sc.name;
@@ -135,8 +135,8 @@ export default function SimulatorControls({
                                         ? 'bg-rose-500/15 font-semibold text-rose-600 shadow-2xs dark:text-rose-400'
                                         : sc.tone === 'warn'
                                           ? 'bg-amber-500/15 font-semibold text-amber-600 shadow-2xs dark:text-amber-400'
-                                          : 'bg-surface font-semibold text-ink shadow-2xs'
-                                    : 'text-soft hover:text-ink',
+                                          : 'bg-card font-semibold text-foreground shadow-2xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                             title={sc.description}
                         >
@@ -150,24 +150,24 @@ export default function SimulatorControls({
             {/* Right: Step Scrubbing & Playback */}
             <div className="flex items-center gap-2">
                 {/* Step controls */}
-                <div className="flex items-center rounded-xl border border-line bg-paper/60 p-0.5">
+                <div className="flex items-center rounded-xl border border-border bg-muted/60 p-0.5">
                     <button
                         type="button"
                         onClick={onPrev}
                         disabled={currentStepIndex <= 0}
-                        className="rounded-lg p-1 text-soft transition hover:text-ink disabled:opacity-30"
+                        className="rounded-lg p-1 text-muted-foreground transition hover:text-foreground disabled:opacity-30"
                         title="Step Backward"
                     >
                         <ChevronLeft className="size-3.5" />
                     </button>
-                    <span className="px-1.5 font-mono text-[11px] font-semibold text-ink">
+                    <span className="px-1.5 text-xs font-semibold text-foreground">
                         {currentStepIndex + 1}/{totalSteps}
                     </span>
                     <button
                         type="button"
                         onClick={onNext}
                         disabled={currentStepIndex >= totalSteps - 1}
-                        className="rounded-lg p-1 text-soft transition hover:text-ink disabled:opacity-30"
+                        className="rounded-lg p-1 text-muted-foreground transition hover:text-foreground disabled:opacity-30"
                         title="Step Forward"
                     >
                         <ChevronRight className="size-3.5" />
@@ -207,17 +207,17 @@ export default function SimulatorControls({
                     <span>Reset</span>
                 </Button>
 
-                <div className="flex items-center rounded-lg border border-line bg-paper px-1 py-0.5 text-xs">
+                <div className="flex items-center rounded-lg border border-border bg-muted/50 px-1 py-0.5 text-xs">
                     {[0.5, 1, 2].map((spd) => (
                         <button
                             key={spd}
                             type="button"
                             onClick={() => onChangeSpeed(spd)}
                             className={cn(
-                                'rounded px-1.5 py-0.5 font-mono text-[10px] font-medium transition',
+                                'rounded px-1.5 py-0.5 text-xs font-medium transition',
                                 speed === spd
-                                    ? 'bg-surface font-semibold text-ink shadow-2xs'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-card font-semibold text-foreground shadow-2xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             {spd}x

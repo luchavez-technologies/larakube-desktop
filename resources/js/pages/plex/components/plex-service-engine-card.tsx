@@ -284,8 +284,10 @@ export default function PlexServiceEngineCard({
     return (
         <ServiceCard
             logo={
-                <span className="flex size-10 items-center justify-center rounded-xl bg-paper text-ink shadow-xs ring-1 ring-line/80">
-                    {mark ?? <Server className="size-5 text-soft" />}
+                <span className="flex size-10 items-center justify-center rounded-xl bg-muted/50 text-foreground shadow-xs ring-1 ring-border/80">
+                    {mark ?? (
+                        <Server className="size-5 text-muted-foreground" />
+                    )}
                 </span>
             }
             title={option.label}
@@ -313,7 +315,7 @@ export default function PlexServiceEngineCard({
                         />
                         {change && change.to === change.from && (
                             <span
-                                className="shrink-0 rounded bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium text-brand"
+                                className="shrink-0 rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary"
                                 title="Same image, new probes, limits or config"
                             >
                                 new settings
@@ -332,11 +334,11 @@ export default function PlexServiceEngineCard({
                                         'internal',
                                     )
                                 }
-                                className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-line bg-paper/70 px-2.5 py-1.5 text-left text-[11px] text-soft transition hover:border-brand hover:text-ink"
+                                className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-border bg-muted/70 px-2.5 py-1.5 text-left text-xs text-muted-foreground transition hover:border-primary hover:text-foreground"
                                 title={`Copy the in-cluster address ${internalDetail.value ?? ''}`}
                             >
                                 <Network
-                                    className="size-3.5 shrink-0 text-servers"
+                                    className="size-3.5 shrink-0 text-primary"
                                     aria-label="In-cluster address"
                                 />
                                 <span className="min-w-0 flex-1 truncate font-mono">
@@ -345,7 +347,7 @@ export default function PlexServiceEngineCard({
                                 {copiedLabel === 'internal' ? (
                                     <Check className="size-3 shrink-0 text-emerald-500" />
                                 ) : (
-                                    <Copy className="size-3 shrink-0 text-faint" />
+                                    <Copy className="size-3 shrink-0 text-muted-foreground" />
                                 )}
                             </button>
                         )}
@@ -353,11 +355,11 @@ export default function PlexServiceEngineCard({
                         {publicDetail && publicDetail.value && (
                             <ExternalLinkButton
                                 url={publicDetail.value}
-                                className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-line bg-paper/70 px-2.5 py-1.5 text-left text-[11px] text-soft transition hover:border-brand hover:text-ink"
+                                className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-border bg-muted/70 px-2.5 py-1.5 text-left text-xs text-muted-foreground transition hover:border-primary hover:text-foreground"
                                 title={`Open the ${publicDetail.label.toLowerCase()} address ${publicDetail.value}`}
                             >
                                 <Globe
-                                    className="size-3.5 shrink-0 text-brand"
+                                    className="size-3.5 shrink-0 text-primary"
                                     aria-label={`${publicDetail.label} address`}
                                 />
                                 <span className="min-w-0 flex-1 truncate font-mono">
@@ -366,7 +368,7 @@ export default function PlexServiceEngineCard({
                                         '',
                                     )}
                                 </span>
-                                <ExternalLink className="size-3 shrink-0 text-faint" />
+                                <ExternalLink className="size-3 shrink-0 text-muted-foreground" />
                             </ExternalLinkButton>
                         )}
                     </div>
@@ -375,10 +377,12 @@ export default function PlexServiceEngineCard({
                     <PlexPublicAddress server={server} option={option} />
                 ) : null,
                 companion?.url ? (
-                    <p className="text-[10px] leading-snug text-faint">
+                    <p className="text-xs leading-snug text-muted-foreground">
                         {companion.name} opens with no connection set up — each
                         tenant has its own credentials. Find yours in the{' '}
-                        <span className="font-medium text-soft">Connect</span>{' '}
+                        <span className="font-medium text-muted-foreground">
+                            Connect
+                        </span>{' '}
                         card on your project&apos;s page.
                     </p>
                 ) : null,
@@ -389,7 +393,7 @@ export default function PlexServiceEngineCard({
                         variant="ghost"
                         size="sm"
                         onClick={() => onQuickConnect(option.driver)}
-                        className="text-soft hover:text-ink"
+                        className="text-muted-foreground hover:text-foreground"
                     >
                         <Code2 className="size-3.5" />
                         <span>Quick Connect</span>
@@ -398,7 +402,7 @@ export default function PlexServiceEngineCard({
                     {companion?.url && (
                         <ExternalLinkButton
                             url={companion.url}
-                            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-soft transition hover:bg-paper hover:text-brand"
+                            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:bg-muted/50 hover:text-primary"
                             title={`Opens the shared ${companion.name} tool — it has no connection preset. Add one using your project's own host/user/password, shown in the Connect card on your project's page.`}
                         >
                             <ExternalLink className="size-3.5" />
@@ -410,7 +414,7 @@ export default function PlexServiceEngineCard({
                             variant="ghost"
                             size="sm"
                             onClick={() => onFilterByEngine(option.driver)}
-                            className="text-soft hover:text-brand"
+                            className="text-muted-foreground hover:text-primary"
                         >
                             <Filter className="size-3.5" />
                             <span>Filter {allocationCount} Tenants</span>
@@ -436,7 +440,7 @@ export default function PlexServiceEngineCard({
                 </>
             }
         >
-            <div className="grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-paper/40 py-2.5 shadow-2xs">
+            <div className="grid grid-cols-3 divide-x divide-border rounded-xl border border-border bg-muted/40 py-2.5 shadow-2xs">
                 {/* 1. RAM Radial */}
                 <div className="flex flex-col items-center justify-center px-1 text-center">
                     <RadialGauge
@@ -448,13 +452,13 @@ export default function PlexServiceEngineCard({
                         tone={ramTone}
                         className="p-0"
                     />
-                    <span className="mt-1.5 text-[9.5px] font-semibold tracking-wider text-soft uppercase">
+                    <span className="mt-1.5 text-xs font-medium text-muted-foreground">
                         RAM
                     </span>
-                    <span className="font-mono text-[9px] font-medium text-ink">
+                    <span className="text-xs font-medium text-foreground">
                         {usedMemMiB > 0 ? `${Math.round(usedMemMiB)}Mi` : '—'}
                     </span>
-                    <span className="text-[8.5px] text-faint">
+                    <span className="text-xs text-muted-foreground">
                         {usedMemMiB > 0
                             ? `${memRemainingMiB}Mi left`
                             : 'Optimal'}
@@ -472,15 +476,15 @@ export default function PlexServiceEngineCard({
                         tone={cpuTone}
                         className="p-0"
                     />
-                    <span className="mt-1.5 text-[9.5px] font-semibold tracking-wider text-soft uppercase">
+                    <span className="mt-1.5 text-xs font-medium text-muted-foreground">
                         CPU
                     </span>
-                    <span className="font-mono text-[9px] font-medium text-ink">
+                    <span className="text-xs font-medium text-foreground">
                         {usedCpuMilli > 0
                             ? `${Math.round(usedCpuMilli)}m`
                             : '—'}
                     </span>
-                    <span className="text-[8.5px] text-faint">
+                    <span className="text-xs text-muted-foreground">
                         {usedCpuMilli > 0
                             ? `${cpuRemainingMilli}m left`
                             : 'Optimal'}
@@ -496,13 +500,13 @@ export default function PlexServiceEngineCard({
                         tone={capTone}
                         className="p-0"
                     />
-                    <span className="mt-1.5 truncate text-[9.5px] font-semibold tracking-wider text-soft uppercase">
+                    <span className="mt-1.5 truncate text-xs font-medium text-muted-foreground">
                         {spec.capacityLabel}
                     </span>
-                    <span className="font-mono text-[9px] font-medium text-ink">
+                    <span className="text-xs font-medium text-foreground">
                         {usedCapacity} / {spec.maxCapacity}
                     </span>
-                    <span className="text-[8.5px] text-faint">
+                    <span className="text-xs text-muted-foreground">
                         {capRemaining} left
                     </span>
                 </div>

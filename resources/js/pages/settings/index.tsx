@@ -209,7 +209,7 @@ export default function SettingsIndex({
             size="xs"
             variant="secondary"
             disabled={form.processing}
-            className="h-6 gap-1 px-2 text-[11px]"
+            className="h-6 gap-1 px-2 text-xs"
             title="Save changes in this section"
         >
             <Save className="size-3" />

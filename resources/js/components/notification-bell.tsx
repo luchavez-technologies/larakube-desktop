@@ -69,7 +69,7 @@ function StatusIcon({ status, type }: { status?: RunStatus; type?: string }) {
     if (status === 'succeeded') {
         return <CheckCircle2 className="size-3.5 shrink-0 text-emerald-500" />;
     }
-    return <X className="size-3.5 shrink-0 text-soft" />;
+    return <X className="size-3.5 shrink-0 text-muted-foreground" />;
 }
 
 export default function NotificationBell() {
@@ -247,8 +247,8 @@ export default function NotificationBell() {
                 className={cn(
                     'relative flex size-8 cursor-pointer items-center justify-center rounded-lg border transition',
                     open
-                        ? 'border-line bg-paper text-ink shadow-2xs'
-                        : 'border-transparent text-soft hover:border-line/60 hover:bg-paper hover:text-ink',
+                        ? 'border-border bg-muted/50 text-foreground shadow-2xs'
+                        : 'border-transparent text-muted-foreground hover:border-border/60 hover:bg-muted/50 hover:text-foreground',
                 )}
             >
                 <Bell className="size-4" />
@@ -264,7 +264,7 @@ export default function NotificationBell() {
                     </span>
                 ) : unreadCount > 0 ? (
                     <span
-                        className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white shadow-2xs"
+                        className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white shadow-2xs"
                         title={`${unreadCount} unread notification(s)`}
                     >
                         {unreadCount > 9 ? '9+' : unreadCount}
@@ -277,23 +277,23 @@ export default function NotificationBell() {
                 <div
                     role="dialog"
                     aria-label="Activity notifications"
-                    className="animate-in fade-in zoom-in-95 absolute top-full left-0 z-50 mt-2 w-88 overflow-hidden rounded-xl border border-line bg-surface shadow-2xl duration-100"
+                    className="absolute top-full left-0 z-50 mt-2 w-88 animate-in overflow-hidden rounded-xl border border-border bg-card shadow-2xl duration-100 zoom-in-95 fade-in"
                 >
                     {/* Header */}
-                    <div className="flex items-center justify-between border-b border-line/60 bg-paper/50 px-3.5 py-2.5">
+                    <div className="flex items-center justify-between border-b border-border/60 bg-muted/50 px-3.5 py-2.5">
                         <div className="flex items-center gap-2">
                             <Activity className="size-3.5 text-indigo-500" />
-                            <span className="text-xs font-semibold text-ink">
+                            <span className="text-xs font-semibold text-foreground">
                                 Notifications
                             </span>
                             {unreadCount > 0 && (
-                                <span className="py-0.2 rounded-full bg-indigo-500/10 px-1.5 text-[10px] font-medium text-indigo-600 dark:text-indigo-400">
+                                <span className="py-0.2 rounded-full bg-indigo-500/10 px-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400">
                                     {unreadCount} unread
                                 </span>
                             )}
                         </div>
                         {isRunning ? (
-                            <span className="flex items-center gap-1.5 text-[11px] font-medium text-amber-500">
+                            <span className="flex items-center gap-1.5 text-xs font-medium text-amber-500">
                                 <span className="size-1.5 animate-pulse rounded-full bg-amber-500" />
                                 {activeRuns.length} running
                             </span>
@@ -301,28 +301,28 @@ export default function NotificationBell() {
                             <button
                                 type="button"
                                 onClick={handleMarkAllAsRead}
-                                className="flex cursor-pointer items-center gap-1 text-[11px] font-medium text-indigo-600 transition hover:text-indigo-700 dark:text-indigo-400"
+                                className="flex cursor-pointer items-center gap-1 text-xs font-medium text-indigo-600 transition hover:text-indigo-700 dark:text-indigo-400"
                                 title="Mark all notifications as read"
                             >
                                 <CheckCheck className="size-3" />
                                 <span>Mark all read</span>
                             </button>
                         ) : (
-                            <span className="text-[11px] text-faint">
+                            <span className="text-xs text-muted-foreground">
                                 All caught up
                             </span>
                         )}
                     </div>
 
                     {/* Notification List */}
-                    <div className="max-h-80 divide-y divide-line/40 overflow-y-auto pr-1">
+                    <div className="max-h-80 divide-y divide-border/40 overflow-y-auto pr-1">
                         {items.length === 0 ? (
                             <div className="flex flex-col items-center justify-center px-4 py-8 text-center">
-                                <Clock className="mb-2 size-6 text-faint" />
-                                <p className="text-xs font-medium text-soft">
+                                <Clock className="mb-2 size-6 text-muted-foreground" />
+                                <p className="text-xs font-medium text-muted-foreground">
                                     No activity yet
                                 </p>
-                                <p className="mt-0.5 text-[11px] text-faint">
+                                <p className="mt-0.5 text-xs text-muted-foreground">
                                     CLI runs and commands will appear here.
                                 </p>
                             </div>
@@ -345,7 +345,7 @@ export default function NotificationBell() {
                                             handleNotificationClick(item)
                                         }
                                         className={cn(
-                                            'group flex cursor-pointer items-start gap-2.5 px-3.5 py-2.5 text-left transition hover:bg-paper',
+                                            'group flex cursor-pointer items-start gap-2.5 px-3.5 py-2.5 text-left transition hover:bg-muted/50',
                                             isUnread &&
                                                 'bg-indigo-50/40 dark:bg-indigo-950/20',
                                         )}
@@ -362,8 +362,8 @@ export default function NotificationBell() {
                                                     className={cn(
                                                         'truncate text-xs font-medium',
                                                         isUnread
-                                                            ? 'font-semibold text-ink'
-                                                            : 'text-soft',
+                                                            ? 'font-semibold text-foreground'
+                                                            : 'text-muted-foreground',
                                                     )}
                                                 >
                                                     {item.data.title ??
@@ -387,7 +387,7 @@ export default function NotificationBell() {
                                                                     e,
                                                                 )
                                                             }
-                                                            className="flex size-4.5 cursor-pointer items-center justify-center rounded text-soft opacity-0 transition group-hover:opacity-100 hover:bg-line hover:text-ink"
+                                                            className="flex size-4.5 cursor-pointer items-center justify-center rounded text-muted-foreground opacity-0 transition group-hover:opacity-100 hover:bg-border hover:text-foreground"
                                                             title="Mark as read"
                                                         >
                                                             <Check className="size-3" />
@@ -395,7 +395,7 @@ export default function NotificationBell() {
                                                     )}
                                                 </div>
                                             </div>
-                                            <div className="mt-1 flex items-center gap-2 text-[11px] text-faint">
+                                            <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
                                                 <span>
                                                     {formatRelativeTime(
                                                         item.created_at,
@@ -421,11 +421,11 @@ export default function NotificationBell() {
                     </div>
 
                     {/* Footer */}
-                    <div className="border-t border-line/60 bg-paper/30 px-3.5 py-2">
+                    <div className="border-t border-border/60 bg-muted/30 px-3.5 py-2">
                         <Link
                             href={runsIndex().url}
                             onClick={() => setOpen(false)}
-                            className="flex items-center justify-between text-[11px] font-medium text-soft transition hover:text-ink"
+                            className="flex items-center justify-between text-xs font-medium text-muted-foreground transition hover:text-foreground"
                         >
                             <span>View all in Activity</span>
                             <ArrowRight className="size-3" />

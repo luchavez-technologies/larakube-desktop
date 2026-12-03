@@ -225,7 +225,7 @@ export default function ShowDevBoxProject({
             <Link
                 href={index({ query: { box } }).url}
                 preserveScroll
-                className="mb-3 inline-block text-xs text-soft hover:text-ink"
+                className="mb-3 inline-block text-xs text-muted-foreground hover:text-foreground"
             >
                 ← Projects
             </Link>
@@ -247,13 +247,13 @@ export default function ShowDevBoxProject({
             <Deferred
                 data="details"
                 fallback={
-                    <div className="h-40 animate-pulse rounded-2xl bg-surface ring-1 ring-line" />
+                    <div className="h-40 animate-pulse rounded-xl bg-card ring-1 ring-border" />
                 }
             >
                 {details && !('state' in details) ? (
                     <div className="space-y-5">
                         {/* Unified Section Tabs + Environment Dropdown Bar */}
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border">
                             <div
                                 role="tablist"
                                 aria-label={`${name} sections`}
@@ -267,10 +267,10 @@ export default function ShowDevBoxProject({
                                         aria-selected={tab === item.key}
                                         onClick={() => selectTab(item.key)}
                                         className={cn(
-                                            '-mb-px cursor-pointer border-b-2 px-3 py-2.5 text-[13px] font-medium transition',
+                                            '-mb-px cursor-pointer border-b-2 px-3 py-2.5 text-sm font-medium transition',
                                             tab === item.key
-                                                ? 'border-ink text-ink'
-                                                : 'border-transparent text-soft hover:text-ink',
+                                                ? 'border-foreground text-foreground'
+                                                : 'border-transparent text-muted-foreground hover:text-foreground',
                                         )}
                                     >
                                         {item.label}
@@ -279,8 +279,8 @@ export default function ShowDevBoxProject({
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2 pb-1.5">
-                                <div className="flex h-8 items-center gap-2 rounded-lg bg-surface pl-2.5 ring-1 ring-line">
-                                    <span className="text-xs text-soft">
+                                <div className="flex h-8 items-center gap-2 rounded-lg bg-card pl-2.5 ring-1 ring-border">
+                                    <span className="text-xs text-muted-foreground">
                                         Environment
                                     </span>
                                     <SelectMenu
@@ -296,7 +296,7 @@ export default function ShowDevBoxProject({
                                                 value: 'local',
                                                 label: 'DevBox Local',
                                                 icon: (
-                                                    <Laptop className="size-3.5 shrink-0 text-brand" />
+                                                    <Laptop className="size-3.5 shrink-0 text-primary" />
                                                 ),
                                                 badge:
                                                     details.local ===
@@ -356,7 +356,7 @@ export default function ShowDevBoxProject({
                                                     );
                                                     setAddEnvModalOpen(true);
                                                 }}
-                                                className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium text-brand transition hover:bg-brand/10"
+                                                className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium text-primary transition hover:bg-primary/10"
                                             >
                                                 <Plus className="size-3.5 shrink-0" />
                                                 <span>
@@ -410,7 +410,7 @@ export default function ShowDevBoxProject({
                                             <Deferred
                                                 data="sharing"
                                                 fallback={
-                                                    <div className="h-24 animate-pulse rounded-2xl bg-surface ring-1 ring-line" />
+                                                    <div className="h-24 animate-pulse rounded-xl bg-card ring-1 ring-border" />
                                                 }
                                             >
                                                 <SharingCard
@@ -423,7 +423,7 @@ export default function ShowDevBoxProject({
                                             <Deferred
                                                 data="backing"
                                                 fallback={
-                                                    <div className="h-40 animate-pulse rounded-2xl bg-surface ring-1 ring-line" />
+                                                    <div className="h-40 animate-pulse rounded-xl bg-card ring-1 ring-border" />
                                                 }
                                             >
                                                 <BackingServicesCard
@@ -447,7 +447,7 @@ export default function ShowDevBoxProject({
                                             <Deferred
                                                 data="backing"
                                                 fallback={
-                                                    <div className="h-40 animate-pulse rounded-2xl bg-surface ring-1 ring-line" />
+                                                    <div className="h-40 animate-pulse rounded-xl bg-card ring-1 ring-border" />
                                                 }
                                             >
                                                 <BackingServicesCard
@@ -603,7 +603,7 @@ function Header({
                     <span>
                         <Link
                             href={showBox({ box }).url}
-                            className="hover:text-ink hover:underline"
+                            className="hover:text-foreground hover:underline"
                         >
                             {box}
                         </Link>
@@ -622,24 +622,24 @@ function Header({
                             className="gap-1.5"
                             title="Open project in remote IDE"
                         >
-                            <Code2 className="size-3.5 text-brand" />
+                            <Code2 className="size-3.5 text-primary" />
                             <span>Open in Editor</span>
-                            <ChevronDown className="size-3 text-soft" />
+                            <ChevronDown className="size-3 text-muted-foreground" />
                         </Button>
 
                         {editorMenuOpen && (
-                            <div className="absolute right-0 z-20 mt-1.5 w-88 rounded-xl border border-line bg-surface p-2 shadow-2xl">
+                            <div className="absolute right-0 z-20 mt-1.5 w-88 rounded-xl border border-border bg-card p-2 shadow-2xl">
                                 <div className="space-y-1">
                                     <ExternalLinkButton
                                         url={`vscode://vscode-remote/ssh-remote+larakube@${devBox.ip}/home/larakube/projects/${name}`}
-                                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-ink transition hover:bg-paper"
+                                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-foreground transition hover:bg-muted/50"
                                     >
                                         <EditorLogo slug="vscode" size="xs" />
                                         <div className="min-w-0 flex-1">
-                                            <p className="font-medium text-ink">
+                                            <p className="font-medium text-foreground">
                                                 VS Code (Remote SSH)
                                             </p>
-                                            <p className="text-[11px] text-soft">
+                                            <p className="text-xs text-muted-foreground">
                                                 Open via Remote - SSH extension
                                             </p>
                                         </div>
@@ -647,14 +647,14 @@ function Header({
 
                                     <ExternalLinkButton
                                         url={`cursor://vscode-remote/ssh-remote+larakube@${devBox.ip}/home/larakube/projects/${name}`}
-                                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-ink transition hover:bg-paper"
+                                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-foreground transition hover:bg-muted/50"
                                     >
                                         <EditorLogo slug="cursor" size="xs" />
                                         <div className="min-w-0 flex-1">
-                                            <p className="font-medium text-ink">
+                                            <p className="font-medium text-foreground">
                                                 Cursor (Remote SSH)
                                             </p>
-                                            <p className="text-[11px] text-soft">
+                                            <p className="text-xs text-muted-foreground">
                                                 Open via Remote SSH in Cursor
                                             </p>
                                         </div>
@@ -662,14 +662,14 @@ function Header({
 
                                     <ExternalLinkButton
                                         url={`jetbrains-gateway://connect?type=ssh&host=${devBox.ip}&user=larakube&port=22&deployDir=/home/larakube/projects/${name}`}
-                                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-ink transition hover:bg-paper"
+                                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-foreground transition hover:bg-muted/50"
                                     >
                                         <EditorLogo slug={ide.slug} size="xs" />
                                         <div className="min-w-0 flex-1">
-                                            <p className="font-medium text-ink">
+                                            <p className="font-medium text-foreground">
                                                 {ide.name}
                                             </p>
-                                            <p className="text-[11px] text-soft">
+                                            <p className="text-xs text-muted-foreground">
                                                 Remote Development via JetBrains
                                                 Gateway
                                             </p>
@@ -677,16 +677,16 @@ function Header({
                                     </ExternalLinkButton>
                                 </div>
 
-                                <div className="mt-2 border-t border-line pt-2">
+                                <div className="mt-2 border-t border-border pt-2">
                                     <div className="flex items-center justify-between px-1">
-                                        <span className="text-[11px] font-semibold text-soft">
+                                        <span className="text-xs font-semibold text-muted-foreground">
                                             Terminal SSH Command
                                         </span>
-                                        <span className="text-[10px] text-faint">
+                                        <span className="text-xs text-muted-foreground">
                                             Port 22 · user: larakube
                                         </span>
                                     </div>
-                                    <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-paper p-2 font-mono text-[11px] text-ink ring-1 ring-line">
+                                    <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-muted/50 p-2 font-mono text-xs text-foreground ring-1 ring-border">
                                         <code className="text-wrap break-all select-all">
                                             ssh -i{' '}
                                             {devBox.sshKey ?? '~/.ssh/id_rsa'}{' '}
@@ -700,9 +700,9 @@ function Header({
                                             value={`ssh -i ${devBox.sshKey ?? '~/.ssh/id_rsa'} larakube@${devBox.ip}`}
                                         />
                                     </div>
-                                    <div className="mt-1.5 flex items-center justify-between px-1 text-[10px] text-soft">
+                                    <div className="mt-1.5 flex items-center justify-between px-1 text-xs text-muted-foreground">
                                         <span>Project folder:</span>
-                                        <code className="font-mono text-ink">
+                                        <code className="font-mono text-foreground">
                                             ~/projects/{name}
                                         </code>
                                     </div>
@@ -745,11 +745,11 @@ function DevelopmentCard({
                                 https://{host}
                             </span>
                         ) : (
-                            <span className="text-sm text-soft">
+                            <span className="text-sm text-muted-foreground">
                                 No web host configured
                             </span>
                         )}
-                        <p className="text-xs text-soft">
+                        <p className="text-xs text-muted-foreground">
                             This address resolves locally on the box. To access
                             externally, share it via Cloudflare tunnel below.
                         </p>
@@ -760,7 +760,7 @@ function DevelopmentCard({
                 </div>
                 <BoxProjectActions box={box} project={project} />
             </div>
-            <div className="mt-3 border-t border-line pt-1">
+            <div className="mt-3 border-t border-border pt-1">
                 <ListRow action={<CopyButton value={`cd ${project.path}`} />}>
                     <TwoLine
                         title="Folder on the box"
@@ -813,20 +813,20 @@ function CloudEnvironmentCard({
                     <div>
                         {host ? (
                             <div className="flex items-center gap-2">
-                                <Globe className="size-4 text-ink" />
-                                <span className="font-mono text-sm font-medium text-ink">
+                                <Globe className="size-4 text-foreground" />
+                                <span className="font-mono text-sm font-medium text-foreground">
                                     https://{host}
                                 </span>
                             </div>
                         ) : (
                             <div className="flex items-center gap-2">
-                                <Globe className="size-4 text-soft" />
-                                <span className="text-sm text-soft">
+                                <Globe className="size-4 text-muted-foreground" />
+                                <span className="text-sm text-muted-foreground">
                                     No public host domain configured
                                 </span>
                             </div>
                         )}
-                        <p className="mt-1 text-xs text-soft">
+                        <p className="mt-1 text-xs text-muted-foreground">
                             {serverContext
                                 ? `Target cluster: ${serverContext}`
                                 : 'Cluster not linked yet. Configure server linking to deploy.'}
@@ -837,10 +837,10 @@ function CloudEnvironmentCard({
                     </StatusPill>
                 </div>
 
-                <div className="border-t border-line pt-2 text-xs text-soft">
+                <div className="border-t border-border pt-2 text-xs text-muted-foreground">
                     <span>
                         Components deployed to Kubernetes:{' '}
-                        <code className="font-mono text-ink">
+                        <code className="font-mono text-foreground">
                             {(envConfig.components ?? ['web']).join(', ')}
                         </code>
                     </span>
@@ -889,14 +889,14 @@ function SharingCard({
             }
         >
             {hasNames && (
-                <div className="mb-3 divide-y divide-line">
+                <div className="mb-3 divide-y divide-border">
                     {names.map(([key, url]) => (
                         <div
                             key={key}
                             className="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0"
                         >
                             <div className="min-w-0">
-                                <p className="text-xs text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     {serviceLabels[key] ?? key}
                                 </p>
                                 <p className="truncate font-mono text-sm">
@@ -923,7 +923,7 @@ function SharingCard({
                 </div>
             )}
             {!running ? (
-                <p className="text-sm text-soft">
+                <p className="text-sm text-muted-foreground">
                     {hasNames
                         ? 'Start the app to use these names.'
                         : 'Start the app first, then share it.'}
@@ -960,7 +960,7 @@ function SharingCard({
                                 'gap-1.5',
                             )}
                         >
-                            <Trash2 className="size-3.5 text-accent" />
+                            <Trash2 className="size-3.5 text-destructive" />
                             <span>Remove names</span>
                         </Link>
                     )}
@@ -1019,15 +1019,18 @@ function DevBoxConnectionCard({
                     />
                 </ListRow>
 
-                <div className="rounded-xl border border-line bg-paper/60 p-2.5 text-xs text-soft">
-                    <div className="flex items-center gap-1.5 font-medium text-ink">
-                        <Terminal className="size-3.5 text-brand" />
+                <div className="rounded-xl border border-border bg-muted/60 p-2.5 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-1.5 font-medium text-foreground">
+                        <Terminal className="size-3.5 text-primary" />
                         <span>Remote SSH Parity</span>
                     </div>
-                    <p className="mt-1 text-[11px]">
+                    <p className="mt-1 text-xs">
                         Commands and scaling actions execute directly on this
                         box. Project code is stored remotely in{' '}
-                        <code className="font-mono text-ink">~/projects</code>.
+                        <code className="font-mono text-foreground">
+                            ~/projects
+                        </code>
+                        .
                     </p>
                 </div>
             </div>
@@ -1070,22 +1073,22 @@ function AddEnvironmentDialog({
     if (!open) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6 backdrop-blur-xs">
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="add-env-dialog-title"
-                className="w-full max-w-[480px] rounded-2xl bg-surface p-6 shadow-2xl ring-1 ring-line"
+                className="w-full max-w-[480px] rounded-xl bg-card p-6 shadow-2xl ring-1 ring-border"
             >
-                <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
+                <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
                     <div>
                         <h3
                             id="add-env-dialog-title"
-                            className="text-base font-semibold text-ink"
+                            className="text-base font-semibold text-foreground"
                         >
                             Add Cloud Environment
                         </h3>
-                        <p className="mt-0.5 text-xs text-soft">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             Create an environment overlay for {project} on {box}
                             .
                         </p>
@@ -1093,7 +1096,7 @@ function AddEnvironmentDialog({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1.5 text-soft transition-colors hover:bg-paper hover:text-ink"
+                        className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
                         title="Close dialog"
                     >
                         <X className="size-4" />
@@ -1116,7 +1119,7 @@ function AddEnvironmentDialog({
                     {({ errors, processing }) => (
                         <>
                             <div>
-                                <label className="mb-1.5 block text-xs font-medium text-ink">
+                                <label className="mb-1.5 block text-xs font-medium text-foreground">
                                     Environment Name
                                 </label>
                                 <input
@@ -1131,14 +1134,14 @@ function AddEnvironmentDialog({
                                     }
                                     placeholder="staging, qa, uat, production"
                                     spellCheck={false}
-                                    className="w-full rounded-lg border-0 bg-paper px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                    className="w-full rounded-lg border-0 bg-muted/50 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                 />
                                 {errors.environment && (
-                                    <p className="mt-1 text-xs text-accent">
+                                    <p className="mt-1 text-xs text-destructive">
                                         {errors.environment}
                                     </p>
                                 )}
-                                <p className="mt-1 text-[11px] text-soft">
+                                <p className="mt-1 text-xs text-muted-foreground">
                                     Lowercase letters, numbers, hyphens, and
                                     underscores only.
                                 </p>
@@ -1146,7 +1149,7 @@ function AddEnvironmentDialog({
 
                             {readyServers.length > 0 && (
                                 <div>
-                                    <label className="mb-1.5 block text-xs font-medium text-ink">
+                                    <label className="mb-1.5 block text-xs font-medium text-foreground">
                                         Target Cluster Server (Optional)
                                     </label>
                                     <SelectMenu
@@ -1166,14 +1169,14 @@ function AddEnvironmentDialog({
                                         ]}
                                     />
                                     {errors.server && (
-                                        <p className="mt-1 text-xs text-accent">
+                                        <p className="mt-1 text-xs text-destructive">
                                             {errors.server}
                                         </p>
                                     )}
                                 </div>
                             )}
 
-                            <div className="flex items-center justify-end gap-2.5 border-t border-line pt-3">
+                            <div className="flex items-center justify-end gap-2.5 border-t border-border pt-3">
                                 <Button
                                     type="button"
                                     variant="secondary"

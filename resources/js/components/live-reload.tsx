@@ -136,7 +136,7 @@ export function LiveReloadRow({
               : 'Starts when the project is running.';
 
     return (
-        <div className="flex flex-col gap-2 border-t border-line pt-3">
+        <div className="flex flex-col gap-2 border-t border-border pt-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                     <button
@@ -148,7 +148,7 @@ export function LiveReloadRow({
                         onClick={() => onToggle(!enabled)}
                         className={cn(
                             'relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition disabled:opacity-60',
-                            enabled ? 'bg-brand' : 'bg-line',
+                            enabled ? 'bg-primary' : 'bg-border',
                         )}
                     >
                         <span
@@ -159,15 +159,17 @@ export function LiveReloadRow({
                         />
                     </button>
                     <div className="min-w-0">
-                        <p className="flex items-center gap-1.5 text-xs font-medium text-ink">
-                            <Eye className="size-3.5 text-soft" />
+                        <p className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                            <Eye className="size-3.5 text-muted-foreground" />
                             Live reload
                             {watching && <LiveDot size="sm" />}
                         </p>
                         <p
                             className={cn(
                                 'mt-0.5 text-xs',
-                                failed ? 'text-accent' : 'text-soft',
+                                failed
+                                    ? 'text-destructive'
+                                    : 'text-muted-foreground',
                             )}
                         >
                             {summary}
@@ -180,7 +182,7 @@ export function LiveReloadRow({
                         type="button"
                         onClick={() => setOpen((value) => !value)}
                         aria-expanded={open}
-                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-soft hover:text-ink"
+                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
                     >
                         <RefreshCw className="size-3.5" />
                         Recent reloads
@@ -195,13 +197,13 @@ export function LiveReloadRow({
             </div>
 
             {open && state.events.length > 0 && (
-                <ul className="divide-y divide-line/60 rounded-xl bg-paper px-3 ring-1 ring-line">
+                <ul className="divide-y divide-border/60 rounded-xl bg-muted/50 px-3 ring-1 ring-border">
                     {state.events.map((event, index) => (
                         <li
                             key={`${event.at}-${index}`}
                             className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2 text-xs"
                         >
-                            <span className="min-w-0 text-ink">
+                            <span className="min-w-0 text-foreground">
                                 <span
                                     className="font-mono"
                                     title={event.files.join('\n')}
@@ -212,19 +214,22 @@ export function LiveReloadRow({
                                           ? fileName(event.files[0])
                                           : `${fileName(event.files[0])} and ${event.files.length - 1} more`}
                                 </span>
-                                <span className="text-soft"> → </span>
+                                <span className="text-muted-foreground">
+                                    {' '}
+                                    →{' '}
+                                </span>
                                 {event.reload === null ? (
-                                    <span className="text-soft">
+                                    <span className="text-muted-foreground">
                                         Reloading…
                                     </span>
                                 ) : event.reload.ok ? (
-                                    <span className="text-ok">
+                                    <span className="text-success">
                                         {list(event.reload.targets)} reloaded (
                                         {(event.reload.ms / 1000).toFixed(1)}s)
                                     </span>
                                 ) : (
                                     <span
-                                        className="text-accent"
+                                        className="text-destructive"
                                         title={Object.entries(
                                             event.reload.errors,
                                         )
@@ -239,7 +244,7 @@ export function LiveReloadRow({
                                     </span>
                                 )}
                             </span>
-                            <span className="shrink-0 text-faint">
+                            <span className="shrink-0 text-muted-foreground">
                                 {ago(event.at)}
                             </span>
                         </li>
@@ -254,7 +259,7 @@ export function LiveReloadRow({
 export function LiveReloadBadge() {
     return (
         <span
-            className="inline-flex items-center gap-1 rounded bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium text-brand"
+            className="inline-flex items-center gap-1 rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary"
             title="Live reload restarts this gracefully whenever you save code"
         >
             <RefreshCw className="size-2.5" />

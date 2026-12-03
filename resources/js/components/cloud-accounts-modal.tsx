@@ -225,20 +225,20 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                 role="dialog"
                 aria-modal="true"
                 className={cn(
-                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-surface shadow-2xl ring-1 ring-line transition-transform duration-300 ease-out md:max-w-2xl',
+                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-card shadow-2xl ring-1 ring-border transition-transform duration-300 ease-out md:max-w-2xl',
                     slidIn ? 'translate-x-0' : 'translate-x-full',
                 )}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="flex shrink-0 items-center justify-between border-b border-line px-6 py-4">
+                <div className="flex shrink-0 items-center justify-between border-b border-border px-6 py-4">
                     <div className="flex items-center gap-3">
                         <ProviderLogo provider={provider.slug} size="sm" />
                         <div>
-                            <h3 className="text-foreground text-base font-semibold">
+                            <h3 className="text-base font-semibold text-foreground">
                                 {provider.label} Accounts & Profiles
                             </h3>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 Switch active client accounts or configure
                                 multiple credentials.
                             </p>
@@ -247,14 +247,14 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                     <button
                         type="button"
                         onClick={handleClose}
-                        className="hover:text-foreground rounded-lg p-1.5 text-soft transition hover:bg-badge"
+                        className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
                     >
                         <X className="size-4" />
                     </button>
                 </div>
 
                 {/* Navigation Tabs */}
-                <div className="flex shrink-0 border-b border-line px-6">
+                <div className="flex shrink-0 border-b border-border px-6">
                     <button
                         type="button"
                         onClick={() => {
@@ -266,7 +266,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                             'flex items-center gap-2 border-b-2 py-3 text-xs font-medium transition',
                             activeTab === 'accounts'
                                 ? 'border-foreground text-foreground'
-                                : 'hover:text-foreground border-transparent text-soft',
+                                : 'border-transparent text-muted-foreground hover:text-foreground',
                         )}
                     >
                         <Users className="size-3.5" />
@@ -283,7 +283,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                             'ml-6 flex items-center gap-2 border-b-2 py-3 text-xs font-medium transition',
                             activeTab === 'add'
                                 ? 'border-foreground text-foreground'
-                                : 'hover:text-foreground border-transparent text-soft',
+                                : 'border-transparent text-muted-foreground hover:text-foreground',
                         )}
                     >
                         <Plus className="size-3.5" />
@@ -297,21 +297,21 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                 {/* Tab: Registered Accounts */}
                 {activeTab === 'accounts' && (
                     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-                        <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] space-y-4 overflow-y-auto p-6">
+                        <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent] space-y-4 overflow-y-auto p-6">
                             {errorMessage && (
-                                <div className="flex items-center gap-2.5 rounded-xl border border-accent-line bg-accent-tint p-3 text-xs text-accent">
+                                <div className="flex items-center gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
                                     <AlertCircle className="size-4 shrink-0" />
                                     <span>{errorMessage}</span>
                                 </div>
                             )}
 
                             {accounts.length === 0 ? (
-                                <div className="rounded-xl border border-dashed border-line p-8 text-center">
-                                    <Users className="mx-auto size-8 text-soft opacity-40" />
-                                    <p className="text-foreground mt-2 text-sm font-medium">
+                                <div className="rounded-xl border border-dashed border-border p-8 text-center">
+                                    <Users className="mx-auto size-8 text-muted-foreground opacity-40" />
+                                    <p className="mt-2 text-sm font-medium text-foreground">
                                         No accounts configured yet
                                     </p>
-                                    <p className="mt-1 text-xs text-soft">
+                                    <p className="mt-1 text-xs text-muted-foreground">
                                         Connect your first {provider.label}{' '}
                                         account to get started.
                                     </p>
@@ -332,7 +332,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="bg-background/50 divide-y divide-line rounded-xl border border-line">
+                                <div className="divide-y divide-border rounded-xl border border-border bg-background/50">
                                     {accounts.map((acc: ProviderAccount) => {
                                         const isConfirming =
                                             confirmingDeleteId === acc.id;
@@ -343,10 +343,10 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                                 className="flex items-center justify-between p-3.5"
                                             >
                                                 <div className="flex items-center gap-3">
-                                                    <Users className="size-4 text-soft" />
+                                                    <Users className="size-4 text-muted-foreground" />
                                                     <div>
                                                         <div className="flex items-center gap-2">
-                                                            <span className="text-foreground text-sm font-medium">
+                                                            <span className="text-sm font-medium text-foreground">
                                                                 {acc.label}
                                                             </span>
                                                             {acc.isDefault && (
@@ -357,7 +357,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                                             )}
                                                         </div>
                                                         {acc.meta && (
-                                                            <p className="font-mono text-[11px] text-soft">
+                                                            <p className="font-mono text-xs text-muted-foreground">
                                                                 <Redactable
                                                                     value={
                                                                         acc.meta
@@ -373,7 +373,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                                 <div>
                                                     {isConfirming ? (
                                                         <div className="flex items-center gap-2">
-                                                            <span className="text-xs font-medium text-accent">
+                                                            <span className="text-xs font-medium text-destructive">
                                                                 Remove profile?
                                                             </span>
                                                             <Button
@@ -445,7 +445,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                                                             null,
                                                                         );
                                                                     }}
-                                                                    className="text-soft hover:text-accent"
+                                                                    className="text-muted-foreground hover:text-destructive"
                                                                 >
                                                                     <Trash2 className="size-3.5" />
                                                                     <span className="sr-only">
@@ -464,7 +464,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                         </div>
 
                         {/* Sticky Footer for Accounts List */}
-                        <div className="flex shrink-0 items-center justify-between gap-2.5 border-t border-line bg-surface/95 px-6 py-3.5 backdrop-blur-xs">
+                        <div className="flex shrink-0 items-center justify-between gap-2.5 border-t border-border bg-card/95 px-6 py-3.5 backdrop-blur-xs">
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -498,16 +498,16 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                             onSubmit={submitToken}
                             className="flex min-h-0 flex-1 flex-col overflow-hidden"
                         >
-                            <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] space-y-4 overflow-y-auto p-6">
+                            <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent] space-y-4 overflow-y-auto p-6">
                                 {errorMessage && (
-                                    <div className="flex items-center gap-2.5 rounded-xl border border-accent-line bg-accent-tint p-3 text-xs text-accent">
+                                    <div className="flex items-center gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
                                         <AlertCircle className="size-4 shrink-0" />
                                         <span>{errorMessage}</span>
                                     </div>
                                 )}
 
                                 <div>
-                                    <label className="text-foreground mb-1 block text-xs font-medium">
+                                    <label className="mb-1 block text-xs font-medium text-foreground">
                                         Account Label / Client Name
                                     </label>
                                     <input
@@ -521,17 +521,17 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                         }
                                         placeholder="e.g. Acme Client, Staging Fleet"
                                         required
-                                        className="bg-background w-full rounded-lg px-3 py-2 text-sm ring-1 ring-line focus:ring-2 focus:ring-servers"
+                                        className="w-full rounded-lg bg-background px-3 py-2 text-sm ring-1 ring-border focus:ring-2 focus:ring-primary"
                                     />
                                     {tokenForm.errors.name && (
-                                        <p className="mt-1 text-xs text-accent">
+                                        <p className="mt-1 text-xs text-destructive">
                                             {tokenForm.errors.name}
                                         </p>
                                     )}
                                 </div>
 
                                 <div>
-                                    <label className="text-foreground mb-1 block text-xs font-medium">
+                                    <label className="mb-1 block text-xs font-medium text-foreground">
                                         API Token
                                     </label>
                                     <input
@@ -549,10 +549,10 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                                 : 'Hetzner Cloud API Token'
                                         }
                                         required
-                                        className="bg-background w-full rounded-lg px-3 py-2 text-sm ring-1 ring-line focus:ring-2 focus:ring-servers"
+                                        className="w-full rounded-lg bg-background px-3 py-2 text-sm ring-1 ring-border focus:ring-2 focus:ring-primary"
                                     />
                                     {tokenForm.errors.token && (
-                                        <p className="mt-1 text-xs text-accent">
+                                        <p className="mt-1 text-xs text-destructive">
                                             {tokenForm.errors.token}
                                         </p>
                                     )}
@@ -560,7 +560,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                             </div>
 
                             {/* Sticky Footer */}
-                            <div className="flex shrink-0 justify-end gap-2 border-t border-line bg-surface/95 px-6 py-3.5 backdrop-blur-xs">
+                            <div className="flex shrink-0 justify-end gap-2 border-t border-border bg-card/95 px-6 py-3.5 backdrop-blur-xs">
                                 <Button
                                     type="button"
                                     variant="secondary"
@@ -588,9 +588,9 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                         onSubmit={submitAws}
                         className="flex min-h-0 flex-1 flex-col overflow-hidden"
                     >
-                        <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] space-y-4 overflow-y-auto p-6">
+                        <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent] space-y-4 overflow-y-auto p-6">
                             {errorMessage && (
-                                <div className="flex items-center gap-2.5 rounded-xl border border-accent-line bg-accent-tint p-3 text-xs text-accent">
+                                <div className="flex items-center gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
                                     <AlertCircle className="size-4 shrink-0" />
                                     <span>{errorMessage}</span>
                                 </div>
@@ -599,7 +599,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                             <AwsPolicyHelper />
 
                             <div>
-                                <label className="text-foreground mb-1 block text-xs font-medium">
+                                <label className="mb-1 block text-xs font-medium text-foreground">
                                     Profile Name
                                 </label>
                                 <input
@@ -613,9 +613,9 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                     }
                                     placeholder="e.g. client-acme, production, work"
                                     required
-                                    className="bg-background w-full rounded-lg px-3 py-2 text-sm ring-1 ring-line focus:ring-2 focus:ring-servers"
+                                    className="w-full rounded-lg bg-background px-3 py-2 text-sm ring-1 ring-border focus:ring-2 focus:ring-primary"
                                 />
-                                <p className="mt-0.5 text-[11px] text-soft">
+                                <p className="mt-0.5 text-xs text-muted-foreground">
                                     Saved in{' '}
                                     <code className="text-foreground">
                                         ~/.aws/credentials
@@ -624,14 +624,14 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                     ]
                                 </p>
                                 {awsForm.errors.profile && (
-                                    <p className="mt-1 text-xs text-accent">
+                                    <p className="mt-1 text-xs text-destructive">
                                         {awsForm.errors.profile}
                                     </p>
                                 )}
                             </div>
 
                             <div>
-                                <label className="text-foreground mb-1 block text-xs font-medium">
+                                <label className="mb-1 block text-xs font-medium text-foreground">
                                     AWS Access Key ID
                                 </label>
                                 <input
@@ -645,12 +645,12 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                     }
                                     placeholder="AKIAIOSFODNN7EXAMPLE"
                                     required
-                                    className="bg-background w-full rounded-lg px-3 py-2 font-mono text-sm ring-1 ring-line focus:ring-2 focus:ring-servers"
+                                    className="w-full rounded-lg bg-background px-3 py-2 font-mono text-sm ring-1 ring-border focus:ring-2 focus:ring-primary"
                                 />
                             </div>
 
                             <div>
-                                <label className="text-foreground mb-1 block text-xs font-medium">
+                                <label className="mb-1 block text-xs font-medium text-foreground">
                                     AWS Secret Access Key
                                 </label>
                                 <input
@@ -664,12 +664,12 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                     }
                                     placeholder="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
                                     required
-                                    className="bg-background w-full rounded-lg px-3 py-2 font-mono text-sm ring-1 ring-line focus:ring-2 focus:ring-servers"
+                                    className="w-full rounded-lg bg-background px-3 py-2 font-mono text-sm ring-1 ring-border focus:ring-2 focus:ring-primary"
                                 />
                             </div>
 
                             <div>
-                                <label className="text-foreground mb-1 block text-xs font-medium">
+                                <label className="mb-1 block text-xs font-medium text-foreground">
                                     Default Region
                                 </label>
                                 <SelectMenu
@@ -687,7 +687,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                         </div>
 
                         {/* Sticky Footer */}
-                        <div className="flex shrink-0 justify-end gap-2 border-t border-line bg-surface/95 px-6 py-3.5 backdrop-blur-xs">
+                        <div className="flex shrink-0 justify-end gap-2 border-t border-border bg-card/95 px-6 py-3.5 backdrop-blur-xs">
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -713,8 +713,8 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                 {activeTab === 'add' && provider.slug === 'gcp' && (
                     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
                         {/* Method Switcher Header */}
-                        <div className="shrink-0 border-b border-line bg-surface/50 px-6 py-3">
-                            <div className="flex rounded-lg bg-surface/80 p-1 ring-1 ring-line">
+                        <div className="shrink-0 border-b border-border bg-card/50 px-6 py-3">
+                            <div className="flex rounded-lg bg-card/80 p-1 ring-1 ring-border">
                                 <button
                                     type="button"
                                     onClick={() =>
@@ -723,8 +723,8 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                     className={cn(
                                         'flex flex-1 items-center justify-center gap-2 rounded-md py-1.5 text-xs font-medium transition',
                                         gcpAuthMethod === 'service_account'
-                                            ? 'bg-ink text-surface shadow-xs'
-                                            : 'hover:text-foreground text-soft',
+                                            ? 'bg-primary text-primary-foreground shadow-xs'
+                                            : 'text-muted-foreground hover:text-foreground',
                                     )}
                                 >
                                     <Key className="size-3.5" />
@@ -736,8 +736,8 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                     className={cn(
                                         'flex flex-1 items-center justify-center gap-2 rounded-md py-1.5 text-xs font-medium transition',
                                         gcpAuthMethod === 'oauth'
-                                            ? 'bg-ink text-surface shadow-xs'
-                                            : 'hover:text-foreground text-soft',
+                                            ? 'bg-primary text-primary-foreground shadow-xs'
+                                            : 'text-muted-foreground hover:text-foreground',
                                     )}
                                 >
                                     <ExternalLink className="size-3.5" />
@@ -751,9 +751,9 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                 onSubmit={submitGcp}
                                 className="flex min-h-0 flex-1 flex-col overflow-hidden"
                             >
-                                <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] space-y-4 overflow-y-auto p-6">
+                                <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent] space-y-4 overflow-y-auto p-6">
                                     {errorMessage && (
-                                        <div className="flex items-center gap-2.5 rounded-xl border border-accent-line bg-accent-tint p-3 text-xs text-accent">
+                                        <div className="flex items-center gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
                                             <AlertCircle className="size-4 shrink-0" />
                                             <span>{errorMessage}</span>
                                         </div>
@@ -767,7 +767,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
 
                                     <div>
                                         <div className="flex items-center justify-between">
-                                            <label className="text-foreground block text-xs font-medium">
+                                            <label className="block text-xs font-medium text-foreground">
                                                 Service Account Key JSON
                                             </label>
                                             <label
@@ -791,7 +791,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                                 />
                                             </label>
                                         </div>
-                                        <p className="mt-1 text-[11px] text-soft">
+                                        <p className="mt-1 text-xs text-muted-foreground">
                                             The standard credentials file
                                             downloaded from Google Cloud IAM or
                                             Firebase Console.
@@ -810,10 +810,10 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                             }
                                             placeholder='{"type": "service_account", "project_id": "my-gcp-project", "client_email": "sa@...", ...}'
                                             required
-                                            className="bg-background h-24 w-full rounded-lg p-2.5 font-mono text-xs ring-1 ring-line focus:ring-2 focus:ring-servers"
+                                            className="h-24 w-full rounded-lg bg-background p-2.5 font-mono text-xs ring-1 ring-border focus:ring-2 focus:ring-primary"
                                         />
                                         {gcpForm.errors.credentials && (
-                                            <p className="mt-1 text-xs text-accent">
+                                            <p className="mt-1 text-xs text-destructive">
                                                 {gcpForm.errors.credentials}
                                             </p>
                                         )}
@@ -830,10 +830,10 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                                     {parsedGcp.clientEmail}
                                                 </span>
                                                 {parsedGcp.projectId && (
-                                                    <span className="text-soft">
+                                                    <span className="text-muted-foreground">
                                                         {' '}
                                                         (Project:{' '}
-                                                        <code className="text-foreground font-mono">
+                                                        <code className="font-mono text-foreground">
                                                             {
                                                                 parsedGcp.projectId
                                                             }
@@ -847,7 +847,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                 </div>
 
                                 {/* Sticky Footer */}
-                                <div className="flex shrink-0 justify-end gap-2 border-t border-line bg-surface/95 px-6 py-3.5 backdrop-blur-xs">
+                                <div className="flex shrink-0 justify-end gap-2 border-t border-border bg-card/95 px-6 py-3.5 backdrop-blur-xs">
                                     <Button
                                         type="button"
                                         variant="secondary"
@@ -872,9 +872,9 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                             </form>
                         ) : (
                             <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-                                <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] space-y-4 overflow-y-auto p-6">
-                                    <div className="rounded-xl border border-line bg-surface/50 p-4">
-                                        <p className="text-xs leading-relaxed text-soft">
+                                <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent] space-y-4 overflow-y-auto p-6">
+                                    <div className="rounded-xl border border-border bg-card/50 p-4">
+                                        <p className="text-xs leading-relaxed text-muted-foreground">
                                             Authenticate directly with your
                                             human Google account via browser
                                             OAuth. Once approved, the Google
@@ -894,7 +894,7 @@ export default function CloudAccountsModal({ provider, onClose }: Props) {
                                 </div>
 
                                 {/* Sticky Footer */}
-                                <div className="flex shrink-0 justify-end gap-2 border-t border-line bg-surface/95 px-6 py-3.5 backdrop-blur-xs">
+                                <div className="flex shrink-0 justify-end gap-2 border-t border-border bg-card/95 px-6 py-3.5 backdrop-blur-xs">
                                     <Button
                                         type="button"
                                         variant="secondary"

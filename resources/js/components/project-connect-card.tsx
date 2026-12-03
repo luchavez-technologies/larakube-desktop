@@ -33,7 +33,7 @@ export default function ProjectConnectCard({
     const manage = (
         <Link
             href={localIndex().url}
-            className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
         >
             Manage companions in Local Dev
             <ArrowRight className="size-3" />
@@ -57,7 +57,7 @@ export default function ProjectConnectCard({
     return (
         <Card label="Connect" action={manage}>
             {credentials.length === 0 ? (
-                <p className="text-xs text-soft">
+                <p className="text-xs text-muted-foreground">
                     No dev companion is running for this project yet.
                 </p>
             ) : (
@@ -65,7 +65,7 @@ export default function ProjectConnectCard({
                     {credentials.map((credential) => (
                         <div
                             key={credential.companion}
-                            className="rounded-xl bg-paper/60 p-3 ring-1 ring-line/70"
+                            className="rounded-xl bg-muted/60 p-3 ring-1 ring-border/70"
                         >
                             <div className="flex items-center justify-between gap-2">
                                 <div className="flex min-w-0 items-center gap-2">
@@ -73,7 +73,7 @@ export default function ProjectConnectCard({
                                         slug={slugOf(credential.companion)}
                                         size="sm"
                                     />
-                                    <span className="truncate text-sm font-medium text-ink">
+                                    <span className="truncate text-sm font-medium text-foreground">
                                         {credential.companion}
                                     </span>
                                 </div>
@@ -98,8 +98,8 @@ export default function ProjectConnectCard({
             )}
 
             {suggestions.length > 0 && (
-                <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-soft">
-                    <Sparkles className="size-3 text-brand" />
+                <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                    <Sparkles className="size-3 text-primary" />
                     {suggestions
                         .map((companion) => companion.name)
                         .join(', ')}{' '}
@@ -107,7 +107,7 @@ export default function ProjectConnectCard({
                     Install from{' '}
                     <Link
                         href={localIndex().url}
-                        className="font-medium text-brand hover:underline"
+                        className="font-medium text-primary hover:underline"
                     >
                         Local Dev
                     </Link>

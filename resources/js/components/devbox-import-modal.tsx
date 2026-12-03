@@ -164,17 +164,17 @@ export default function DevBoxImportModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-            <div className="w-full max-w-lg rounded-2xl bg-surface p-6 shadow-2xl ring-1 ring-line">
-                <div className="flex items-center justify-between border-b border-line pb-4">
+            <div className="w-full max-w-lg rounded-xl bg-card p-6 shadow-2xl ring-1 ring-border">
+                <div className="flex items-center justify-between border-b border-border pb-4">
                     <div className="flex items-center gap-2.5">
-                        <div className="flex size-9 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/20">
+                        <div className="flex size-9 items-center justify-center rounded-xl bg-destructive/10 text-destructive ring-1 ring-destructive/20">
                             <Download className="size-5" />
                         </div>
                         <div>
-                            <h3 className="text-base font-semibold text-ink">
+                            <h3 className="text-base font-semibold text-foreground">
                                 Import Dev Box
                             </h3>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 Restore a dev box from an encrypted .devbox
                                 bundle
                             </p>
@@ -183,7 +183,7 @@ export default function DevBoxImportModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="hover:bg-hover rounded-lg p-1 text-soft transition-colors hover:text-ink"
+                        className="hover:bg-hover rounded-lg p-1 text-muted-foreground transition-colors hover:text-foreground"
                     >
                         <X className="size-4" />
                     </button>
@@ -192,7 +192,7 @@ export default function DevBoxImportModal({
                 <form onSubmit={handleSubmit} className="mt-5 space-y-4">
                     {/* Bundle File Selection */}
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-soft">
+                        <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
                             Bundle File (.devbox)
                         </label>
                         <div
@@ -205,19 +205,19 @@ export default function DevBoxImportModal({
                             className={cn(
                                 'flex flex-col items-center justify-center rounded-xl border border-dashed p-4 text-center transition-colors',
                                 isDragging
-                                    ? 'border-accent bg-accent/5'
-                                    : 'border-line bg-badge/20 hover:border-soft/60',
+                                    ? 'border-destructive bg-destructive/5'
+                                    : 'border-border bg-muted/20 hover:border-muted-foreground/60',
                             )}
                         >
                             {fileName ? (
-                                <div className="flex items-center gap-2 text-sm text-ink">
-                                    <FileCode className="size-4 text-accent" />
+                                <div className="flex items-center gap-2 text-sm text-foreground">
+                                    <FileCode className="size-4 text-destructive" />
                                     <span className="max-w-[280px] truncate font-mono text-xs">
                                         {fileName}
                                     </span>
                                 </div>
                             ) : (
-                                <p className="text-xs text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     Drag &amp; drop your .devbox file here or
                                 </p>
                             )}
@@ -238,7 +238,7 @@ export default function DevBoxImportModal({
                                     onClick={() =>
                                         fileInputRef.current?.click()
                                     }
-                                    className="text-xs text-accent hover:underline"
+                                    className="text-xs text-destructive hover:underline"
                                 >
                                     choose file
                                 </button>
@@ -260,7 +260,7 @@ export default function DevBoxImportModal({
 
                     {/* Decryption Passphrase */}
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-soft">
+                        <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
                             Decryption Passphrase
                         </label>
                         <div className="relative">
@@ -269,14 +269,14 @@ export default function DevBoxImportModal({
                                 value={passphrase}
                                 onChange={(e) => setPassphrase(e.target.value)}
                                 placeholder="Enter bundle passphrase"
-                                className="w-full rounded-xl border border-line bg-surface px-3 py-2 pr-10 text-xs text-ink ring-1 ring-line/50 ring-inset placeholder:text-soft/60 focus:border-accent focus:outline-hidden"
+                                className="w-full rounded-xl border border-border bg-card px-3 py-2 pr-10 text-xs text-foreground ring-1 ring-border/50 ring-inset placeholder:text-muted-foreground/60 focus:border-destructive focus:outline-hidden"
                             />
                             <button
                                 type="button"
                                 onClick={() =>
                                     setShowPassphrase(!showPassphrase)
                                 }
-                                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-soft hover:text-ink"
+                                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                             >
                                 {showPassphrase ? (
                                     <EyeOff className="size-3.5" />
@@ -294,11 +294,11 @@ export default function DevBoxImportModal({
 
                     {/* Optional Name */}
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-soft">
+                        <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
                             Box Name (Optional)
                         </label>
                         <div className="relative">
-                            <Server className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-soft" />
+                            <Server className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
                             <input
                                 type="text"
                                 value={name}
@@ -310,10 +310,10 @@ export default function DevBoxImportModal({
                                     )
                                 }
                                 placeholder="Leave blank to use original name"
-                                className="w-full rounded-xl border border-line bg-surface py-2 pr-3 pl-9 font-mono text-xs text-ink ring-1 ring-line/50 ring-inset placeholder:text-soft/60 focus:border-accent focus:outline-hidden"
+                                className="w-full rounded-xl border border-border bg-card py-2 pr-3 pl-9 font-mono text-xs text-foreground ring-1 ring-border/50 ring-inset placeholder:text-muted-foreground/60 focus:border-destructive focus:outline-hidden"
                             />
                         </div>
-                        <p className="mt-1 text-[11px] text-soft">
+                        <p className="mt-1 text-xs text-muted-foreground">
                             Lowercase letters, numbers, and dashes.
                         </p>
                         {(errors.name || pageErrors.name) && (
@@ -323,7 +323,7 @@ export default function DevBoxImportModal({
                         )}
                     </div>
 
-                    <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-line pt-4">
+                    <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-border pt-4">
                         <Button
                             type="button"
                             variant="ghost"

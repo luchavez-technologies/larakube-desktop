@@ -26,15 +26,15 @@ export default function SegmentedMeter({
                 : safePct >= 70
                   ? 'bg-amber-500'
                   : 'bg-emerald-500'
-            : 'bg-brand';
+            : 'bg-primary';
 
     return (
         <div className={cn('flex flex-col gap-1.5', className)}>
             <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-ink">{label}</span>
-                <span className="font-mono text-soft">{valueStr}</span>
+                <span className="font-medium text-foreground">{label}</span>
+                <span className="text-muted-foreground">{valueStr}</span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-line/60">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-border/60">
                 <div
                     className={cn(
                         'h-full transition-all duration-500 ease-out',
@@ -44,7 +44,7 @@ export default function SegmentedMeter({
                 />
             </div>
             {subtext && (
-                <div className="flex justify-end font-mono text-[10px] text-faint">
+                <div className="flex justify-end text-xs text-muted-foreground">
                     {subtext}
                 </div>
             )}

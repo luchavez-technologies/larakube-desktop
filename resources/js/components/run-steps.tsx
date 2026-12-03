@@ -72,7 +72,7 @@ export default function RunSteps({
     }[status];
 
     return (
-        <ol className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-surface px-4.5 py-3.5 ring-1 ring-line ring-inset">
+        <ol className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-card px-4.5 py-3.5 ring-1 ring-border ring-inset">
             {STEPS.map((step, index) => {
                 const hasFailed = step.failed?.test(output) ?? false;
                 const state = hasFailed
@@ -87,12 +87,15 @@ export default function RunSteps({
                     <li key={step.label} className="flex items-center gap-2">
                         <span
                             className={cn(
-                                'flex size-5.5 items-center justify-center rounded-full text-[11px] font-semibold',
-                                state === 'done' && 'bg-ok text-white',
-                                state === 'busy' && 'bg-busy-tint text-busy',
-                                state === 'bad' && 'bg-accent text-white',
-                                state === 'cancel' && 'bg-warn-tint text-warn',
-                                state === 'todo' && 'bg-badge text-faint',
+                                'flex size-5.5 items-center justify-center rounded-full text-xs font-semibold',
+                                state === 'done' && 'bg-success text-white',
+                                state === 'busy' && 'bg-info-soft text-info',
+                                state === 'bad' &&
+                                    'bg-primary text-primary-foreground',
+                                state === 'cancel' &&
+                                    'bg-warning-soft text-warning',
+                                state === 'todo' &&
+                                    'bg-muted text-muted-foreground',
                             )}
                         >
                             {state === 'done'
@@ -105,14 +108,16 @@ export default function RunSteps({
                         </span>
                         <span
                             className={cn(
-                                'text-[13px] font-medium',
-                                state === 'todo' ? 'text-faint' : 'text-ink',
+                                'text-sm font-medium',
+                                state === 'todo'
+                                    ? 'text-muted-foreground'
+                                    : 'text-foreground',
                             )}
                         >
                             {step.label}
                         </span>
                         {index < STEPS.length - 1 && (
-                            <span className="ml-1 h-px w-4.5 bg-line" />
+                            <span className="ml-1 h-px w-4.5 bg-border" />
                         )}
                     </li>
                 );

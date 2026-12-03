@@ -149,27 +149,27 @@ export default function CloneModal({
         >
             {/* Backdrop */}
             <div
-                className="fixed inset-0 bg-ink/40 backdrop-blur-xs transition-opacity"
+                className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
                 onClick={onClose}
                 aria-hidden="true"
             />
 
             {/* Modal Dialog Card */}
-            <div className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-surface p-6 shadow-xl ring-1 ring-line">
+            <div className="relative w-full max-w-lg overflow-hidden rounded-xl bg-card p-6 shadow-xl ring-1 ring-border">
                 {/* Header */}
-                <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
+                <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
                     <div className="flex items-center gap-3">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand shadow-2xs">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary shadow-2xs">
                             <GitBranch className="size-5" />
                         </span>
                         <div>
                             <h2
                                 id="clone-modal-title"
-                                className="text-base font-semibold text-ink"
+                                className="text-base font-semibold text-foreground"
                             >
                                 Clone repository
                             </h2>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 Clone a web project and prepare it with LaraKube
                                 CLI.
                             </p>
@@ -178,7 +178,7 @@ export default function CloneModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1 text-soft transition-colors hover:bg-paper hover:text-ink"
+                        className="rounded-lg p-1 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
                         aria-label="Close"
                     >
                         <X className="size-4.5" />
@@ -189,7 +189,7 @@ export default function CloneModal({
                     {/* Location selector (only if dev boxes are available) */}
                     {devBoxes.length > 0 && (
                         <div>
-                            <label className="mb-1.5 block text-xs font-medium text-ink">
+                            <label className="mb-1.5 block text-xs font-medium text-foreground">
                                 Where do you want to clone it?
                             </label>
                             <div className="grid grid-cols-2 gap-2">
@@ -199,8 +199,8 @@ export default function CloneModal({
                                     className={cn(
                                         'flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-medium transition',
                                         !box
-                                            ? 'bg-ink text-surface shadow-xs'
-                                            : 'bg-surface text-ink ring-1 ring-line hover:bg-paper',
+                                            ? 'bg-primary text-primary-foreground shadow-xs'
+                                            : 'bg-card text-foreground ring-1 ring-border hover:bg-muted/50',
                                     )}
                                 >
                                     <Laptop className="size-4 shrink-0" />
@@ -214,8 +214,8 @@ export default function CloneModal({
                                         className={cn(
                                             'flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-medium transition',
                                             box === devBoxName
-                                                ? 'bg-ink text-surface shadow-xs'
-                                                : 'bg-surface text-ink ring-1 ring-line hover:bg-paper',
+                                                ? 'bg-primary text-primary-foreground shadow-xs'
+                                                : 'bg-card text-foreground ring-1 ring-border hover:bg-muted/50',
                                         )}
                                     >
                                         <Server className="size-4 shrink-0" />
@@ -226,7 +226,7 @@ export default function CloneModal({
                                 ))}
                             </div>
                             {activeErrors.box && (
-                                <p className="mt-1 text-xs text-accent">
+                                <p className="mt-1 text-xs text-destructive">
                                     {activeErrors.box}
                                 </p>
                             )}
@@ -237,10 +237,10 @@ export default function CloneModal({
                     <div>
                         <label
                             htmlFor="clone-repo-url"
-                            className="mb-1 block text-xs font-medium text-ink"
+                            className="mb-1 block text-xs font-medium text-foreground"
                         >
                             Repository URL or shorthand{' '}
-                            <span className="text-accent">*</span>
+                            <span className="text-destructive">*</span>
                         </label>
                         <input
                             id="clone-repo-url"
@@ -250,16 +250,16 @@ export default function CloneModal({
                             placeholder="e.g. laravel/laravel or https://github.com/..."
                             autoFocus
                             className={cn(
-                                'w-full rounded-xl bg-paper px-3 py-2 font-mono text-xs text-ink ring-1 ring-line placeholder:text-soft focus:ring-2 focus:ring-brand focus:outline-hidden',
-                                activeErrors.repo && 'ring-accent',
+                                'w-full rounded-xl bg-muted/50 px-3 py-2 font-mono text-xs text-foreground ring-1 ring-border placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:outline-hidden',
+                                activeErrors.repo && 'ring-destructive',
                             )}
                         />
                         {activeErrors.repo ? (
-                            <p className="mt-1 text-xs text-accent">
+                            <p className="mt-1 text-xs text-destructive">
                                 {activeErrors.repo}
                             </p>
                         ) : (
-                            <p className="mt-1 text-[11px] text-faint">
+                            <p className="mt-1 text-xs text-muted-foreground">
                                 Accepts GitHub/GitLab HTTPS URLs, SSH URLs, or{' '}
                                 <code>owner/repo</code> shorthand.
                             </p>
@@ -270,7 +270,7 @@ export default function CloneModal({
                     <div>
                         <label
                             htmlFor="clone-dir-name"
-                            className="mb-1 block text-xs font-medium text-ink"
+                            className="mb-1 block text-xs font-medium text-foreground"
                         >
                             Folder name
                         </label>
@@ -283,12 +283,12 @@ export default function CloneModal({
                             }
                             placeholder="my-app"
                             className={cn(
-                                'w-full rounded-xl bg-paper px-3 py-2 font-mono text-xs text-ink ring-1 ring-line placeholder:text-soft focus:ring-2 focus:ring-brand focus:outline-hidden',
-                                activeErrors.directory && 'ring-accent',
+                                'w-full rounded-xl bg-muted/50 px-3 py-2 font-mono text-xs text-foreground ring-1 ring-border placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:outline-hidden',
+                                activeErrors.directory && 'ring-destructive',
                             )}
                         />
                         {activeErrors.directory && (
-                            <p className="mt-1 text-xs text-accent">
+                            <p className="mt-1 text-xs text-destructive">
                                 {activeErrors.directory}
                             </p>
                         )}
@@ -296,23 +296,26 @@ export default function CloneModal({
 
                     {/* Path Preview / Folder Selector */}
                     <div>
-                        <label className="mb-1 block text-xs font-medium text-ink">
+                        <label className="mb-1 block text-xs font-medium text-foreground">
                             Destination path
                         </label>
                         {onBox ? (
-                            <p className="rounded-xl bg-paper/60 px-3 py-2 font-mono text-xs text-soft ring-1 ring-line ring-inset">
+                            <p className="rounded-xl bg-muted/60 px-3 py-2 font-mono text-xs text-muted-foreground ring-1 ring-border ring-inset">
                                 ~/projects/
-                                <span className="font-semibold text-ink">
+                                <span className="font-semibold text-foreground">
                                     {directory || 'app'}
                                 </span>{' '}
-                                on <span className="text-ink">{box}</span>
+                                on{' '}
+                                <span className="text-foreground">{box}</span>
                             </p>
                         ) : (
                             <div className="flex items-center gap-2">
-                                <p className="min-w-0 flex-1 truncate rounded-xl bg-paper/60 px-3 py-2 font-mono text-xs text-soft ring-1 ring-line ring-inset">
+                                <p className="min-w-0 flex-1 truncate rounded-xl bg-muted/60 px-3 py-2 font-mono text-xs text-muted-foreground ring-1 ring-border ring-inset">
                                     {parent || '~'}
-                                    <span className="text-faint">/</span>
-                                    <span className="font-semibold text-ink">
+                                    <span className="text-muted-foreground">
+                                        /
+                                    </span>
+                                    <span className="font-semibold text-foreground">
                                         {directory || 'app'}
                                     </span>
                                 </p>
@@ -335,7 +338,7 @@ export default function CloneModal({
                             </div>
                         )}
                         {activeErrors.parent && (
-                            <p className="mt-1 text-xs text-accent">
+                            <p className="mt-1 text-xs text-destructive">
                                 {activeErrors.parent}
                             </p>
                         )}
@@ -345,28 +348,28 @@ export default function CloneModal({
                     <div>
                         <label
                             htmlFor="clone-branch"
-                            className="mb-1 block text-xs font-medium text-ink"
+                            className="mb-1 block text-xs font-medium text-foreground"
                         >
                             Branch{' '}
-                            <span className="font-normal text-soft">
+                            <span className="font-normal text-muted-foreground">
                                 (optional)
                             </span>
                         </label>
                         <div className="relative">
-                            <GitFork className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-soft" />
+                            <GitFork className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
                             <input
                                 id="clone-branch"
                                 type="text"
                                 value={branch}
                                 onChange={(e) => setBranch(e.target.value)}
                                 placeholder="default branch"
-                                className="w-full rounded-xl bg-paper py-2 pr-3 pl-9 font-mono text-xs text-ink ring-1 ring-line placeholder:text-soft focus:ring-2 focus:ring-brand focus:outline-hidden"
+                                className="w-full rounded-xl bg-muted/50 py-2 pr-3 pl-9 font-mono text-xs text-foreground ring-1 ring-border placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:outline-hidden"
                             />
                         </div>
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="flex items-center justify-end gap-2.5 border-t border-line pt-3">
+                    <div className="flex items-center justify-end gap-2.5 border-t border-border pt-3">
                         <Button
                             type="button"
                             variant="ghost"

@@ -33,15 +33,15 @@ export default function DiagnoseCard({
     return (
         <Card label="Diagnose" tone={showActions ? 'warn' : 'default'}>
             {diagnosis == null && (
-                <p className="text-[13px] leading-relaxed text-soft">
+                <p className="text-sm leading-relaxed text-muted-foreground">
                     {unreachable
                         ? "This server isn't answering, so LaraKube can't read its cluster to explain why. Repair is safe to run even if nothing turns out to be wrong."
                         : "Couldn't check right now."}
                 </p>
             )}
             {diagnosis != null && !hasIssues && (
-                <p className="flex items-center gap-2 text-[13px] text-soft">
-                    <CheckCircle2 className="size-4 shrink-0 text-ok" />
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <CheckCircle2 className="size-4 shrink-0 text-success" />
                     <span>
                         No node pressure, out-of-memory kills, or scheduling
                         failures found.
@@ -53,16 +53,16 @@ export default function DiagnoseCard({
                     {issues.map((issue, index) => (
                         <li
                             key={index}
-                            className="rounded-lg bg-surface/60 p-3 ring-1 ring-warn-line"
+                            className="rounded-lg bg-card/60 p-3 ring-1 ring-warning-border"
                         >
-                            <p className="flex items-start gap-2 text-sm font-semibold text-warn">
+                            <p className="flex items-start gap-2 text-sm font-semibold text-warning">
                                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                                 <span>{issue.title}</span>
                             </p>
-                            <p className="mt-1 pl-6 text-xs leading-relaxed text-soft">
+                            <p className="mt-1 pl-6 text-xs leading-relaxed text-muted-foreground">
                                 {issue.description}
                             </p>
-                            <p className="mt-1.5 pl-6 text-xs leading-relaxed text-ink">
+                            <p className="mt-1.5 pl-6 text-xs leading-relaxed text-foreground">
                                 {issue.fix}
                             </p>
                         </li>

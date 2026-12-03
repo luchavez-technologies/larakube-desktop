@@ -43,8 +43,8 @@ export default function BoxProjectActions({
                         )
                     }
                     className={cn(
-                        'inline-flex h-7 items-center rounded-md text-[11px] font-medium text-soft ring-1 ring-line transition ring-inset',
-                        'hover:bg-paper hover:text-ink disabled:cursor-not-allowed disabled:opacity-40',
+                        'inline-flex h-7 items-center rounded-md text-xs font-medium text-muted-foreground ring-1 ring-border transition ring-inset',
+                        'hover:bg-muted/50 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40',
                         compact ? 'size-7 justify-center p-0' : 'gap-1 px-2',
                     )}
                 >

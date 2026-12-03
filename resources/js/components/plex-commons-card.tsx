@@ -53,7 +53,7 @@ export default function PlexCommonsCard({
                         className={buttonClass(
                             'ghost',
                             'sm',
-                            'gap-1 text-soft',
+                            'gap-1 text-muted-foreground',
                         )}
                         title="Open the full Plex Commons page"
                     >
@@ -69,7 +69,7 @@ export default function PlexCommonsCard({
                                 className={buttonClass(
                                     'ghost',
                                     'sm',
-                                    'gap-1 text-soft',
+                                    'gap-1 text-muted-foreground',
                                 )}
                                 title="Pause Commons to stop background pods"
                             >
@@ -97,11 +97,11 @@ export default function PlexCommonsCard({
         >
             {!initialized ? (
                 <div className="py-4 text-center">
-                    <Layers className="mx-auto mb-2 size-7 text-faint" />
-                    <p className="text-sm font-medium text-ink">
+                    <Layers className="mx-auto mb-2 size-7 text-muted-foreground" />
+                    <p className="text-sm font-medium text-foreground">
                         Shared Commons Infrastructure
                     </p>
-                    <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-soft">
+                    <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
                         Shared PostgreSQL, Redis, and SeaweedFS storage for
                         tenant apps and static sites. Saves cluster memory and
                         avoids duplicate database pods.
@@ -122,54 +122,54 @@ export default function PlexCommonsCard({
             ) : (
                 <div className="space-y-4">
                     <div>
-                        <p className="mb-2 text-xs font-medium text-soft">
+                        <p className="mb-2 text-xs font-medium text-muted-foreground">
                             Core Services
                         </p>
                         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                            <div className="rounded-lg bg-paper p-2.5 ring-1 ring-line">
+                            <div className="rounded-lg bg-muted/50 p-2.5 ring-1 ring-border">
                                 <div className="flex items-center gap-2">
-                                    <Database className="size-3.5 text-brand" />
-                                    <span className="text-xs font-semibold text-ink">
+                                    <Database className="size-3.5 text-primary" />
+                                    <span className="text-xs font-semibold text-foreground">
                                         PostgreSQL
                                     </span>
                                 </div>
-                                <p className="mt-1 truncate font-mono text-[10px] text-soft">
+                                <p className="mt-1 truncate font-mono text-xs text-muted-foreground">
                                     postgres.larakube-plex:5432
                                 </p>
                             </div>
-                            <div className="rounded-lg bg-paper p-2.5 ring-1 ring-line">
+                            <div className="rounded-lg bg-muted/50 p-2.5 ring-1 ring-border">
                                 <div className="flex items-center gap-2">
                                     <span className="text-xs">⚡</span>
-                                    <span className="text-xs font-semibold text-ink">
+                                    <span className="text-xs font-semibold text-foreground">
                                         Redis
                                     </span>
                                 </div>
-                                <p className="mt-1 truncate font-mono text-[10px] text-soft">
+                                <p className="mt-1 truncate font-mono text-xs text-muted-foreground">
                                     redis.larakube-plex:6379
                                 </p>
                             </div>
-                            <div className="rounded-lg bg-paper p-2.5 ring-1 ring-line">
+                            <div className="rounded-lg bg-muted/50 p-2.5 ring-1 ring-border">
                                 <div className="flex items-center gap-2">
                                     <span className="text-xs">☁️</span>
-                                    <span className="text-xs font-semibold text-ink">
+                                    <span className="text-xs font-semibold text-foreground">
                                         SeaweedFS
                                     </span>
                                 </div>
-                                <p className="mt-1 truncate font-mono text-[10px] text-soft">
+                                <p className="mt-1 truncate font-mono text-xs text-muted-foreground">
                                     seaweedfs.larakube-plex:8333
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="border-t border-line/60 pt-3">
+                    <div className="border-t border-border/60 pt-3">
                         <div className="mb-2 flex items-center justify-between">
-                            <span className="text-xs font-medium text-soft">
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Connected Tenants ({tenantCount})
                             </span>
                         </div>
                         {tenantCount === 0 ? (
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 No apps have joined this server's Commons yet.
                                 Projects can join from their project dashboard.
                             </p>
@@ -178,13 +178,13 @@ export default function PlexCommonsCard({
                                 {tenants.map((tenant) => (
                                     <span
                                         key={tenant.name}
-                                        className="inline-flex items-center gap-1.5 rounded-md bg-paper px-2.5 py-1 text-xs font-medium ring-1 ring-line"
+                                        className="inline-flex items-center gap-1.5 rounded-md bg-muted/50 px-2.5 py-1 text-xs font-medium ring-1 ring-border"
                                     >
-                                        <span className="font-mono text-ink">
+                                        <span className="font-mono text-foreground">
                                             {tenant.name}
                                         </span>
                                         {tenant.redisIndex !== null && (
-                                            <span className="text-[10px] text-soft">
+                                            <span className="text-xs text-muted-foreground">
                                                 (DB {tenant.redisIndex})
                                             </span>
                                         )}

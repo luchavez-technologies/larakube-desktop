@@ -159,13 +159,13 @@ export default function ImageRef({
     return (
         <div className={cn('flex min-w-0 items-center gap-1.5', className)}>
             <span
-                className="inline-flex size-5 shrink-0 items-center justify-center text-faint"
+                className="inline-flex size-5 shrink-0 items-center justify-center text-muted-foreground"
                 title={`From ${source.name}`}
             >
                 <SourceIcon className="size-3.5" />
             </span>
             <span
-                className="flex min-w-0 font-mono text-[11px] text-soft select-all"
+                className="flex min-w-0 font-mono text-xs text-muted-foreground select-all"
                 title={running}
             >
                 <span className="truncate">{repositoryPart}</span>
@@ -173,7 +173,7 @@ export default function ImageRef({
             </span>
             {nextTag && (
                 <span
-                    className="inline-flex shrink-0 items-center gap-0.5 font-mono text-[11px] font-medium text-brand"
+                    className="inline-flex shrink-0 items-center gap-0.5 font-mono text-xs font-medium text-primary"
                     title={`This build installs ${available}`}
                 >
                     <ArrowRight className="size-3" />
@@ -182,7 +182,7 @@ export default function ImageRef({
             )}
             {unpinned && (
                 <span
-                    className="shrink-0 rounded bg-warn-tint px-1.5 py-0.5 text-[10px] font-medium text-warn"
+                    className="shrink-0 rounded bg-warning-soft px-1.5 py-0.5 text-xs font-medium text-warning"
                     title="Not pinned to a version, so the exact version running can't be verified from its tag."
                 >
                     unpinned
@@ -199,7 +199,7 @@ export default function ImageRef({
                 {source.url && (
                     <ExternalLinkButton
                         url={source.url}
-                        className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium whitespace-nowrap text-brand hover:underline"
+                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium whitespace-nowrap text-primary hover:underline"
                         title={`Open this image on ${source.name} to see every published version`}
                     >
                         <span>{source.label}</span>
@@ -223,7 +223,7 @@ export function PulledDigests({ digests }: { digests: string[] }) {
     return (
         <div className="mt-1 space-y-0.5">
             {digests.length > 1 && (
-                <p className="text-[10px] text-warn">
+                <p className="text-xs text-warning">
                     Pods are running {digests.length} different builds (an
                     update may be rolling out).
                 </p>
@@ -231,11 +231,13 @@ export function PulledDigests({ digests }: { digests: string[] }) {
             {digests.map((digest) => (
                 <div
                     key={digest}
-                    className="flex min-w-0 items-center gap-1.5 text-[10px]"
+                    className="flex min-w-0 items-center gap-1.5 text-xs"
                 >
-                    <span className="shrink-0 text-faint">Pulled</span>
+                    <span className="shrink-0 text-muted-foreground">
+                        Pulled
+                    </span>
                     <span
-                        className="truncate font-mono text-soft select-all"
+                        className="truncate font-mono text-muted-foreground select-all"
                         title={digest}
                     >
                         {digest}

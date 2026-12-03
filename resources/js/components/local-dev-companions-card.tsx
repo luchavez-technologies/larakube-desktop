@@ -102,16 +102,16 @@ export function ConnectionDetails({
     if (fields.length === 0) return null;
 
     return (
-        <div className="space-y-1 border-t border-line/60 pt-2 text-[11px]">
+        <div className="space-y-1 border-t border-border/60 pt-2 text-xs">
             <div className="mb-1 flex items-center justify-between">
-                <span className="flex items-center gap-1 font-medium text-faint">
+                <span className="flex items-center gap-1 font-medium text-muted-foreground">
                     <KeyRound className="size-3" />
                     <span>Connect using</span>
                 </span>
                 <button
                     type="button"
                     onClick={() => setRevealed((v) => !v)}
-                    className="flex items-center gap-1 text-faint hover:text-ink"
+                    className="flex items-center gap-1 text-muted-foreground hover:text-foreground"
                     title={revealed ? 'Hide password' : 'Reveal password'}
                 >
                     {revealed ? (
@@ -126,9 +126,11 @@ export function ConnectionDetails({
                     key={label}
                     className="flex items-center justify-between gap-2"
                 >
-                    <span className="shrink-0 text-faint">{label}</span>
+                    <span className="shrink-0 text-muted-foreground">
+                        {label}
+                    </span>
                     <div className="flex min-w-0 items-center gap-1">
-                        <span className="truncate font-mono text-ink">
+                        <span className="truncate font-mono text-foreground">
                             {label === 'Password' && !revealed
                                 ? '••••••••'
                                 : value}
@@ -139,7 +141,7 @@ export function ConnectionDetails({
                             copiedLabel=""
                             size="xs"
                             variant="ghost"
-                            className="h-4 w-4 shrink-0 p-0 text-faint hover:text-ink"
+                            className="h-4 w-4 shrink-0 p-0 text-muted-foreground hover:text-foreground"
                             title={`Copy ${label.toLowerCase()}`}
                         />
                     </div>
@@ -233,8 +235,8 @@ export default function LocalDevCompanionsCard({
         <Card
             label="Local Dev Companions"
             action={
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-2.5 py-0.5 text-xs font-medium text-soft ring-1 ring-line">
-                    <Laptop className="size-3 text-brand" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-muted/50 px-2.5 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border">
+                    <Laptop className="size-3 text-primary" />
                     <span>
                         {runningCount}{' '}
                         {runningCount === 1 ? 'active' : 'active'}
@@ -243,15 +245,15 @@ export default function LocalDevCompanionsCard({
             }
         >
             <div className="space-y-4">
-                <div className="rounded-xl border border-line bg-paper/50 p-3 text-xs leading-relaxed text-soft">
+                <div className="rounded-xl border border-border bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground">
                     Zero-configuration database and cache web GUIs running
                     directly in{' '}
-                    <code className="font-mono text-ink">
+                    <code className="font-mono text-foreground">
                         larakube-companions
                     </code>{' '}
                     on your local cluster. Accessible over secure local domains
                     (e.g.{' '}
-                    <code className="font-mono text-ink">
+                    <code className="font-mono text-foreground">
                         https://adminer.{localTld}
                     </code>
                     ).
@@ -266,14 +268,14 @@ export default function LocalDevCompanionsCard({
                         <ToolLogo slug="mailpit" size="md" />
                         <div>
                             <div className="flex items-center gap-1.5">
-                                <h4 className="text-sm font-semibold text-ink">
+                                <h4 className="text-sm font-semibold text-foreground">
                                     Mailpit
                                 </h4>
                                 <StatusPill tone="ok">
                                     Always running
                                 </StatusPill>
                             </div>
-                            <p className="mt-0.5 text-xs leading-relaxed text-soft">
+                            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                                 Catches every outbound email from your local
                                 apps — nothing actually leaves your machine.
                             </p>
@@ -337,7 +339,7 @@ export default function LocalDevCompanionsCard({
                                 }
                                 badge={
                                     matchBadge && (
-                                        <span className="inline-flex items-center gap-1 rounded bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium text-brand ring-1 ring-brand/20">
+                                        <span className="inline-flex items-center gap-1 rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary ring-1 ring-primary/20">
                                             <Sparkles className="size-2.5" />
                                             <span>{matchBadge}</span>
                                         </span>
@@ -345,7 +347,7 @@ export default function LocalDevCompanionsCard({
                                 }
                                 info={[
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="truncate font-mono text-[11px] text-soft">
+                                        <span className="truncate font-mono text-xs text-muted-foreground">
                                             {host.replace(/^https?:\/\//, '')}
                                         </span>
                                         {running && companion.url && (
@@ -496,7 +498,7 @@ export default function LocalDevCompanionsCard({
                                     )
                                 }
                             >
-                                <p className="text-xs leading-relaxed text-soft">
+                                <p className="text-xs leading-relaxed text-muted-foreground">
                                     {companion.description}
                                 </p>
                             </ServiceCard>
@@ -517,22 +519,22 @@ export function LocalDevCompanionsCardSkeleton({
         <Card
             label="Local Dev Companions"
             action={
-                <div className="flex animate-pulse items-center gap-1.5 rounded-full bg-paper px-2.5 py-0.5 ring-1 ring-line">
-                    <Laptop className="size-3 text-faint" />
-                    <div className="h-3 w-12 rounded bg-line" />
+                <div className="flex animate-pulse items-center gap-1.5 rounded-full bg-muted/50 px-2.5 py-0.5 ring-1 ring-border">
+                    <Laptop className="size-3 text-muted-foreground" />
+                    <div className="h-3 w-12 rounded bg-border" />
                 </div>
             }
         >
             <div className="space-y-4">
-                <div className="rounded-xl border border-line bg-paper/50 p-3 text-xs leading-relaxed text-soft">
+                <div className="rounded-xl border border-border bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground">
                     Zero-configuration database and cache web GUIs running
                     directly in{' '}
-                    <code className="font-mono text-ink">
+                    <code className="font-mono text-foreground">
                         larakube-companions
                     </code>{' '}
                     on your local cluster. Accessible over secure local domains
                     (e.g.{' '}
-                    <code className="font-mono text-ink">
+                    <code className="font-mono text-foreground">
                         https://adminer.{localTld}
                     </code>
                     ).
@@ -544,14 +546,14 @@ export function LocalDevCompanionsCardSkeleton({
                         <ToolLogo slug="mailpit" size="md" />
                         <div>
                             <div className="flex items-center gap-1.5">
-                                <h4 className="text-sm font-semibold text-ink">
+                                <h4 className="text-sm font-semibold text-foreground">
                                     Mailpit
                                 </h4>
                                 <StatusPill tone="ok">
                                     Always running
                                 </StatusPill>
                             </div>
-                            <p className="mt-0.5 text-xs leading-relaxed text-soft">
+                            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                                 Catches every outbound email from your local
                                 apps — nothing actually leaves your machine.
                             </p>
@@ -609,36 +611,36 @@ export function LocalDevCompanionsCardSkeleton({
                     ].map((item, idx) => (
                         <div
                             key={idx}
-                            className="flex animate-pulse flex-col justify-between rounded-xl border border-line bg-paper/60 p-4"
+                            className="flex animate-pulse flex-col justify-between rounded-xl border border-border bg-muted/60 p-4"
                         >
                             <div>
                                 <div className="flex items-start justify-between gap-2.5">
                                     <div className="flex items-center gap-3">
-                                        <div className="size-10 rounded-xl bg-line/80 ring-1 ring-line" />
+                                        <div className="size-10 rounded-xl bg-border/80 ring-1 ring-border" />
                                         <div>
                                             <div
-                                                className={`h-4 ${item.nameW} rounded bg-line`}
+                                                className={`h-4 ${item.nameW} rounded bg-border`}
                                             />
-                                            <div className="mt-1.5 h-4 w-16 rounded-full bg-line/70" />
+                                            <div className="mt-1.5 h-4 w-16 rounded-full bg-border/70" />
                                         </div>
                                     </div>
                                 </div>
 
                                 <div className="mt-3 space-y-1.5">
                                     <div
-                                        className={`h-3 ${item.descW1} rounded bg-line/70`}
+                                        className={`h-3 ${item.descW1} rounded bg-border/70`}
                                     />
                                     <div
-                                        className={`h-3 ${item.descW2} rounded bg-line/70`}
+                                        className={`h-3 ${item.descW2} rounded bg-border/70`}
                                     />
                                 </div>
                             </div>
 
-                            <div className="mt-4 flex items-center justify-between border-t border-line/60 pt-3">
+                            <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3">
                                 <div
-                                    className={`h-3 ${item.urlW} rounded bg-line/60 font-mono`}
+                                    className={`h-3 ${item.urlW} rounded bg-border/60`}
                                 />
-                                <div className="h-7 w-18 rounded-lg bg-line/80 ring-1 ring-line" />
+                                <div className="h-7 w-18 rounded-lg bg-border/80 ring-1 ring-border" />
                             </div>
                         </div>
                     ))}

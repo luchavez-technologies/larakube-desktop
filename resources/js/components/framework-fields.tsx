@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import type { FrameworkField, NewAppAnswers } from '@/types/larakube';
 
 const inputClass =
-    'w-full rounded-lg border-0 bg-surface px-3 py-2 text-sm ring-1 ring-line outline-none placeholder:text-faint focus:ring-2 focus:ring-brand';
+    'w-full rounded-lg border-0 bg-card px-3 py-2 text-sm ring-1 ring-border outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary';
 
 /**
  * A confirm field's default comes from the CLI as either a real boolean (a
@@ -270,21 +270,21 @@ export default function FrameworkFields({
                 }
             >
                 {field.type === 'confirm' ? (
-                    <label className="flex cursor-pointer items-start gap-2.5 rounded-xl bg-surface/50 p-3 text-xs text-soft ring-1 ring-line transition hover:text-ink hover:ring-faint">
+                    <label className="flex cursor-pointer items-start gap-2.5 rounded-xl bg-card/50 p-3 text-xs text-muted-foreground ring-1 ring-border transition hover:text-foreground hover:ring-border">
                         <input
                             type="checkbox"
                             checked={answer === true}
                             onChange={(event) =>
                                 set(field.key, event.target.checked)
                             }
-                            className="mt-0.5 size-4 rounded accent-brand"
+                            className="mt-0.5 size-4 rounded accent-primary"
                         />
                         <div className="space-y-0.5">
-                            <span className="block font-medium text-ink">
+                            <span className="block font-medium text-foreground">
                                 {field.label}
                             </span>
                             {field.description && (
-                                <span className="block text-[11px] text-soft">
+                                <span className="block text-xs text-muted-foreground">
                                     {field.description}
                                 </span>
                             )}
@@ -292,7 +292,7 @@ export default function FrameworkFields({
                     </label>
                 ) : (
                     <>
-                        <span className="mb-1.5 block text-xs font-medium text-soft">
+                        <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                             {field.label}
                         </span>
                         {field.type === 'text' && field.multiple ? (
@@ -337,7 +337,7 @@ export default function FrameworkFields({
                                                         ),
                                                     )
                                                 }
-                                                className="shrink-0 rounded-lg p-2 text-soft hover:bg-badge hover:text-ink"
+                                                className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
                                                 title="Remove"
                                             >
                                                 <X className="size-3.5" />
@@ -355,7 +355,7 @@ export default function FrameworkFields({
                                             '',
                                         ])
                                     }
-                                    className="flex items-center gap-1 text-xs font-medium text-soft hover:text-ink"
+                                    className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
                                 >
                                     <Plus className="size-3" />
                                     <span>Add</span>
@@ -395,7 +395,7 @@ export default function FrameworkFields({
                                                     key={option.value}
                                                     title={`Included with ${lockedBy}`}
                                                     aria-disabled="true"
-                                                    className="inline-flex cursor-not-allowed items-center gap-1 rounded-full bg-brand/80 px-3 py-1 text-xs text-white"
+                                                    className="inline-flex cursor-not-allowed items-center gap-1 rounded-full bg-primary/80 px-3 py-1 text-xs text-primary-foreground"
                                                 >
                                                     <Lock className="size-3" />
                                                     {option.label}
@@ -432,8 +432,8 @@ export default function FrameworkFields({
                                                 className={cn(
                                                     'rounded-full px-3 py-1 text-xs transition',
                                                     selected
-                                                        ? 'bg-brand text-white'
-                                                        : 'bg-surface ring-1 ring-line ring-inset hover:ring-faint',
+                                                        ? 'bg-primary text-primary-foreground'
+                                                        : 'bg-card ring-1 ring-border ring-inset hover:ring-border',
                                                 )}
                                             >
                                                 {option.label}
@@ -478,18 +478,18 @@ export default function FrameworkFields({
                                                     ? 'cursor-not-allowed'
                                                     : 'cursor-pointer',
                                                 selected
-                                                    ? 'bg-brand/10 font-medium text-ink ring-2 ring-brand'
-                                                    : 'bg-surface text-soft ring-line',
+                                                    ? 'bg-primary/10 font-medium text-foreground ring-2 ring-primary'
+                                                    : 'bg-card text-muted-foreground ring-border',
                                                 !selected &&
                                                     !blocked &&
-                                                    'hover:text-ink hover:ring-faint',
+                                                    'hover:text-foreground hover:ring-border',
                                                 blocked && 'opacity-50',
                                             )}
                                         >
-                                            <span className="text-xs font-semibold text-ink">
+                                            <span className="text-xs font-semibold text-foreground">
                                                 {option.label}
                                                 {selected && forced && (
-                                                    <span className="font-normal text-soft">
+                                                    <span className="font-normal text-muted-foreground">
                                                         {' '}
                                                         · with {forced.by}
                                                     </span>
@@ -497,9 +497,9 @@ export default function FrameworkFields({
                                             </span>
                                             {selected &&
                                                 (forced ? (
-                                                    <Lock className="ml-1.5 size-3.5 shrink-0 text-brand" />
+                                                    <Lock className="ml-1.5 size-3.5 shrink-0 text-primary" />
                                                 ) : (
-                                                    <Check className="ml-1.5 size-3.5 shrink-0 text-brand" />
+                                                    <Check className="ml-1.5 size-3.5 shrink-0 text-primary" />
                                                 ))}
                                         </button>
                                     );
@@ -514,9 +514,11 @@ export default function FrameworkFields({
                                     'flex cursor-not-allowed items-center gap-2',
                                 )}
                             >
-                                <Lock className="size-3.5 shrink-0 text-brand" />
-                                <span className="text-ink">{forcedLabel}</span>
-                                <span className="text-soft">
+                                <Lock className="size-3.5 shrink-0 text-primary" />
+                                <span className="text-foreground">
+                                    {forcedLabel}
+                                </span>
+                                <span className="text-muted-foreground">
                                     · with {forced.by}
                                 </span>
                             </div>
@@ -550,7 +552,9 @@ export default function FrameworkFields({
                     <span
                         className={cn(
                             'mt-1 block text-xs',
-                            error ? 'text-accent' : 'text-soft',
+                            error
+                                ? 'text-destructive'
+                                : 'text-muted-foreground',
                         )}
                     >
                         {error ?? hint}
@@ -573,7 +577,7 @@ export default function FrameworkFields({
                     <button
                         type="button"
                         onClick={() => setAdvanced(!advanced)}
-                        className="text-xs font-medium text-soft hover:text-ink"
+                        className="text-xs font-medium text-muted-foreground hover:text-foreground"
                     >
                         {advanced
                             ? 'Hide advanced options ▴'

@@ -37,26 +37,26 @@ export default function PlexAddEngineModal({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-6 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-6 backdrop-blur-xs"
             onClick={onClose}
         >
             <div
                 role="dialog"
                 aria-modal="true"
-                className="w-full max-w-[580px] rounded-2xl bg-surface p-7 shadow-2xl ring-1 ring-line"
+                className="w-full max-w-[580px] rounded-xl bg-card p-7 shadow-2xl ring-1 ring-border"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-2.5">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                             <Plus className="size-5" />
                         </span>
                         <div>
-                            <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">
+                            <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
                                 Add Backing Engine to Commons
                             </h2>
-                            <p className="mt-0.5 text-xs text-soft">
+                            <p className="mt-0.5 text-xs text-muted-foreground">
                                 Expand this server&apos;s shared infrastructure
                                 with secondary engines.
                             </p>
@@ -66,7 +66,7 @@ export default function PlexAddEngineModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1 text-faint transition hover:bg-paper hover:text-ink"
+                        className="rounded-lg p-1 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                     >
                         <X className="size-5" />
                     </button>
@@ -75,14 +75,14 @@ export default function PlexAddEngineModal({
                 {/* Engine Catalog List */}
                 <div className="custom-scrollbar mt-6 max-h-[420px] space-y-5 overflow-y-auto pr-1">
                     {categoriesWithAvailable.length === 0 ? (
-                        <div className="rounded-xl border border-dashed border-line p-8 text-center text-xs text-soft">
+                        <div className="rounded-xl border border-dashed border-border p-8 text-center text-xs text-muted-foreground">
                             All available Commons engines are already installed
                             on this server!
                         </div>
                     ) : (
                         categoriesWithAvailable.map((category) => (
                             <div key={category.key} className="space-y-2">
-                                <h3 className="text-[11px] font-semibold tracking-wider text-soft uppercase">
+                                <h3 className="text-sm font-medium text-muted-foreground">
                                     {category.label}
                                 </h3>
 
@@ -93,19 +93,19 @@ export default function PlexAddEngineModal({
                                         return (
                                             <div
                                                 key={opt.driver}
-                                                className="flex items-center justify-between gap-3 rounded-xl border border-line bg-paper/60 p-3 text-xs"
+                                                className="flex items-center justify-between gap-3 rounded-xl border border-border bg-muted/60 p-3 text-xs"
                                             >
                                                 <div className="flex min-w-0 items-center gap-2.5">
-                                                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface text-ink ring-1 ring-line">
+                                                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-card text-foreground ring-1 ring-border">
                                                         {mark ?? (
-                                                            <Server className="size-4 text-soft" />
+                                                            <Server className="size-4 text-muted-foreground" />
                                                         )}
                                                     </span>
                                                     <div className="min-w-0">
-                                                        <div className="truncate font-semibold text-ink">
+                                                        <div className="truncate font-semibold text-foreground">
                                                             {opt.label}
                                                         </div>
-                                                        <span className="text-[10px] text-soft">
+                                                        <span className="text-xs text-muted-foreground">
                                                             {opt.ready
                                                                 ? 'Ready to install'
                                                                 : 'Planned'}
@@ -127,7 +127,7 @@ export default function PlexAddEngineModal({
                                                         <span>Add</span>
                                                     </Button>
                                                 ) : (
-                                                    <span className="text-[10px] font-medium text-faint">
+                                                    <span className="text-xs font-medium text-muted-foreground">
                                                         Coming Soon
                                                     </span>
                                                 )}
@@ -141,7 +141,7 @@ export default function PlexAddEngineModal({
                 </div>
 
                 {/* Footer */}
-                <div className="mt-6 flex justify-end border-t border-line/60 pt-4">
+                <div className="mt-6 flex justify-end border-t border-border/60 pt-4">
                     <Button variant="secondary" onClick={onClose}>
                         Close
                     </Button>
@@ -151,19 +151,19 @@ export default function PlexAddEngineModal({
             {/* Confirm Dialog */}
             {confirmingOption && (
                 <div
-                    className="fixed inset-0 z-60 flex items-center justify-center bg-ink/60 p-6 backdrop-blur-xs"
+                    className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 p-6 backdrop-blur-xs"
                     onClick={() => setConfirmingOption(null)}
                 >
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="w-full max-w-[440px] rounded-2xl bg-surface p-7 shadow-2xl ring-1 ring-line"
+                        className="w-full max-w-[440px] rounded-xl bg-card p-7 shadow-2xl ring-1 ring-border"
                         onClick={(event) => event.stopPropagation()}
                     >
-                        <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">
+                        <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
                             Add {confirmingOption.label}?
                         </h2>
-                        <p className="mt-2 text-sm leading-relaxed text-soft">
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                             Deploys a new shared {confirmingOption.label}{' '}
                             instance that runs continuously for every tenant on
                             this server — extra CPU, memory, and disk, on top of

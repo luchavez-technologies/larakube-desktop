@@ -102,10 +102,10 @@ export default function ServersIndex({
             <Head title="Servers" />
             <header className="mb-5 flex items-center justify-between gap-6">
                 <div>
-                    <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">
+                    <h1 className="text-3xl leading-tight font-semibold tracking-[-0.03em]">
                         Servers
                     </h1>
-                    <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-soft">
+                    <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
                         {hideProjects
                             ? 'Kubernetes clusters and VPS servers you manage with LaraKube. Host Cluster Apps across managed Kubernetes or lightweight k3s nodes.'
                             : 'Kubernetes clusters and VPS servers you manage with LaraKube. Host Cluster Apps and deploy your projects across managed Kubernetes or lightweight k3s nodes.'}
@@ -152,11 +152,11 @@ export default function ServersIndex({
             <Deferred
                 data="servers"
                 fallback={
-                    <div className="h-56 animate-pulse rounded-2xl bg-surface ring-1 ring-line" />
+                    <div className="h-56 animate-pulse rounded-xl bg-card ring-1 ring-border" />
                 }
             >
                 {servers === null ? (
-                    <p className="text-sm text-soft">
+                    <p className="text-sm text-muted-foreground">
                         Couldn't read your servers from the LaraKube CLI. Finish
                         Setup, or update the CLI.
                     </p>
@@ -166,10 +166,10 @@ export default function ServersIndex({
                     <>
                         {viewMode === 'table' ? (
                             /* Table View */
-                            <div className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-line ring-inset">
+                            <div className="overflow-x-auto rounded-xl bg-card ring-1 ring-border ring-inset">
                                 <table className="w-full text-left text-sm">
                                     <thead>
-                                        <tr className="text-[11px] tracking-[0.06em] text-soft uppercase">
+                                        <tr className="text-xs text-muted-foreground">
                                             <th className="py-3 pr-4 pl-5 font-medium whitespace-nowrap">
                                                 Name
                                             </th>
@@ -196,7 +196,7 @@ export default function ServersIndex({
                                             return (
                                                 <tr
                                                     key={server.name}
-                                                    className="border-t border-line"
+                                                    className="border-t border-border"
                                                 >
                                                     <td className="py-3.5 pr-4 pl-5 font-medium whitespace-nowrap">
                                                         <Link
@@ -209,7 +209,7 @@ export default function ServersIndex({
                                                         >
                                                             {server.name}
                                                         </Link>
-                                                        <div className="mt-0.5 font-mono text-[11px] text-faint">
+                                                        <div className="mt-0.5 font-mono text-xs text-muted-foreground">
                                                             {server.ip ? (
                                                                 <Redactable
                                                                     value={
@@ -224,7 +224,7 @@ export default function ServersIndex({
                                                             )}
                                                         </div>
                                                     </td>
-                                                    <td className="px-4 py-3.5 whitespace-nowrap text-soft">
+                                                    <td className="px-4 py-3.5 whitespace-nowrap text-muted-foreground">
                                                         <div className="flex items-center gap-1.5">
                                                             <ProviderLogo
                                                                 provider={
@@ -241,30 +241,30 @@ export default function ServersIndex({
                                                             </span>
                                                             {server.kind ===
                                                                 'managed' && (
-                                                                <span className="rounded bg-brand/10 px-1.5 py-0.5 text-[10px] font-semibold text-brand">
+                                                                <span className="rounded bg-primary/10 px-1.5 py-0.5 text-xs font-semibold text-primary">
                                                                     Managed
                                                                 </span>
                                                             )}
                                                             {server.kind ===
                                                                 'discovered' && (
-                                                                <span className="rounded bg-badge px-1.5 py-0.5 text-[10px] font-semibold text-soft">
+                                                                <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
                                                                     Discovered
                                                                 </span>
                                                             )}
                                                             {server.kind ===
                                                                 'vps' && (
-                                                                <span className="rounded bg-badge px-1.5 py-0.5 text-[10px] font-semibold text-soft">
+                                                                <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
                                                                     VPS
                                                                 </span>
                                                             )}
                                                             {server.isCurrent && (
-                                                                <span className="rounded bg-ok-tint px-1.5 py-0.5 text-[10px] font-semibold text-ok">
+                                                                <span className="rounded bg-success-soft px-1.5 py-0.5 text-xs font-semibold text-success">
                                                                     Active
                                                                 </span>
                                                             )}
                                                         </div>
                                                         {server.region && (
-                                                            <div className="mt-0.5 pl-[26px] font-mono text-[11px] text-faint">
+                                                            <div className="mt-0.5 pl-[26px] font-mono text-xs text-muted-foreground">
                                                                 {server.region}
                                                             </div>
                                                         )}
@@ -280,10 +280,10 @@ export default function ServersIndex({
                                                                             key={
                                                                                 d.domain
                                                                             }
-                                                                            className="inline-flex items-center gap-1 rounded-md bg-badge/80 px-2 py-0.5 font-mono text-[11px] font-medium text-ink ring-1 ring-line/50"
+                                                                            className="inline-flex items-center gap-1 rounded-md bg-muted/80 px-2 py-0.5 font-mono text-xs font-medium text-foreground ring-1 ring-border/50"
                                                                             title={`${d.domain}${d.dnsProvider ? ` (${d.dnsProvider})` : ''}`}
                                                                         >
-                                                                            <Globe className="size-3 shrink-0 text-brand" />
+                                                                            <Globe className="size-3 shrink-0 text-primary" />
                                                                             <span>
                                                                                 {
                                                                                     d.domain
@@ -294,7 +294,7 @@ export default function ServersIndex({
                                                                 )}
                                                             </div>
                                                         ) : (
-                                                            <span className="font-mono text-[13px] text-faint">
+                                                            <span className="text-sm text-muted-foreground">
                                                                 —
                                                             </span>
                                                         )}
@@ -319,7 +319,7 @@ export default function ServersIndex({
                                                                     server.name,
                                                                 ).url
                                                             }
-                                                            className="inline-flex p-1 text-faint transition-colors hover:text-ink"
+                                                            className="inline-flex p-1 text-muted-foreground transition-colors hover:text-foreground"
                                                             aria-label={`Open ${server.name}`}
                                                         >
                                                             <ChevronRight className="size-4" />
@@ -340,7 +340,7 @@ export default function ServersIndex({
                                     return (
                                         <div
                                             key={server.name}
-                                            className="group flex flex-col justify-between rounded-xl bg-surface p-4 ring-1 ring-line transition-all ring-inset hover:ring-faint"
+                                            className="group flex flex-col justify-between rounded-xl bg-card p-4 ring-1 ring-border transition-all ring-inset hover:ring-border"
                                         >
                                             <Link
                                                 href={show(server.name).url}
@@ -348,10 +348,10 @@ export default function ServersIndex({
                                             >
                                                 <div className="flex items-start justify-between gap-3">
                                                     <div className="min-w-0">
-                                                        <span className="truncate text-sm font-semibold text-ink group-hover:underline">
+                                                        <span className="truncate text-sm font-semibold text-foreground group-hover:underline">
                                                             {server.name}
                                                         </span>
-                                                        <div className="mt-0.5 font-mono text-[11px] text-faint">
+                                                        <div className="mt-0.5 font-mono text-xs text-muted-foreground">
                                                             {server.ip ? (
                                                                 <Redactable
                                                                     value={
@@ -370,7 +370,7 @@ export default function ServersIndex({
                                                         {label}
                                                     </StatusPill>
                                                 </div>
-                                                <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-soft">
+                                                <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                                                     <ProviderLogo
                                                         provider={
                                                             server.provider
@@ -389,23 +389,23 @@ export default function ServersIndex({
                                                     )}
                                                     {server.kind ===
                                                         'managed' && (
-                                                        <span className="rounded bg-brand/10 px-1.5 py-0.5 text-[10px] font-semibold text-brand">
+                                                        <span className="rounded bg-primary/10 px-1.5 py-0.5 text-xs font-semibold text-primary">
                                                             Managed
                                                         </span>
                                                     )}
                                                     {server.kind ===
                                                         'discovered' && (
-                                                        <span className="rounded bg-badge px-1.5 py-0.5 text-[10px] font-semibold text-soft">
+                                                        <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
                                                             Discovered
                                                         </span>
                                                     )}
                                                     {server.kind === 'vps' && (
-                                                        <span className="rounded bg-badge px-1.5 py-0.5 text-[10px] font-semibold text-soft">
+                                                        <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
                                                             VPS
                                                         </span>
                                                     )}
                                                     {server.isCurrent && (
-                                                        <span className="rounded bg-ok-tint px-1.5 py-0.5 text-[10px] font-semibold text-ok">
+                                                        <span className="rounded bg-success-soft px-1.5 py-0.5 text-xs font-semibold text-success">
                                                             Active
                                                         </span>
                                                     )}
@@ -420,10 +420,10 @@ export default function ServersIndex({
                                                                         key={
                                                                             d.domain
                                                                         }
-                                                                        className="inline-flex items-center gap-1 rounded-md bg-badge/80 px-2 py-0.5 font-mono text-[11px] font-medium text-ink ring-1 ring-line/50"
+                                                                        className="inline-flex items-center gap-1 rounded-md bg-muted/80 px-2 py-0.5 font-mono text-xs font-medium text-foreground ring-1 ring-border/50"
                                                                         title={`${d.domain}${d.dnsProvider ? ` (${d.dnsProvider})` : ''}`}
                                                                     >
-                                                                        <Globe className="size-3 shrink-0 text-brand" />
+                                                                        <Globe className="size-3 shrink-0 text-primary" />
                                                                         <span>
                                                                             {
                                                                                 d.domain
@@ -435,7 +435,7 @@ export default function ServersIndex({
                                                         </div>
                                                     )}
                                             </Link>
-                                            <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
+                                            <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
                                                 <ServerActions
                                                     server={server}
                                                     reachable={reachable(
@@ -444,7 +444,7 @@ export default function ServersIndex({
                                                 />
                                                 <Link
                                                     href={show(server.name).url}
-                                                    className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline"
+                                                    className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                                                     aria-label={`View ${server.name}`}
                                                 >
                                                     <span>View</span>
@@ -457,7 +457,7 @@ export default function ServersIndex({
                             </div>
                         )}
                         {leftovers.length > 0 && (
-                            <p className="mt-3 rounded-[10px] bg-warn-tint px-3.5 py-2.5 text-[13px] text-warn">
+                            <p className="mt-3 rounded-[10px] bg-warning-soft px-3.5 py-2.5 text-sm text-warning">
                                 {leftovers
                                     .map((server) => server.name)
                                     .join(', ')}{' '}
@@ -480,11 +480,11 @@ export default function ServersIndex({
 
 function EmptyState() {
     return (
-        <div className="rounded-2xl bg-surface px-8 py-14 text-center ring-1 ring-line ring-inset">
+        <div className="rounded-xl bg-card px-8 py-14 text-center ring-1 ring-border ring-inset">
             <p className="text-lg font-semibold tracking-[-0.015em]">
                 No servers yet
             </p>
-            <p className="mx-auto mt-1.5 max-w-sm text-sm text-soft">
+            <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
                 Create one to host Cluster Tools and your Laravel apps. It takes
                 about 5 minutes.
             </p>
@@ -584,19 +584,19 @@ function ImportKubeconfigModal({ onClose }: { onClose: () => void }) {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-            <div className="w-full max-w-lg rounded-2xl bg-surface p-6 shadow-xl ring-1 ring-line">
+            <div className="w-full max-w-lg rounded-xl bg-card p-6 shadow-xl ring-1 ring-border">
                 <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-semibold text-ink">
+                    <h3 className="text-lg font-semibold text-foreground">
                         Import Kubernetes Context
                     </h3>
-                    <div className="flex rounded-lg bg-badge p-0.5 text-xs">
+                    <div className="flex rounded-lg bg-muted p-0.5 text-xs">
                         <button
                             type="button"
                             onClick={() => setTab('file')}
                             className={`rounded-md px-2.5 py-1 font-medium transition ${
                                 tab === 'file'
-                                    ? 'bg-surface text-ink shadow-2xs'
-                                    : 'text-soft hover:text-ink'
+                                    ? 'bg-card text-foreground shadow-2xs'
+                                    : 'text-muted-foreground hover:text-foreground'
                             }`}
                         >
                             Choose File
@@ -606,8 +606,8 @@ function ImportKubeconfigModal({ onClose }: { onClose: () => void }) {
                             onClick={() => setTab('raw')}
                             className={`rounded-md px-2.5 py-1 font-medium transition ${
                                 tab === 'raw'
-                                    ? 'bg-surface text-ink shadow-2xs'
-                                    : 'text-soft hover:text-ink'
+                                    ? 'bg-card text-foreground shadow-2xs'
+                                    : 'text-muted-foreground hover:text-foreground'
                             }`}
                         >
                             Paste YAML
@@ -615,10 +615,12 @@ function ImportKubeconfigModal({ onClose }: { onClose: () => void }) {
                     </div>
                 </div>
 
-                <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                     Imports and flattens a cluster kubeconfig into your local{' '}
-                    <code className="font-mono text-ink">~/.kube/config</code>,
-                    making it instantly manageable in LaraKube.
+                    <code className="font-mono text-foreground">
+                        ~/.kube/config
+                    </code>
+                    , making it instantly manageable in LaraKube.
                 </p>
 
                 <Form
@@ -639,7 +641,7 @@ function ImportKubeconfigModal({ onClose }: { onClose: () => void }) {
 
                             {tab === 'raw' ? (
                                 <label className="block">
-                                    <span className="mb-1.5 block text-xs font-medium text-soft">
+                                    <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                                         Kubeconfig YAML
                                     </span>
                                     <textarea
@@ -652,10 +654,10 @@ function ImportKubeconfigModal({ onClose }: { onClose: () => void }) {
                                         rows={8}
                                         autoFocus
                                         required
-                                        className="w-full rounded-lg border-0 bg-paper p-3 font-mono text-xs ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+                                        className="w-full rounded-lg border-0 bg-muted/50 p-3 font-mono text-xs ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                     />
                                     {errors.content && (
-                                        <span className="mt-1 block text-xs text-accent">
+                                        <span className="mt-1 block text-xs text-destructive">
                                             {errors.content}
                                         </span>
                                     )}
@@ -674,19 +676,19 @@ function ImportKubeconfigModal({ onClose }: { onClose: () => void }) {
                                     />
 
                                     {hasSelection ? (
-                                        <div className="flex items-center justify-between rounded-xl border border-line bg-paper p-3.5 shadow-2xs">
+                                        <div className="flex items-center justify-between rounded-xl border border-border bg-muted/50 p-3.5 shadow-2xs">
                                             <div className="flex min-w-0 items-center gap-3">
                                                 <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600">
                                                     <CheckCircle2 className="size-5" />
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <p className="truncate text-xs font-medium text-ink">
+                                                    <p className="truncate text-xs font-medium text-foreground">
                                                         {fileName ||
                                                             filePath
                                                                 .split('/')
                                                                 .pop()}
                                                     </p>
-                                                    <p className="truncate font-mono text-[11px] text-soft">
+                                                    <p className="truncate font-mono text-xs text-muted-foreground">
                                                         {filePath ||
                                                             (fileSize
                                                                 ? `${(fileSize / 1024).toFixed(1)} KB`
@@ -710,7 +712,7 @@ function ImportKubeconfigModal({ onClose }: { onClose: () => void }) {
                                                 <button
                                                     type="button"
                                                     onClick={clearSelection}
-                                                    className="hover:text-danger rounded-lg p-1.5 text-soft transition"
+                                                    className="hover:text-danger rounded-lg p-1.5 text-muted-foreground transition"
                                                     title="Clear file"
                                                 >
                                                     <X className="size-4" />
@@ -730,18 +732,18 @@ function ImportKubeconfigModal({ onClose }: { onClose: () => void }) {
                                             onDrop={handleDrop}
                                             className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-all ${
                                                 isDragging
-                                                    ? 'border-brand bg-brand/5'
-                                                    : 'border-line hover:border-brand/40 hover:bg-surface/50'
+                                                    ? 'border-primary bg-primary/5'
+                                                    : 'border-border hover:border-primary/40 hover:bg-card/50'
                                             }`}
                                         >
-                                            <div className="flex size-11 items-center justify-center rounded-xl bg-badge ring-1 ring-line transition-transform group-hover:scale-105">
-                                                <UploadCloud className="size-5 text-brand" />
+                                            <div className="flex size-11 items-center justify-center rounded-xl bg-muted ring-1 ring-border transition-transform group-hover:scale-105">
+                                                <UploadCloud className="size-5 text-primary" />
                                             </div>
-                                            <p className="mt-2.5 text-xs font-semibold text-ink">
+                                            <p className="mt-2.5 text-xs font-semibold text-foreground">
                                                 Choose a kubeconfig file or drag
                                                 & drop here
                                             </p>
-                                            <p className="mt-1 text-[11px] text-soft">
+                                            <p className="mt-1 text-xs text-muted-foreground">
                                                 Supports .yaml, .yml,
                                                 .kubeconfig, or .conf
                                             </p>
@@ -774,7 +776,7 @@ function ImportKubeconfigModal({ onClose }: { onClose: () => void }) {
                                             onClick={() =>
                                                 setShowManual(!showManual)
                                             }
-                                            className="text-[11px] font-medium text-soft transition hover:text-ink"
+                                            className="text-xs font-medium text-muted-foreground transition hover:text-foreground"
                                         >
                                             {showManual
                                                 ? '— Hide manual file path input'
@@ -796,14 +798,14 @@ function ImportKubeconfigModal({ onClose }: { onClose: () => void }) {
                                                         );
                                                     }}
                                                     placeholder="/Users/name/.kube/custom-cluster.yaml"
-                                                    className="w-full rounded-lg border-0 bg-paper px-3 py-2 font-mono text-xs ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+                                                    className="w-full rounded-lg border-0 bg-muted/50 px-3 py-2 font-mono text-xs ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                                 />
                                             </div>
                                         )}
                                     </div>
 
                                     {errors.file && (
-                                        <span className="mt-1 block text-xs text-accent">
+                                        <span className="mt-1 block text-xs text-destructive">
                                             {errors.file}
                                         </span>
                                     )}

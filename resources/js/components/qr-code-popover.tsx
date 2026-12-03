@@ -65,7 +65,7 @@ export default function QrCodePopover({
                 aria-label="Show mobile QR code"
                 className={
                     triggerClassName ??
-                    'inline-flex size-6 cursor-pointer items-center justify-center rounded-md bg-surface text-soft ring-1 ring-line transition hover:bg-badge hover:text-ink focus:outline-none focus-visible:ring-1 focus-visible:ring-brand'
+                    'inline-flex size-6 cursor-pointer items-center justify-center rounded-md bg-card text-muted-foreground ring-1 ring-border transition hover:bg-muted hover:text-foreground focus:outline-none focus-visible:ring-1 focus-visible:ring-primary'
                 }
             >
                 <QrCode className={iconClassName} />
@@ -75,7 +75,7 @@ export default function QrCodePopover({
                 typeof document !== 'undefined' &&
                 createPortal(
                     <div
-                        className="animate-in fade-in fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs duration-150"
+                        className="fixed inset-0 z-[100] flex animate-in items-center justify-center bg-black/60 p-4 backdrop-blur-xs duration-150 fade-in"
                         onClick={(e) => {
                             e.stopPropagation();
                             setIsOpen(false);
@@ -86,16 +86,16 @@ export default function QrCodePopover({
                             aria-modal="true"
                             aria-label={title ?? 'QR Code Scanner'}
                             onClick={(e) => e.stopPropagation()}
-                            className="animate-in zoom-in-95 relative w-full max-w-xs rounded-2xl bg-surface p-5 shadow-2xl ring-1 ring-line duration-150"
+                            className="relative w-full max-w-xs animate-in rounded-xl bg-card p-5 shadow-2xl ring-1 ring-border duration-150 zoom-in-95"
                         >
                             <div className="mb-3.5 flex items-start justify-between gap-3">
                                 <div className="min-w-0 flex-1">
                                     {title && (
-                                        <h4 className="truncate text-sm font-semibold text-ink">
+                                        <h4 className="truncate text-sm font-semibold text-foreground">
                                             {title}
                                         </h4>
                                     )}
-                                    <p className="mt-0.5 text-xs text-soft">
+                                    <p className="mt-0.5 text-xs text-muted-foreground">
                                         {description}
                                     </p>
                                 </div>
@@ -103,7 +103,7 @@ export default function QrCodePopover({
                                     type="button"
                                     onClick={() => setIsOpen(false)}
                                     aria-label="Close dialog"
-                                    className="flex size-6 cursor-pointer items-center justify-center rounded-lg text-soft transition hover:bg-badge hover:text-ink focus:outline-none"
+                                    className="flex size-6 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground focus:outline-none"
                                 >
                                     <X className="size-4" />
                                 </button>
@@ -121,7 +121,7 @@ export default function QrCodePopover({
                             </div>
 
                             {/* URL preview */}
-                            <div className="mt-3.5 rounded-lg bg-paper px-3 py-2 font-mono text-xs text-soft ring-1 ring-line/50">
+                            <div className="mt-3.5 rounded-lg bg-muted/50 px-3 py-2 font-mono text-xs text-muted-foreground ring-1 ring-border/50">
                                 <div className="truncate" title={url}>
                                     {url}
                                 </div>
@@ -132,7 +132,7 @@ export default function QrCodePopover({
                                 <button
                                     type="button"
                                     onClick={handleCopy}
-                                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-surface px-3 py-2 text-xs font-medium text-ink ring-1 ring-line transition hover:bg-badge"
+                                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-card px-3 py-2 text-xs font-medium text-foreground ring-1 ring-border transition hover:bg-muted"
                                 >
                                     {copied ? (
                                         <>
@@ -141,7 +141,7 @@ export default function QrCodePopover({
                                         </>
                                     ) : (
                                         <>
-                                            <Copy className="size-3.5 text-soft" />
+                                            <Copy className="size-3.5 text-muted-foreground" />
                                             <span>Copy URL</span>
                                         </>
                                     )}
@@ -151,7 +151,7 @@ export default function QrCodePopover({
                                     href={downloadPngUrl}
                                     download
                                     title="Download high-resolution PNG"
-                                    className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg bg-surface text-soft ring-1 ring-line transition hover:bg-badge hover:text-ink"
+                                    className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg bg-card text-muted-foreground ring-1 ring-border transition hover:bg-muted hover:text-foreground"
                                 >
                                     <Download className="size-3.5" />
                                 </a>
@@ -160,7 +160,7 @@ export default function QrCodePopover({
                                     type="button"
                                     onClick={() => openExternalUrl(url)}
                                     title="Open in default browser"
-                                    className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg bg-surface text-soft ring-1 ring-line transition hover:bg-badge hover:text-ink"
+                                    className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg bg-card text-muted-foreground ring-1 ring-border transition hover:bg-muted hover:text-foreground"
                                 >
                                     <ExternalLink className="size-3.5" />
                                 </button>

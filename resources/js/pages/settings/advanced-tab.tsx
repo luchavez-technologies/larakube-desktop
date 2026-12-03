@@ -50,13 +50,13 @@ export default function AdvancedTab({
                         onChange={(e) =>
                             form.setData('experimental', e.target.checked)
                         }
-                        className="mt-0.5 size-4 rounded border-line text-brand accent-brand focus:ring-brand"
+                        className="mt-0.5 size-4 rounded border-border text-primary accent-primary focus:ring-primary"
                     />
                     <div>
-                        <span className="block text-xs font-medium text-ink">
+                        <span className="block text-xs font-medium text-foreground">
                             Show experimental features
                         </span>
-                        <span className="mt-0.5 block text-xs leading-relaxed text-soft">
+                        <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
                             Adds features that are still being tried out to the
                             sidebar, such as Workspaces (a browser editor with
                             your repository on your own server). They can change
@@ -80,7 +80,7 @@ export default function AdvancedTab({
                             onClick={() =>
                                 toggleDemoModeNow(!form.data.demoMode)
                             }
-                            className="h-6 gap-1 px-2 text-[11px]"
+                            className="h-6 gap-1 px-2 text-xs"
                         >
                             {form.data.demoMode ? (
                                 <EyeOff className="size-3" />
@@ -105,14 +105,14 @@ export default function AdvancedTab({
                             onChange={(e) =>
                                 toggleDemoModeNow(e.target.checked)
                             }
-                            className="mt-0.5 size-4 rounded border-line text-brand accent-brand focus:ring-brand"
+                            className="mt-0.5 size-4 rounded border-border text-primary accent-primary focus:ring-primary"
                         />
                         <div>
-                            <span className="block text-xs font-medium text-ink">
+                            <span className="block text-xs font-medium text-foreground">
                                 Mask sensitive values on screen & hide selected
                                 servers
                             </span>
-                            <span className="mt-0.5 block text-xs leading-relaxed text-soft">
+                            <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
                                 For presenting on a shared screen. IP addresses
                                 and account identifiers show as a placeholder
                                 with a click-to-reveal button, and the servers
@@ -123,24 +123,24 @@ export default function AdvancedTab({
                         </div>
                     </label>
 
-                    <div className="border-t border-line/60 pt-3">
-                        <span className="mb-1.5 block text-xs font-medium text-ink">
+                    <div className="border-t border-border/60 pt-3">
+                        <span className="mb-1.5 block text-xs font-medium text-foreground">
                             Hide these servers while Demo Mode is on
                         </span>
                         <Deferred
                             data="serverNames"
                             fallback={
-                                <p className="text-xs text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     Asking the LaraKube CLI…
                                 </p>
                             }
                         >
                             {serverNames == null ? (
-                                <p className="text-xs text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     The LaraKube CLI isn't ready yet.
                                 </p>
                             ) : serverNames.length === 0 ? (
-                                <p className="text-xs text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     No servers yet.
                                 </p>
                             ) : (
@@ -161,9 +161,9 @@ export default function AdvancedTab({
                                                         e.target.checked,
                                                     )
                                                 }
-                                                className="size-3.5 rounded border-line text-brand accent-brand focus:ring-brand"
+                                                className="size-3.5 rounded border-border text-primary accent-primary focus:ring-primary"
                                             />
-                                            <span className="font-mono text-ink">
+                                            <span className="font-mono text-foreground">
                                                 {name}
                                             </span>
                                         </label>
@@ -173,12 +173,12 @@ export default function AdvancedTab({
                         </Deferred>
                     </div>
 
-                    <div className="border-t border-line/60 pt-3">
-                        <span className="mb-1.5 block text-xs font-medium text-ink">
+                    <div className="border-t border-border/60 pt-3">
+                        <span className="mb-1.5 block text-xs font-medium text-foreground">
                             Hide these project groups while Demo Mode is on
                         </span>
                         {projectGroupNames.length === 0 ? (
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 No project groups yet.
                             </p>
                         ) : (
@@ -199,9 +199,9 @@ export default function AdvancedTab({
                                                     e.target.checked,
                                                 )
                                             }
-                                            className="size-3.5 rounded border-line text-brand accent-brand focus:ring-brand"
+                                            className="size-3.5 rounded border-border text-primary accent-primary focus:ring-primary"
                                         />
-                                        <span className="font-mono text-ink">
+                                        <span className="font-mono text-foreground">
                                             {name}
                                         </span>
                                     </label>
@@ -210,12 +210,12 @@ export default function AdvancedTab({
                         )}
                     </div>
 
-                    <div className="border-t border-line/60 pt-3">
-                        <span className="mb-1.5 block text-xs font-medium text-ink">
+                    <div className="border-t border-border/60 pt-3">
+                        <span className="mb-1.5 block text-xs font-medium text-foreground">
                             Hide these projects while Demo Mode is on
                         </span>
                         {projectPaths.length === 0 ? (
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 No projects yet.
                             </p>
                         ) : (
@@ -236,9 +236,9 @@ export default function AdvancedTab({
                                                     e.target.checked,
                                                 )
                                             }
-                                            className="size-3.5 rounded border-line text-brand accent-brand focus:ring-brand"
+                                            className="size-3.5 rounded border-border text-primary accent-primary focus:ring-primary"
                                         />
-                                        <span className="font-mono text-ink">
+                                        <span className="font-mono text-foreground">
                                             {label}
                                         </span>
                                     </label>
@@ -265,7 +265,7 @@ export default function AdvancedTab({
                             }),
                         )}
                     />
-                    <p className="text-xs leading-relaxed text-soft">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                         Pre-selected on the Create Server page. Connecting
                         accounts and tokens for each provider happens there, or
                         from Setup's Cloud accounts card.
@@ -292,7 +292,7 @@ export default function AdvancedTab({
                                     },
                                 )
                             }
-                            className="h-6 gap-1 px-2 text-[11px]"
+                            className="h-6 gap-1 px-2 text-xs"
                             title="Re-sync CLI binary with the selected release channel"
                         >
                             <RotateCw className="size-3" />
@@ -303,7 +303,7 @@ export default function AdvancedTab({
                 }
             >
                 <div className="space-y-3">
-                    <p className="text-xs leading-relaxed text-soft">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                         Desktop and the LaraKube CLI are tightly coupled and
                         share a single unified release channel. Switching
                         channels updates the Desktop updater feed and
@@ -311,7 +311,7 @@ export default function AdvancedTab({
                         background so they never drift out of sync.
                     </p>
                     <div className="flex flex-wrap items-center gap-3">
-                        <label className="text-xs font-medium text-ink">
+                        <label className="text-xs font-medium text-foreground">
                             Release Channel:
                         </label>
                         <SelectMenu

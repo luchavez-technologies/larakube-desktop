@@ -52,11 +52,11 @@ export default function DevBoxes({
                         )
                     }
                 />
-                <div className="rounded-2xl bg-surface px-8 py-14 text-center ring-1 ring-line ring-inset">
+                <div className="rounded-xl bg-card px-8 py-14 text-center ring-1 ring-border ring-inset">
                     <p className="text-lg font-semibold tracking-[-0.015em]">
                         Experimental features are off
                     </p>
-                    <p className="mx-auto mt-1.5 max-w-md text-sm text-soft">
+                    <p className="mx-auto mt-1.5 max-w-md text-sm text-muted-foreground">
                         Dev boxes are still being tried out. Turn on &ldquo;Show
                         experimental features&rdquo; in Settings and save to use
                         them. Dev boxes you already made keep running either
@@ -113,19 +113,19 @@ export default function DevBoxes({
             <Deferred
                 data="devBoxes"
                 fallback={
-                    <div className="h-40 animate-pulse rounded-2xl bg-surface ring-1 ring-line" />
+                    <div className="h-40 animate-pulse rounded-xl bg-card ring-1 ring-border" />
                 }
             >
                 {devBoxes == null ? (
-                    <p className="text-sm text-soft">
+                    <p className="text-sm text-muted-foreground">
                         The LaraKube CLI isn't ready yet. Finish Setup first.
                     </p>
                 ) : devBoxes.length === 0 ? (
-                    <div className="rounded-2xl bg-surface px-8 py-14 text-center ring-1 ring-line ring-inset">
+                    <div className="rounded-xl bg-card px-8 py-14 text-center ring-1 ring-border ring-inset">
                         <p className="text-lg font-semibold tracking-[-0.015em]">
                             No dev boxes yet
                         </p>
-                        <p className="mx-auto mt-1.5 max-w-md text-sm text-soft">
+                        <p className="mx-auto mt-1.5 max-w-md text-sm text-muted-foreground">
                             A dev box is a server with Podman, a local cluster
                             and the LaraKube CLI already set up. Create one,
                             connect with SSH, and run{' '}
@@ -159,11 +159,11 @@ export default function DevBoxes({
                 onClose={() => setImportOpen(false)}
             />
 
-            <p className="mt-8 text-xs text-soft">
+            <p className="mt-8 text-xs text-muted-foreground">
                 Looking for browser editors on a deploy server?{' '}
                 <Link
                     href={workspacesIndex().url}
-                    className="text-ink underline"
+                    className="text-foreground underline"
                 >
                     Browser workspaces
                 </Link>{' '}
@@ -189,7 +189,7 @@ function DevBoxList({
                     return (
                         <div
                             key={box.name}
-                            className="rounded-xl bg-surface p-4 ring-1 ring-line transition-all ring-inset hover:ring-faint"
+                            className="rounded-xl bg-card p-4 ring-1 ring-border transition-all ring-inset hover:ring-border"
                         >
                             <Link href={show(box.name).url} className="block">
                                 <div className="flex items-center justify-between gap-3">
@@ -198,7 +198,7 @@ function DevBoxList({
                                     </span>
                                     <StatusPill tone={tone}>{label}</StatusPill>
                                 </div>
-                                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-soft">
+                                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                                     <ProviderLogo
                                         provider={box.provider}
                                         size="xs"
@@ -210,7 +210,7 @@ function DevBoxList({
                                     {box.region && <span>· {box.region}</span>}
                                 </div>
                                 <div className="mt-3 flex items-center justify-between">
-                                    <span className="font-mono text-[11px] text-faint">
+                                    <span className="font-mono text-xs text-muted-foreground">
                                         {box.ip ? (
                                             <Redactable
                                                 value={box.ip}
@@ -220,12 +220,12 @@ function DevBoxList({
                                             'Provisioning IP…'
                                         )}
                                     </span>
-                                    <span className="text-sm font-medium text-brand hover:underline">
+                                    <span className="text-sm font-medium text-primary hover:underline">
                                         View →
                                     </span>
                                 </div>
                             </Link>
-                            <div className="mt-3 border-t border-line pt-3">
+                            <div className="mt-3 border-t border-border pt-3">
                                 <ServerActions server={box} />
                             </div>
                         </div>
@@ -236,10 +236,10 @@ function DevBoxList({
     }
 
     return (
-        <div className="overflow-hidden rounded-2xl bg-surface px-5.5 ring-1 ring-line ring-inset">
+        <div className="overflow-hidden rounded-xl bg-card px-5.5 ring-1 ring-border ring-inset">
             <table className="w-full text-left text-sm">
                 <thead>
-                    <tr className="text-[11px] tracking-[0.06em] text-soft uppercase">
+                    <tr className="text-xs text-muted-foreground">
                         {[
                             'Name',
                             'Provider',
@@ -260,7 +260,10 @@ function DevBoxList({
                         const [label, tone] = getServerStatusBadge(box.status);
 
                         return (
-                            <tr key={box.name} className="border-t border-line">
+                            <tr
+                                key={box.name}
+                                className="border-t border-border"
+                            >
                                 <td className="py-3.5 font-medium">
                                     <Link
                                         href={show(box.name).url}
@@ -269,7 +272,7 @@ function DevBoxList({
                                         {box.name}
                                     </Link>
                                 </td>
-                                <td className="text-soft">
+                                <td className="text-muted-foreground">
                                     <div className="flex items-center gap-1.5">
                                         <ProviderLogo
                                             provider={box.provider}
@@ -281,10 +284,10 @@ function DevBoxList({
                                         </span>
                                     </div>
                                 </td>
-                                <td className="font-mono text-[13px] text-soft">
+                                <td className="font-mono text-sm text-muted-foreground">
                                     {box.region ?? '—'}
                                 </td>
-                                <td className="font-mono text-[13px]">
+                                <td className="font-mono text-sm">
                                     {box.ip ? (
                                         <Redactable value={box.ip} kind="ip" />
                                     ) : (
@@ -300,7 +303,7 @@ function DevBoxList({
                                 <td className="text-right">
                                     <Link
                                         href={show(box.name).url}
-                                        className="inline-flex p-1 text-faint transition-colors hover:text-ink"
+                                        className="inline-flex p-1 text-muted-foreground transition-colors hover:text-foreground"
                                         aria-label={`Open ${box.name}`}
                                     >
                                         <ChevronRight className="size-4" />

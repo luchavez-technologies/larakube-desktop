@@ -75,19 +75,19 @@ export default function DevBoxExportModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-            <div className="w-full max-w-lg rounded-2xl bg-surface p-6 shadow-2xl ring-1 ring-line">
-                <div className="flex items-center justify-between border-b border-line pb-4">
+            <div className="w-full max-w-lg rounded-xl bg-card p-6 shadow-2xl ring-1 ring-border">
+                <div className="flex items-center justify-between border-b border-border pb-4">
                     <div className="flex items-center gap-2.5">
-                        <div className="flex size-9 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/20">
+                        <div className="flex size-9 items-center justify-center rounded-xl bg-destructive/10 text-destructive ring-1 ring-destructive/20">
                             <Lock className="size-5" />
                         </div>
                         <div>
-                            <h3 className="text-base font-semibold text-ink">
+                            <h3 className="text-base font-semibold text-foreground">
                                 Export Dev Box
                             </h3>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 Encrypt and export{' '}
-                                <span className="font-mono font-medium text-ink">
+                                <span className="font-mono font-medium text-foreground">
                                     {box}
                                 </span>
                             </p>
@@ -96,28 +96,32 @@ export default function DevBoxExportModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="hover:bg-hover rounded-lg p-1 text-soft transition-colors hover:text-ink"
+                        className="hover:bg-hover rounded-lg p-1 text-muted-foreground transition-colors hover:text-foreground"
                     >
                         <X className="size-4" />
                     </button>
                 </div>
 
                 <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                    <div className="flex items-start gap-2.5 rounded-xl border border-line bg-badge/20 p-3.5 text-xs text-soft">
-                        <Shield className="mt-0.5 size-4 shrink-0 text-accent" />
+                    <div className="flex items-start gap-2.5 rounded-xl border border-border bg-muted/20 p-3.5 text-xs text-muted-foreground">
+                        <Shield className="mt-0.5 size-4 shrink-0 text-destructive" />
                         <div className="leading-relaxed">
                             Exports the box&apos;s connection metadata and SSH
                             private key as an encrypted{' '}
-                            <span className="font-mono text-ink">.devbox</span>{' '}
+                            <span className="font-mono text-foreground">
+                                .devbox
+                            </span>{' '}
                             bundle using{' '}
-                            <strong className="text-ink">AES-256-GCM</strong>.
-                            Saved to your Downloads folder by default.
+                            <strong className="text-foreground">
+                                AES-256-GCM
+                            </strong>
+                            . Saved to your Downloads folder by default.
                         </div>
                     </div>
 
                     {/* Encryption Passphrase */}
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-soft">
+                        <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
                             Encryption Passphrase
                         </label>
                         <div className="relative">
@@ -126,14 +130,14 @@ export default function DevBoxExportModal({
                                 value={passphrase}
                                 onChange={(e) => setPassphrase(e.target.value)}
                                 placeholder="Choose a strong passphrase"
-                                className="w-full rounded-xl border border-line bg-surface px-3 py-2 pr-10 text-xs text-ink ring-1 ring-line/50 ring-inset placeholder:text-soft/60 focus:border-accent focus:outline-hidden"
+                                className="w-full rounded-xl border border-border bg-card px-3 py-2 pr-10 text-xs text-foreground ring-1 ring-border/50 ring-inset placeholder:text-muted-foreground/60 focus:border-destructive focus:outline-hidden"
                             />
                             <button
                                 type="button"
                                 onClick={() =>
                                     setShowPassphrase(!showPassphrase)
                                 }
-                                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-soft hover:text-ink"
+                                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                             >
                                 {showPassphrase ? (
                                     <EyeOff className="size-3.5" />
@@ -151,7 +155,7 @@ export default function DevBoxExportModal({
 
                     {/* Confirm Passphrase */}
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-soft">
+                        <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
                             Confirm Passphrase
                         </label>
                         <input
@@ -161,7 +165,7 @@ export default function DevBoxExportModal({
                                 setConfirmPassphrase(e.target.value)
                             }
                             placeholder="Repeat passphrase"
-                            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink ring-1 ring-line/50 ring-inset placeholder:text-soft/60 focus:border-accent focus:outline-hidden"
+                            className="w-full rounded-xl border border-border bg-card px-3 py-2 text-xs text-foreground ring-1 ring-border/50 ring-inset placeholder:text-muted-foreground/60 focus:border-destructive focus:outline-hidden"
                         />
                         {errors.confirmPassphrase && (
                             <p className="mt-1 text-xs text-red-500">
@@ -172,17 +176,17 @@ export default function DevBoxExportModal({
 
                     {/* Custom Output Path */}
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-soft">
+                        <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
                             Output File Path (Optional)
                         </label>
                         <div className="relative">
-                            <Folder className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-soft" />
+                            <Folder className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
                             <input
                                 type="text"
                                 value={outputPath}
                                 onChange={(e) => setOutputPath(e.target.value)}
                                 placeholder={`Default: Downloads/${box}.devbox`}
-                                className="w-full rounded-xl border border-line bg-surface py-2 pr-3 pl-9 font-mono text-xs text-ink ring-1 ring-line/50 ring-inset placeholder:text-soft/60 focus:border-accent focus:outline-hidden"
+                                className="w-full rounded-xl border border-border bg-card py-2 pr-3 pl-9 font-mono text-xs text-foreground ring-1 ring-border/50 ring-inset placeholder:text-muted-foreground/60 focus:border-destructive focus:outline-hidden"
                             />
                         </div>
                         {(errors.output || pageErrors.output) && (
@@ -192,7 +196,7 @@ export default function DevBoxExportModal({
                         )}
                     </div>
 
-                    <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-line pt-4">
+                    <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-border pt-4">
                         <Button
                             type="button"
                             variant="ghost"

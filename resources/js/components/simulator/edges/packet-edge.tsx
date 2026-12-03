@@ -50,7 +50,7 @@ function PacketEdgeComponent({
                             : isReturn
                               ? '#10b981'
                               : '#3b82f6'
-                        : 'var(--color-line, #e4e4e8)',
+                        : 'var(--color-border)',
                     opacity: isActive ? 1 : 0.6,
                     transition: 'all 0.3s ease',
                     ...style,
@@ -113,14 +113,14 @@ function PacketEdgeComponent({
                     <div className="flex items-center justify-center">
                         <span
                             className={cn(
-                                'rounded-full border px-2 py-0.5 font-mono text-[9px] font-medium shadow-xs backdrop-blur-md',
+                                'rounded-full border px-2 py-0.5 font-mono text-xs font-medium shadow-xs backdrop-blur-md',
                                 isActive
                                     ? isFailed
                                         ? 'border-rose-500/30 bg-rose-500/15 text-rose-600 dark:text-rose-400'
                                         : isReturn
-                                          ? 'border-ok/30 bg-ok/15 text-ok'
-                                          : 'border-brand/30 bg-brand/15 text-brand'
-                                    : 'border-line bg-surface/80 text-faint',
+                                          ? 'border-success/30 bg-success/15 text-success'
+                                          : 'border-primary/30 bg-primary/15 text-primary'
+                                    : 'border-border bg-card/80 text-muted-foreground',
                             )}
                         >
                             {data.label}

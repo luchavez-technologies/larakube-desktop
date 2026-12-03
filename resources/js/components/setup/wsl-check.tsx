@@ -136,7 +136,7 @@ export default function WslCheck({ wsl }: { wsl?: WslState | null }) {
     if (!wsl) {
         return (
             <Card label="LaraKube Linux">
-                <p className="flex items-center gap-2 py-3 text-sm text-soft">
+                <p className="flex items-center gap-2 py-3 text-sm text-muted-foreground">
                     <RefreshCw className="size-4 animate-spin" />
                     Checking LaraKube Linux…
                 </p>
@@ -198,18 +198,18 @@ export default function WslCheck({ wsl }: { wsl?: WslState | null }) {
     return (
         <Card label="LaraKube Linux">
             <div className="flex items-start gap-3 py-3">
-                <AlertCircle className="mt-0.5 size-5 shrink-0 text-accent" />
+                <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" />
                 <div className="space-y-3 text-sm">
                     <p className="font-medium">{wsl.message}</p>
                     {restart ? (
-                        <p className="text-soft">
+                        <p className="text-muted-foreground">
                             If Windows asked you to restart, restart now. Then
                             open LaraKube Desktop again and it will finish
                             setting up.
                         </p>
                     ) : steps ? (
                         <>
-                            <p className="text-soft">
+                            <p className="text-muted-foreground">
                                 {wsl.state === 'missing'
                                     ? 'LaraKube Desktop runs its tools in a small Linux that Windows provides. Windows will ask for permission once.'
                                     : wsl.state === 'stale'
@@ -217,14 +217,14 @@ export default function WslCheck({ wsl }: { wsl?: WslState | null }) {
                                       : 'LaraKube Desktop will download its own small Linux, with every tool ready. It stays separate from anything else on this computer.'}
                             </p>
                             {working !== null && (
-                                <div className="space-y-3 rounded-xl border border-line bg-paper/60 p-4">
+                                <div className="space-y-3 rounded-xl border border-border bg-muted/60 p-4">
                                     <div className="flex items-center justify-between text-xs">
-                                        <span className="font-semibold text-ink">
+                                        <span className="font-semibold text-foreground">
                                             {steps.length > 1
                                                 ? `Step ${steps.indexOf(working) + 1} of ${steps.length}: ${WSL_STEP_LABELS[working]}`
                                                 : WSL_STEP_LABELS[working]}
                                         </span>
-                                        <span className="font-mono text-soft">
+                                        <span className="font-mono text-muted-foreground">
                                             {working === 'download' &&
                                             downloadProgress &&
                                             downloadProgress.total > 0
@@ -234,25 +234,25 @@ export default function WslCheck({ wsl }: { wsl?: WslState | null }) {
                                                   : 'Working…'}
                                         </span>
                                     </div>
-                                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-badge">
+                                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
                                         {working === 'download' &&
                                         downloadProgress &&
                                         downloadProgress.total > 0 ? (
                                             <div
-                                                className="h-full bg-accent transition-all duration-300 ease-out"
+                                                className="h-full bg-primary transition-all duration-300 ease-out"
                                                 style={{
                                                     width: `${Math.min(100, Math.max(0, downloadProgress.percent))}%`,
                                                 }}
                                             />
                                         ) : (
-                                            <div className="h-full w-full animate-pulse rounded-full bg-accent/80" />
+                                            <div className="h-full w-full animate-pulse rounded-full bg-primary/80" />
                                         )}
                                     </div>
-                                    <p className="text-xs leading-relaxed text-soft">
+                                    <p className="text-xs leading-relaxed text-muted-foreground">
                                         {WSL_STEP_DESCRIPTIONS[working]}
                                     </p>
                                     {steps.length > 1 && (
-                                        <div className="flex flex-wrap items-center gap-2 border-t border-line/60 pt-2">
+                                        <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-2">
                                             {steps.map((s, idx) => {
                                                 const currentIdx =
                                                     steps.indexOf(working);
@@ -267,14 +267,14 @@ export default function WslCheck({ wsl }: { wsl?: WslState | null }) {
                                                     >
                                                         <span
                                                             className={cn(
-                                                                'flex size-5 items-center justify-center rounded-full text-[10px] font-semibold transition-colors',
+                                                                'flex size-5 items-center justify-center rounded-full text-xs font-semibold transition-colors',
                                                                 isDone &&
-                                                                    'bg-ok text-white',
+                                                                    'bg-success text-white',
                                                                 isCurrent &&
-                                                                    'animate-pulse bg-accent text-white',
+                                                                    'animate-pulse bg-primary text-primary-foreground',
                                                                 !isDone &&
                                                                     !isCurrent &&
-                                                                    'bg-badge text-faint',
+                                                                    'bg-muted text-muted-foreground',
                                                             )}
                                                         >
                                                             {isDone ? (
@@ -285,14 +285,14 @@ export default function WslCheck({ wsl }: { wsl?: WslState | null }) {
                                                         </span>
                                                         <span
                                                             className={cn(
-                                                                'text-[12px]',
+                                                                'text-xs',
                                                                 isCurrent &&
-                                                                    'font-semibold text-ink',
+                                                                    'font-semibold text-foreground',
                                                                 isDone &&
-                                                                    'font-medium text-soft',
+                                                                    'font-medium text-muted-foreground',
                                                                 !isDone &&
                                                                     !isCurrent &&
-                                                                    'text-faint',
+                                                                    'text-muted-foreground',
                                                             )}
                                                         >
                                                             {
@@ -304,7 +304,7 @@ export default function WslCheck({ wsl }: { wsl?: WslState | null }) {
                                                         {idx <
                                                             steps.length -
                                                                 1 && (
-                                                            <span className="text-faint/60">
+                                                            <span className="text-muted-foreground/60">
                                                                 →
                                                             </span>
                                                         )}
@@ -352,13 +352,13 @@ export default function WslCheck({ wsl }: { wsl?: WslState | null }) {
                             <CopyButton value={wsl.command} />
                         </div>
                     ) : (
-                        <p className="text-soft">
+                        <p className="text-muted-foreground">
                             Restart your computer, and make sure virtualization
                             is turned on in the BIOS. Then open LaraKube Desktop
                             and press Check again.
                         </p>
                     )}
-                    {error && <p className="text-accent">{error}</p>}
+                    {error && <p className="text-destructive">{error}</p>}
                 </div>
             </div>
         </Card>

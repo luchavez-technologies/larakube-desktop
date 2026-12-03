@@ -48,49 +48,47 @@ const PROVIDER_HINTS: Record<string, string> = {
     aws: 'Needs the AWS CLI, or an access key pair.',
 };
 
-// The same four hues as the logo's cubes (resources/css/app.css's
-// --color-brand/setup/servers/tools), plus ok-green for Done — so the wizard
-// reads as one continuous brand gradient from step to step, not five greys.
+// Steps share the neutral primary; only Done uses the success colour.
 const STEP_META = [
     {
         id: 'welcome',
         short: 'Welcome',
         icon: Sparkles,
-        tint: 'bg-brand/10 text-brand',
-        solid: 'bg-brand text-white',
-        hex: '#5683e0',
+        tint: 'bg-primary/10 text-primary',
+        solid: 'bg-primary text-primary-foreground',
+        hex: 'var(--primary)',
     },
     {
         id: 'persona',
         short: 'What you need',
         icon: Wrench,
-        tint: 'bg-tools/10 text-tools',
-        solid: 'bg-tools text-white',
-        hex: '#8457e0',
+        tint: 'bg-primary/10 text-primary',
+        solid: 'bg-primary text-primary-foreground',
+        hex: 'var(--primary)',
     },
     {
         id: 'providers',
         short: 'Where to',
         icon: Cloud,
-        tint: 'bg-servers/10 text-servers',
-        solid: 'bg-servers text-white',
-        hex: '#2c9fc0',
+        tint: 'bg-primary/10 text-primary',
+        solid: 'bg-primary text-primary-foreground',
+        hex: 'var(--primary)',
     },
     {
         id: 'install',
         short: 'Install',
         icon: Download,
-        tint: 'bg-setup/10 text-setup',
-        solid: 'bg-setup text-white',
-        hex: '#d6412d',
+        tint: 'bg-primary/10 text-primary',
+        solid: 'bg-primary text-primary-foreground',
+        hex: 'var(--primary)',
     },
     {
         id: 'done',
         short: 'Done',
         icon: PartyPopper,
-        tint: 'bg-ok/10 text-ok',
-        solid: 'bg-ok text-white',
-        hex: '#15803d',
+        tint: 'bg-success/10 text-success',
+        solid: 'bg-success text-white',
+        hex: 'var(--success)',
     },
 ] as const;
 
@@ -98,14 +96,18 @@ const WHAT_YOU_GET = [
     {
         icon: Server,
         label: 'Provision servers',
-        tint: 'bg-servers/10 text-servers',
+        tint: 'bg-primary/10 text-primary',
     },
     {
         icon: Wrench,
         label: 'Install Cluster Tools',
-        tint: 'bg-tools/10 text-tools',
+        tint: 'bg-primary/10 text-primary',
     },
-    { icon: Rocket, label: 'Deploy your apps', tint: 'bg-brand/10 text-brand' },
+    {
+        icon: Rocket,
+        label: 'Deploy your apps',
+        tint: 'bg-primary/10 text-primary',
+    },
 ] as const;
 
 // Brand icons only — no names, taglines, or categories — purely to show the
@@ -361,20 +363,20 @@ export default function OnboardingIndex({
     };
 
     return (
-        <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-paper px-4 py-10">
+        <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-muted/50 px-4 py-10">
             <Head title="Welcome to LaraKube" />
 
             {/* The moving logo wall sits behind everything else, then a color wash over it, then the card on top. */}
             <BackgroundLogoWall />
 
             {/* Ambient background glows — the same hues as the stepper and the logo */}
-            <div className="pointer-events-none absolute -top-32 -left-24 z-0 size-96 animate-pulse rounded-full bg-brand/10 blur-3xl" />
+            <div className="pointer-events-none absolute -top-32 -left-24 z-0 size-96 animate-pulse rounded-full bg-primary/10 blur-3xl" />
             <div
-                className="pointer-events-none absolute top-1/3 -right-24 z-0 size-96 animate-pulse rounded-full bg-tools/10 blur-3xl"
+                className="pointer-events-none absolute top-1/3 -right-24 z-0 size-96 animate-pulse rounded-full bg-primary/10 blur-3xl"
                 style={{ animationDelay: '1s' }}
             />
             <div
-                className="pointer-events-none absolute -bottom-32 left-1/3 z-0 size-96 animate-pulse rounded-full bg-servers/10 blur-3xl"
+                className="pointer-events-none absolute -bottom-32 left-1/3 z-0 size-96 animate-pulse rounded-full bg-primary/10 blur-3xl"
                 style={{ animationDelay: '2s' }}
             />
 
@@ -382,10 +384,10 @@ export default function OnboardingIndex({
                 initial={{ opacity: 0, y: 12, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.4, ease: 'easeOut' }}
-                className="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl bg-surface shadow-xl ring-1 ring-line"
+                className="relative z-10 w-full max-w-2xl overflow-hidden rounded-xl bg-card shadow-xl ring-1 ring-border"
             >
                 {/* Header */}
-                <div className="flex items-center gap-2.5 border-b border-line px-6 py-4">
+                <div className="flex items-center gap-2.5 border-b border-border px-6 py-4">
                     <img
                         src="/logo.png"
                         alt="LaraKube"
@@ -395,14 +397,14 @@ export default function OnboardingIndex({
                         <h1 className="text-sm font-semibold tracking-tight">
                             LaraKube Desktop
                         </h1>
-                        <p className="text-xs text-soft">
+                        <p className="text-xs text-muted-foreground">
                             Step {currentStep} of {STEP_META.length}
                         </p>
                     </div>
                 </div>
 
                 {/* Progress */}
-                <div className="border-b border-line/70 bg-paper/60 px-6 py-3">
+                <div className="border-b border-border/70 bg-muted/60 px-6 py-3">
                     <nav
                         aria-label="Onboarding progress"
                         className="flex items-center justify-between"
@@ -421,12 +423,12 @@ export default function OnboardingIndex({
                                     disabled={!isClickable}
                                     onClick={() => isClickable && goTo(stepNum)}
                                     className={cn(
-                                        'flex flex-col items-center gap-1.5 rounded-lg px-1.5 py-1 text-[10px] font-medium transition sm:flex-row sm:gap-3.5',
+                                        'flex flex-col items-center gap-1.5 rounded-lg px-1.5 py-1 text-xs font-medium transition sm:flex-row sm:gap-3.5',
                                         isCurrent
-                                            ? 'text-ink'
+                                            ? 'text-foreground'
                                             : isCompleted
-                                              ? 'cursor-pointer text-soft hover:text-ink'
-                                              : 'cursor-not-allowed text-faint',
+                                              ? 'cursor-pointer text-muted-foreground hover:text-foreground'
+                                              : 'cursor-not-allowed text-muted-foreground',
                                     )}
                                 >
                                     <motion.span
@@ -434,7 +436,7 @@ export default function OnboardingIndex({
                                         animate={{
                                             scale: isCurrent ? 1.15 : 1,
                                             boxShadow: isCurrent
-                                                ? `0 0 0 4px ${active.hex}22`
+                                                ? `0 0 0 4px color-mix(in oklch, ${active.hex} 15%, transparent)`
                                                 : '0 0 0 0px transparent',
                                         }}
                                         transition={{
@@ -447,8 +449,8 @@ export default function OnboardingIndex({
                                             isCurrent
                                                 ? step.solid
                                                 : isCompleted
-                                                  ? 'bg-ok text-white'
-                                                  : 'bg-badge text-faint',
+                                                  ? 'bg-success text-white'
+                                                  : 'bg-muted text-muted-foreground',
                                         )}
                                     >
                                         <AnimatePresence
@@ -517,7 +519,7 @@ export default function OnboardingIndex({
                                 >
                                     <motion.div
                                         variants={fadeUpItem}
-                                        className="relative mx-auto flex size-16 items-center justify-center rounded-2xl bg-paper shadow-2xs ring-1 ring-line/80"
+                                        className="relative mx-auto flex size-16 items-center justify-center rounded-xl bg-muted/50 shadow-2xs ring-1 ring-border/80"
                                     >
                                         <div className="grid grid-cols-2 gap-1 p-2">
                                             {[
@@ -547,13 +549,13 @@ export default function OnboardingIndex({
                                     </motion.div>
                                     <motion.h2
                                         variants={fadeUpItem}
-                                        className="text-lg font-semibold text-ink"
+                                        className="text-lg font-semibold text-foreground"
                                     >
                                         Welcome to LaraKube Desktop
                                     </motion.h2>
                                     <motion.p
                                         variants={fadeUpItem}
-                                        className="mx-auto max-w-md text-sm leading-relaxed text-soft"
+                                        className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground"
                                     >
                                         LaraKube provisions servers, installs
                                         production-grade Cluster Tools (chat, a
@@ -571,7 +573,7 @@ export default function OnboardingIndex({
                                             ({ icon: Icon, label, tint }) => (
                                                 <span
                                                     key={label}
-                                                    className="flex items-center gap-1.5 rounded-full bg-paper py-1.5 pr-3 pl-1.5 text-xs font-medium text-ink ring-1 ring-line"
+                                                    className="flex items-center gap-1.5 rounded-full bg-muted/50 py-1.5 pr-3 pl-1.5 text-xs font-medium text-foreground ring-1 ring-border"
                                                 >
                                                     <span
                                                         className={cn(
@@ -589,7 +591,7 @@ export default function OnboardingIndex({
 
                                     <motion.p
                                         variants={fadeUpItem}
-                                        className="pt-1 text-[11px] font-medium text-faint"
+                                        className="pt-1 text-xs font-medium text-muted-foreground"
                                     >
                                         {TOOL_LOGO_WALL.length}+ Cluster Tools
                                         and {FRAMEWORK_LOGO_WALL.length}+
@@ -604,7 +606,7 @@ export default function OnboardingIndex({
                                         usage={usage}
                                         prompt="What will you use LaraKube Desktop for?"
                                     />
-                                    <p className="text-xs leading-relaxed text-soft">
+                                    <p className="text-xs leading-relaxed text-muted-foreground">
                                         This decides what shows up in the
                                         sidebar — you can change it later in
                                         Settings.
@@ -617,7 +619,7 @@ export default function OnboardingIndex({
                                     <p className="text-sm font-medium">
                                         Where do you plan to deploy?
                                     </p>
-                                    <p className="text-xs text-soft">
+                                    <p className="text-xs text-muted-foreground">
                                         Pick as many as you like. We'll only ask
                                         you to install the command-line tools
                                         each one actually needs. Not sure yet?
@@ -647,8 +649,8 @@ export default function OnboardingIndex({
                                                         className={cn(
                                                             'flex items-start gap-3 rounded-xl border-2 p-3.5 text-left transition-colors',
                                                             selected
-                                                                ? 'border-accent bg-accent-tint'
-                                                                : 'border-line bg-surface hover:border-faint hover:bg-paper',
+                                                                ? 'border-destructive bg-destructive/10'
+                                                                : 'border-border bg-card hover:border-muted-foreground hover:bg-muted/50',
                                                         )}
                                                     >
                                                         <span className="relative shrink-0">
@@ -676,7 +678,7 @@ export default function OnboardingIndex({
                                                                             stiffness: 400,
                                                                             damping: 22,
                                                                         }}
-                                                                        className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-ok text-white ring-2 ring-surface"
+                                                                        className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-success text-white ring-2 ring-card"
                                                                     >
                                                                         <Check className="size-2.5" />
                                                                     </motion.span>
@@ -687,7 +689,7 @@ export default function OnboardingIndex({
                                                             <span className="block text-sm font-semibold">
                                                                 {label}
                                                             </span>
-                                                            <span className="mt-0.5 block text-xs leading-relaxed text-soft">
+                                                            <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
                                                                 {PROVIDER_HINTS[
                                                                     slug
                                                                 ] ?? ''}
@@ -745,7 +747,7 @@ export default function OnboardingIndex({
                                         )}
                                     </div>
                                     {selectedProviders.length > 0 && (
-                                        <p className="flex flex-wrap items-center gap-1.5 text-xs leading-relaxed text-soft">
+                                        <p className="flex flex-wrap items-center gap-1.5 text-xs leading-relaxed text-muted-foreground">
                                             <span>You picked</span>
                                             {selectedProviders.map(
                                                 (slug, i) => (
@@ -762,7 +764,7 @@ export default function OnboardingIndex({
                                                                     : ','}
                                                             </span>
                                                         )}
-                                                        <span className="inline-flex items-center gap-1 rounded-full bg-paper py-0.5 pr-2 pl-0.5 font-medium text-ink ring-1 ring-line">
+                                                        <span className="inline-flex items-center gap-1 rounded-full bg-muted/50 py-0.5 pr-2 pl-0.5 font-medium text-foreground ring-1 ring-border">
                                                             <ProviderLogo
                                                                 slug={slug}
                                                                 size="xs"
@@ -829,7 +831,7 @@ export default function OnboardingIndex({
                                             stiffness: 260,
                                             damping: 18,
                                         }}
-                                        className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-ok/10 text-ok"
+                                        className="mx-auto flex size-16 items-center justify-center rounded-xl bg-success/10 text-success"
                                     >
                                         <PartyPopper className="size-8" />
                                     </motion.div>
@@ -837,7 +839,7 @@ export default function OnboardingIndex({
                                         initial={{ opacity: 0, y: 8 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.1 }}
-                                        className="text-lg font-semibold text-ink"
+                                        className="text-lg font-semibold text-foreground"
                                     >
                                         You're all set
                                     </motion.h2>
@@ -845,7 +847,7 @@ export default function OnboardingIndex({
                                         initial={{ opacity: 0, y: 8 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.18 }}
-                                        className="mx-auto max-w-md text-sm leading-relaxed text-soft"
+                                        className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground"
                                     >
                                         You can always revisit what LaraKube
                                         Desktop is for, which providers you use,
@@ -858,13 +860,13 @@ export default function OnboardingIndex({
                                         transition={{ delay: 0.26 }}
                                         className="flex flex-wrap items-center justify-center gap-2 pt-1"
                                     >
-                                        <span className="flex items-center gap-1.5 rounded-full bg-paper py-1.5 pr-3 pl-1.5 text-xs font-medium text-ink ring-1 ring-line">
+                                        <span className="flex items-center gap-1.5 rounded-full bg-muted/50 py-1.5 pr-3 pl-1.5 text-xs font-medium text-foreground ring-1 ring-border">
                                             <span
                                                 className={cn(
                                                     'flex size-5.5 items-center justify-center rounded-full',
                                                     usage === 'apps'
-                                                        ? 'bg-brand/10 text-brand'
-                                                        : 'bg-tools/10 text-tools',
+                                                        ? 'bg-primary/10 text-primary'
+                                                        : 'bg-primary/10 text-primary',
                                                 )}
                                             >
                                                 {usage === 'apps' ? (
@@ -881,7 +883,7 @@ export default function OnboardingIndex({
                                             selectedProviders.map((slug) => (
                                                 <span
                                                     key={slug}
-                                                    className="flex items-center gap-1.5 rounded-full bg-paper py-1.5 pr-3 pl-1.5 text-xs font-medium text-ink ring-1 ring-line"
+                                                    className="flex items-center gap-1.5 rounded-full bg-muted/50 py-1.5 pr-3 pl-1.5 text-xs font-medium text-foreground ring-1 ring-border"
                                                 >
                                                     <ProviderLogo
                                                         slug={slug}
@@ -891,8 +893,8 @@ export default function OnboardingIndex({
                                                 </span>
                                             ))
                                         ) : (
-                                            <span className="flex items-center gap-1.5 rounded-full bg-paper py-1.5 pr-3 pl-1.5 text-xs font-medium text-ink ring-1 ring-line">
-                                                <span className="flex size-5.5 items-center justify-center rounded-full bg-servers/10 text-servers">
+                                            <span className="flex items-center gap-1.5 rounded-full bg-muted/50 py-1.5 pr-3 pl-1.5 text-xs font-medium text-foreground ring-1 ring-border">
+                                                <span className="flex size-5.5 items-center justify-center rounded-full bg-primary/10 text-primary">
                                                     <Globe className="size-3" />
                                                 </span>
                                                 Every provider shown
@@ -906,7 +908,7 @@ export default function OnboardingIndex({
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center justify-between border-t border-line px-6 py-4">
+                <div className="flex items-center justify-between border-t border-border px-6 py-4">
                     <div>
                         {currentStep > 1 && currentStep < 5 && (
                             <Button

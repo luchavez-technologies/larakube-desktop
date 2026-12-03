@@ -211,40 +211,40 @@ export default function PlexIndex({
                         {[1, 2, 3, 4].map((i) => (
                             <Card
                                 key={i}
-                                className="h-28 animate-pulse bg-paper/60 p-4.5"
+                                className="h-28 animate-pulse bg-muted/60 p-4.5"
                             >
-                                <div className="h-4 w-24 rounded bg-line" />
-                                <div className="mt-3 h-7 w-16 rounded bg-line" />
+                                <div className="h-4 w-24 rounded bg-border" />
+                                <div className="mt-3 h-7 w-16 rounded bg-border" />
                             </Card>
                         ))}
                     </div>
 
                     {/* Engines Deck skeleton */}
                     <div>
-                        <div className="mb-3 h-5 w-44 animate-pulse rounded bg-line" />
+                        <div className="mb-3 h-5 w-44 animate-pulse rounded bg-border" />
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             {[1, 2, 3].map((i) => (
                                 <Card
                                     key={i}
-                                    className="h-44 animate-pulse bg-paper/60 p-5"
+                                    className="h-44 animate-pulse bg-muted/60 p-5"
                                 >
-                                    <div className="h-10 w-10 rounded-xl bg-line" />
-                                    <div className="mt-4 h-5 w-32 rounded bg-line" />
-                                    <div className="mt-2 h-4 w-48 rounded bg-line" />
+                                    <div className="h-10 w-10 rounded-xl bg-border" />
+                                    <div className="mt-4 h-5 w-32 rounded bg-border" />
+                                    <div className="mt-2 h-4 w-48 rounded bg-border" />
                                 </Card>
                             ))}
                         </div>
                     </div>
 
                     {/* Tenant Matrix skeleton */}
-                    <Card className="h-72 animate-pulse bg-paper/60 p-6">
-                        <div className="h-6 w-56 rounded bg-line" />
-                        <div className="mt-4 h-10 w-full rounded bg-line" />
+                    <Card className="h-72 animate-pulse bg-muted/60 p-6">
+                        <div className="h-6 w-56 rounded bg-border" />
+                        <div className="mt-4 h-10 w-full rounded bg-border" />
                         <div className="mt-4 space-y-2">
                             {[1, 2, 3].map((i) => (
                                 <div
                                     key={i}
-                                    className="h-14 rounded-xl bg-line"
+                                    className="h-14 rounded-xl bg-border"
                                 />
                             ))}
                         </div>
@@ -261,8 +261,8 @@ export default function PlexIndex({
                 <Head title="Plex Commons" />
                 <PlexPageHeader server={server} />
                 <Card label="Plex Commons" tone="error">
-                    <div className="flex items-center gap-3 py-2 text-accent">
-                        <Shield className="size-5 shrink-0 text-accent" />
+                    <div className="flex items-center gap-3 py-2 text-destructive">
+                        <Shield className="size-5 shrink-0 text-destructive" />
                         <p className="text-xs">
                             Couldn&apos;t reach {server.name} to check Plex
                             Commons
@@ -336,16 +336,16 @@ export default function PlexIndex({
                     />
 
                     {/* View Switcher: Services Deck vs Topology Map */}
-                    <div className="flex items-center justify-between border-b border-line pb-2">
-                        <div className="flex items-center gap-1.5 rounded-xl border border-line bg-paper/60 p-1 shadow-2xs">
+                    <div className="flex items-center justify-between border-b border-border pb-2">
+                        <div className="flex items-center gap-1.5 rounded-xl border border-border bg-muted/60 p-1 shadow-2xs">
                             <button
                                 type="button"
                                 onClick={() => setViewMode('grid')}
                                 className={cn(
                                     'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition',
                                     viewMode === 'grid'
-                                        ? 'bg-surface text-ink shadow-xs ring-1 ring-line'
-                                        : 'text-soft hover:text-ink',
+                                        ? 'bg-card text-foreground shadow-xs ring-1 ring-border'
+                                        : 'text-muted-foreground hover:text-foreground',
                                 )}
                             >
                                 <LayoutGrid className="size-3.5" />
@@ -358,8 +358,8 @@ export default function PlexIndex({
                                 className={cn(
                                     'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition',
                                     viewMode === 'topology'
-                                        ? 'bg-surface text-brand shadow-xs ring-1 ring-line'
-                                        : 'text-soft hover:text-ink',
+                                        ? 'bg-card text-primary shadow-xs ring-1 ring-border'
+                                        : 'text-muted-foreground hover:text-foreground',
                                 )}
                             >
                                 <Network className="size-3.5" />
@@ -382,7 +382,7 @@ export default function PlexIndex({
                             <div>
                                 <div className="mb-3.5 flex items-center justify-between">
                                     <div className="flex items-center gap-2">
-                                        <h2 className="text-xs font-semibold tracking-wider text-soft uppercase">
+                                        <h2 className="text-sm font-medium text-muted-foreground">
                                             Active Backing Engines (
                                             {activeServiceEntries.length})
                                         </h2>
@@ -391,7 +391,7 @@ export default function PlexIndex({
                                         variant="ghost"
                                         size="sm"
                                         onClick={() => setIsAddEngineOpen(true)}
-                                        className="text-xs text-soft hover:text-ink"
+                                        className="text-xs text-muted-foreground hover:text-foreground"
                                     >
                                         <Plus className="size-3.5" />
                                         <span>Add Engine</span>
@@ -399,8 +399,8 @@ export default function PlexIndex({
                                 </div>
 
                                 {activeServiceEntries.length === 0 ? (
-                                    <Card className="p-8 text-center text-xs text-soft">
-                                        <ServerIcon className="mx-auto mb-2 size-8 text-faint" />
+                                    <Card className="p-8 text-center text-xs text-muted-foreground">
+                                        <ServerIcon className="mx-auto mb-2 size-8 text-muted-foreground" />
                                         No shared service engines are active on
                                         this Commons yet.
                                     </Card>

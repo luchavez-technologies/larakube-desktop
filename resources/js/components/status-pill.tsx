@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react';
+import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
+/** Colour carries status only: a soft tint for each state, neutral for muted. */
 const tones = {
-    ok: 'bg-ok-tint text-ok',
-    warn: 'bg-warn-tint text-warn',
-    bad: 'bg-accent-tint text-accent',
-    busy: 'bg-busy-tint text-busy',
-    muted: 'bg-badge text-soft',
+    ok: 'bg-success-soft text-success',
+    warn: 'bg-warning-soft text-warning',
+    bad: 'bg-destructive/10 text-destructive',
+    busy: 'bg-info-soft text-info',
+    muted: 'bg-muted text-muted-foreground',
 } as const;
 
 export type Tone = keyof typeof tones;
@@ -25,10 +27,10 @@ export default function StatusPill({
     const dot = tone === 'ok' || tone === 'bad' || tone === 'busy';
 
     return (
-        <span
+        <Badge
             title={title}
             className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap',
+                'gap-1.5 rounded-full border-transparent px-2.5 py-0.5 font-medium',
                 tones[tone],
                 className,
             )}
@@ -42,6 +44,6 @@ export default function StatusPill({
                 />
             )}
             {children}
-        </span>
+        </Badge>
     );
 }

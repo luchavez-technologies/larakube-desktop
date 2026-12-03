@@ -130,7 +130,7 @@ export default function SupabaseMcpCard({
                 </div>
             }
         >
-            <p className="flex items-start gap-2 text-xs leading-relaxed text-soft">
+            <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
                 <Bot className="mt-0.5 size-3.5 shrink-0" />
                 <span>
                     Let Claude Code and other AI tools work with this Supabase:
@@ -141,40 +141,40 @@ export default function SupabaseMcpCard({
             </p>
 
             {!running && status?.otherInstance && (
-                <p className="mt-2 text-[11px] text-faint">
+                <p className="mt-2 text-xs text-muted-foreground">
                     Turning this on closes the one open for{' '}
                     <span className="font-mono">{status.otherInstance}</span>.
                 </p>
             )}
 
-            {error && <p className="mt-2 text-xs text-accent">{error}</p>}
+            {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
 
             {running && (
                 <div className="mt-3 space-y-3">
-                    <div className="space-y-1.5 rounded-xl border border-line bg-paper p-3">
-                        <div className="flex items-center justify-between text-xs font-medium text-ink">
+                    <div className="space-y-1.5 rounded-xl border border-border bg-muted/50 p-3">
+                        <div className="flex items-center justify-between text-xs font-medium text-foreground">
                             <span className="flex items-center gap-1.5">
-                                <Terminal className="size-3.5 text-soft" />
+                                <Terminal className="size-3.5 text-muted-foreground" />
                                 Claude Code / CLI
                             </span>
                             <CopyButton value={claudeSnippet} />
                         </div>
-                        <pre className="overflow-x-auto rounded-lg bg-term p-2.5 font-mono text-[11px] whitespace-pre-wrap text-term-bright">
+                        <pre className="overflow-x-auto rounded-lg bg-term p-2.5 font-mono text-xs whitespace-pre-wrap text-term-bright">
                             {claudeSnippet}
                         </pre>
                     </div>
 
-                    <div className="space-y-1.5 rounded-xl border border-line bg-paper p-3">
-                        <div className="flex items-center justify-between text-xs font-medium text-ink">
+                    <div className="space-y-1.5 rounded-xl border border-border bg-muted/50 p-3">
+                        <div className="flex items-center justify-between text-xs font-medium text-foreground">
                             <span>Cursor / OpenCode / Codex configuration</span>
                             <CopyButton value={jsonSnippet} />
                         </div>
-                        <pre className="overflow-x-auto rounded-lg bg-term p-2.5 font-mono text-[11px] whitespace-pre-wrap text-term-bright">
+                        <pre className="overflow-x-auto rounded-lg bg-term p-2.5 font-mono text-xs whitespace-pre-wrap text-term-bright">
                             {jsonSnippet}
                         </pre>
                     </div>
 
-                    <p className="text-[11px] leading-relaxed text-faint">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                         AI tools connected here can read and change your whole
                         database. It stays open while LaraKube Desktop runs;
                         turn it off when you are done.

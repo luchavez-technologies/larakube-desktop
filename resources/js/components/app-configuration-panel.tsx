@@ -108,17 +108,17 @@ export default function AppConfigurationPanel({
                     </Button>
                 }
             >
-                <p className="mb-3 text-xs leading-relaxed text-soft">
+                <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
                     Everything this app reads its settings from. Secret values
                     stay hidden until you reveal one.
                 </p>
-                {error && <p className="text-xs text-accent">{error}</p>}
+                {error && <p className="text-xs text-destructive">{error}</p>}
                 {resources === null && !error && (
                     <div className="space-y-2">
                         {[0, 1, 2].map((i) => (
                             <div
                                 key={i}
-                                className="h-10 animate-pulse rounded-lg bg-paper"
+                                className="h-10 animate-pulse rounded-lg bg-muted/50"
                             />
                         ))}
                     </div>
@@ -130,7 +130,7 @@ export default function AppConfigurationPanel({
                             detail="Written by the install, its connections, and OpenBao."
                         />
                         {appResources?.length === 0 && (
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 LaraKube set nothing up for this app.
                             </p>
                         )}
@@ -183,8 +183,8 @@ function GroupHeading({
 }) {
     return (
         <div className={cn('mb-2', className)}>
-            <h3 className="text-[13px] font-semibold text-ink">{title}</h3>
-            <p className="text-[11px] text-soft">{detail}</p>
+            <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+            <p className="text-xs text-muted-foreground">{detail}</p>
         </div>
     );
 }
@@ -215,32 +215,32 @@ function ResourceBlock({
             className={cn(
                 'rounded-xl',
                 custom
-                    ? 'border border-dashed border-busy/40 bg-busy-tint/40'
-                    : 'ring-1 ring-line',
+                    ? 'border border-dashed border-info/40 bg-info-soft/40'
+                    : 'ring-1 ring-border',
             )}
         >
             <div
                 className={cn(
                     'flex items-center gap-2 px-3 py-2',
-                    !empty && 'border-b border-line',
+                    !empty && 'border-b border-border',
                 )}
             >
-                <Icon className="size-3.5 text-faint" />
-                <span className="text-[11px] font-medium text-faint uppercase">
+                <Icon className="size-3.5 text-muted-foreground" />
+                <span className="text-xs font-medium text-muted-foreground">
                     {resource.kind}
                 </span>
-                <span className="min-w-0 truncate font-mono text-xs text-ink">
+                <span className="min-w-0 truncate font-mono text-xs text-foreground">
                     {resource.name}
                 </span>
                 {custom && <StatusPill tone="busy">Custom</StatusPill>}
-                <span className="ml-auto shrink-0 text-[11px] text-faint">
+                <span className="ml-auto shrink-0 text-xs text-muted-foreground">
                     {empty
                         ? 'Empty'
                         : `${resource.keys.length} key${resource.keys.length === 1 ? '' : 's'}`}
                 </span>
             </div>
             {empty && custom && (
-                <div className="flex flex-wrap items-center gap-2 px-3 pb-2.5 text-[11px] text-soft">
+                <div className="flex flex-wrap items-center gap-2 px-3 pb-2.5 text-xs text-muted-foreground">
                     <span>
                         Nothing set yet.{' '}
                         {isSecret
@@ -250,14 +250,14 @@ function ResourceBlock({
                     <button
                         type="button"
                         onClick={scrollToCustomVariables}
-                        className="inline-flex cursor-pointer items-center gap-1 font-medium text-brand hover:underline"
+                        className="inline-flex cursor-pointer items-center gap-1 font-medium text-primary hover:underline"
                     >
                         <Plus className="size-3" />
                         <span>Add a variable</span>
                     </button>
                 </div>
             )}
-            <div className="divide-y divide-line">
+            <div className="divide-y divide-border">
                 {resource.keys.map((key) => (
                     <KeyRow
                         key={key.key}
@@ -317,18 +317,18 @@ function KeyRow({
         <div className="flex min-w-0 items-start gap-3 px-3 py-2">
             <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-medium text-ink">
+                    <span className="font-mono text-xs font-medium text-foreground">
                         {entry.key}
                     </span>
                     <span title={hint}>
                         <StatusPill tone={tone}>{label}</StatusPill>
                     </span>
                 </div>
-                <div className="mt-1 font-mono text-[11px] break-all whitespace-pre-wrap text-soft select-all">
+                <div className="mt-1 font-mono text-xs break-all whitespace-pre-wrap text-muted-foreground select-all">
                     {value === null ? '••••••••••••' : value || '(empty)'}
                 </div>
                 {error && (
-                    <p className="mt-1 text-[11px] text-accent">{error}</p>
+                    <p className="mt-1 text-xs text-destructive">{error}</p>
                 )}
             </div>
             <div className="flex shrink-0 items-center gap-1">

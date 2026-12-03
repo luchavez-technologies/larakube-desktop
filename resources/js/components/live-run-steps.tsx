@@ -18,7 +18,7 @@ export default function LiveRunSteps({
 
     if (steps.length === 0) {
         return status === 'running' ? (
-            <p className="flex items-center gap-2 text-xs text-soft">
+            <p className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Loader2 className="size-3.5 animate-spin" />
                 <span>Starting…</span>
             </p>
@@ -43,26 +43,26 @@ export default function LiveRunSteps({
                         className={cn(
                             'flex items-start gap-2 text-xs',
                             state === 'busy'
-                                ? 'font-medium text-ink'
-                                : 'text-soft',
-                            state === 'failed' && 'text-accent',
+                                ? 'font-medium text-foreground'
+                                : 'text-muted-foreground',
+                            state === 'failed' && 'text-destructive',
                         )}
                     >
                         {state === 'done' && (
-                            <CheckCircle2 className="mt-px size-3.5 shrink-0 text-ok" />
+                            <CheckCircle2 className="mt-px size-3.5 shrink-0 text-success" />
                         )}
                         {state === 'busy' && (
-                            <Loader2 className="mt-px size-3.5 shrink-0 animate-spin text-brand" />
+                            <Loader2 className="mt-px size-3.5 shrink-0 animate-spin text-primary" />
                         )}
                         {state === 'failed' && (
-                            <XCircle className="mt-px size-3.5 shrink-0 text-accent" />
+                            <XCircle className="mt-px size-3.5 shrink-0 text-destructive" />
                         )}
                         <span>{step}</span>
                     </li>
                 );
             })}
             {status === 'running' && (
-                <li className="flex items-start gap-2 text-xs text-faint">
+                <li className="flex items-start gap-2 text-xs text-muted-foreground">
                     <Circle className="mt-px size-3.5 shrink-0" />
                     <span>More steps follow as the install goes on</span>
                 </li>

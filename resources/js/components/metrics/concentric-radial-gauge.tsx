@@ -22,7 +22,7 @@ function getRingColor(
     defaultColor: 'emerald' | 'sky' | 'violet',
 ): string {
     if (val === null || isNaN(val)) {
-        return 'stroke-line/40';
+        return 'stroke-border/40';
     }
     const safe = Math.min(100, Math.max(0, val));
     if (safe >= 85) {
@@ -93,7 +93,7 @@ export default function ConcentricRadialGauge({
                     cx="21"
                     cy="21"
                     r={r1}
-                    className="fill-transparent stroke-line/30 dark:stroke-line/40"
+                    className="fill-transparent stroke-border/30 dark:stroke-border/40"
                     strokeWidth="2.7"
                 />
                 {/* Ring 1 (RAM) Active */}
@@ -116,7 +116,7 @@ export default function ConcentricRadialGauge({
                     cx="21"
                     cy="21"
                     r={r2}
-                    className="fill-transparent stroke-line/30 dark:stroke-line/40"
+                    className="fill-transparent stroke-border/30 dark:stroke-border/40"
                     strokeWidth="2.6"
                 />
                 {/* Ring 2 (CPU) Active */}
@@ -139,7 +139,7 @@ export default function ConcentricRadialGauge({
                     cx="21"
                     cy="21"
                     r={r3}
-                    className="fill-transparent stroke-line/30 dark:stroke-line/40"
+                    className="fill-transparent stroke-border/30 dark:stroke-border/40"
                     strokeWidth="2.4"
                 />
                 {/* Ring 3 (Capacity) Active */}

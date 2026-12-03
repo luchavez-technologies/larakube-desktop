@@ -141,8 +141,8 @@ export default function WorkloadScalingCard({
         <Card
             label={`Workload Scaling & Sizing · ${activeEnv.toUpperCase()}`}
             action={
-                <div className="flex items-center gap-1.5 text-xs text-soft">
-                    <Activity className="size-3.5 text-soft" />
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <Activity className="size-3.5 text-muted-foreground" />
                     <span>
                         {components.length} Scalable{' '}
                         {components.length === 1 ? 'Workload' : 'Workloads'}
@@ -150,7 +150,7 @@ export default function WorkloadScalingCard({
                 </div>
             }
         >
-            <div className="divide-y divide-line">
+            <div className="divide-y divide-border">
                 {components.map((comp) => {
                     const meta = COMPONENT_LABELS[comp] ?? {
                         label: comp,
@@ -171,11 +171,11 @@ export default function WorkloadScalingCard({
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <Layers className="size-4 text-ink" />
-                                        <span className="text-sm font-semibold text-ink">
+                                        <Layers className="size-4 text-foreground" />
+                                        <span className="text-sm font-semibold text-foreground">
                                             {meta.label}
                                         </span>
-                                        <span className="font-mono text-xs text-soft">
+                                        <span className="font-mono text-xs text-muted-foreground">
                                             ({comp})
                                         </span>
                                         {isAutoscaled ? (
@@ -193,7 +193,7 @@ export default function WorkloadScalingCard({
                                             </StatusPill>
                                         )}
                                     </div>
-                                    <div className="text-xs text-soft">
+                                    <div className="text-xs text-muted-foreground">
                                         {meta.desc}
                                     </div>
                                 </div>
@@ -201,7 +201,7 @@ export default function WorkloadScalingCard({
                                 <div className="flex flex-wrap items-center gap-2">
                                     {/* Replica Stepper when not autoscaled */}
                                     {!isAutoscaled ? (
-                                        <div className="flex items-center rounded-lg border border-line bg-surface p-0.5 shadow-xs">
+                                        <div className="flex items-center rounded-lg border border-border bg-card p-0.5 shadow-xs">
                                             <button
                                                 type="button"
                                                 disabled={
@@ -215,12 +215,12 @@ export default function WorkloadScalingCard({
                                                         -1,
                                                     )
                                                 }
-                                                className="flex size-7 items-center justify-center rounded-md text-soft hover:bg-badge hover:text-ink disabled:opacity-30"
+                                                className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30"
                                                 title="Decrease replicas"
                                             >
                                                 <Minus className="size-3.5" />
                                             </button>
-                                            <span className="min-w-8 text-center font-mono text-xs font-semibold text-ink">
+                                            <span className="min-w-8 text-center text-xs font-semibold text-foreground">
                                                 {currentReplicas}
                                             </span>
                                             <button
@@ -233,7 +233,7 @@ export default function WorkloadScalingCard({
                                                         1,
                                                     )
                                                 }
-                                                className="flex size-7 items-center justify-center rounded-md text-soft hover:bg-badge hover:text-ink disabled:opacity-30"
+                                                className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30"
                                                 title="Increase replicas"
                                             >
                                                 <Plus className="size-3.5" />
@@ -248,7 +248,7 @@ export default function WorkloadScalingCard({
                                                             comp,
                                                         )
                                                     }
-                                                    className="flex size-7 items-center justify-center rounded-md text-soft hover:bg-badge hover:text-ink disabled:opacity-30"
+                                                    className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30"
                                                     title="Reset to default replicas"
                                                 >
                                                     <RotateCw className="size-3" />
@@ -290,12 +290,12 @@ export default function WorkloadScalingCard({
                             </div>
 
                             {/* Resource Footprint Pill */}
-                            <div className="flex items-center gap-2 text-xs text-soft">
-                                <span className="font-medium text-soft">
+                            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                                <span className="font-medium text-muted-foreground">
                                     Allocation:
                                 </span>
                                 {compResources ? (
-                                    <span className="font-mono text-ink">
+                                    <span className="font-mono text-foreground">
                                         Req:{' '}
                                         {compResources.requests?.cpu ?? '50m'} /{' '}
                                         {compResources.requests?.memory ??
@@ -305,7 +305,7 @@ export default function WorkloadScalingCard({
                                         {compResources.limits?.memory ?? '1Gi'}
                                     </span>
                                 ) : (
-                                    <span className="text-soft italic">
+                                    <span className="text-muted-foreground italic">
                                         Inherits cluster defaults (50m / 512Mi
                                         standard)
                                     </span>
@@ -382,33 +382,33 @@ function AutoscaleModal({
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6 backdrop-blur-xs">
-            <div className="w-full max-w-[460px] rounded-2xl bg-surface p-6 shadow-2xl ring-1 ring-line">
-                <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6 backdrop-blur-xs">
+            <div className="w-full max-w-[460px] rounded-xl bg-card p-6 shadow-2xl ring-1 ring-border">
+                <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
                     <div className="flex items-center gap-2">
-                        <Sliders className="size-4 text-ink" />
-                        <h3 className="text-base font-semibold text-ink">
+                        <Sliders className="size-4 text-foreground" />
+                        <h3 className="text-base font-semibold text-foreground">
                             Autoscaling (HPA) · {component}
                         </h3>
                     </div>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1 text-soft hover:bg-badge hover:text-ink"
+                        className="rounded-lg p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
                     >
                         <X className="size-4" />
                     </button>
                 </div>
 
                 <div className="flex flex-col gap-4 text-sm">
-                    <p className="text-xs text-soft">
+                    <p className="text-xs text-muted-foreground">
                         Horizontal Pod Autoscaler dynamically scales your pods
                         up and down based on real-time CPU consumption.
                     </p>
 
                     <div className="grid grid-cols-2 gap-3">
                         <div>
-                            <label className="mb-1 block text-xs font-medium text-soft">
+                            <label className="mb-1 block text-xs font-medium text-muted-foreground">
                                 Minimum Pods
                             </label>
                             <input
@@ -417,11 +417,11 @@ function AutoscaleModal({
                                 max={max}
                                 value={min}
                                 onChange={(e) => setMin(Number(e.target.value))}
-                                className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-sm text-ink focus:border-ink focus:outline-hidden"
+                                className="w-full rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-sm text-foreground focus:border-foreground focus:outline-hidden"
                             />
                         </div>
                         <div>
-                            <label className="mb-1 block text-xs font-medium text-soft">
+                            <label className="mb-1 block text-xs font-medium text-muted-foreground">
                                 Maximum Pods
                             </label>
                             <input
@@ -430,13 +430,13 @@ function AutoscaleModal({
                                 max={100}
                                 value={max}
                                 onChange={(e) => setMax(Number(e.target.value))}
-                                className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-sm text-ink focus:border-ink focus:outline-hidden"
+                                className="w-full rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-sm text-foreground focus:border-foreground focus:outline-hidden"
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label className="mb-1 block text-xs font-medium text-soft">
+                        <label className="mb-1 block text-xs font-medium text-muted-foreground">
                             Target CPU Utilization (%)
                         </label>
                         <input
@@ -445,14 +445,14 @@ function AutoscaleModal({
                             max={95}
                             value={cpu}
                             onChange={(e) => setCpu(Number(e.target.value))}
-                            className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-sm text-ink focus:border-ink focus:outline-hidden"
+                            className="w-full rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-sm text-foreground focus:border-foreground focus:outline-hidden"
                         />
-                        <span className="text-[11px] text-soft">
+                        <span className="text-xs text-muted-foreground">
                             Pods scale up when average CPU exceeds {cpu}%.
                         </span>
                     </div>
 
-                    <div className="mt-2 flex items-center justify-between border-t border-line pt-3">
+                    <div className="mt-2 flex items-center justify-between border-t border-border pt-3">
                         {existing ? (
                             <Button
                                 variant="danger"
@@ -557,26 +557,26 @@ function ResourcesModal({
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6 backdrop-blur-xs">
-            <div className="w-full max-w-[500px] rounded-2xl bg-surface p-6 shadow-2xl ring-1 ring-line">
-                <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6 backdrop-blur-xs">
+            <div className="w-full max-w-[500px] rounded-xl bg-card p-6 shadow-2xl ring-1 ring-border">
+                <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
                     <div className="flex items-center gap-2">
-                        <Cpu className="size-4 text-ink" />
-                        <h3 className="text-base font-semibold text-ink">
+                        <Cpu className="size-4 text-foreground" />
+                        <h3 className="text-base font-semibold text-foreground">
                             Compute Resources & Sizing · {component}
                         </h3>
                     </div>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1 text-soft hover:bg-badge hover:text-ink"
+                        className="rounded-lg p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
                     >
                         <X className="size-4" />
                     </button>
                 </div>
 
                 <div className="flex flex-col gap-4 text-sm">
-                    <p className="text-xs text-soft">
+                    <p className="text-xs text-muted-foreground">
                         Configure Kubernetes CPU and memory requests
                         (guaranteed) and limits (hard ceiling) for this
                         container.
@@ -592,13 +592,13 @@ function ResourcesModal({
                                     onClick={() => setSelectedTier(tier.id)}
                                     className={`flex items-start justify-between rounded-xl border p-3 text-left transition ${
                                         isSelected
-                                            ? 'border-ink bg-paper ring-1 ring-ink'
-                                            : 'border-line bg-surface hover:bg-paper'
+                                            ? 'border-foreground bg-muted/50 ring-1 ring-foreground'
+                                            : 'border-border bg-card hover:bg-muted/50'
                                     }`}
                                 >
                                     <div>
                                         <div className="flex items-center gap-2">
-                                            <span className="font-semibold text-ink">
+                                            <span className="font-semibold text-foreground">
                                                 {tier.name}
                                             </span>
                                             {tier.id === 'standard' && (
@@ -607,16 +607,16 @@ function ResourcesModal({
                                                 </StatusPill>
                                             )}
                                         </div>
-                                        <div className="mt-0.5 text-xs text-soft">
+                                        <div className="mt-0.5 text-xs text-muted-foreground">
                                             {tier.desc}
                                         </div>
-                                        <div className="mt-1 font-mono text-[11px] text-ink">
+                                        <div className="mt-1 font-mono text-xs text-foreground">
                                             Requests: {tier.req} · Limits:{' '}
                                             {tier.limit}
                                         </div>
                                     </div>
                                     {isSelected ? (
-                                        <Check className="mt-0.5 size-4 shrink-0 text-ink" />
+                                        <Check className="mt-0.5 size-4 shrink-0 text-foreground" />
                                     ) : null}
                                 </button>
                             );
@@ -628,28 +628,28 @@ function ResourcesModal({
                             onClick={() => setSelectedTier('custom')}
                             className={`flex items-start justify-between rounded-xl border p-3 text-left transition ${
                                 selectedTier === 'custom'
-                                    ? 'border-ink bg-paper ring-1 ring-ink'
-                                    : 'border-line bg-surface hover:bg-paper'
+                                    ? 'border-foreground bg-muted/50 ring-1 ring-foreground'
+                                    : 'border-border bg-card hover:bg-muted/50'
                             }`}
                         >
                             <div>
-                                <span className="font-semibold text-ink">
+                                <span className="font-semibold text-foreground">
                                     Custom Allocation
                                 </span>
-                                <div className="mt-0.5 text-xs text-soft">
+                                <div className="mt-0.5 text-xs text-muted-foreground">
                                     Specify fine-grained CPU and RAM quantities
                                 </div>
                             </div>
                             {selectedTier === 'custom' ? (
-                                <Check className="mt-0.5 size-4 shrink-0 text-ink" />
+                                <Check className="mt-0.5 size-4 shrink-0 text-foreground" />
                             ) : null}
                         </button>
                     </div>
 
                     {selectedTier === 'custom' && (
-                        <div className="grid grid-cols-2 gap-3 border-t border-line pt-3">
+                        <div className="grid grid-cols-2 gap-3 border-t border-border pt-3">
                             <div>
-                                <label className="mb-1 block text-[11px] font-medium text-soft">
+                                <label className="mb-1 block text-xs font-medium text-muted-foreground">
                                     Requests CPU (e.g. 100m, 1)
                                 </label>
                                 <input
@@ -658,11 +658,11 @@ function ResourcesModal({
                                     onChange={(e) =>
                                         setCustomReqCpu(e.target.value)
                                     }
-                                    className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs text-ink"
+                                    className="w-full rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-xs text-foreground"
                                 />
                             </div>
                             <div>
-                                <label className="mb-1 block text-[11px] font-medium text-soft">
+                                <label className="mb-1 block text-xs font-medium text-muted-foreground">
                                     Requests RAM (e.g. 256Mi, 1Gi)
                                 </label>
                                 <input
@@ -671,11 +671,11 @@ function ResourcesModal({
                                     onChange={(e) =>
                                         setCustomReqMem(e.target.value)
                                     }
-                                    className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs text-ink"
+                                    className="w-full rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-xs text-foreground"
                                 />
                             </div>
                             <div>
-                                <label className="mb-1 block text-[11px] font-medium text-soft">
+                                <label className="mb-1 block text-xs font-medium text-muted-foreground">
                                     Limits CPU
                                 </label>
                                 <input
@@ -684,11 +684,11 @@ function ResourcesModal({
                                     onChange={(e) =>
                                         setCustomLimCpu(e.target.value)
                                     }
-                                    className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs text-ink"
+                                    className="w-full rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-xs text-foreground"
                                 />
                             </div>
                             <div>
-                                <label className="mb-1 block text-[11px] font-medium text-soft">
+                                <label className="mb-1 block text-xs font-medium text-muted-foreground">
                                     Limits RAM
                                 </label>
                                 <input
@@ -697,19 +697,19 @@ function ResourcesModal({
                                     onChange={(e) =>
                                         setCustomLimMem(e.target.value)
                                     }
-                                    className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs text-ink"
+                                    className="w-full rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-xs text-foreground"
                                 />
                             </div>
                         </div>
                     )}
 
-                    <div className="mt-2 flex items-center justify-between border-t border-line pt-3">
+                    <div className="mt-2 flex items-center justify-between border-t border-border pt-3">
                         <Button
                             variant="secondary"
                             size="sm"
                             disabled={submitting}
                             onClick={() => handleApply(true)}
-                            className="gap-1.5 text-soft"
+                            className="gap-1.5 text-muted-foreground"
                         >
                             <RotateCw className="size-3.5" />
                             <span>Reset to Default</span>

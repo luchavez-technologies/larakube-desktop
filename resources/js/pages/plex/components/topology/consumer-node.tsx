@@ -31,14 +31,14 @@ function ConsumerNodeComponent({
         <div
             onClick={onClick}
             className={cn(
-                'group relative flex w-[240px] cursor-pointer items-center gap-3 rounded-2xl border px-3.5 py-3 shadow-md backdrop-blur-md transition-all duration-200 select-none',
+                'group relative flex w-[240px] cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-3 shadow-md backdrop-blur-md transition-all duration-200 select-none',
                 isSelected
-                    ? 'z-20 scale-102 border-brand bg-surface shadow-xl ring-2 ring-brand/50'
+                    ? 'z-20 scale-102 border-primary bg-card shadow-xl ring-2 ring-primary/50'
                     : isTool
-                      ? 'border-line/80 bg-surface/95 hover:border-tools/40 hover:shadow-lg'
+                      ? 'border-border/80 bg-card/95 hover:border-primary/40 hover:shadow-lg'
                       : isCustom
-                        ? 'border-line/80 bg-surface/95 hover:border-emerald-500/40 hover:shadow-lg'
-                        : 'border-line bg-surface/95 hover:border-brand/40 hover:shadow-lg',
+                        ? 'border-border/80 bg-card/95 hover:border-emerald-500/40 hover:shadow-lg'
+                        : 'border-border bg-card/95 hover:border-primary/40 hover:shadow-lg',
             )}
         >
             {/* Logo Avatar */}
@@ -67,19 +67,19 @@ function ConsumerNodeComponent({
             {/* Consumer Info */}
             <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-1">
-                    <span className="truncate text-xs font-bold text-ink">
+                    <span className="truncate text-xs font-bold text-foreground">
                         {displayName}
                     </span>
                     <span
                         className={cn(
-                            'rounded-md px-1.5 py-0.5 font-mono text-[9px] font-semibold',
+                            'rounded-md px-1.5 py-0.5 font-mono text-xs font-semibold',
                             isTool
-                                ? 'bg-tools/10 text-tools'
+                                ? 'bg-primary/10 text-primary'
                                 : isCustom
                                   ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                                   : connectedCount > 0
-                                    ? 'bg-brand/10 text-brand'
-                                    : 'bg-paper text-faint',
+                                    ? 'bg-primary/10 text-primary'
+                                    : 'bg-muted/50 text-muted-foreground',
                         )}
                     >
                         {isTool
@@ -92,7 +92,7 @@ function ConsumerNodeComponent({
                     </span>
                 </div>
 
-                <div className="mt-0.5 truncate font-mono text-[10px] text-faint">
+                <div className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
                     {displaySubtitle}
                 </div>
 
@@ -105,7 +105,7 @@ function ConsumerNodeComponent({
                         (isTool && consumer.tool.databases.length > 0) ||
                         (isCustom && Boolean(consumer.tenant.database))) && (
                         <span
-                            className="inline-flex items-center gap-0.5 rounded bg-tools/10 px-1 py-0.5 font-mono text-[8.5px] font-medium text-tools"
+                            className="inline-flex items-center gap-0.5 rounded bg-primary/10 px-1 py-0.5 font-mono text-xs font-medium text-primary"
                             title="Connected to Database"
                         >
                             <Database className="size-2.5" />
@@ -122,11 +122,11 @@ function ConsumerNodeComponent({
                             consumer.tenant.redisIndex !== null &&
                             consumer.tenant.redisIndex !== undefined)) && (
                         <span
-                            className="inline-flex items-center gap-0.5 rounded bg-rose-500/10 px-1 py-0.5 font-mono text-[8.5px] font-medium text-rose-600 dark:text-rose-400"
+                            className="inline-flex items-center gap-0.5 rounded bg-rose-500/10 px-1 py-0.5 font-mono text-xs font-medium text-rose-600 dark:text-rose-400"
                             title="Connected to Redis"
                         >
                             <Zap className="size-2.5" />
-                            <span>REDIS</span>
+                            <span>Redis</span>
                         </span>
                     )}
 
@@ -137,7 +137,7 @@ function ConsumerNodeComponent({
                         (isTool && consumer.tool.s3Buckets.length > 0) ||
                         (isCustom && Boolean(consumer.tenant.s3Bucket))) && (
                         <span
-                            className="inline-flex items-center gap-0.5 rounded bg-amber-500/10 px-1 py-0.5 font-mono text-[8.5px] font-medium text-amber-600 dark:text-amber-400"
+                            className="inline-flex items-center gap-0.5 rounded bg-amber-500/10 px-1 py-0.5 font-mono text-xs font-medium text-amber-600 dark:text-amber-400"
                             title="Connected to Object Storage"
                         >
                             <HardDrive className="size-2.5" />
@@ -152,16 +152,16 @@ function ConsumerNodeComponent({
                             consumer.project.plex.includes('render'))) ||
                         (isTool && consumer.tool.usesRender)) && (
                         <span
-                            className="inline-flex items-center gap-0.5 rounded bg-cyan-500/10 px-1 py-0.5 font-mono text-[8.5px] font-medium text-cyan-600 dark:text-cyan-400"
+                            className="inline-flex items-center gap-0.5 rounded bg-cyan-500/10 px-1 py-0.5 font-mono text-xs font-medium text-cyan-600 dark:text-cyan-400"
                             title="Connected to Headless Chrome (CDP PDF Rendering)"
                         >
                             <Globe className="size-2.5" />
-                            <span>RENDER</span>
+                            <span>Render</span>
                         </span>
                     )}
 
                     {connectedCount === 0 && isApp && (
-                        <span className="text-[9px] text-faint italic">
+                        <span className="text-xs text-muted-foreground italic">
                             No database socket
                         </span>
                     )}
@@ -173,10 +173,10 @@ function ConsumerNodeComponent({
                 type="source"
                 position={Position.Right}
                 className={cn(
-                    '!size-2.5 !border-2 !border-surface transition-colors',
+                    '!size-2.5 !border-2 !border-card transition-colors',
                     isSelected
-                        ? '!bg-brand'
-                        : '!bg-line group-hover:!bg-brand/60',
+                        ? '!bg-primary'
+                        : '!bg-border group-hover:!bg-primary/60',
                 )}
             />
         </div>

@@ -6,7 +6,8 @@ export function fieldInputClass(
 ): string {
     return cn(
         baseClass,
-        isInvalid && 'border-accent focus:border-accent focus:ring-accent',
+        isInvalid &&
+            'border-destructive focus:border-destructive focus:ring-destructive',
     );
 }
 
@@ -16,7 +17,7 @@ export default function FieldError({ message }: { message?: string | null }) {
     }
 
     return (
-        <p role="alert" className="mt-1 text-[11px] font-medium text-accent">
+        <p role="alert" className="mt-1 text-xs font-medium text-destructive">
             {message}
         </p>
     );

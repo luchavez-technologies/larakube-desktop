@@ -5,7 +5,7 @@ import type { FrameworkField, NewAppAnswers } from '@/types/larakube';
 type Row = { key: string; value: string; secret: boolean };
 
 const inputClass =
-    'w-full rounded-lg border-0 bg-surface px-3 py-2 font-mono text-xs ring-1 ring-line outline-none placeholder:text-faint focus:ring-2 focus:ring-brand';
+    'w-full rounded-lg border-0 bg-card px-3 py-2 font-mono text-xs ring-1 ring-border outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary';
 
 function parseRows(entries: unknown, secret: boolean): Row[] {
     return (Array.isArray(entries) ? entries : []).map((entry) => {
@@ -88,12 +88,12 @@ export default function CustomEnvFields({
     }
 
     return (
-        <div className="col-span-full space-y-2.5 rounded-xl border border-line bg-surface/50 p-3.5">
+        <div className="col-span-full space-y-2.5 rounded-xl border border-border bg-card/50 p-3.5">
             <div>
-                <span className="block text-xs font-medium text-ink">
+                <span className="block text-xs font-medium text-foreground">
                     Custom Environment Variables
                 </span>
-                <span className="block text-[11px] text-soft">
+                <span className="block text-xs text-muted-foreground">
                     Your own vars layered on top of this app — an external
                     mail/DB service&rsquo;s settings, a feature flag — never a
                     key the install itself manages.
@@ -105,7 +105,7 @@ export default function CustomEnvFields({
                     {rows.map((row, index) => (
                         <div key={index} className="flex items-center gap-1.5">
                             {row.secret && (
-                                <Key className="size-3.5 shrink-0 text-faint" />
+                                <Key className="size-3.5 shrink-0 text-muted-foreground" />
                             )}
                             <input
                                 type="text"
@@ -134,7 +134,7 @@ export default function CustomEnvFields({
                                 spellCheck={false}
                                 className={inputClass}
                             />
-                            <label className="flex shrink-0 cursor-pointer items-center gap-1 text-[11px] text-soft">
+                            <label className="flex shrink-0 cursor-pointer items-center gap-1 text-xs text-muted-foreground">
                                 <input
                                     type="checkbox"
                                     checked={row.secret}
@@ -143,14 +143,14 @@ export default function CustomEnvFields({
                                             secret: event.target.checked,
                                         })
                                     }
-                                    className="rounded border-line text-brand focus:ring-brand"
+                                    className="rounded border-border text-primary focus:ring-primary"
                                 />
                                 Secret
                             </label>
                             <button
                                 type="button"
                                 onClick={() => removeRow(index)}
-                                className="shrink-0 rounded-lg p-2 text-soft hover:bg-badge hover:text-accent"
+                                className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-destructive"
                                 title="Remove"
                             >
                                 <Trash2 className="size-3.5" />
@@ -165,7 +165,7 @@ export default function CustomEnvFields({
                 onClick={() =>
                     commit([...rows, { key: '', value: '', secret: false }])
                 }
-                className="flex items-center gap-1 text-xs font-medium text-soft hover:text-ink"
+                className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
             >
                 <Plus className="size-3" />
                 <span>Add Variable</span>

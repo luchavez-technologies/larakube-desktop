@@ -85,7 +85,7 @@ export default function CreateServer({
                 }
             />
             {project && (
-                <p className="mb-5 max-w-3xl rounded-lg bg-busy-tint px-3 py-2 text-sm text-busy">
+                <p className="mb-5 max-w-3xl rounded-lg bg-info-soft px-3 py-2 text-sm text-info">
                     For project {project.name}: its production environment will
                     be linked to this new server.
                 </p>
@@ -99,7 +99,7 @@ export default function CreateServer({
                     detectedKeys={detectedKeys}
                 />
             ) : (
-                <p className="text-sm text-soft">
+                <p className="text-sm text-muted-foreground">
                     The LaraKube CLI isn't ready yet. Finish Setup first.
                 </p>
             )}
@@ -470,7 +470,7 @@ function ServerForm({
         <>
             <form onSubmit={submit} className="max-w-3xl">
                 {/* Stepper Navigation Header */}
-                <div className="mb-6 flex items-center justify-between gap-2 border-b border-line pb-5">
+                <div className="mb-6 flex items-center justify-between gap-2 border-b border-border pb-5">
                     {steps.map((s, idx) => {
                         const isCurrent = currentStep === s.number;
                         const isCompleted = currentStep > s.number;
@@ -497,10 +497,10 @@ function ServerForm({
                                         className={cn(
                                             'flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition',
                                             isCompleted
-                                                ? 'bg-servers text-white'
+                                                ? 'bg-primary text-primary-foreground'
                                                 : isCurrent
-                                                  ? 'bg-servers text-white ring-4 ring-servers/20'
-                                                  : 'bg-surface text-soft ring-1 ring-line group-hover:ring-soft',
+                                                  ? 'bg-primary text-primary-foreground ring-4 ring-primary/20'
+                                                  : 'bg-card text-muted-foreground ring-1 ring-border group-hover:ring-border',
                                         )}
                                     >
                                         {isCompleted ? (
@@ -515,16 +515,16 @@ function ServerForm({
                                                 className={cn(
                                                     'text-xs font-medium',
                                                     isCurrent
-                                                        ? 'text-servers'
+                                                        ? 'text-primary'
                                                         : isCompleted
                                                           ? 'text-foreground'
-                                                          : 'text-soft',
+                                                          : 'text-muted-foreground',
                                                 )}
                                             >
                                                 {s.title}
                                             </span>
                                         </div>
-                                        <span className="block text-[11px] text-soft">
+                                        <span className="block text-xs text-muted-foreground">
                                             {s.number === 1 && provider.label}
                                             {s.number === 2 &&
                                                 (form.data.stack_name.trim() ||
@@ -548,8 +548,8 @@ function ServerForm({
                                         className={cn(
                                             'mx-3 h-0.5 flex-1 transition',
                                             currentStep > s.number
-                                                ? 'bg-servers'
-                                                : 'bg-line',
+                                                ? 'bg-primary'
+                                                : 'bg-border',
                                         )}
                                     />
                                 )}
@@ -561,7 +561,7 @@ function ServerForm({
                 {/* Step 1: Choose Provider */}
                 {currentStep === 1 && (
                     <div>
-                        <p className="mb-2.5 text-[13px] font-medium">
+                        <p className="mb-2.5 text-sm font-medium">
                             Cloud provider
                         </p>
                         <div className="grid grid-cols-2 gap-3">
@@ -571,12 +571,12 @@ function ServerForm({
                                     type="button"
                                     onClick={() => selectProvider(candidate)}
                                     className={cn(
-                                        'flex items-center justify-between rounded-xl bg-surface px-4 py-3.5 text-left transition',
+                                        'flex items-center justify-between rounded-xl bg-card px-4 py-3.5 text-left transition',
                                         candidate.slug === 'existing' &&
                                             'col-span-2',
                                         candidate.slug === provider.slug
-                                            ? 'ring-2 ring-servers'
-                                            : 'ring-1 ring-line hover:ring-faint',
+                                            ? 'ring-2 ring-primary'
+                                            : 'ring-1 ring-border hover:ring-border',
                                     )}
                                 >
                                     <div className="flex items-center gap-3">
@@ -589,7 +589,7 @@ function ServerForm({
                                                 {candidate.label}
                                             </span>
                                             {candidate.slug === 'existing' && (
-                                                <span className="block text-xs text-soft">
+                                                <span className="block text-xs text-muted-foreground">
                                                     Any fresh Ubuntu 24.04
                                                     server with SSH root access
                                                 </span>
@@ -612,14 +612,14 @@ function ServerForm({
                         </div>
 
                         {provider.accounts && provider.accounts.length > 0 && (
-                            <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 ring-1 ring-line">
+                            <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-card px-4 py-3 ring-1 ring-border">
                                 <div className="flex items-center gap-2.5">
-                                    <Users className="size-4 text-soft" />
+                                    <Users className="size-4 text-muted-foreground" />
                                     <div>
-                                        <span className="text-foreground text-xs font-medium">
+                                        <span className="text-xs font-medium text-foreground">
                                             Account / Profile:
                                         </span>
-                                        <span className="ml-2 font-mono text-xs text-soft">
+                                        <span className="ml-2 font-mono text-xs text-muted-foreground">
                                             {form.data.account ||
                                                 provider.activeAccount ||
                                                 'default'}
@@ -661,7 +661,7 @@ function ServerForm({
                         )}
 
                         {(needsGcpLogin || needsAwsKeys || cliMissing) && (
-                            <div className="mt-3 flex items-center justify-between gap-4 rounded-lg bg-warn-tint px-4 py-3 text-sm text-warn">
+                            <div className="mt-3 flex items-center justify-between gap-4 rounded-lg bg-warning-soft px-4 py-3 text-sm text-warning">
                                 {cliMissing ? (
                                     <>
                                         <span>
@@ -699,7 +699,7 @@ function ServerForm({
                         )}
 
                         {needsToken && (
-                            <div className="mt-4 rounded-2xl bg-surface p-5 ring-1 ring-line ring-inset">
+                            <div className="mt-4 rounded-xl bg-card p-5 ring-1 ring-border ring-inset">
                                 <Field
                                     label={`${provider.label} API token`}
                                     hint="Used for this run only. Never saved in plaintext."
@@ -715,7 +715,7 @@ function ServerForm({
                                             )
                                         }
                                         placeholder={`Paste your ${provider.label} API token`}
-                                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                     />
                                 </Field>
                             </div>
@@ -723,7 +723,7 @@ function ServerForm({
 
                         {provider.slug === 'aws' &&
                             provider.credentials.ready && (
-                                <div className="mt-3 flex items-center justify-between rounded-xl bg-surface px-4 py-3 text-xs text-soft ring-1 ring-line">
+                                <div className="mt-3 flex items-center justify-between rounded-xl bg-card px-4 py-3 text-xs text-muted-foreground ring-1 ring-border">
                                     <span>
                                         Using saved AWS credentials
                                         (~/.aws/credentials)
@@ -745,7 +745,7 @@ function ServerForm({
                                                 !overrideAwsKeys,
                                             );
                                         }}
-                                        className="flex items-center gap-1 font-medium text-servers hover:underline"
+                                        className="flex items-center gap-1 font-medium text-primary hover:underline"
                                     >
                                         <Key className="size-3" />
                                         <span>
@@ -758,7 +758,7 @@ function ServerForm({
                             )}
 
                         {needsAwsKeys && (
-                            <div className="mt-4 space-y-4 rounded-2xl bg-surface p-5 ring-1 ring-line ring-inset">
+                            <div className="mt-4 space-y-4 rounded-xl bg-card p-5 ring-1 ring-border ring-inset">
                                 <AwsPolicyHelper
                                     includeEks={isManaged}
                                     includeRoute53={
@@ -779,7 +779,7 @@ function ServerForm({
                                                 event.target.value,
                                             )
                                         }
-                                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                     />
                                 </Field>
                                 <Field
@@ -796,14 +796,14 @@ function ServerForm({
                                                 event.target.value,
                                             )
                                         }
-                                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                     />
                                 </Field>
                             </div>
                         )}
 
                         <div className="mt-6 flex items-center justify-between gap-4">
-                            <p className="text-[13px] text-soft">
+                            <p className="text-sm text-muted-foreground">
                                 {isExisting
                                     ? 'No cloud API credentials required. Connects securely via SSH.'
                                     : `Billed directly by ${provider.label}. You can destroy your servers at any time.`}
@@ -841,7 +841,7 @@ function ServerForm({
                 {/* Step 2: Customize Server */}
                 {currentStep === 2 && (
                     <div>
-                        <div className="space-y-4 rounded-2xl bg-surface p-5.5 ring-1 ring-line ring-inset">
+                        <div className="space-y-4 rounded-xl bg-card p-5.5 ring-1 ring-border ring-inset">
                             {isExisting ? (
                                 <ExistingServerFields
                                     form={form}
@@ -877,7 +877,7 @@ function ServerForm({
                                             placeholder="workshop-demo"
                                             autoFocus
                                             spellCheck={false}
-                                            className="w-full rounded-lg border-0 px-3 py-2 text-sm ring-1 ring-line outline-none placeholder:text-faint focus:ring-2 focus:ring-servers"
+                                            className="w-full rounded-lg border-0 px-3 py-2 text-sm ring-1 ring-border outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                                         />
                                     </Field>
 
@@ -923,8 +923,8 @@ function ServerForm({
                                                     className={cn(
                                                         'relative flex flex-col justify-between rounded-xl p-3.5 text-left transition',
                                                         !isManaged
-                                                            ? 'bg-servers/10 ring-2 ring-servers'
-                                                            : 'bg-surface/50 ring-1 ring-line hover:ring-faint',
+                                                            ? 'bg-primary/10 ring-2 ring-primary'
+                                                            : 'bg-card/50 ring-1 ring-border hover:ring-border',
                                                     )}
                                                 >
                                                     <div>
@@ -934,8 +934,8 @@ function ServerForm({
                                                                     className={cn(
                                                                         'size-4',
                                                                         !isManaged
-                                                                            ? 'text-servers'
-                                                                            : 'text-soft',
+                                                                            ? 'text-primary'
+                                                                            : 'text-muted-foreground',
                                                                     )}
                                                                 />
                                                                 <span className="text-sm font-semibold">
@@ -943,12 +943,12 @@ function ServerForm({
                                                                     server (VPS)
                                                                 </span>
                                                             </div>
-                                                            <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
+                                                            <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
                                                                 Recommended for
                                                                 Learning
                                                             </span>
                                                         </div>
-                                                        <p className="mt-2 text-xs leading-relaxed text-soft">
+                                                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                                                             Lightweight{' '}
                                                             <strong>k3s</strong>{' '}
                                                             running on a single
@@ -956,7 +956,7 @@ function ServerForm({
                                                             Control plane and
                                                             apps share one node.
                                                         </p>
-                                                        <ul className="mt-2.5 space-y-1 text-[11px] text-soft">
+                                                        <ul className="mt-2.5 space-y-1 text-xs text-muted-foreground">
                                                             <li className="flex items-center gap-1.5">
                                                                 <Check className="size-3 shrink-0 text-emerald-500" />
                                                                 <span>
@@ -998,7 +998,7 @@ function ServerForm({
                                                     {untested.capabilities.includes(
                                                         'vps-to-managed',
                                                     ) && (
-                                                        <span className="mt-3 block border-t border-line/60 pt-2 text-[10px] text-faint">
+                                                        <span className="mt-3 block border-t border-border/60 pt-2 text-xs text-muted-foreground">
                                                             Switching to Managed
                                                             later is possible
                                                             via the CLI
@@ -1016,8 +1016,8 @@ function ServerForm({
                                                     className={cn(
                                                         'relative flex flex-col justify-between rounded-xl p-3.5 text-left transition',
                                                         isManaged
-                                                            ? 'bg-servers/10 ring-2 ring-servers'
-                                                            : 'bg-surface/50 ring-1 ring-line hover:ring-faint',
+                                                            ? 'bg-primary/10 ring-2 ring-primary'
+                                                            : 'bg-card/50 ring-1 ring-border hover:ring-border',
                                                     )}
                                                 >
                                                     <div>
@@ -1027,8 +1027,8 @@ function ServerForm({
                                                                     className={cn(
                                                                         'size-4',
                                                                         isManaged
-                                                                            ? 'text-servers'
-                                                                            : 'text-soft',
+                                                                            ? 'text-primary'
+                                                                            : 'text-muted-foreground',
                                                                     )}
                                                                 />
                                                                 <span className="text-sm font-semibold">
@@ -1036,12 +1036,12 @@ function ServerForm({
                                                                     Kubernetes
                                                                 </span>
                                                             </div>
-                                                            <span className="rounded-full bg-indigo-500/10 px-2 py-0.5 text-[10px] font-medium text-indigo-600 ring-1 ring-indigo-500/20 dark:text-indigo-400">
+                                                            <span className="rounded-full bg-indigo-500/10 px-2 py-0.5 text-xs font-medium text-indigo-600 ring-1 ring-indigo-500/20 dark:text-indigo-400">
                                                                 {provider.managedProvider?.toUpperCase()}{' '}
                                                                 · Production
                                                             </span>
                                                         </div>
-                                                        <p className="mt-2 text-xs leading-relaxed text-soft">
+                                                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                                                             <strong>
                                                                 {provider.label}
                                                             </strong>{' '}
@@ -1050,7 +1050,7 @@ function ServerForm({
                                                             control plane uptime
                                                             behind an SLA.
                                                         </p>
-                                                        <ul className="mt-2.5 space-y-1 text-[11px] text-soft">
+                                                        <ul className="mt-2.5 space-y-1 text-xs text-muted-foreground">
                                                             <li className="flex items-center gap-1.5">
                                                                 <Check className="size-3 shrink-0 text-indigo-500" />
                                                                 <span>
@@ -1094,7 +1094,7 @@ function ServerForm({
                                                     </div>
                                                     {provider.slug ===
                                                         'aws' && (
-                                                        <span className="mt-3 block border-t border-line/60 pt-2 text-[10px] text-amber-600 dark:text-amber-400">
+                                                        <span className="mt-3 block border-t border-border/60 pt-2 text-xs text-amber-600 dark:text-amber-400">
                                                             Note: AWS charges a
                                                             flat ~$73/mo for the
                                                             EKS control plane.
@@ -1130,8 +1130,8 @@ function ServerForm({
                                                     <span className="inline-flex items-center gap-1.5">
                                                         Size
                                                         {isRefreshingCatalog && (
-                                                            <span className="inline-flex items-center gap-1 text-xs font-normal text-soft">
-                                                                <RotateCw className="h-3 w-3 animate-spin text-accent" />
+                                                            <span className="inline-flex items-center gap-1 text-xs font-normal text-muted-foreground">
+                                                                <RotateCw className="h-3 w-3 animate-spin text-destructive" />
                                                                 Refreshing live
                                                                 rates...
                                                             </span>
@@ -1153,7 +1153,7 @@ function ServerForm({
                                                                         provider.slug,
                                                                     )
                                                                 }
-                                                                className="hover:text-foreground inline-flex items-center gap-1 text-xs font-normal text-soft transition"
+                                                                className="inline-flex items-center gap-1 text-xs font-normal text-muted-foreground transition hover:text-foreground"
                                                                 title="Fetch latest live rates and instance types from cloud provider"
                                                             >
                                                                 <RotateCw className="h-3 w-3" />
@@ -1204,7 +1204,7 @@ function ServerForm({
                                             }
                                             hint={
                                                 <span className="flex flex-wrap items-center gap-2 pt-1">
-                                                    <span className="text-xs text-soft">
+                                                    <span className="text-xs text-muted-foreground">
                                                         Firewall bypass presets:
                                                     </span>
                                                     <button
@@ -1221,8 +1221,8 @@ function ServerForm({
                                                                 form.data
                                                                     .ssh_port,
                                                             ) === 8443
-                                                                ? 'bg-servers/15 text-servers ring-servers'
-                                                                : 'bg-surface text-soft ring-line hover:text-ink hover:ring-faint',
+                                                                ? 'bg-primary/15 text-primary ring-primary'
+                                                                : 'bg-card text-muted-foreground ring-border hover:text-foreground hover:ring-border',
                                                         )}
                                                     >
                                                         8443 (Recommended)
@@ -1241,8 +1241,8 @@ function ServerForm({
                                                                 form.data
                                                                     .ssh_port,
                                                             ) === 2200
-                                                                ? 'bg-servers/15 text-servers ring-servers'
-                                                                : 'bg-surface text-soft ring-line hover:text-ink hover:ring-faint',
+                                                                ? 'bg-primary/15 text-primary ring-primary'
+                                                                : 'bg-card text-muted-foreground ring-border hover:text-foreground hover:ring-border',
                                                         )}
                                                     >
                                                         2200
@@ -1261,8 +1261,8 @@ function ServerForm({
                                                                 form.data
                                                                     .ssh_port,
                                                             ) === 22
-                                                                ? 'bg-servers/15 text-servers ring-servers'
-                                                                : 'bg-surface text-soft ring-line hover:text-ink hover:ring-faint',
+                                                                ? 'bg-primary/15 text-primary ring-primary'
+                                                                : 'bg-card text-muted-foreground ring-border hover:text-foreground hover:ring-border',
                                                         )}
                                                     >
                                                         22 (Default)
@@ -1292,7 +1292,7 @@ function ServerForm({
                                                         )
                                                     }
                                                     placeholder="22"
-                                                    className="w-full max-w-xs rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                                    className="w-full max-w-xs rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                                 />
                                                 {Number(form.data.ssh_port) ===
                                                     443 && (
@@ -1343,7 +1343,7 @@ function ServerForm({
                                                             event.target.value,
                                                         )
                                                     }
-                                                    className="w-full rounded-lg border-0 px-3 py-2 text-sm ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                                    className="w-full rounded-lg border-0 px-3 py-2 text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                                 />
                                             </Field>
                                             {provider.haOption === 'boolean' ? (
@@ -1399,7 +1399,7 @@ function ServerForm({
                                                                         .checked,
                                                                 )
                                                             }
-                                                            className="size-4 rounded ring-1 ring-line"
+                                                            className="size-4 rounded ring-1 ring-border"
                                                         />
                                                         <span>
                                                             High availability
@@ -1461,7 +1461,7 @@ function ServerForm({
                                                             </span>
                                                         }
                                                     >
-                                                        <p className="flex h-9 items-center text-sm text-soft">
+                                                        <p className="flex h-9 items-center text-sm text-muted-foreground">
                                                             High availability
                                                             included
                                                         </p>
@@ -1475,7 +1475,7 @@ function ServerForm({
                         </div>
 
                         <div className="mt-6 flex items-center justify-between gap-4">
-                            <p className="text-[13px] text-soft">
+                            <p className="text-sm text-muted-foreground">
                                 {isExisting
                                     ? 'Existing server will be initialized as a single-node K3s cluster.'
                                     : isManaged && monthlyEstimate
@@ -1548,7 +1548,7 @@ function ServerForm({
                         />
 
                         <div className="mt-6 flex items-center justify-between gap-4">
-                            <p className="text-[13px] text-soft">
+                            <p className="text-sm text-muted-foreground">
                                 {isExisting
                                     ? 'Existing server will be initialized as a single-node K3s cluster.'
                                     : isManaged && monthlyEstimate
@@ -1637,7 +1637,7 @@ function pricingNote(provider: Provider): ReactNode {
                 {pricing.officialPricingUrl ? (
                     <button
                         type="button"
-                        className="underline hover:text-ink"
+                        className="underline hover:text-foreground"
                         onClick={() => {
                             void openExternalUrl(pricing.officialPricingUrl);
                         }}
@@ -1685,15 +1685,15 @@ function DnsAutomationStep({
     onCloudflareVerified?: (valid: boolean | null) => void;
 }) {
     return (
-        <div className="space-y-4 rounded-2xl bg-surface p-5.5 ring-1 ring-line ring-inset">
-            <div className="text-foreground rounded-xl border border-servers/30 bg-servers/5 p-4 text-xs leading-relaxed">
-                <div className="flex items-center gap-2 font-medium text-servers">
+        <div className="space-y-4 rounded-xl bg-card p-5.5 ring-1 ring-border ring-inset">
+            <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-xs leading-relaxed text-foreground">
+                <div className="flex items-center gap-2 font-medium text-primary">
                     <Globe className="size-4 shrink-0" />
                     <span className="text-sm font-semibold">
                         Recommended for Workshops & Production
                     </span>
                 </div>
-                <p className="mt-1.5 text-soft">
+                <p className="mt-1.5 text-muted-foreground">
                     Automate DNS records for every tool and application deployed
                     to this cluster (via ExternalDNS), and issue Let's Encrypt
                     wildcard SSL certificates automatically via DNS-01 challenge
@@ -1797,7 +1797,7 @@ function ExistingServerFields({
                         placeholder="production-vps"
                         autoFocus
                         spellCheck={false}
-                        className="w-full rounded-lg border-0 px-3 py-2 text-sm ring-1 ring-line outline-none placeholder:text-faint focus:ring-2 focus:ring-servers"
+                        className="w-full rounded-lg border-0 px-3 py-2 text-sm ring-1 ring-border outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                     />
                 </Field>
 
@@ -1826,7 +1826,7 @@ function ExistingServerFields({
                         }}
                         placeholder="123.45.67.89"
                         spellCheck={false}
-                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-line outline-none placeholder:text-faint focus:ring-2 focus:ring-servers"
+                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                     />
                 </Field>
             </div>
@@ -1844,7 +1844,7 @@ function ExistingServerFields({
                         }
                         placeholder="root"
                         spellCheck={false}
-                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-line outline-none placeholder:text-faint focus:ring-2 focus:ring-servers"
+                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                     />
                 </Field>
 
@@ -1867,7 +1867,7 @@ function ExistingServerFields({
                             )
                         }
                         placeholder="22"
-                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                     />
                 </Field>
             </div>
@@ -1888,7 +1888,7 @@ function ExistingServerFields({
                             }}
                             placeholder="~/.ssh/id_ed25519"
                             spellCheck={false}
-                            className="flex-1 rounded-lg border-0 px-3 py-2 font-mono text-xs ring-1 ring-line outline-none placeholder:text-faint focus:ring-2 focus:ring-servers"
+                            className="flex-1 rounded-lg border-0 px-3 py-2 font-mono text-xs ring-1 ring-border outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                         />
                         <Button
                             type="button"
@@ -1903,7 +1903,7 @@ function ExistingServerFields({
 
                     {detectedKeys.length > 0 && (
                         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                            <span className="text-[11px] text-soft">
+                            <span className="text-xs text-muted-foreground">
                                 Detected keys:
                             </span>
                             {detectedKeys.map((dk) => (
@@ -1919,16 +1919,16 @@ function ExistingServerFields({
                                         });
                                     }}
                                     className={cn(
-                                        'inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[11px] ring-1 transition',
+                                        'inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-xs ring-1 transition',
                                         form.data.ssh_key === dk.path
-                                            ? 'bg-servers/15 font-medium text-servers ring-servers'
-                                            : 'bg-surface text-soft ring-line hover:text-ink hover:ring-faint',
+                                            ? 'bg-primary/15 font-medium text-primary ring-primary'
+                                            : 'bg-card text-muted-foreground ring-border hover:text-foreground hover:ring-border',
                                     )}
                                 >
                                     <Key className="size-2.5" />
                                     <span>{dk.label}</span>
                                     {dk.encrypted && !dk.in_agent && (
-                                        <Lock className="size-2.5 text-warn" />
+                                        <Lock className="size-2.5 text-warning" />
                                     )}
                                 </button>
                             ))}
@@ -1938,7 +1938,7 @@ function ExistingServerFields({
                     {form.data.ssh_key && (
                         <div className="flex items-center gap-2 pt-1 text-xs">
                             {inspectingKey ? (
-                                <span className="text-soft">
+                                <span className="text-muted-foreground">
                                     Inspecting key…
                                 </span>
                             ) : keyInfo.valid === false ? (
@@ -1947,19 +1947,19 @@ function ExistingServerFields({
                                 </span>
                             ) : keyInfo.encrypted ? (
                                 keyInfo.in_agent ? (
-                                    <span className="inline-flex items-center gap-1 text-ok">
+                                    <span className="inline-flex items-center gap-1 text-success">
                                         <ShieldCheck className="size-3.5" />
                                         Passphrase loaded in SSH Agent
                                     </span>
                                 ) : (
-                                    <span className="inline-flex items-center gap-1 text-warn">
+                                    <span className="inline-flex items-center gap-1 text-warning">
                                         <Lock className="size-3.5" />
                                         Key is passphrase-protected
                                     </span>
                                 )
                             ) : (
-                                <span className="inline-flex items-center gap-1 text-soft">
-                                    <Check className="size-3.5 text-ok" />
+                                <span className="inline-flex items-center gap-1 text-muted-foreground">
+                                    <Check className="size-3.5 text-success" />
                                     Unencrypted key ready
                                 </span>
                             )}
@@ -1985,12 +1985,12 @@ function ExistingServerFields({
                                 )
                             }
                             placeholder="Enter private key passphrase"
-                            className="w-full rounded-lg border-0 px-3 py-2 pr-10 font-mono text-sm ring-1 ring-line outline-none placeholder:text-faint focus:ring-2 focus:ring-servers"
+                            className="w-full rounded-lg border-0 px-3 py-2 pr-10 font-mono text-sm ring-1 ring-border outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                         />
                         <button
                             type="button"
                             onClick={() => setShowPassphrase(!showPassphrase)}
-                            className="absolute top-1/2 right-2.5 -translate-y-1/2 text-soft transition hover:text-ink"
+                            className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
                         >
                             {showPassphrase ? (
                                 <EyeOff className="size-4" />
@@ -2002,12 +2002,12 @@ function ExistingServerFields({
                 </Field>
             )}
 
-            <div className="rounded-xl border border-line bg-surface/50 p-3.5 text-xs leading-relaxed text-soft">
+            <div className="rounded-xl border border-border bg-card/50 p-3.5 text-xs leading-relaxed text-muted-foreground">
                 <p>
                     <strong>What happens next:</strong> LaraKube will connect to
                     your server via SSH, install K3s, configure Traefik Ingress,
                     create a dedicated passwordless{' '}
-                    <code className="text-foreground font-mono font-semibold">
+                    <code className="font-mono font-semibold text-foreground">
                         larakube
                     </code>{' '}
                     system user, and link your local context to the server.
@@ -2030,7 +2030,7 @@ function Field({
 }) {
     return (
         <div className="block">
-            <label className="mb-1.5 block text-xs font-medium text-soft">
+            <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
                 {label}
             </label>
             {children}
@@ -2038,7 +2038,9 @@ function Field({
                 <span className="text-bad mt-1 block text-xs">{error}</span>
             ) : (
                 hint && (
-                    <span className="mt-1 block text-xs text-soft">{hint}</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                        {hint}
+                    </span>
                 )
             )}
         </div>

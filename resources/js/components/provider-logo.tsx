@@ -49,7 +49,7 @@ export default function ProviderLogo({
         xs: 'size-5 rounded-md p-0.5 [&_svg]:size-3.5',
         sm: 'size-8 rounded-lg p-1.5 [&_svg]:size-5',
         md: 'size-9.5 rounded-xl p-2 [&_svg]:size-5',
-        lg: 'size-12 rounded-2xl p-2.5 [&_svg]:size-6',
+        lg: 'size-12 rounded-xl p-2.5 [&_svg]:size-6',
     }[size];
 
     return (
@@ -188,7 +188,7 @@ function resolveVisual(id: string): Visual {
                         className="size-full object-contain"
                     />
                 ),
-                containerClass: 'border-line bg-surface',
+                containerClass: 'border-border bg-card',
             };
         case 'local':
         case 'custom':
@@ -208,7 +208,7 @@ function resolveVisual(id: string): Visual {
         default:
             return {
                 icon: <Server />,
-                containerClass: 'bg-surface text-soft border-line',
+                containerClass: 'bg-card text-muted-foreground border-border',
             };
     }
 }

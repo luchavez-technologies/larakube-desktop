@@ -63,7 +63,7 @@ export default function GeneralTab({
             {/* Appearance & Theme */}
             <Card label="Appearance & Theme" action={saveAction}>
                 <div className="space-y-3">
-                    <p className="text-xs text-soft">
+                    <p className="text-xs text-muted-foreground">
                         Choose your interface theme preference. System
                         automatically synchronizes with your operating system's
                         light or dark mode.
@@ -80,8 +80,8 @@ export default function GeneralTab({
                                     className={cn(
                                         'group relative flex flex-col items-start gap-2.5 rounded-xl border p-3.5 text-left transition-all',
                                         isSelected
-                                            ? 'border-brand/60 bg-brand/[0.04] shadow-xs ring-1 ring-brand/40'
-                                            : 'hover:border-line-hover border-line bg-surface shadow-2xs hover:bg-paper/60',
+                                            ? 'border-primary/60 bg-primary/[0.04] shadow-xs ring-1 ring-primary/40'
+                                            : 'border-border bg-card shadow-2xs hover:border-ring hover:bg-muted/60',
                                     )}
                                 >
                                     <div className="flex w-full items-center justify-between">
@@ -89,14 +89,14 @@ export default function GeneralTab({
                                             className={cn(
                                                 'flex size-8 items-center justify-center rounded-lg border transition-colors',
                                                 isSelected
-                                                    ? 'border-brand/30 bg-brand/10 text-brand'
-                                                    : 'border-line bg-paper text-soft group-hover:text-ink',
+                                                    ? 'border-primary/30 bg-primary/10 text-primary'
+                                                    : 'border-border bg-muted/50 text-muted-foreground group-hover:text-foreground',
                                             )}
                                         >
                                             <Icon className="size-4" />
                                         </div>
                                         {isSelected && (
-                                            <span className="flex size-5 items-center justify-center rounded-full bg-brand text-white">
+                                            <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
                                                 <Check className="size-3 stroke-[2.5]" />
                                             </span>
                                         )}
@@ -106,13 +106,13 @@ export default function GeneralTab({
                                             className={cn(
                                                 'block text-xs font-semibold',
                                                 isSelected
-                                                    ? 'text-ink'
-                                                    : 'text-soft group-hover:text-ink',
+                                                    ? 'text-foreground'
+                                                    : 'text-muted-foreground group-hover:text-foreground',
                                             )}
                                         >
                                             {option.label}
                                         </span>
-                                        <span className="mt-0.5 block text-[11px] leading-relaxed text-soft">
+                                        <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
                                             {option.description}
                                         </span>
                                     </div>
@@ -126,7 +126,7 @@ export default function GeneralTab({
             {/* Default Code Editor & AI Agent */}
             <Card label="Default Code Editor & AI Agent" action={saveAction}>
                 <div className="space-y-3">
-                    <p className="text-xs text-soft">
+                    <p className="text-xs text-muted-foreground">
                         Choose your preferred code editor or AI coding agent.
                         LaraKube will use this by default when opening projects
                         from the Menu Bar tray and quick launchers.
@@ -149,8 +149,8 @@ export default function GeneralTab({
                                     className={cn(
                                         'group relative flex items-center gap-3 rounded-xl border p-3 text-left transition-all',
                                         isSelected
-                                            ? 'border-brand/60 bg-brand/[0.04] shadow-xs ring-1 ring-brand/40'
-                                            : 'hover:border-line-hover border-line bg-surface shadow-2xs hover:bg-paper/60',
+                                            ? 'border-primary/60 bg-primary/[0.04] shadow-xs ring-1 ring-primary/40'
+                                            : 'border-border bg-card shadow-2xs hover:border-ring hover:bg-muted/60',
                                     )}
                                 >
                                     <EditorLogo slug={editor.slug} size="sm" />
@@ -159,13 +159,13 @@ export default function GeneralTab({
                                             className={cn(
                                                 'block truncate text-xs font-semibold',
                                                 isSelected
-                                                    ? 'text-ink'
-                                                    : 'text-soft group-hover:text-ink',
+                                                    ? 'text-foreground'
+                                                    : 'text-muted-foreground group-hover:text-foreground',
                                             )}
                                         >
                                             {editor.label}
                                         </span>
-                                        <span className="block text-[10px] text-faint">
+                                        <span className="block text-xs text-muted-foreground">
                                             {editor.category === 'agent'
                                                 ? 'AI Agent'
                                                 : 'Editor'}
@@ -173,7 +173,7 @@ export default function GeneralTab({
                                         </span>
                                     </div>
                                     {isSelected && (
-                                        <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                                        <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                                             <Check className="size-2.5 stroke-[2.5]" />
                                         </span>
                                     )}
@@ -182,10 +182,10 @@ export default function GeneralTab({
                         })}
                     </div>
 
-                    <div className="border-t border-line/60 pt-3">
-                        <span className="text-xs text-soft">
+                    <div className="border-t border-border/60 pt-3">
+                        <span className="text-xs text-muted-foreground">
                             Selected:{' '}
-                            <strong className="font-semibold text-ink">
+                            <strong className="font-semibold text-foreground">
                                 {editorsList.find(
                                     (e) => e.slug === form.data.defaultEditor,
                                 )?.label ?? form.data.defaultEditor}
@@ -198,12 +198,12 @@ export default function GeneralTab({
             {/* Local Domain & TLD */}
             <Card label="Local Domain & TLD" action={saveAction}>
                 <div className="space-y-3">
-                    <p className="text-xs text-soft">
+                    <p className="text-xs text-muted-foreground">
                         Sets the local vanity domain suffix used by the LaraKube
                         cluster and Traefik ingress.
                     </p>
                     <div className="flex items-center gap-3">
-                        <label className="text-xs font-medium text-ink">
+                        <label className="text-xs font-medium text-foreground">
                             Global Local TLD:
                         </label>
                         <SelectMenu
@@ -218,7 +218,7 @@ export default function GeneralTab({
                             }))}
                         />
                     </div>
-                    <p className="text-[11px] text-soft">
+                    <p className="text-xs text-muted-foreground">
                         Note: Projects can override this individually in their
                         project settings.
                     </p>
@@ -235,14 +235,14 @@ export default function GeneralTab({
                             onChange={(e) =>
                                 form.setData('hideProjects', e.target.checked)
                             }
-                            className="mt-0.5 size-4 rounded border-line text-brand accent-brand focus:ring-brand"
+                            className="mt-0.5 size-4 rounded border-border text-primary accent-primary focus:ring-primary"
                         />
                         <div>
-                            <span className="block text-xs font-medium text-ink">
+                            <span className="block text-xs font-medium text-foreground">
                                 Hide Projects (Cluster Tools & Servers Only
                                 Mode)
                             </span>
-                            <span className="mt-0.5 block text-xs leading-relaxed text-soft">
+                            <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
                                 Streamlines the sidebar and fleet dashboard for
                                 operators who exclusively manage servers,
                                 Ingress, DNS, and Cluster Tools (PocketBase,
@@ -252,12 +252,12 @@ export default function GeneralTab({
                         </div>
                     </label>
 
-                    <div className="flex items-center justify-between gap-3 border-t border-line/60 pt-3">
+                    <div className="flex items-center justify-between gap-3 border-t border-border/60 pt-3">
                         <div>
-                            <span className="block text-xs font-medium text-ink">
+                            <span className="block text-xs font-medium text-foreground">
                                 Welcome wizard
                             </span>
-                            <span className="mt-0.5 block text-xs leading-relaxed text-soft">
+                            <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
                                 Redo the first-run questions (what you're using
                                 LaraKube Desktop for, which cloud providers you
                                 deploy to).
@@ -284,7 +284,7 @@ export default function GeneralTab({
             <Card label="General & SSL" action={saveAction}>
                 <div className="space-y-3">
                     <div>
-                        <label className="mb-1.5 block text-xs font-medium text-ink">
+                        <label className="mb-1.5 block text-xs font-medium text-foreground">
                             Default Let's Encrypt Email
                         </label>
                         <input
@@ -294,7 +294,7 @@ export default function GeneralTab({
                                 form.setData('email', e.target.value)
                             }
                             placeholder="dev@example.com"
-                            className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-brand"
+                            className="w-full rounded-lg border border-border bg-card px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-primary"
                         />
                     </div>
                 </div>
@@ -303,21 +303,23 @@ export default function GeneralTab({
             {/* Support LaraKube Card */}
             <Card label="Support LaraKube">
                 <div className="space-y-3">
-                    <p className="text-xs leading-relaxed text-soft">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                         LaraKube is open source software built and maintained by{' '}
-                        <span className="font-semibold text-ink">LuchTech</span>
+                        <span className="font-semibold text-foreground">
+                            LuchTech
+                        </span>
                         . Your sponsorship directly funds new cloud drivers,
                         security audits, and continuous features.
                     </p>
-                    <div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-paper px-3 py-2.5">
+                    <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/50 px-3 py-2.5">
                         <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                                 <Heart className="size-3.5 fill-[#ea4aaa]/20 text-[#ea4aaa]" />
-                                <span className="truncate text-xs font-medium text-ink">
+                                <span className="truncate text-xs font-medium text-foreground">
                                     GitHub Sponsors
                                 </span>
                             </div>
-                            <p className="mt-0.5 truncate text-[10px] text-soft">
+                            <p className="mt-0.5 truncate text-xs text-muted-foreground">
                                 Support luchavez-technologies
                             </p>
                         </div>

@@ -228,7 +228,7 @@ export default function ToolEnvCard({
                 <div className="flex items-center gap-2">
                     {data?.vaulted && (
                         <span
-                            className="bg-brand-tint inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium text-brand"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-primary"
                             title="OpenBao Vault is active on this cluster. Secret values are mirrored there for backup."
                         >
                             <Shield className="size-3" />
@@ -271,7 +271,7 @@ export default function ToolEnvCard({
             }
         >
             <div className="flex flex-col gap-4">
-                <p className="text-xs leading-relaxed text-soft">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                     Your own vars layered on top of this app — an external
                     mail/DB service&apos;s settings, a feature flag — never the
                     keys its install already manages.
@@ -282,8 +282,8 @@ export default function ToolEnvCard({
                         className={cn(
                             'flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs',
                             message.type === 'ok'
-                                ? 'border-ok/30 bg-ok-tint text-ok'
-                                : 'border-accent/30 bg-accent-tint text-accent',
+                                ? 'border-success/30 bg-success-soft text-success'
+                                : 'border-destructive/30 bg-destructive/10 text-destructive',
                         )}
                     >
                         <span>{message.text}</span>
@@ -315,8 +315,8 @@ export default function ToolEnvCard({
                 />
 
                 {hasStaged && (
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
-                        <span className="text-xs font-medium text-warn">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+                        <span className="text-xs font-medium text-warning">
                             ⚠ {stagedCount} unsaved change
                             {stagedCount === 1 ? '' : 's'} staged.
                         </span>

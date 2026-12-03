@@ -160,16 +160,18 @@ export default function SupabaseFunctionsCard({
             }
         >
             {data === null ? (
-                <p className="text-xs text-soft">Loading functions…</p>
+                <p className="text-xs text-muted-foreground">
+                    Loading functions…
+                </p>
             ) : !data.success ? (
-                <p className="text-xs text-accent">{data.error}</p>
+                <p className="text-xs text-destructive">{data.error}</p>
             ) : !enabled ? (
-                <p className="text-xs text-soft">
+                <p className="text-xs text-muted-foreground">
                     Edge Functions are turned off for this Supabase. Reinstall
                     it with Edge Functions on to deploy functions.
                 </p>
             ) : functions.length === 0 ? (
-                <p className="text-xs text-soft">
+                <p className="text-xs text-muted-foreground">
                     No functions yet. Choose your project&apos;s{' '}
                     <code className="font-mono">supabase/functions</code>{' '}
                     folder: each sub-folder becomes a function at{' '}
@@ -208,7 +210,7 @@ export default function SupabaseFunctionsCard({
                     </ListRow>
                 ))
             )}
-            {error && <p className="mt-2 text-xs text-accent">{error}</p>}
+            {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
             <ConfirmModal
                 isOpen={deleting !== null}
                 onClose={() => setDeleting(null)}
@@ -225,7 +227,7 @@ export default function SupabaseFunctionsCard({
                 processing={busy}
             />
             {last && enabled && (
-                <p className="mt-3 text-[11px] text-faint">
+                <p className="mt-3 text-xs text-muted-foreground">
                     Last deployed from{' '}
                     <span className="font-mono">{last.path}</span>
                     {last.finishedAt ? ` · ${since(last.finishedAt)}` : ''}

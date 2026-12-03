@@ -22,7 +22,7 @@ export default function Sparkline({
     if (!data || data.length === 0) {
         return (
             <div
-                className={`flex items-center justify-center font-mono text-[10px] text-faint ${className}`}
+                className={`flex items-center justify-center font-mono text-xs text-muted-foreground ${className}`}
                 style={{ height, width }}
             >
                 No data
@@ -63,8 +63,8 @@ export default function Sparkline({
                                 rx={1.5}
                                 className={
                                     isHovered
-                                        ? 'fill-brand'
-                                        : 'fill-brand/40 transition-colors hover:fill-brand/80'
+                                        ? 'fill-primary'
+                                        : 'fill-primary/40 transition-colors hover:fill-primary/80'
                                 }
                                 onMouseEnter={() => setHoveredIdx(idx)}
                                 onMouseLeave={() => setHoveredIdx(null)}
@@ -73,7 +73,7 @@ export default function Sparkline({
                     })}
                 </svg>
                 {hoveredIdx !== null && (
-                    <div className="absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-ink px-1.5 py-0.5 font-mono text-[9px] text-paper shadow-xs">
+                    <div className="absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-primary px-1.5 py-0.5 font-mono text-xs text-background shadow-xs">
                         {data[hoveredIdx]}
                         {unit}
                     </div>
@@ -107,7 +107,7 @@ export default function Sparkline({
                 <path
                     d={pathD}
                     fill="none"
-                    className="stroke-brand transition-all"
+                    className="stroke-primary transition-all"
                     strokeWidth={1.75}
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -120,8 +120,8 @@ export default function Sparkline({
                         r={hoveredIdx === idx ? 3.5 : 2}
                         className={
                             hoveredIdx === idx
-                                ? 'fill-brand stroke-paper stroke-2'
-                                : 'fill-brand/60'
+                                ? 'fill-primary stroke-background stroke-2'
+                                : 'fill-primary/60'
                         }
                         onMouseEnter={() => setHoveredIdx(idx)}
                     />
@@ -129,7 +129,7 @@ export default function Sparkline({
             </svg>
             {activePoint && hoveredIdx !== null && (
                 <div
-                    className="pointer-events-none absolute -top-5 rounded bg-ink px-1 py-0.5 font-mono text-[9px] text-paper shadow-xs"
+                    className="pointer-events-none absolute -top-5 rounded bg-primary px-1 py-0.5 font-mono text-xs text-background shadow-xs"
                     style={{
                         left: `${activePoint[0]}px`,
                         transform: 'translateX(-50%)',

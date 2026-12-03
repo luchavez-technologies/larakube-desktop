@@ -285,15 +285,15 @@ export default function AwsPolicyHelper({
 
     return (
         <div
-            className={`space-y-3 rounded-xl border border-line bg-paper/60 p-3.5 text-xs text-soft ${
+            className={`space-y-3 rounded-xl border border-border bg-muted/60 p-3.5 text-xs text-muted-foreground ${
                 className ?? ''
             }`}
         >
             <div className="flex items-center justify-between gap-2">
-                <div className="text-foreground flex items-center gap-1.5 font-medium">
+                <div className="flex items-center gap-1.5 font-medium text-foreground">
                     <ShieldCheck className="size-4 text-emerald-500" />
                     <span>AWS IAM Permissions</span>
-                    <span className="rounded-full bg-badge px-2 py-0.5 text-[10px] text-soft">
+                    <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                         {badgeLabel()}
                     </span>
                 </div>
@@ -316,17 +316,17 @@ export default function AwsPolicyHelper({
                         className={cn(
                             'flex cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 py-1.5 text-center text-xs font-medium ring-1 transition select-none',
                             ec2
-                                ? 'text-foreground bg-surface shadow-xs ring-servers dark:bg-badge'
-                                : 'hover:text-foreground bg-surface/30 text-soft ring-line hover:bg-surface',
+                                ? 'bg-card text-foreground shadow-xs ring-primary dark:bg-muted'
+                                : 'bg-card/30 text-muted-foreground ring-border hover:bg-card hover:text-foreground',
                         )}
                     >
                         <input
                             type="checkbox"
                             checked={ec2}
                             onChange={toggleEc2}
-                            className="size-3.5 rounded border-line text-servers focus:ring-servers"
+                            className="size-3.5 rounded border-border text-primary focus:ring-primary"
                         />
-                        <Server className="size-3.5 shrink-0 text-soft" />
+                        <Server className="size-3.5 shrink-0 text-muted-foreground" />
                         <span className="truncate">EC2 (Compute)</span>
                     </label>
 
@@ -335,17 +335,17 @@ export default function AwsPolicyHelper({
                         className={cn(
                             'flex cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 py-1.5 text-center text-xs font-medium ring-1 transition select-none',
                             eks
-                                ? 'text-foreground bg-surface shadow-xs ring-servers dark:bg-badge'
-                                : 'hover:text-foreground bg-surface/30 text-soft ring-line hover:bg-surface',
+                                ? 'bg-card text-foreground shadow-xs ring-primary dark:bg-muted'
+                                : 'bg-card/30 text-muted-foreground ring-border hover:bg-card hover:text-foreground',
                         )}
                     >
                         <input
                             type="checkbox"
                             checked={eks}
                             onChange={toggleEks}
-                            className="size-3.5 rounded border-line text-servers focus:ring-servers"
+                            className="size-3.5 rounded border-border text-primary focus:ring-primary"
                         />
-                        <Layers className="size-3.5 shrink-0 text-soft" />
+                        <Layers className="size-3.5 shrink-0 text-muted-foreground" />
                         <span className="truncate">EKS (Kubernetes)</span>
                     </label>
 
@@ -354,17 +354,17 @@ export default function AwsPolicyHelper({
                         className={cn(
                             'flex cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 py-1.5 text-center text-xs font-medium ring-1 transition select-none',
                             route53
-                                ? 'text-foreground bg-surface shadow-xs ring-servers dark:bg-badge'
-                                : 'hover:text-foreground bg-surface/30 text-soft ring-line hover:bg-surface',
+                                ? 'bg-card text-foreground shadow-xs ring-primary dark:bg-muted'
+                                : 'bg-card/30 text-muted-foreground ring-border hover:bg-card hover:text-foreground',
                         )}
                     >
                         <input
                             type="checkbox"
                             checked={route53}
                             onChange={toggleRoute53}
-                            className="size-3.5 rounded border-line text-servers focus:ring-servers"
+                            className="size-3.5 rounded border-border text-primary focus:ring-primary"
                         />
-                        <Globe className="size-3.5 shrink-0 text-soft" />
+                        <Globe className="size-3.5 shrink-0 text-muted-foreground" />
                         <span className="truncate">Route 53 (DNS)</span>
                     </label>
                 </div>
@@ -384,11 +384,11 @@ export default function AwsPolicyHelper({
                 <p className="leading-relaxed">
                     <strong className="text-foreground">Quick Setup:</strong>{' '}
                     Under{' '}
-                    <em className="text-foreground font-medium not-italic">
+                    <em className="font-medium text-foreground not-italic">
                         Attach policies directly
                     </em>
                     , search and attach{' '}
-                    <code className="text-foreground rounded bg-badge px-1 py-0.5 font-mono text-[11px]">
+                    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
                         AmazonRoute53FullAccess
                     </code>{' '}
                     — or copy our minimal policy JSON above for least-privilege
@@ -398,15 +398,15 @@ export default function AwsPolicyHelper({
                 <p className="leading-relaxed">
                     <strong className="text-foreground">Quick Setup:</strong>{' '}
                     Under{' '}
-                    <em className="text-foreground font-medium not-italic">
+                    <em className="font-medium text-foreground not-italic">
                         Attach policies directly
                     </em>
                     , attach{' '}
-                    <code className="text-foreground rounded bg-badge px-1 py-0.5 font-mono text-[11px]">
+                    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
                         AmazonEC2FullAccess
                     </code>{' '}
                     and{' '}
-                    <code className="text-foreground rounded bg-badge px-1 py-0.5 font-mono text-[11px]">
+                    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
                         AmazonRoute53FullAccess
                     </code>
                     , or copy our combined minimal policy JSON above.
@@ -415,11 +415,11 @@ export default function AwsPolicyHelper({
                 <p className="leading-relaxed">
                     <strong className="text-foreground">Quick Setup:</strong>{' '}
                     Under{' '}
-                    <em className="text-foreground font-medium not-italic">
+                    <em className="font-medium text-foreground not-italic">
                         Attach policies directly
                     </em>
                     , attach{' '}
-                    <code className="text-foreground rounded bg-badge px-1 py-0.5 font-mono text-[11px]">
+                    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
                         AmazonEC2FullAccess
                     </code>{' '}
                     — or copy our minimal policy JSON above for strict

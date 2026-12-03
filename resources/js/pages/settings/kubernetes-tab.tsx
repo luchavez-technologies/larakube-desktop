@@ -54,13 +54,13 @@ export default function KubernetesTab({
                 }
             >
                 <div className="space-y-3">
-                    <p className="text-xs leading-relaxed text-soft">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                         Clusters found in your local kubeconfig. LaraKube
                         orchestrates against the active context.
                     </p>
 
                     {contexts.length === 0 ? (
-                        <div className="rounded-lg border border-dashed border-line p-4 text-center text-xs text-soft">
+                        <div className="rounded-lg border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
                             No Kubernetes contexts detected.
                         </div>
                     ) : (
@@ -72,15 +72,15 @@ export default function KubernetesTab({
                                         key={c}
                                         className={`flex items-center justify-between gap-2 rounded-lg border p-2.5 text-xs transition-colors ${
                                             isActive
-                                                ? 'border-brand/30 bg-brand/5 shadow-xs'
-                                                : 'border-line bg-paper'
+                                                ? 'border-primary/30 bg-primary/5 shadow-xs'
+                                                : 'border-border bg-muted/50'
                                         }`}
                                     >
                                         <div className="min-w-0 flex-1">
                                             <div className="flex items-center gap-1.5">
-                                                <Layers className="size-3.5 shrink-0 text-soft" />
+                                                <Layers className="size-3.5 shrink-0 text-muted-foreground" />
                                                 <span
-                                                    className="truncate font-mono text-[11px] font-medium text-ink"
+                                                    className="truncate font-mono text-xs font-medium text-foreground"
                                                     title={c}
                                                 >
                                                     {c}
@@ -139,11 +139,11 @@ export default function KubernetesTab({
                 description={
                     <>
                         Are you sure you want to remove context{' '}
-                        <code className="rounded bg-paper px-1 py-0.5 font-mono text-ink">
+                        <code className="rounded bg-muted/50 px-1 py-0.5 font-mono text-foreground">
                             {contextToRemove}
                         </code>{' '}
                         from{' '}
-                        <code className="font-mono text-ink">
+                        <code className="font-mono text-foreground">
                             ~/.kube/config
                         </code>
                         ?

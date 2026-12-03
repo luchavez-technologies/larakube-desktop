@@ -45,32 +45,34 @@ export default function AssignGroupModal({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs"
             onClick={onClose}
         >
             <div
                 role="dialog"
                 aria-modal="true"
-                className="animate-in fade-in zoom-in-95 w-full max-w-md rounded-2xl bg-surface p-6 shadow-xl ring-1 ring-line duration-150"
+                className="w-full max-w-md animate-in rounded-xl bg-card p-6 shadow-xl ring-1 ring-border duration-150 zoom-in-95 fade-in"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="flex items-center justify-between border-b border-line/60 pb-3">
+                <div className="flex items-center justify-between border-b border-border/60 pb-3">
                     <div className="flex items-center gap-2.5">
-                        <div className="flex size-9 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20">
+                        <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
                             <FolderTree className="size-4.5" />
                         </div>
                         <div>
-                            <h3 className="text-base font-semibold text-ink">
+                            <h3 className="text-base font-semibold text-foreground">
                                 Organize Codebase
                             </h3>
-                            <p className="text-xs text-soft">{project.name}</p>
+                            <p className="text-xs text-muted-foreground">
+                                {project.name}
+                            </p>
                         </div>
                     </div>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1 text-soft hover:bg-paper hover:text-ink"
+                        className="rounded-lg p-1 text-muted-foreground hover:bg-muted/50 hover:text-foreground"
                     >
                         <X className="size-4" />
                     </button>
@@ -80,7 +82,7 @@ export default function AssignGroupModal({
                     {/* Existing Groups Picker */}
                     {existingGroups.length > 0 && (
                         <div>
-                            <label className="mb-1.5 block text-xs font-medium text-soft">
+                            <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
                                 Assign to existing group:
                             </label>
                             <div className="flex flex-wrap gap-2">
@@ -95,8 +97,8 @@ export default function AssignGroupModal({
                                             }
                                             className={
                                                 isCurrent
-                                                    ? 'inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white shadow-xs'
-                                                    : 'inline-flex items-center gap-1.5 rounded-lg bg-paper px-3 py-1.5 text-xs font-medium text-ink ring-1 ring-line/60 transition hover:bg-surface hover:ring-brand/50'
+                                                    ? 'inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-xs'
+                                                    : 'inline-flex items-center gap-1.5 rounded-lg bg-muted/50 px-3 py-1.5 text-xs font-medium text-foreground ring-1 ring-border/60 transition hover:bg-card hover:ring-primary/50'
                                             }
                                         >
                                             <FolderTree className="size-3.5" />
@@ -115,7 +117,7 @@ export default function AssignGroupModal({
                     <div>
                         <label
                             htmlFor="group-input"
-                            className="mb-1.5 block text-xs font-medium text-soft"
+                            className="mb-1.5 block text-xs font-medium text-muted-foreground"
                         >
                             {existingGroups.length > 0
                                 ? 'Or enter a group name:'
@@ -129,7 +131,7 @@ export default function AssignGroupModal({
                                 onChange={(e) => setGroupName(e.target.value)}
                                 placeholder="e.g. Acme Shop"
                                 autoFocus
-                                className="h-9 w-full rounded-xl bg-paper px-3 text-sm text-ink ring-1 ring-line transition outline-none focus:ring-2 focus:ring-brand"
+                                className="h-9 w-full rounded-xl bg-muted/50 px-3 text-sm text-foreground ring-1 ring-border transition outline-none focus:ring-2 focus:ring-primary"
                             />
                         </div>
                     </div>

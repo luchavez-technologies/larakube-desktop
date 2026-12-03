@@ -286,7 +286,7 @@ export function GcpSignInDrawer({
     const body = (
         <div className="space-y-4">
             {error && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-accent/20 bg-accent/10 p-3.5 text-xs text-accent">
+                <div className="flex items-start gap-2.5 rounded-xl border border-destructive/20 bg-destructive/10 p-3.5 text-xs text-destructive">
                     <AlertCircle className="mt-0.5 size-4 shrink-0" />
                     <p className="leading-relaxed">{error}</p>
                 </div>
@@ -294,13 +294,13 @@ export function GcpSignInDrawer({
 
             {/* State: Starting */}
             {status.state === 'starting' && !error && (
-                <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-surface/50 p-8 text-center">
-                    <RefreshCw className="size-6 animate-spin text-brand" />
+                <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card/50 p-8 text-center">
+                    <RefreshCw className="size-6 animate-spin text-primary" />
                     <div>
-                        <span className="text-sm font-medium text-ink">
+                        <span className="text-sm font-medium text-foreground">
                             Preparing Google authorization…
                         </span>
-                        <p className="mt-1 text-xs text-soft">
+                        <p className="mt-1 text-xs text-muted-foreground">
                             Connecting to Google Cloud CLI to generate your
                             single-use sign-in link.
                         </p>
@@ -312,17 +312,17 @@ export function GcpSignInDrawer({
             {status.state === 'waiting-code' && status.url && (
                 <div className="space-y-4">
                     {/* Step 1 Card */}
-                    <div className="rounded-xl border border-line bg-surface/60 p-4">
+                    <div className="rounded-xl border border-border bg-card/60 p-4">
                         <div className="flex items-start gap-3">
-                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand">
+                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                                 1
                             </span>
                             <div className="min-w-0 flex-1 space-y-2.5">
                                 <div>
-                                    <h3 className="text-xs font-semibold text-ink">
+                                    <h3 className="text-xs font-semibold text-foreground">
                                         Approve access in your browser
                                     </h3>
-                                    <p className="mt-0.5 text-xs leading-relaxed text-soft">
+                                    <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                                         Open Google&apos;s authorization page
                                         and sign in with the Google account you
                                         wish to use for your infrastructure.
@@ -349,16 +349,16 @@ export function GcpSignInDrawer({
                     </div>
 
                     {/* Step 2 Card */}
-                    <div className="rounded-xl border border-line bg-surface/60 p-4">
+                    <div className="rounded-xl border border-border bg-card/60 p-4">
                         <div className="flex items-start gap-3">
-                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand">
+                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                                 2
                             </span>
                             <div className="min-w-0 flex-1">
-                                <h3 className="text-xs font-semibold text-ink">
+                                <h3 className="text-xs font-semibold text-foreground">
                                     Copy the authorization code
                                 </h3>
-                                <p className="mt-0.5 text-xs leading-relaxed text-soft">
+                                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                                     After clicking &quot;Allow&quot;, Google
                                     will present you with an authorization code.
                                     Copy that entire code string.
@@ -368,17 +368,17 @@ export function GcpSignInDrawer({
                     </div>
 
                     {/* Step 3 Card */}
-                    <div className="rounded-xl border border-line bg-surface/60 p-4">
+                    <div className="rounded-xl border border-border bg-card/60 p-4">
                         <div className="flex items-start gap-3">
-                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand">
+                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                                 3
                             </span>
                             <div className="min-w-0 flex-1 space-y-3">
                                 <div>
-                                    <h3 className="text-xs font-semibold text-ink">
+                                    <h3 className="text-xs font-semibold text-foreground">
                                         Paste code to complete sign-in
                                     </h3>
-                                    <p className="mt-0.5 text-xs leading-relaxed text-soft">
+                                    <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                                         Paste the verification code from Google
                                         below to finish local authentication:
                                     </p>
@@ -393,14 +393,14 @@ export function GcpSignInDrawer({
                                             }}
                                             placeholder="Paste authorization code here (e.g. 4/0A...)"
                                             spellCheck={false}
-                                            className="w-full rounded-xl border-0 bg-surface px-3.5 py-2.5 pr-20 font-mono text-xs ring-1 ring-line outline-none placeholder:font-sans placeholder:text-faint focus:ring-2 focus:ring-brand"
+                                            className="w-full rounded-xl border-0 bg-card px-3.5 py-2.5 pr-20 font-mono text-xs ring-1 ring-border outline-none placeholder:font-sans placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                                         />
                                         <button
                                             type="button"
                                             onClick={() =>
                                                 void pasteFromClipboard()
                                             }
-                                            className="absolute top-1/2 right-2 inline-flex -translate-y-1/2 cursor-pointer items-center gap-1 rounded-lg bg-badge px-2 py-1 text-[11px] font-medium text-soft transition hover:bg-line/70 hover:text-ink"
+                                            className="absolute top-1/2 right-2 inline-flex -translate-y-1/2 cursor-pointer items-center gap-1 rounded-lg bg-muted px-2 py-1 text-xs font-medium text-muted-foreground transition hover:bg-border/70 hover:text-foreground"
                                             title="Paste from clipboard"
                                         >
                                             <ClipboardPaste className="size-3.5" />
@@ -408,7 +408,7 @@ export function GcpSignInDrawer({
                                         </button>
                                     </div>
                                     {detectedFromClipboard && (
-                                        <div className="flex items-center gap-1.5 rounded-lg border border-ok/20 bg-ok/10 px-2.5 py-1.5 text-[11px] font-medium text-ok dark:text-emerald-400">
+                                        <div className="flex items-center gap-1.5 rounded-lg border border-success/20 bg-success/10 px-2.5 py-1.5 text-xs font-medium text-success dark:text-emerald-400">
                                             <CheckCircle2 className="size-3.5 shrink-0" />
                                             <span>
                                                 Google verification code
@@ -436,13 +436,13 @@ export function GcpSignInDrawer({
 
             {/* State: Signing In */}
             {status.state === 'signing-in' && (
-                <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-surface/50 p-8 text-center">
-                    <RefreshCw className="size-6 animate-spin text-brand" />
+                <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card/50 p-8 text-center">
+                    <RefreshCw className="size-6 animate-spin text-primary" />
                     <div>
-                        <span className="text-sm font-medium text-ink">
+                        <span className="text-sm font-medium text-foreground">
                             Verifying with Google Cloud…
                         </span>
-                        <p className="mt-1 text-xs text-soft">
+                        <p className="mt-1 text-xs text-muted-foreground">
                             Saving and validating your credentials locally via
                             the Google Cloud CLI.
                         </p>
@@ -453,31 +453,31 @@ export function GcpSignInDrawer({
             {/* State: Done / Select Project */}
             {status.state === 'done' && (
                 <div className="space-y-4">
-                    <div className="flex items-center gap-2.5 rounded-xl border border-ok/25 bg-ok/10 p-3.5 text-xs font-medium text-ok dark:text-emerald-400">
+                    <div className="flex items-center gap-2.5 rounded-xl border border-success/25 bg-success/10 p-3.5 text-xs font-medium text-success dark:text-emerald-400">
                         <CheckCircle2 className="size-4 shrink-0" />
                         <span>
                             Successfully authenticated with Google Cloud!
                         </span>
                     </div>
 
-                    <div className="space-y-3 rounded-xl border border-line bg-surface/60 p-4">
+                    <div className="space-y-3 rounded-xl border border-border bg-card/60 p-4">
                         <div>
-                            <h3 className="text-xs font-semibold text-ink">
+                            <h3 className="text-xs font-semibold text-foreground">
                                 Select Google Cloud Project
                             </h3>
-                            <p className="mt-0.5 text-xs text-soft">
+                            <p className="mt-0.5 text-xs text-muted-foreground">
                                 Choose the Google Cloud project to use for
                                 provisioning and managing your servers:
                             </p>
                         </div>
 
                         {projects === null ? (
-                            <div className="flex items-center gap-2 py-3 text-xs text-soft">
+                            <div className="flex items-center gap-2 py-3 text-xs text-muted-foreground">
                                 <RefreshCw className="size-3.5 animate-spin" />
                                 <span>Loading your Google Cloud projects…</span>
                             </div>
                         ) : projects.length === 0 ? (
-                            <div className="space-y-2 rounded-lg bg-surface/80 p-3 text-xs text-soft">
+                            <div className="space-y-2 rounded-lg bg-card/80 p-3 text-xs text-muted-foreground">
                                 <p>
                                     No projects found on this Google account.
                                     Please create one in the Google Cloud
@@ -503,10 +503,10 @@ export function GcpSignInDrawer({
                                         value: candidate.id,
                                         label: (
                                             <span className="flex items-center gap-1.5">
-                                                <span className="font-medium text-ink">
+                                                <span className="font-medium text-foreground">
                                                     {candidate.name}
                                                 </span>
-                                                <span className="font-mono text-[11px] text-faint">
+                                                <span className="font-mono text-xs text-muted-foreground">
                                                     (
                                                     <Redactable
                                                         value={candidate.id}
@@ -549,14 +549,14 @@ export function GcpSignInDrawer({
 
             {/* State: Failed */}
             {status.state === 'failed' && (
-                <div className="space-y-4 rounded-xl border border-accent/20 bg-accent/10 p-4">
-                    <div className="flex items-start gap-2.5 text-xs text-accent">
+                <div className="space-y-4 rounded-xl border border-destructive/20 bg-destructive/10 p-4">
+                    <div className="flex items-start gap-2.5 text-xs text-destructive">
                         <AlertCircle className="mt-0.5 size-4 shrink-0" />
                         <div>
                             <span className="font-semibold">
                                 Sign-in did not complete
                             </span>
-                            <p className="mt-0.5 text-soft">
+                            <p className="mt-0.5 text-muted-foreground">
                                 Google Cloud CLI encountered an issue verifying
                                 credentials.
                             </p>
@@ -591,7 +591,7 @@ export function GcpSignInDrawer({
                         <button
                             type="button"
                             onClick={() => setAttempt((c) => c + 1)}
-                            className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-soft hover:text-ink"
+                            className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
                         >
                             <RotateCw className="size-3" />
                             <span>Restart authorization</span>
@@ -627,20 +627,20 @@ export function GcpSignInDrawer({
                 aria-modal="true"
                 aria-label="Sign in to Google Cloud"
                 className={cn(
-                    'flex h-full w-full max-w-lg flex-col overflow-hidden bg-surface shadow-2xl ring-1 ring-line transition-transform duration-300 ease-out md:max-w-xl',
+                    'flex h-full w-full max-w-lg flex-col overflow-hidden bg-card shadow-2xl ring-1 ring-border transition-transform duration-300 ease-out md:max-w-xl',
                     slidIn ? 'translate-x-0' : 'translate-x-full',
                 )}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Drawer Header */}
-                <div className="flex shrink-0 items-center justify-between border-b border-line/60 px-6 py-4.5">
+                <div className="flex shrink-0 items-center justify-between border-b border-border/60 px-6 py-4.5">
                     <div className="flex items-center gap-3">
                         <ProviderLogo provider="gcp" size="md" />
                         <div>
-                            <h2 className="text-sm font-semibold tracking-[-0.01em] text-ink">
+                            <h2 className="text-sm font-semibold tracking-[-0.01em] text-foreground">
                                 Sign in to Google Cloud
                             </h2>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 Authorize LaraKube with your Google Cloud
                                 account
                             </p>
@@ -649,7 +649,7 @@ export function GcpSignInDrawer({
                     <button
                         type="button"
                         onClick={handleClose}
-                        className="cursor-pointer rounded-lg p-1.5 text-soft transition hover:bg-badge hover:text-ink"
+                        className="cursor-pointer rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
                         aria-label="Close drawer"
                     >
                         <X className="size-4" />
@@ -662,12 +662,12 @@ export function GcpSignInDrawer({
                 </div>
 
                 {/* Sticky Drawer Footer */}
-                <div className="flex shrink-0 items-center justify-between border-t border-line/60 bg-surface/90 px-6 py-3.5 backdrop-blur-xs">
+                <div className="flex shrink-0 items-center justify-between border-t border-border/60 bg-card/90 px-6 py-3.5 backdrop-blur-xs">
                     {status.state === 'waiting-code' ? (
                         <button
                             type="button"
                             onClick={() => setAttempt((c) => c + 1)}
-                            className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-soft hover:text-ink"
+                            className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
                         >
                             <RotateCw className="size-3" />
                             <span>Restart authorization</span>

@@ -163,23 +163,23 @@ export default function MergedLogsPanel({
                         type="button"
                         onClick={() => setComponent(name)}
                         className={cn(
-                            'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 transition',
+                            'cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium ring-1 transition',
                             component === name
-                                ? 'bg-ink text-surface ring-ink'
-                                : 'bg-surface text-soft ring-line hover:text-ink',
+                                ? 'bg-primary text-primary-foreground ring-foreground'
+                                : 'bg-card text-muted-foreground ring-border hover:text-foreground',
                         )}
                     >
                         {name ?? allLabel}
                     </button>
                 ))}
-                <span className="ml-auto text-[11px] text-faint">
+                <span className="ml-auto text-xs text-muted-foreground">
                     {refreshSeconds > 0
                         ? `Live · every ${refreshSeconds}s`
                         : 'Paused'}{' '}
                     · last 15 minutes
                 </span>
             </div>
-            {error && <p className="mb-2 text-xs text-accent">{error}</p>}
+            {error && <p className="mb-2 text-xs text-destructive">{error}</p>}
             <div className="bg-term-bg h-[520px] rounded-xl p-2 font-mono text-xs">
                 <LogPanel
                     output={output}

@@ -62,7 +62,7 @@ export function getDnsProviderOptions(untested?: Untested): SelectMenuOption[] {
             label: 'Cloudflare',
             icon: <ProviderLogo provider="cloudflare" size="xs" />,
             badge: (
-                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
+                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
                     Recommended
                 </span>
             ),
@@ -123,15 +123,19 @@ function Field({
 }) {
     return (
         <div className="block">
-            <label className="mb-1.5 block text-xs font-medium text-soft">
+            <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
                 {label}
             </label>
             {children}
             {error ? (
-                <span className="mt-1 block text-xs text-accent">{error}</span>
+                <span className="mt-1 block text-xs text-destructive">
+                    {error}
+                </span>
             ) : (
                 hint && (
-                    <span className="mt-1 block text-xs text-soft">{hint}</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                        {hint}
+                    </span>
                 )
             )}
         </div>
@@ -282,7 +286,7 @@ export default function DnsTlsFields({
                   value: '',
                   label: 'None (Configure later or manually)',
                   icon: (
-                      <span className="inline-flex size-5 items-center justify-center rounded-md border border-line bg-surface text-soft shadow-2xs">
+                      <span className="inline-flex size-5 items-center justify-center rounded-md border border-border bg-card text-muted-foreground shadow-2xs">
                           <Server className="size-3.5" />
                       </span>
                   ),
@@ -300,7 +304,7 @@ export default function DnsTlsFields({
                     value={activeProvider}
                 />
                 {lockedProvider ? (
-                    <div className="flex items-center justify-between rounded-lg bg-paper px-3 py-2 text-xs">
+                    <div className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-2 text-xs">
                         <div className="flex items-center gap-2">
                             <ProviderLogo
                                 provider={
@@ -312,14 +316,16 @@ export default function DnsTlsFields({
                                 }
                                 size="xs"
                             />
-                            <span className="font-medium text-ink">
+                            <span className="font-medium text-foreground">
                                 {dnsProviderLabel(lockedProvider)}
                             </span>
                             {untested?.dns_providers?.includes(
                                 lockedProvider,
                             ) && <ExperimentalBadge />}
                         </div>
-                        <span className="text-soft">Locked to cluster DNS</span>
+                        <span className="text-muted-foreground">
+                            Locked to cluster DNS
+                        </span>
                     </div>
                 ) : (
                     <SelectMenu
@@ -334,7 +340,7 @@ export default function DnsTlsFields({
             </Field>
 
             {lockedProvider && (
-                <p className="rounded-lg bg-surface p-2.5 text-xs text-soft ring-1 ring-line/50">
+                <p className="rounded-lg bg-card p-2.5 text-xs text-muted-foreground ring-1 ring-border/50">
                     ExternalDNS is active on this cluster using{' '}
                     <strong>{dnsProviderLabel(lockedProvider)}</strong>. Because
                     domains rely on authoritative nameservers, automatic SSL
@@ -344,9 +350,9 @@ export default function DnsTlsFields({
             )}
 
             {activeProvider !== '' && (
-                <div className="space-y-4 border-t border-line/60 pt-4">
+                <div className="space-y-4 border-t border-border/60 pt-4">
                     {showToggles && (
-                        <div className="flex flex-col gap-2 rounded-lg bg-surface/40 p-2.5 ring-1 ring-line/50">
+                        <div className="flex flex-col gap-2 rounded-lg bg-card/40 p-2.5 ring-1 ring-border/50">
                             <input
                                 type="hidden"
                                 name="enable_dns"
@@ -357,28 +363,28 @@ export default function DnsTlsFields({
                                 name="enable_tls"
                                 value={values.enable_tls ? '1' : '0'}
                             />
-                            <label className="flex cursor-pointer items-center gap-2 text-ink">
+                            <label className="flex cursor-pointer items-center gap-2 text-foreground">
                                 <input
                                     type="checkbox"
                                     checked={values.enable_dns}
                                     onChange={(e) =>
                                         onChange('enable_dns', e.target.checked)
                                     }
-                                    className="rounded border-line text-servers focus:ring-servers"
+                                    className="rounded border-border text-primary focus:ring-primary"
                                 />
                                 <span className="text-xs">
                                     Automate app and tool DNS records
                                     (ExternalDNS)
                                 </span>
                             </label>
-                            <label className="flex cursor-pointer items-center gap-2 text-ink">
+                            <label className="flex cursor-pointer items-center gap-2 text-foreground">
                                 <input
                                     type="checkbox"
                                     checked={values.enable_tls}
                                     onChange={(e) =>
                                         onChange('enable_tls', e.target.checked)
                                     }
-                                    className="rounded border-line text-servers focus:ring-servers"
+                                    className="rounded border-border text-primary focus:ring-primary"
                                 />
                                 <span className="text-xs">
                                     Enable Let's Encrypt DNS-01 challenge for
@@ -390,11 +396,11 @@ export default function DnsTlsFields({
 
                     {activeProvider === 'cloudflare' && (
                         <div className="space-y-3">
-                            <div className="space-y-2.5 rounded-xl border border-line bg-surface/80 p-3.5">
+                            <div className="space-y-2.5 rounded-xl border border-border bg-card/80 p-3.5">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2">
-                                        <Key className="size-4 shrink-0 text-servers" />
-                                        <span className="text-xs font-semibold text-ink">
+                                        <Key className="size-4 shrink-0 text-primary" />
+                                        <span className="text-xs font-semibold text-foreground">
                                             Required Cloudflare Token
                                             Permissions
                                         </span>
@@ -402,33 +408,33 @@ export default function DnsTlsFields({
                                     <ExternalLinkButton
                                         url="https://dash.cloudflare.com/profile/api-tokens"
                                         showIcon
-                                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-servers hover:underline"
+                                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-primary hover:underline"
                                     >
                                         Cloudflare API Tokens
                                     </ExternalLinkButton>
                                 </div>
 
                                 <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
-                                    <div className="flex items-start gap-2 rounded-lg bg-paper/90 p-2.5 ring-1 ring-line/60">
-                                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" />
+                                    <div className="flex items-start gap-2 rounded-lg bg-muted/90 p-2.5 ring-1 ring-border/60">
+                                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" />
                                         <div>
-                                            <span className="font-semibold text-ink">
+                                            <span className="font-semibold text-foreground">
                                                 1. Zone → DNS → Edit
                                             </span>
-                                            <p className="mt-0.5 text-[11px] leading-relaxed text-soft">
+                                            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                                                 (From <em>Edit zone DNS</em>{' '}
                                                 template) — lets ExternalDNS
                                                 create and manage records.
                                             </p>
                                         </div>
                                     </div>
-                                    <div className="flex items-start gap-2 rounded-lg bg-paper/90 p-2.5 ring-1 ring-line/60">
-                                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" />
+                                    <div className="flex items-start gap-2 rounded-lg bg-muted/90 p-2.5 ring-1 ring-border/60">
+                                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" />
                                         <div>
-                                            <span className="font-semibold text-ink">
+                                            <span className="font-semibold text-foreground">
                                                 2. Zone → Zone Settings → Read
                                             </span>
-                                            <p className="mt-0.5 text-[11px] leading-relaxed text-soft">
+                                            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                                                 <strong>
                                                     Must add manually
                                                 </strong>{' '}
@@ -439,19 +445,19 @@ export default function DnsTlsFields({
                                     </div>
                                 </div>
 
-                                <div className="flex items-start gap-2 rounded-lg bg-paper/75 p-2.5 ring-1 ring-line/50">
-                                    <Key className="mt-0.5 size-4 shrink-0 text-servers" />
+                                <div className="flex items-start gap-2 rounded-lg bg-muted/75 p-2.5 ring-1 ring-border/50">
+                                    <Key className="mt-0.5 size-4 shrink-0 text-primary" />
                                     <div>
                                         <div className="flex flex-wrap items-center gap-1.5">
-                                            <span className="font-semibold text-ink">
+                                            <span className="font-semibold text-foreground">
                                                 3. Account → Workers R2 Storage
                                                 → Edit
                                             </span>
-                                            <span className="rounded bg-surface px-1.5 py-0.5 text-[10px] font-medium text-faint ring-1 ring-line/60">
+                                            <span className="rounded bg-card px-1.5 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border/60">
                                                 Optional · Remote Tofu State
                                             </span>
                                         </div>
-                                        <p className="mt-0.5 text-[11px] leading-relaxed text-soft">
+                                        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                                             Enables encrypted OpenTofu remote
                                             state in Cloudflare R2 (
                                             <code>larakube-tofu-state</code>)
@@ -461,8 +467,8 @@ export default function DnsTlsFields({
                                     </div>
                                 </div>
 
-                                <div className="rounded-lg bg-paper/60 px-3 py-1.5 text-[11px] text-soft ring-1 ring-line/40">
-                                    <span className="font-semibold text-ink">
+                                <div className="rounded-lg bg-muted/60 px-3 py-1.5 text-xs text-muted-foreground ring-1 ring-border/40">
+                                    <span className="font-semibold text-foreground">
                                         Zone Resources:
                                     </span>{' '}
                                     Set to <strong>Include → All zones</strong>{' '}
@@ -481,7 +487,7 @@ export default function DnsTlsFields({
                                                     void handleVerify()
                                                 }
                                                 disabled={verifying}
-                                                className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-servers hover:underline disabled:opacity-50"
+                                                className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-primary hover:underline disabled:opacity-50"
                                             >
                                                 {verifying ? (
                                                     <>
@@ -518,29 +524,29 @@ export default function DnsTlsFields({
                                     autoComplete="off"
                                     placeholder="Paste your Cloudflare API token"
                                     className={cn(
-                                        'w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers',
+                                        'w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary',
                                         verificationStatus?.valid === true &&
-                                            'ring-ok focus:ring-ok',
+                                            'ring-success focus:ring-success',
                                         verificationStatus?.valid === false &&
-                                            'ring-accent focus:ring-accent',
+                                            'ring-destructive focus:ring-destructive',
                                     )}
                                 />
                             </Field>
 
-                            <label className="flex cursor-pointer items-start gap-2.5 rounded-lg bg-paper/70 px-3 py-2 text-xs ring-1 ring-line/50">
+                            <label className="flex cursor-pointer items-start gap-2.5 rounded-lg bg-muted/70 px-3 py-2 text-xs ring-1 ring-border/50">
                                 <input
                                     type="checkbox"
                                     checked={enableR2State}
                                     onChange={(e) =>
                                         setEnableR2State(e.target.checked)
                                     }
-                                    className="mt-0.5 size-3.5 rounded border-line text-servers focus:ring-servers"
+                                    className="mt-0.5 size-3.5 rounded border-border text-primary focus:ring-primary"
                                 />
                                 <div>
-                                    <span className="font-medium text-ink">
+                                    <span className="font-medium text-foreground">
                                         Store OpenTofu state in Cloudflare R2
                                     </span>
-                                    <p className="text-[11px] text-soft">
+                                    <p className="text-xs text-muted-foreground">
                                         Auto-detects R2 permission on verify and
                                         creates <code>larakube-tofu-state</code>{' '}
                                         for new clusters (existing local
@@ -550,8 +556,8 @@ export default function DnsTlsFields({
                             </label>
 
                             {verifying && (
-                                <div className="flex items-center gap-2 rounded-lg bg-paper p-2.5 text-xs text-soft ring-1 ring-line">
-                                    <RotateCw className="size-3.5 shrink-0 animate-spin text-servers" />
+                                <div className="flex items-center gap-2 rounded-lg bg-muted/50 p-2.5 text-xs text-muted-foreground ring-1 ring-border">
+                                    <RotateCw className="size-3.5 shrink-0 animate-spin text-primary" />
                                     <span>
                                         Verifying permissions with Cloudflare
                                         API…
@@ -560,15 +566,15 @@ export default function DnsTlsFields({
                             )}
 
                             {verificationStatus?.valid === true && (
-                                <div className="space-y-1 rounded-lg border border-ok/30 bg-ok-tint/20 p-3 text-xs text-ok">
+                                <div className="space-y-1 rounded-lg border border-success/30 bg-success-soft/20 p-3 text-xs text-success">
                                     <div className="flex items-center gap-2 font-semibold">
-                                        <CheckCircle2 className="size-4 shrink-0 text-ok" />
+                                        <CheckCircle2 className="size-4 shrink-0 text-success" />
                                         <span>
                                             Cloudflare API token verified &amp;
                                             active!
                                         </span>
                                     </div>
-                                    <p className="text-[11px] text-soft">
+                                    <p className="text-xs text-muted-foreground">
                                         Confirmed{' '}
                                         <strong>Zone → DNS → Edit</strong> and{' '}
                                         <strong>
@@ -578,15 +584,15 @@ export default function DnsTlsFields({
                                     </p>
                                     {verificationStatus.zones &&
                                         verificationStatus.zones.length > 0 && (
-                                            <div className="mt-1 flex flex-wrap items-center gap-1.5 border-t border-ok/20 pt-1.5">
-                                                <span className="text-[10px] font-medium text-soft">
+                                            <div className="mt-1 flex flex-wrap items-center gap-1.5 border-t border-success/20 pt-1.5">
+                                                <span className="text-xs font-medium text-muted-foreground">
                                                     Accessible zones:
                                                 </span>
                                                 {verificationStatus.zones.map(
                                                     (zone) => (
                                                         <span
                                                             key={zone}
-                                                            className="rounded bg-ok-tint px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ok ring-1 ring-ok/30"
+                                                            className="rounded bg-success-soft px-1.5 py-0.5 font-mono text-xs font-semibold text-success ring-1 ring-success/30"
                                                         >
                                                             {zone}
                                                         </span>
@@ -595,7 +601,7 @@ export default function DnsTlsFields({
                                             </div>
                                         )}
                                     {verificationStatus.warning && (
-                                        <p className="mt-1 text-[11px] font-medium text-amber-500">
+                                        <p className="mt-1 text-xs font-medium text-amber-500">
                                             ⚠️ {verificationStatus.warning}
                                         </p>
                                     )}
@@ -605,10 +611,10 @@ export default function DnsTlsFields({
                             {r2Status && (
                                 <div
                                     className={cn(
-                                        'rounded-lg border p-2.5 text-[11px]',
+                                        'rounded-lg border p-2.5 text-xs',
                                         r2Status.configured
-                                            ? 'border-ok/30 bg-ok-tint/15 text-ok'
-                                            : 'border-line bg-paper text-soft',
+                                            ? 'border-success/30 bg-success-soft/15 text-success'
+                                            : 'border-border bg-muted/50 text-muted-foreground',
                                     )}
                                 >
                                     {r2Status.configured ? (
@@ -627,12 +633,12 @@ export default function DnsTlsFields({
                             )}
 
                             {verificationStatus?.valid === false && (
-                                <div className="space-y-1.5 rounded-lg border border-accent/40 bg-accent-tint/30 p-3 text-xs">
-                                    <div className="flex items-start gap-2 font-semibold text-accent">
+                                <div className="space-y-1.5 rounded-lg border border-destructive/40 bg-destructive/30 p-3 text-xs">
+                                    <div className="flex items-start gap-2 font-semibold text-destructive">
                                         <AlertCircle className="mt-0.5 size-4 shrink-0" />
                                         <span>{verificationStatus.error}</span>
                                     </div>
-                                    <p className="text-[11px] text-soft">
+                                    <p className="text-xs text-muted-foreground">
                                         ExternalDNS and automatic TLS require
                                         both <strong>Zone → DNS → Edit</strong>{' '}
                                         and{' '}
@@ -643,7 +649,7 @@ export default function DnsTlsFields({
                                         <ExternalLinkButton
                                             url="https://dash.cloudflare.com/profile/api-tokens"
                                             showIcon
-                                            className="inline-flex cursor-pointer items-center gap-1 font-medium text-servers hover:underline"
+                                            className="inline-flex cursor-pointer items-center gap-1 font-medium text-primary hover:underline"
                                         >
                                             Cloudflare API Tokens
                                         </ExternalLinkButton>
@@ -661,19 +667,19 @@ export default function DnsTlsFields({
                                     <FlaskConical className="size-3.5 shrink-0" />
                                     <span>Experimental Provider</span>
                                 </div>
-                                <p className="mt-1 leading-relaxed text-soft">
+                                <p className="mt-1 leading-relaxed text-muted-foreground">
                                     AWS Route 53 integration is supported via
                                     ExternalDNS &amp; cert-manager. Ensure your
                                     AWS IAM credentials have{' '}
-                                    <code className="text-foreground font-mono">
+                                    <code className="font-mono text-foreground">
                                         route53:ChangeResourceRecordSets
                                     </code>
                                     ,{' '}
-                                    <code className="text-foreground font-mono">
+                                    <code className="font-mono text-foreground">
                                         route53:ListResourceRecordSets
                                     </code>
                                     , and{' '}
-                                    <code className="text-foreground font-mono">
+                                    <code className="font-mono text-foreground">
                                         route53:ListHostedZonesByName
                                     </code>{' '}
                                     permissions.
@@ -685,7 +691,7 @@ export default function DnsTlsFields({
                                     <button
                                         type="button"
                                         onClick={copyAwsKeys}
-                                        className="flex items-center gap-1 text-xs font-medium text-servers hover:underline"
+                                        className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                                     >
                                         <Key className="size-3" />
                                         <span>Copy server AWS keys</span>
@@ -718,7 +724,7 @@ export default function DnsTlsFields({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                 />
                             </Field>
 
@@ -740,7 +746,7 @@ export default function DnsTlsFields({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                 />
                             </Field>
 
@@ -761,7 +767,7 @@ export default function DnsTlsFields({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                 />
                             </Field>
                         </div>
@@ -774,13 +780,13 @@ export default function DnsTlsFields({
                                     <FlaskConical className="size-3.5 shrink-0" />
                                     <span>Experimental Provider</span>
                                 </div>
-                                <p className="mt-1 leading-relaxed text-soft">
+                                <p className="mt-1 leading-relaxed text-muted-foreground">
                                     Google Cloud DNS automation is supported via
                                     ExternalDNS &amp; cert-manager. Ensure your
                                     GCP project has the{' '}
                                     <strong>Cloud DNS API</strong> enabled and
                                     the Service Account possesses the{' '}
-                                    <code className="text-foreground font-mono">
+                                    <code className="font-mono text-foreground">
                                         roles/dns.admin
                                     </code>{' '}
                                     IAM role.
@@ -802,7 +808,7 @@ export default function DnsTlsFields({
                                     <button
                                         type="button"
                                         onClick={copyGcpProjectId}
-                                        className="flex items-center gap-1 text-xs font-medium text-servers hover:underline"
+                                        className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                                     >
                                         <Key className="size-3" />
                                         <span>Use server GCP project ID</span>
@@ -828,18 +834,18 @@ export default function DnsTlsFields({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                 />
                             </Field>
 
                             <div>
                                 <div className="mb-1.5 flex items-center justify-between">
                                     <div>
-                                        <span className="block text-xs font-medium text-soft">
+                                        <span className="block text-xs font-medium text-muted-foreground">
                                             Service Account Credentials (JSON or
                                             path)
                                         </span>
-                                        <p className="mt-0.5 text-[11px] text-soft">
+                                        <p className="mt-0.5 text-xs text-muted-foreground">
                                             Key JSON string, or absolute path on
                                             this machine with roles/dns.admin.
                                         </p>
@@ -871,11 +877,11 @@ export default function DnsTlsFields({
                                             e.target.value,
                                         )
                                     }
-                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                    className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                 />
                                 {(errors.dns_gcp_credentials ??
                                     errors.gcp_credentials) && (
-                                    <span className="mt-1 block text-xs text-accent">
+                                    <span className="mt-1 block text-xs text-destructive">
                                         {errors.dns_gcp_credentials ??
                                             errors.gcp_credentials}
                                     </span>
@@ -904,10 +910,10 @@ export default function DnsTlsFields({
                                                             }
                                                         </span>
                                                         {parsed.project_id && (
-                                                            <span className="text-soft">
+                                                            <span className="text-muted-foreground">
                                                                 {' '}
                                                                 (Project:{' '}
-                                                                <code className="text-foreground font-mono">
+                                                                <code className="font-mono text-foreground">
                                                                     {
                                                                         parsed.project_id
                                                                     }
@@ -946,7 +952,7 @@ export default function DnsTlsFields({
                                 }
                                 autoComplete="off"
                                 spellCheck={false}
-                                className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none placeholder:text-faint focus:ring-2 focus:ring-servers"
+                                className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                             />
                         </Field>
                     )}

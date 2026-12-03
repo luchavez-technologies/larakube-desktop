@@ -107,12 +107,12 @@ function TelemetryStripSkeleton() {
                 <Card key={i} className="flex flex-col justify-between p-4">
                     <div className="flex items-start justify-between gap-3">
                         <div className="space-y-2">
-                            <div className="h-3.5 w-28 animate-pulse rounded bg-paper" />
-                            <div className="h-7 w-16 animate-pulse rounded bg-paper" />
+                            <div className="h-3.5 w-28 animate-pulse rounded bg-muted/50" />
+                            <div className="h-7 w-16 animate-pulse rounded bg-muted/50" />
                         </div>
-                        <div className="size-11 animate-pulse rounded-xl bg-paper" />
+                        <div className="size-11 animate-pulse rounded-xl bg-muted/50" />
                     </div>
-                    <div className="mt-3 h-3.5 w-36 animate-pulse rounded bg-paper" />
+                    <div className="mt-3 h-3.5 w-36 animate-pulse rounded bg-muted/50" />
                 </Card>
             ))}
         </div>
@@ -125,22 +125,22 @@ function MiniCardGridSkeleton({ count = 4 }: { count?: number }) {
             {Array.from({ length: count }).map((_, i) => (
                 <div
                     key={i}
-                    className="flex flex-col justify-between rounded-xl bg-paper/40 p-4 ring-1 ring-line/70"
+                    className="flex flex-col justify-between rounded-xl bg-muted/40 p-4 ring-1 ring-border/70"
                 >
                     <div className="flex items-start justify-between gap-2.5">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-9 shrink-0 animate-pulse rounded-xl bg-paper" />
+                            <div className="size-9 shrink-0 animate-pulse rounded-xl bg-muted/50" />
                             <div className="space-y-1.5">
-                                <div className="h-4 w-24 animate-pulse rounded bg-paper" />
-                                <div className="h-3 w-16 animate-pulse rounded bg-paper" />
+                                <div className="h-4 w-24 animate-pulse rounded bg-muted/50" />
+                                <div className="h-3 w-16 animate-pulse rounded bg-muted/50" />
                             </div>
                         </div>
-                        <div className="h-5 w-14 animate-pulse rounded-full bg-paper" />
+                        <div className="h-5 w-14 animate-pulse rounded-full bg-muted/50" />
                     </div>
-                    <div className="mt-3 h-7 w-full animate-pulse rounded-lg bg-paper" />
-                    <div className="mt-3 flex items-center justify-between border-t border-line/60 pt-2.5">
-                        <div className="h-3.5 w-20 animate-pulse rounded bg-paper" />
-                        <div className="h-4 w-14 animate-pulse rounded bg-paper" />
+                    <div className="mt-3 h-7 w-full animate-pulse rounded-lg bg-muted/50" />
+                    <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2.5">
+                        <div className="h-3.5 w-20 animate-pulse rounded bg-muted/50" />
+                        <div className="h-4 w-14 animate-pulse rounded bg-muted/50" />
                     </div>
                 </div>
             ))}
@@ -245,7 +245,7 @@ export default function DashboardIndex({
                 <div className="mb-4 flex items-center justify-between gap-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5">
                     <div className="flex min-w-0 items-center gap-2.5">
                         <RotateCw className="size-4 shrink-0 animate-spin text-amber-500" />
-                        <span className="truncate text-xs font-medium text-ink">
+                        <span className="truncate text-xs font-medium text-foreground">
                             {activeRun.label}
                         </span>
                         <StatusPill tone="busy">Running</StatusPill>
@@ -262,7 +262,7 @@ export default function DashboardIndex({
                 <div className="mb-4 flex items-center justify-between gap-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5">
                     <div className="flex min-w-0 items-center gap-2.5">
                         <AlertTriangle className="size-4 shrink-0 text-rose-500" />
-                        <span className="truncate text-xs font-medium text-ink">
+                        <span className="truncate text-xs font-medium text-foreground">
                             Last operation failed: {latestFailedRun.label}
                         </span>
                         <StatusPill tone="bad">Failed</StatusPill>
@@ -280,7 +280,7 @@ export default function DashboardIndex({
                             size="sm"
                             onClick={() => dismissFailedRun(latestFailedRun.id)}
                             aria-label="Dismiss error banner"
-                            className="text-soft hover:text-ink"
+                            className="text-muted-foreground hover:text-foreground"
                         >
                             <X className="size-3.5" />
                             <span>Dismiss</span>
@@ -311,24 +311,24 @@ export default function DashboardIndex({
                         {hideProjects ? (
                             <Link
                                 href={toolsRoute().url}
-                                className="group flex flex-col justify-between rounded-2xl bg-surface p-4 ring-1 ring-line transition-all ring-inset hover:ring-faint"
+                                className="group flex flex-col justify-between rounded-xl bg-card p-4 ring-1 ring-border transition-all ring-inset hover:ring-border"
                             >
                                 <div className="flex items-start justify-between gap-3">
                                     <div>
-                                        <p className="text-xs font-medium text-soft group-hover:text-ink">
+                                        <p className="text-xs font-medium text-muted-foreground group-hover:text-foreground">
                                             Cluster Apps
                                         </p>
-                                        <p className="mt-1 text-2xl font-semibold tracking-tight text-ink">
+                                        <p className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
                                             {stats.installedToolsCount ?? 0}
                                         </p>
                                     </div>
-                                    <div className="flex size-7 items-center justify-center rounded-lg bg-tools/10 text-tools">
+                                    <div className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                         <Store className="size-4" />
                                     </div>
                                 </div>
-                                <div className="mt-3 flex items-center justify-between text-[11px] text-soft">
+                                <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
                                     <span>Active cluster apps</span>
-                                    <span className="inline-flex items-center gap-0.5 font-medium text-brand group-hover:underline">
+                                    <span className="inline-flex items-center gap-0.5 font-medium text-primary group-hover:underline">
                                         Browse apps
                                         <ChevronRight className="size-3" />
                                     </span>
@@ -337,14 +337,14 @@ export default function DashboardIndex({
                         ) : (
                             <Link
                                 href={indexProjects().url}
-                                className="group flex flex-col justify-between rounded-2xl bg-surface p-4 ring-1 ring-line transition-all ring-inset hover:ring-faint"
+                                className="group flex flex-col justify-between rounded-xl bg-card p-4 ring-1 ring-border transition-all ring-inset hover:ring-border"
                             >
                                 <div className="flex items-start justify-between gap-3">
                                     <div>
-                                        <p className="text-xs font-medium text-soft group-hover:text-ink">
+                                        <p className="text-xs font-medium text-muted-foreground group-hover:text-foreground">
                                             Projects & Workspaces
                                         </p>
-                                        <p className="mt-1 text-2xl font-semibold tracking-tight text-ink">
+                                        <p className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
                                             {stats.projectsCount}
                                         </p>
                                     </div>
@@ -364,7 +364,7 @@ export default function DashboardIndex({
                                                 .map((fw) => (
                                                     <div
                                                         key={fw}
-                                                        className="flex size-7 items-center justify-center rounded-lg bg-paper ring-2 ring-surface"
+                                                        className="flex size-7 items-center justify-center rounded-lg bg-muted/50 ring-2 ring-card"
                                                     >
                                                         <FrameworkLogo
                                                             slug={fw}
@@ -375,9 +375,9 @@ export default function DashboardIndex({
                                         </div>
                                     ) : null}
                                 </div>
-                                <div className="mt-3 flex items-center justify-between text-[11px] text-soft">
+                                <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
                                     <span>Active local & cloud apps</span>
-                                    <span className="inline-flex items-center gap-0.5 font-medium text-brand group-hover:underline">
+                                    <span className="inline-flex items-center gap-0.5 font-medium text-primary group-hover:underline">
                                         View all
                                         <ChevronRight className="size-3" />
                                     </span>
@@ -388,22 +388,22 @@ export default function DashboardIndex({
                         {/* 2. Cluster Fleet & Health */}
                         <Link
                             href={indexServers().url}
-                            className="group flex flex-col justify-between rounded-2xl bg-surface p-4 ring-1 ring-line transition-all ring-inset hover:ring-faint"
+                            className="group flex flex-col justify-between rounded-xl bg-card p-4 ring-1 ring-border transition-all ring-inset hover:ring-border"
                         >
                             <div className="flex items-center justify-between gap-3">
                                 <div>
-                                    <p className="text-xs font-medium text-soft group-hover:text-ink">
+                                    <p className="text-xs font-medium text-muted-foreground group-hover:text-foreground">
                                         Cluster Fleet & Health
                                     </p>
                                     <div className="mt-1 flex items-baseline gap-2">
-                                        <p className="text-2xl font-semibold tracking-tight text-ink">
+                                        <p className="text-2xl font-semibold tracking-tight text-foreground">
                                             {stats.readyServersCount}
-                                            <span className="text-sm font-normal text-soft">
+                                            <span className="text-sm font-normal text-muted-foreground">
                                                 /{stats.serversCount}
                                             </span>
                                         </p>
                                         {fleetMetrics && (
-                                            <span className="font-mono text-xs font-medium text-ok">
+                                            <span className="text-xs font-medium text-success">
                                                 {fleetMetrics.fleetHealthScore}%
                                             </span>
                                         )}
@@ -419,13 +419,13 @@ export default function DashboardIndex({
                                     />
                                 )}
                             </div>
-                            <div className="mt-3 flex items-center justify-between text-[11px] text-soft">
+                            <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
                                 <span className="truncate">
                                     {toolsReady
                                         ? 'All core daemons healthy'
                                         : `${stats.missingToolsCount} setup tool(s) needed`}
                                 </span>
-                                <span className="inline-flex shrink-0 items-center gap-0.5 font-medium text-brand group-hover:underline">
+                                <span className="inline-flex shrink-0 items-center gap-0.5 font-medium text-primary group-hover:underline">
                                     Servers
                                     <ChevronRight className="size-3" />
                                 </span>
@@ -433,20 +433,20 @@ export default function DashboardIndex({
                         </Link>
 
                         {/* 3. Deployments & Local Engine */}
-                        <div className="flex flex-col justify-between rounded-2xl bg-surface p-4 ring-1 ring-line ring-inset">
+                        <div className="flex flex-col justify-between rounded-xl bg-card p-4 ring-1 ring-border ring-inset">
                             <div className="flex items-start justify-between gap-3">
                                 <div>
-                                    <p className="text-xs font-medium text-soft">
+                                    <p className="text-xs font-medium text-muted-foreground">
                                         Deployments & Rollouts
                                     </p>
                                     <div className="mt-1 flex items-baseline gap-2">
-                                        <p className="text-2xl font-semibold tracking-tight text-ink">
+                                        <p className="text-2xl font-semibold tracking-tight text-foreground">
                                             {fleetMetrics
                                                 ? `${fleetMetrics.deploySuccessRate}%`
                                                 : '—'}
                                         </p>
                                         {fleetMetrics?.avgDeployDurationSeconds ? (
-                                            <span className="font-mono text-xs text-soft">
+                                            <span className="text-xs text-muted-foreground">
                                                 avg{' '}
                                                 {
                                                     fleetMetrics.avgDeployDurationSeconds
@@ -458,7 +458,7 @@ export default function DashboardIndex({
                                 </div>
                                 {fleetMetrics && (
                                     <div className="flex flex-col items-end gap-1">
-                                        <span className="font-mono text-[10px] text-faint">
+                                        <span className="text-xs text-muted-foreground">
                                             14d deploys
                                         </span>
                                         <Sparkline
@@ -473,27 +473,27 @@ export default function DashboardIndex({
                                     </div>
                                 )}
                             </div>
-                            <div className="mt-3 flex items-center justify-between gap-2 text-[11px]">
-                                <span className="truncate text-soft">
+                            <div className="mt-3 flex items-center justify-between gap-2 text-xs">
+                                <span className="truncate text-muted-foreground">
                                     Local:{' '}
-                                    <strong className="font-medium text-ink">
+                                    <strong className="font-medium text-foreground">
                                         {localCluster.engine}
                                     </strong>
                                 </span>
                                 <span
                                     className={`truncate font-medium ${
                                         localCluster.tone === 'ok'
-                                            ? 'text-ok'
+                                            ? 'text-success'
                                             : localCluster.tone === 'warn'
-                                              ? 'text-warn'
-                                              : 'text-soft'
+                                              ? 'text-warning'
+                                              : 'text-muted-foreground'
                                     }`}
                                 >
                                     {localCluster.status}
                                 </span>
                             </div>
                             {localCluster.asleep && (
-                                <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-soft">
+                                <div className="mt-2 flex items-center justify-between gap-2 text-xs text-muted-foreground">
                                     <span>
                                         WSL stopped it while idle. Local
                                         projects are offline.
@@ -507,13 +507,13 @@ export default function DashboardIndex({
             </Deferred>
 
             {toolsReady !== undefined && !toolsReady && (
-                <div className="mb-6 rounded-xl border border-line bg-paper p-4">
+                <div className="mb-6 rounded-xl border border-border bg-muted/50 p-4">
                     <div className="flex items-center justify-between gap-4">
                         <div>
-                            <p className="text-sm font-medium text-ink">
+                            <p className="text-sm font-medium text-foreground">
                                 Setup prerequisites needed
                             </p>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 {stats?.missingToolsCount} required CLI tools or
                                 runtimes are missing.
                             </p>
@@ -541,18 +541,18 @@ export default function DashboardIndex({
                     <Card>
                         <div className="mb-3.5 flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <h2 className="text-xs font-semibold tracking-[0.06em] text-soft uppercase">
+                                <h2 className="text-sm font-medium text-muted-foreground">
                                     Projects
                                 </h2>
                                 {stats?.projectsCount !== undefined && (
-                                    <span className="rounded-full bg-paper px-2 py-0.5 font-mono text-[11px] font-medium text-soft ring-1 ring-line/60">
+                                    <span className="rounded-full bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border/60">
                                         {stats.projectsCount}
                                     </span>
                                 )}
                             </div>
                             <Link
                                 href={indexProjects().url}
-                                className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline"
+                                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                             >
                                 <span>View all</span>
                                 <ArrowRight className="size-3" />
@@ -564,13 +564,13 @@ export default function DashboardIndex({
                             fallback={<MiniCardGridSkeleton count={4} />}
                         >
                             {!projects || projects.length === 0 ? (
-                                <div className="rounded-xl bg-paper/40 py-8 text-center ring-1 ring-line/60">
-                                    <p className="text-sm text-soft">
+                                <div className="rounded-xl bg-muted/40 py-8 text-center ring-1 ring-border/60">
+                                    <p className="text-sm text-muted-foreground">
                                         No projects registered yet.
                                     </p>
                                     <Link
                                         href={createProject().url}
-                                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline"
+                                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                                     >
                                         <Plus className="size-3.5" />
                                         <span>
@@ -597,18 +597,18 @@ export default function DashboardIndex({
                 <Card>
                     <div className="mb-3.5 flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                            <h2 className="text-xs font-semibold tracking-[0.06em] text-soft uppercase">
+                            <h2 className="text-sm font-medium text-muted-foreground">
                                 Servers & Clusters
                             </h2>
                             {stats?.serversCount !== undefined && (
-                                <span className="rounded-full bg-paper px-2 py-0.5 font-mono text-[11px] font-medium text-soft ring-1 ring-line/60">
+                                <span className="rounded-full bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border/60">
                                     {stats.serversCount}
                                 </span>
                             )}
                         </div>
                         <Link
                             href={indexServers().url}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                         >
                             <span>View all</span>
                             <ArrowRight className="size-3" />
@@ -620,14 +620,14 @@ export default function DashboardIndex({
                         fallback={<MiniCardGridSkeleton count={4} />}
                     >
                         {!servers || servers.length === 0 ? (
-                            <div className="rounded-xl bg-paper/40 py-8 text-center ring-1 ring-line/60">
-                                <p className="text-sm text-soft">
+                            <div className="rounded-xl bg-muted/40 py-8 text-center ring-1 ring-border/60">
+                                <p className="text-sm text-muted-foreground">
                                     No servers provisioned yet.
                                 </p>
                                 <Link
                                     href={createServer().url}
                                     prefetch
-                                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline"
+                                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                                 >
                                     <Plus className="size-3.5" />
                                     <span>Create a server with OpenTofu</span>
@@ -674,25 +674,25 @@ function DashboardProjectMiniCard({
     const displayPath = shortenPath(project.path, home);
 
     return (
-        <div className="group flex flex-col justify-between rounded-xl bg-paper/35 p-3.5 ring-1 ring-line/80 transition-all hover:bg-paper/60 hover:ring-faint">
+        <div className="group flex flex-col justify-between rounded-xl bg-muted/35 p-3.5 ring-1 ring-border/80 transition-all hover:bg-muted/60 hover:ring-border">
             <div>
                 {/* Header: Framework Logo, Project Name, Group */}
                 <div className="flex items-start justify-between gap-2.5">
                     <div className="flex min-w-0 items-center gap-2.5">
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface p-1.5 shadow-2xs ring-1 ring-line/70">
+                        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card p-1.5 shadow-2xs ring-1 ring-border/70">
                             <FrameworkLogo slug={frameworkSlug} size="sm" />
                         </div>
                         <div className="min-w-0">
                             <div className="flex items-center gap-1.5 truncate">
                                 <Link
                                     href={showProject(project.id).url}
-                                    className="truncate text-sm font-semibold text-ink transition-colors group-hover:text-brand hover:underline"
+                                    className="truncate text-sm font-semibold text-foreground transition-colors group-hover:text-primary hover:underline"
                                     title={project.name}
                                 >
                                     {project.name}
                                 </Link>
                                 {project.group && (
-                                    <span className="inline-flex shrink-0 items-center gap-1 rounded bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium text-brand">
+                                    <span className="inline-flex shrink-0 items-center gap-1 rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary">
                                         <FolderTree className="size-2.5" />
                                         <span className="max-w-[70px] truncate">
                                             {project.group}
@@ -700,7 +700,7 @@ function DashboardProjectMiniCard({
                                     </span>
                                 )}
                             </div>
-                            <span className="block truncate text-[11px] text-soft">
+                            <span className="block truncate text-xs text-muted-foreground">
                                 {resolveFrameworkLabel(frameworkSlug)}
                             </span>
                         </div>
@@ -709,14 +709,14 @@ function DashboardProjectMiniCard({
 
                 {/* Host Preview Strip or Shortened Path */}
                 {effectiveHost ? (
-                    <div className="mt-3 flex items-center justify-between gap-1.5 rounded-lg bg-surface/90 px-2.5 py-1.5 ring-1 ring-line/60">
-                        <div className="flex min-w-0 items-center gap-1.5 truncate font-mono text-[11px] font-medium text-ink">
-                            <Globe className="size-3 shrink-0 text-brand" />
+                    <div className="mt-3 flex items-center justify-between gap-1.5 rounded-lg bg-card/90 px-2.5 py-1.5 ring-1 ring-border/60">
+                        <div className="flex min-w-0 items-center gap-1.5 truncate font-mono text-xs font-medium text-foreground">
+                            <Globe className="size-3 shrink-0 text-primary" />
                             <a
                                 href={`https://${effectiveHost}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="truncate hover:text-brand hover:underline"
+                                className="truncate hover:text-primary hover:underline"
                                 title={`Open https://${effectiveHost}`}
                             >
                                 https://{effectiveHost}
@@ -732,7 +732,7 @@ function DashboardProjectMiniCard({
                                 href={`https://${effectiveHost}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="rounded p-1 text-soft transition hover:bg-paper hover:text-ink"
+                                className="rounded p-1 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                                 title="Open in browser"
                             >
                                 <ExternalLink className="size-3" />
@@ -740,9 +740,9 @@ function DashboardProjectMiniCard({
                         </div>
                     </div>
                 ) : (
-                    <div className="mt-3 flex items-center justify-between gap-1.5 rounded-lg bg-surface/60 px-2.5 py-1.5 font-mono text-[11px] text-faint ring-1 ring-line/50">
+                    <div className="mt-3 flex items-center justify-between gap-1.5 rounded-lg bg-card/60 px-2.5 py-1.5 font-mono text-xs text-muted-foreground ring-1 ring-border/50">
                         <div className="flex min-w-0 items-center gap-1.5 truncate">
-                            <Folder className="size-3 shrink-0 text-faint" />
+                            <Folder className="size-3 shrink-0 text-muted-foreground" />
                             <span className="truncate" title={project.path}>
                                 {displayPath}
                             </span>
@@ -753,7 +753,7 @@ function DashboardProjectMiniCard({
                             copiedLabel=""
                             size="xs"
                             variant="ghost"
-                            className="h-4 w-4 shrink-0 p-0 text-faint hover:text-ink"
+                            className="h-4 w-4 shrink-0 p-0 text-muted-foreground hover:text-foreground"
                             title="Copy path"
                         />
                     </div>
@@ -768,7 +768,7 @@ function DashboardProjectMiniCard({
                         {serverDisplay && (
                             <Link
                                 href={showServer(serverDisplay).url}
-                                className="inline-flex items-center gap-1 rounded-md bg-surface px-1.5 py-0.5 font-mono text-[10px] font-medium text-soft ring-1 ring-line/60 hover:text-brand"
+                                className="inline-flex items-center gap-1 rounded-md bg-card px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground ring-1 ring-border/60 hover:text-primary"
                                 title={`Target Server: ${serverDisplay}`}
                             >
                                 <ProviderLogo
@@ -783,28 +783,28 @@ function DashboardProjectMiniCard({
                         )}
                         {project.database && (
                             <span
-                                className="inline-flex items-center gap-1 rounded-md bg-surface px-1.5 py-0.5 text-[10px] font-medium text-soft capitalize ring-1 ring-line/60"
+                                className="inline-flex items-center gap-1 rounded-md bg-card px-1.5 py-0.5 text-xs font-medium text-muted-foreground capitalize ring-1 ring-border/60"
                                 title={`Database: ${project.database}`}
                             >
-                                <Database className="size-2.5 text-faint" />
+                                <Database className="size-2.5 text-muted-foreground" />
                                 {project.database}
                             </span>
                         )}
                         {project.cacheDriver && (
                             <span
-                                className="inline-flex items-center gap-1 rounded-md bg-surface px-1.5 py-0.5 text-[10px] font-medium text-soft capitalize ring-1 ring-line/60"
+                                className="inline-flex items-center gap-1 rounded-md bg-card px-1.5 py-0.5 text-xs font-medium text-muted-foreground capitalize ring-1 ring-border/60"
                                 title={`Cache: ${project.cacheDriver}`}
                             >
-                                <Zap className="size-2.5 text-faint" />
+                                <Zap className="size-2.5 text-muted-foreground" />
                                 {project.cacheDriver}
                             </span>
                         )}
                         {project.objectStorage && (
                             <span
-                                className="inline-flex items-center gap-1 rounded-md bg-surface px-1.5 py-0.5 text-[10px] font-medium text-soft capitalize ring-1 ring-line/60"
+                                className="inline-flex items-center gap-1 rounded-md bg-card px-1.5 py-0.5 text-xs font-medium text-muted-foreground capitalize ring-1 ring-border/60"
                                 title={`Storage: ${project.objectStorage}`}
                             >
-                                <HardDrive className="size-2.5 text-faint" />
+                                <HardDrive className="size-2.5 text-muted-foreground" />
                                 {project.objectStorage}
                             </span>
                         )}
@@ -813,16 +813,16 @@ function DashboardProjectMiniCard({
             </div>
 
             {/* Footer */}
-            <div className="mt-3 flex items-center justify-between border-t border-line/60 pt-2.5">
+            <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2.5">
                 <span
-                    className="truncate font-mono text-[10px] text-faint"
+                    className="truncate font-mono text-xs text-muted-foreground"
                     title={project.path}
                 >
                     {effectiveHost ? displayPath : 'Local workspace'}
                 </span>
                 <Link
                     href={showProject(project.id).url}
-                    className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand hover:underline"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary hover:underline"
                 >
                     <span>Manage</span>
                     <ChevronRight className="size-3.5" />
@@ -838,11 +838,11 @@ function DashboardServerMiniCard({ server }: { server: Server }) {
     const endpoint = serverEndpointLabel(server);
 
     return (
-        <div className="group flex flex-col justify-between rounded-xl bg-paper/35 p-3.5 ring-1 ring-line/80 transition-all hover:bg-paper/60 hover:ring-faint">
+        <div className="group flex flex-col justify-between rounded-xl bg-muted/35 p-3.5 ring-1 ring-border/80 transition-all hover:bg-muted/60 hover:ring-border">
             <div>
                 <div className="flex items-start justify-between gap-2.5">
                     <div className="flex min-w-0 items-center gap-2.5">
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface p-1.5 shadow-2xs ring-1 ring-line/70">
+                        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card p-1.5 shadow-2xs ring-1 ring-border/70">
                             <ProviderLogo
                                 provider={server.provider}
                                 size="sm"
@@ -851,12 +851,12 @@ function DashboardServerMiniCard({ server }: { server: Server }) {
                         <div className="min-w-0">
                             <Link
                                 href={showServer(server.name).url}
-                                className="block truncate text-sm font-semibold text-ink transition-colors group-hover:text-brand hover:underline"
+                                className="block truncate text-sm font-semibold text-foreground transition-colors group-hover:text-primary hover:underline"
                                 title={server.name}
                             >
                                 {server.name}
                             </Link>
-                            <div className="mt-0.5 truncate font-mono text-[11px] text-faint">
+                            <div className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
                                 {server.ip ? (
                                     <Redactable value={server.ip} kind="ip" />
                                 ) : (
@@ -869,29 +869,29 @@ function DashboardServerMiniCard({ server }: { server: Server }) {
                 </div>
 
                 {/* Provider, Region, Kind, and Active Badges */}
-                <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] text-soft">
+                <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                     <span className="font-medium">
                         {providerLabels[server.provider] ??
                             server.provider.toUpperCase()}
                     </span>
                     {server.region && <span>· {server.region}</span>}
                     {server.kind === 'managed' && (
-                        <span className="rounded bg-brand/10 px-1.5 py-0.5 text-[10px] font-semibold text-brand">
+                        <span className="rounded bg-primary/10 px-1.5 py-0.5 text-xs font-semibold text-primary">
                             Managed
                         </span>
                     )}
                     {server.kind === 'vps' && (
-                        <span className="rounded bg-badge px-1.5 py-0.5 text-[10px] font-semibold text-soft">
+                        <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
                             VPS
                         </span>
                     )}
                     {server.kind === 'discovered' && (
-                        <span className="rounded bg-badge px-1.5 py-0.5 text-[10px] font-semibold text-soft">
+                        <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
                             {isLocal ? 'Local' : 'Discovered'}
                         </span>
                     )}
                     {server.isCurrent && (
-                        <span className="rounded bg-ok-tint px-1.5 py-0.5 text-[10px] font-semibold text-ok">
+                        <span className="rounded bg-success-soft px-1.5 py-0.5 text-xs font-semibold text-success">
                             Active
                         </span>
                     )}
@@ -903,17 +903,17 @@ function DashboardServerMiniCard({ server }: { server: Server }) {
                         {server.domains.slice(0, 3).map((d) => (
                             <span
                                 key={d.domain}
-                                className="inline-flex items-center gap-1 rounded-md bg-surface px-2 py-0.5 font-mono text-[10px] font-medium text-ink ring-1 ring-line/60"
+                                className="inline-flex items-center gap-1 rounded-md bg-card px-2 py-0.5 font-mono text-xs font-medium text-foreground ring-1 ring-border/60"
                                 title={`${d.domain}${d.dnsProvider ? ` (${d.dnsProvider})` : ''}`}
                             >
-                                <Globe className="size-2.5 shrink-0 text-brand" />
+                                <Globe className="size-2.5 shrink-0 text-primary" />
                                 <span className="max-w-[130px] truncate">
                                     {d.domain}
                                 </span>
                             </span>
                         ))}
                         {server.domains.length > 3 && (
-                            <span className="text-[10px] text-faint">
+                            <span className="text-xs text-muted-foreground">
                                 +{server.domains.length - 3} more
                             </span>
                         )}
@@ -922,19 +922,19 @@ function DashboardServerMiniCard({ server }: { server: Server }) {
             </div>
 
             {/* Footer: View Link */}
-            <div className="mt-3 flex items-center justify-between border-t border-line/60 pt-2.5">
+            <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2.5">
                 {isLocal ? (
-                    <span className="text-[11px] text-faint">
+                    <span className="text-xs text-muted-foreground">
                         Local dev cluster
                     </span>
                 ) : (
-                    <span className="text-[11px] text-faint">
+                    <span className="text-xs text-muted-foreground">
                         Cloud cluster
                     </span>
                 )}
                 <Link
                     href={showServer(server.name).url}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                 >
                     <span>View</span>
                     <ChevronRight className="size-3.5" />

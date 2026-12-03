@@ -49,10 +49,10 @@ export default function ServiceCard({
     return (
         <section
             className={cn(
-                'flex h-full flex-col rounded-2xl p-5 ring-1 transition ring-inset',
+                'flex h-full flex-col rounded-xl p-5 ring-1 transition ring-inset',
                 highlighted
                     ? 'bg-emerald-500/5 ring-emerald-500/30'
-                    : 'bg-surface ring-line hover:ring-brand/40',
+                    : 'bg-card ring-border hover:ring-primary/40',
                 className,
             )}
         >
@@ -64,17 +64,17 @@ export default function ServiceCard({
                         </span>
                         <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                                <h3 className="text-sm font-semibold text-ink">
+                                <h3 className="text-sm font-semibold text-foreground">
                                     {title}
                                 </h3>
                                 {tag && (
-                                    <span className="rounded bg-paper px-1.5 py-0.5 text-[10px] font-medium tracking-wider text-soft uppercase ring-1 ring-line/60">
+                                    <span className="rounded bg-muted/50 px-1.5 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border/60">
                                         {tag}
                                     </span>
                                 )}
                             </div>
                             {subtitle && (
-                                <p className="mt-0.5 text-xs text-soft">
+                                <p className="mt-0.5 text-xs text-muted-foreground">
                                     {subtitle}
                                 </p>
                             )}
@@ -88,7 +88,7 @@ export default function ServiceCard({
                 {children && <div className="mt-4">{children}</div>}
 
                 {rows.length > 0 && (
-                    <div className="mt-4 space-y-2 rounded-xl bg-paper/60 p-3 ring-1 ring-line/70">
+                    <div className="mt-4 space-y-2 rounded-xl bg-muted/60 p-3 ring-1 ring-border/70">
                         {rows.map((row, index) => (
                             <div key={index} className="min-w-0">
                                 {row}
@@ -99,7 +99,7 @@ export default function ServiceCard({
             </div>
 
             {(links || actions) && (
-                <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-3">
+                <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
                     <div className="flex flex-wrap items-center gap-1">
                         {links}
                     </div>

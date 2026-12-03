@@ -126,8 +126,8 @@ export default function ToolSides({
                     {bundled === undefined ? (
                         <BundledToolsSkeleton />
                     ) : bundled?.asleep ? (
-                        <div className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-paper px-3 py-2.5 ring-1 ring-line ring-inset">
-                            <p className="text-xs text-soft">
+                        <div className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-muted/50 px-3 py-2.5 ring-1 ring-border ring-inset">
+                            <p className="text-xs text-muted-foreground">
                                 LaraKube Linux is asleep. Wake it to see the
                                 tools that come with it.
                             </p>
@@ -135,10 +135,10 @@ export default function ToolSides({
                         </div>
                     ) : bundledTools.length > 0 ? (
                         <div className="mt-4">
-                            <p className="mb-1 text-xs font-medium tracking-wide text-soft uppercase">
+                            <p className="mb-1 text-xs font-medium text-muted-foreground">
                                 Included in LaraKube Linux
                             </p>
-                            <p className="mb-1 text-xs text-soft">
+                            <p className="mb-1 text-xs text-muted-foreground">
                                 Updating LaraKube Linux updates these.
                             </p>
                             {bundledTools.map(([name, version]) => (
@@ -200,9 +200,9 @@ function AlsoOnWindows({ slug, refresh }: { slug: string; refresh: number }) {
 function BundledToolsSkeleton() {
     return (
         <div className="mt-4 space-y-2" aria-hidden>
-            <div className="h-3 w-40 animate-pulse rounded bg-paper" />
-            <div className="h-8 animate-pulse rounded bg-paper" />
-            <div className="h-8 animate-pulse rounded bg-paper" />
+            <div className="h-3 w-40 animate-pulse rounded bg-muted/50" />
+            <div className="h-8 animate-pulse rounded bg-muted/50" />
+            <div className="h-8 animate-pulse rounded bg-muted/50" />
         </div>
     );
 }

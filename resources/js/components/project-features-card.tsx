@@ -299,7 +299,7 @@ export default function ProjectFeaturesCard({
         <Card
             label="Workload Features & Workers"
             action={
-                <span className="font-mono text-[11px] text-soft">
+                <span className="text-xs text-muted-foreground">
                     {activeFeatureIds.length} configured
                 </span>
             }
@@ -308,13 +308,13 @@ export default function ProjectFeaturesCard({
                 {/* Active Features */}
                 <div>
                     <div className="mb-2 flex items-center justify-between text-xs">
-                        <span className="font-semibold text-ink">
+                        <span className="font-semibold text-foreground">
                             Active Features
                         </span>
                     </div>
 
                     {activeFeatureIds.length === 0 ? (
-                        <div className="rounded-xl border border-dashed border-line bg-paper/30 p-3 text-center text-xs text-soft">
+                        <div className="rounded-xl border border-dashed border-border bg-muted/30 p-3 text-center text-xs text-muted-foreground">
                             No workload worker features configured yet. Click a
                             preset below to add one.
                         </div>
@@ -326,26 +326,26 @@ export default function ProjectFeaturesCard({
                                 return (
                                     <div
                                         key={feature.id}
-                                        className="flex items-start justify-between gap-2.5 rounded-xl border border-line bg-surface p-2.5 shadow-2xs"
+                                        className="flex items-start justify-between gap-2.5 rounded-xl border border-border bg-card p-2.5 shadow-2xs"
                                     >
                                         <div className="flex min-w-0 items-start gap-2.5">
-                                            <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                                            <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                                 <Icon className="size-3.5" />
                                             </span>
                                             <div className="min-w-0">
                                                 <div className="flex items-center gap-1.5">
-                                                    <span className="text-xs font-semibold text-ink">
+                                                    <span className="text-xs font-semibold text-foreground">
                                                         {feature.label}
                                                     </span>
                                                     {podStatus.state ===
                                                         'running' && (
-                                                        <span className="py-0.2 inline-flex items-center gap-1 rounded bg-ok-tint px-1.5 font-mono text-[10px] font-medium text-ok dark:bg-emerald-500/15 dark:text-emerald-400">
+                                                        <span className="py-0.2 inline-flex items-center gap-1 rounded bg-success-soft px-1.5 text-xs font-medium text-success dark:bg-emerald-500/15 dark:text-emerald-400">
                                                             {podStatus.label}
                                                         </span>
                                                     )}
                                                     {podStatus.state ===
                                                         'failing' && (
-                                                        <span className="py-0.2 inline-flex items-center gap-1 rounded bg-accent-tint px-1.5 font-mono text-[10px] font-medium text-accent">
+                                                        <span className="py-0.2 inline-flex items-center gap-1 rounded bg-destructive/10 px-1.5 text-xs font-medium text-destructive">
                                                             {podStatus.label}
                                                         </span>
                                                     )}
@@ -353,12 +353,12 @@ export default function ProjectFeaturesCard({
                                                         'configured' ||
                                                         podStatus.state ===
                                                             'pending') && (
-                                                        <span className="py-0.2 inline-flex items-center gap-1 rounded bg-line/60 px-1.5 font-mono text-[10px] text-soft">
+                                                        <span className="py-0.2 inline-flex items-center gap-1 rounded bg-border/60 px-1.5 text-xs text-muted-foreground">
                                                             {podStatus.label}
                                                         </span>
                                                     )}
                                                 </div>
-                                                <div className="truncate text-[11px] leading-tight text-soft">
+                                                <div className="truncate text-xs leading-tight text-muted-foreground">
                                                     {feature.description}
                                                 </div>
                                             </div>
@@ -369,7 +369,7 @@ export default function ProjectFeaturesCard({
                                             onClick={() =>
                                                 setFeatureToRemove(feature)
                                             }
-                                            className="rounded p-1 text-soft transition hover:bg-accent-tint hover:text-accent disabled:opacity-50"
+                                            className="rounded p-1 text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
                                             title={`Remove ${feature.label}`}
                                         >
                                             <X className="size-3.5" />
@@ -383,19 +383,19 @@ export default function ProjectFeaturesCard({
                                 return (
                                     <div
                                         key={id}
-                                        className="flex items-center justify-between gap-2.5 rounded-xl border border-line bg-surface p-2.5 shadow-2xs"
+                                        className="flex items-center justify-between gap-2.5 rounded-xl border border-border bg-card p-2.5 shadow-2xs"
                                     >
                                         <div className="flex items-center gap-1.5">
-                                            <span className="text-xs font-semibold text-ink">
+                                            <span className="text-xs font-semibold text-foreground">
                                                 {id}
                                             </span>
                                             {podStatus.state === 'running' && (
-                                                <span className="py-0.2 inline-flex items-center gap-1 rounded bg-ok-tint px-1.5 font-mono text-[10px] font-medium text-ok dark:bg-emerald-500/15 dark:text-emerald-400">
+                                                <span className="py-0.2 inline-flex items-center gap-1 rounded bg-success-soft px-1.5 text-xs font-medium text-success dark:bg-emerald-500/15 dark:text-emerald-400">
                                                     {podStatus.label}
                                                 </span>
                                             )}
                                             {podStatus.state === 'failing' && (
-                                                <span className="py-0.2 inline-flex items-center gap-1 rounded bg-accent-tint px-1.5 font-mono text-[10px] font-medium text-accent">
+                                                <span className="py-0.2 inline-flex items-center gap-1 rounded bg-destructive/10 px-1.5 text-xs font-medium text-destructive">
                                                     {podStatus.label}
                                                 </span>
                                             )}
@@ -403,7 +403,7 @@ export default function ProjectFeaturesCard({
                                                 'configured' ||
                                                 podStatus.state ===
                                                     'pending') && (
-                                                <span className="py-0.2 inline-flex items-center gap-1 rounded bg-line/60 px-1.5 font-mono text-[10px] text-soft">
+                                                <span className="py-0.2 inline-flex items-center gap-1 rounded bg-border/60 px-1.5 text-xs text-muted-foreground">
                                                     {podStatus.label}
                                                 </span>
                                             )}
@@ -420,7 +420,7 @@ export default function ProjectFeaturesCard({
                                                     icon: Layers,
                                                 })
                                             }
-                                            className="rounded p-1 text-soft transition hover:bg-accent-tint hover:text-accent disabled:opacity-50"
+                                            className="rounded p-1 text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
                                             title={`Remove ${id}`}
                                         >
                                             <X className="size-3.5" />
@@ -435,8 +435,8 @@ export default function ProjectFeaturesCard({
                 {/* Quick Add Presets */}
                 {inactiveFeatures.length > 0 && (
                     <div>
-                        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-ink">
-                            <Sparkles className="size-3.5 text-brand" />
+                        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-foreground">
+                            <Sparkles className="size-3.5 text-primary" />
                             <span>Quick Add Presets</span>
                         </div>
                         <div className="flex flex-wrap gap-1.5">
@@ -446,10 +446,10 @@ export default function ProjectFeaturesCard({
                                     type="button"
                                     disabled={submitting}
                                     onClick={() => setFeatureToAdd(feature)}
-                                    className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-line bg-paper/60 px-2.5 py-1 text-xs font-medium text-ink transition hover:border-brand/40 hover:bg-brand/5 hover:text-brand disabled:opacity-50"
+                                    className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary disabled:opacity-50"
                                     title={`Add ${feature.label}: ${feature.description}`}
                                 >
-                                    <Plus className="size-3 text-soft" />
+                                    <Plus className="size-3 text-muted-foreground" />
                                     <span>{feature.label}</span>
                                 </button>
                             ))}
@@ -458,8 +458,8 @@ export default function ProjectFeaturesCard({
                 )}
 
                 {/* Sync notice & Rebuild action */}
-                <div className="flex flex-col gap-2 rounded-xl border border-line bg-paper/50 p-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-[11px] leading-relaxed text-soft">
+                <div className="flex flex-col gap-2 rounded-xl border border-border bg-muted/50 p-3 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                         {currentEnv.name === 'local'
                             ? 'Workload manifests are auto-healed on save. Run Rebuild / Up to start or update pods in your cluster.'
                             : `Workload manifests are auto-healed on save. Changes reach ${currentEnv.name} on its next deploy.`}
@@ -477,7 +477,7 @@ export default function ProjectFeaturesCard({
                             >
                                 <RotateCw
                                     className={cn(
-                                        'size-3.5 text-brand',
+                                        'size-3.5 text-primary',
                                         reloading && 'animate-spin',
                                     )}
                                 />
@@ -499,7 +499,7 @@ export default function ProjectFeaturesCard({
                             >
                                 <RotateCw
                                     className={cn(
-                                        'size-3.5 text-brand',
+                                        'size-3.5 text-primary',
                                         rebuilding && 'animate-spin',
                                     )}
                                 />
@@ -517,21 +517,21 @@ export default function ProjectFeaturesCard({
             {/* Confirmation Modal for Adding Feature */}
             {featureToAdd && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl">
+                    <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl">
                         <div className="flex items-start gap-3.5">
-                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20">
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
                                 <Plus className="size-5" />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <h3 className="text-base font-semibold text-ink">
+                                <h3 className="text-base font-semibold text-foreground">
                                     Add {featureToAdd.label} Workload?
                                 </h3>
-                                <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                                     Adding {featureToAdd.label} will update your
                                     blueprint and auto-heal its Kubernetes
                                     deployment manifest.
                                 </p>
-                                <div className="mt-3 rounded-lg border border-warn/30 bg-warn-tint/60 p-2.5 text-xs font-medium text-ink">
+                                <div className="mt-3 rounded-lg border border-warning/30 bg-warning-soft/60 p-2.5 text-xs font-medium text-foreground">
                                     A project Rebuild / Up is needed for the new
                                     workload pod to start running.
                                 </div>
@@ -576,21 +576,21 @@ export default function ProjectFeaturesCard({
             {/* Confirmation Modal for Removing Feature */}
             {featureToRemove && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl">
+                    <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl">
                         <div className="flex items-start gap-3.5">
                             <div className="bg-danger/10 text-danger ring-danger/20 flex size-10 shrink-0 items-center justify-center rounded-xl ring-1">
                                 <Trash2 className="size-5" />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <h3 className="text-base font-semibold text-ink">
+                                <h3 className="text-base font-semibold text-foreground">
                                     Remove {featureToRemove.label}?
                                 </h3>
-                                <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                                     This removes the {featureToRemove.label}{' '}
                                     workload from your project configuration and
                                     prunes its Kubernetes deployment manifest.
                                 </p>
-                                <div className="mt-3 rounded-lg border border-warn/30 bg-warn-tint/60 p-2.5 text-xs font-medium text-ink">
+                                <div className="mt-3 rounded-lg border border-warning/30 bg-warning-soft/60 p-2.5 text-xs font-medium text-foreground">
                                     Run Rebuild / Up after removing to terminate
                                     any active pods in the cluster.
                                 </div>

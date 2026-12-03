@@ -154,15 +154,15 @@ function RadialGaugeMini({
     const offset = c - (safe / 100) * c;
     const strokeColor =
         safe >= 85
-            ? 'stroke-accent'
+            ? 'stroke-destructive'
             : safe >= 70
-              ? 'stroke-warn'
+              ? 'stroke-warning'
               : color === 'brand'
-                ? 'stroke-brand'
-                : 'stroke-tools';
+                ? 'stroke-primary'
+                : 'stroke-primary';
 
     return (
-        <div className="flex flex-1 items-center gap-2.5 rounded-lg border border-line bg-surface p-2 shadow-2xs">
+        <div className="flex flex-1 items-center gap-2.5 rounded-lg border border-border bg-card p-2 shadow-2xs">
             <div className="relative size-9.5 shrink-0">
                 <svg className="size-full -rotate-90" viewBox="0 0 38 38">
                     <circle
@@ -170,7 +170,7 @@ function RadialGaugeMini({
                         cy="19"
                         r={r}
                         fill="transparent"
-                        className="stroke-badge"
+                        className="stroke-muted"
                         strokeWidth="3.5"
                     />
                     <circle
@@ -188,15 +188,15 @@ function RadialGaugeMini({
                         strokeLinecap="round"
                     />
                 </svg>
-                <div className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-ink">
+                <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-foreground">
                     {safe}%
                 </div>
             </div>
             <div className="flex flex-col truncate">
-                <span className="text-[10px] font-semibold tracking-wider text-soft uppercase">
+                <span className="text-xs font-medium text-muted-foreground">
                     {label}
                 </span>
-                <span className="truncate text-[9px] font-medium text-faint">
+                <span className="truncate text-xs font-medium text-muted-foreground">
                     {safe >= 80
                         ? 'Heavy Load'
                         : safe >= 50
@@ -392,17 +392,17 @@ export default function TrayIndex(initialProps: TrayProps) {
         <TrayLayout title="LaraKube Control Center">
             <div className="flex h-full flex-col justify-between">
                 {/* Header */}
-                <div className="border-b border-line bg-paper/60 px-3.5 py-2.5 backdrop-blur-xs">
+                <div className="border-b border-border bg-muted/60 px-3.5 py-2.5 backdrop-blur-xs">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                            <span className="flex size-5.5 items-center justify-center rounded-md bg-accent text-[10px] font-bold text-white shadow-xs">
+                            <span className="flex size-5.5 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground shadow-xs">
                                 LK
                             </span>
                             <div>
-                                <h1 className="text-xs leading-tight font-semibold tracking-tight text-ink">
+                                <h1 className="text-xs leading-tight font-semibold tracking-tight text-foreground">
                                     LaraKube Control Center
                                 </h1>
-                                <p className="text-[10px] text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     {activeTab === 'projects'
                                         ? `${(data.localProjects ?? []).length} registered project${(data.localProjects ?? []).length === 1 ? '' : 's'}`
                                         : activeServer
@@ -418,13 +418,13 @@ export default function TrayIndex(initialProps: TrayProps) {
                                 onClick={() => void refreshData()}
                                 disabled={refreshing}
                                 title="Refresh telemetry"
-                                className="inline-flex size-6 items-center justify-center rounded-md text-soft transition hover:bg-badge hover:text-ink disabled:opacity-40"
+                                className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:opacity-40"
                             >
                                 <RefreshCw
                                     className={cn(
                                         'size-3',
                                         refreshing &&
-                                            'animate-spin text-accent',
+                                            'animate-spin text-destructive',
                                     )}
                                 />
                             </button>
@@ -432,7 +432,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                 type="button"
                                 onClick={() => void openMainWindow()}
                                 title="Open main window"
-                                className="inline-flex size-6 items-center justify-center rounded-md text-soft transition hover:bg-badge hover:text-ink"
+                                className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
                             >
                                 <Maximize2 className="size-3" />
                             </button>
@@ -440,26 +440,26 @@ export default function TrayIndex(initialProps: TrayProps) {
                     </div>
 
                     {/* Segmented Tab Switcher */}
-                    <div className="mt-2.5 flex items-center rounded-lg bg-badge p-0.5 text-xs">
+                    <div className="mt-2.5 flex items-center rounded-lg bg-muted p-0.5 text-xs">
                         <button
                             type="button"
                             onClick={() => handleTabChange('projects')}
                             className={cn(
-                                'flex flex-1 items-center justify-center gap-1.5 rounded-md py-1 text-[11px] font-medium transition',
+                                'flex flex-1 items-center justify-center gap-1.5 rounded-md py-1 text-xs font-medium transition',
                                 activeTab === 'projects'
-                                    ? 'bg-surface font-semibold text-ink shadow-2xs'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-card font-semibold text-foreground shadow-2xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
-                            <FolderGit2 className="size-3 text-brand" />
+                            <FolderGit2 className="size-3 text-primary" />
                             <span>Projects</span>
                             {(data.localProjects ?? []).length > 0 && (
                                 <span
                                     className={cn(
-                                        'py-0.2 ml-0.5 rounded-full px-1.5 font-mono text-[9px] leading-tight',
+                                        'py-0.2 ml-0.5 rounded-full px-1.5 font-mono text-xs leading-tight',
                                         data.hasRunningLocal
-                                            ? 'bg-ok/15 font-semibold text-ok'
-                                            : 'bg-paper text-soft',
+                                            ? 'bg-success/15 font-semibold text-success'
+                                            : 'bg-muted/50 text-muted-foreground',
                                     )}
                                 >
                                     {(data.localProjects ?? []).length}
@@ -470,16 +470,16 @@ export default function TrayIndex(initialProps: TrayProps) {
                             type="button"
                             onClick={() => handleTabChange('clusters')}
                             className={cn(
-                                'flex flex-1 items-center justify-center gap-1.5 rounded-md py-1 text-[11px] font-medium transition',
+                                'flex flex-1 items-center justify-center gap-1.5 rounded-md py-1 text-xs font-medium transition',
                                 activeTab === 'clusters'
-                                    ? 'bg-surface font-semibold text-ink shadow-2xs'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-card font-semibold text-foreground shadow-2xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
-                            <Server className="size-3 text-tools" />
+                            <Server className="size-3 text-primary" />
                             <span>Clusters</span>
                             {data.servers.length > 0 && (
-                                <span className="py-0.2 ml-0.5 rounded-full bg-paper px-1.5 font-mono text-[9px] leading-tight text-soft">
+                                <span className="py-0.2 ml-0.5 rounded-full bg-muted/50 px-1.5 text-xs leading-tight text-muted-foreground">
                                     {data.servers.length}
                                 </span>
                             )}
@@ -496,7 +496,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-75" />
                                             <span className="relative inline-flex size-2 rounded-full bg-amber-500" />
                                         </span>
-                                        <span className="text-[11px] font-medium">
+                                        <span className="text-xs font-medium">
                                             {runningLocalCount} local workload
                                             {runningLocalCount === 1
                                                 ? ''
@@ -509,19 +509,19 @@ export default function TrayIndex(initialProps: TrayProps) {
                                         onClick={stopLocalFleet}
                                         disabled={actionPending}
                                         title="Stop all local workloads to cool down laptop fans"
-                                        className="inline-flex items-center gap-1 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 hover:bg-amber-500/30 dark:text-amber-300"
+                                        className="inline-flex items-center gap-1 rounded bg-amber-500/20 px-1.5 py-0.5 text-xs font-semibold text-amber-700 hover:bg-amber-500/30 dark:text-amber-300"
                                     >
                                         <PowerOff className="size-2.5" /> Stop
                                         All
                                     </button>
                                 </div>
                             ) : (
-                                <div className="flex items-center justify-between rounded-lg border border-line bg-surface/50 px-2.5 py-1 text-[11px] text-soft">
+                                <div className="flex items-center justify-between rounded-lg border border-border bg-card/50 px-2.5 py-1 text-xs text-muted-foreground">
                                     <span className="flex items-center gap-1.5">
-                                        <span className="size-1.5 rounded-full bg-ok" />
+                                        <span className="size-1.5 rounded-full bg-success" />
                                         <span>Local workloads idle</span>
                                     </span>
-                                    <span className="text-[10px] text-faint">
+                                    <span className="text-xs text-muted-foreground">
                                         Fans quiet
                                     </span>
                                 </div>
@@ -538,7 +538,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                     onClick={() =>
                                         setServerMenuOpen((prev) => !prev)
                                     }
-                                    className="mt-2 flex w-full items-center justify-between rounded-lg border border-line bg-surface/80 px-2.5 py-1.5 text-left text-xs transition hover:bg-surface"
+                                    className="mt-2 flex w-full items-center justify-between rounded-lg border border-border bg-card/80 px-2.5 py-1.5 text-left text-xs transition hover:bg-card"
                                 >
                                     <div className="flex items-center gap-2 overflow-hidden">
                                         <ProviderLogo
@@ -546,10 +546,10 @@ export default function TrayIndex(initialProps: TrayProps) {
                                             size="xs"
                                         />
                                         <div className="truncate">
-                                            <span className="truncate font-medium text-ink">
+                                            <span className="truncate font-medium text-foreground">
                                                 {activeServer.name}
                                             </span>
-                                            <span className="ml-1.5 text-[10px] text-soft">
+                                            <span className="ml-1.5 text-xs text-muted-foreground">
                                                 {activeServer.isLocal
                                                     ? 'Local k3d'
                                                     : activeServer.role}
@@ -557,25 +557,25 @@ export default function TrayIndex(initialProps: TrayProps) {
                                         </div>
                                     </div>
                                     <div className="flex shrink-0 items-center gap-1.5">
-                                        <span className="size-1.5 rounded-full bg-ok" />
+                                        <span className="size-1.5 rounded-full bg-success" />
                                         <ChevronDown
                                             className={cn(
-                                                'size-3 text-faint transition-transform duration-150',
+                                                'size-3 text-muted-foreground transition-transform duration-150',
                                                 serverMenuOpen && 'rotate-180',
                                             )}
                                         />
                                     </div>
                                 </button>
                             ) : (
-                                <p className="mt-2 text-[10px] text-soft">
+                                <p className="mt-2 text-xs text-muted-foreground">
                                     No active server
                                 </p>
                             )}
 
                             {/* Active Servers Dropdown */}
                             {serverMenuOpen && data.servers.length > 0 && (
-                                <div className="animate-in fade-in zoom-in-95 mt-1.5 rounded-lg border border-line bg-surface p-1 shadow-lg">
-                                    <div className="px-2 py-1 text-[9px] font-semibold tracking-wider text-soft uppercase">
+                                <div className="mt-1.5 animate-in rounded-lg border border-border bg-card p-1 shadow-lg zoom-in-95 fade-in">
+                                    <div className="px-2 py-1 text-xs font-medium text-muted-foreground">
                                         Active Clusters ({data.servers.length})
                                     </div>
                                     <div className="max-h-44 space-y-0.5 overflow-y-auto">
@@ -592,8 +592,8 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                     className={cn(
                                                         'flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs transition',
                                                         isSelected
-                                                            ? 'bg-badge font-medium text-ink'
-                                                            : 'text-soft hover:bg-paper hover:text-ink',
+                                                            ? 'bg-muted font-medium text-foreground'
+                                                            : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground',
                                                     )}
                                                 >
                                                     <div className="flex items-center gap-2 overflow-hidden">
@@ -604,10 +604,10 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                             size="xs"
                                                         />
                                                         <div className="truncate">
-                                                            <div className="truncate text-xs font-medium text-ink">
+                                                            <div className="truncate text-xs font-medium text-foreground">
                                                                 {s.name}
                                                             </div>
-                                                            <div className="truncate text-[10px] text-soft capitalize">
+                                                            <div className="truncate text-xs text-muted-foreground capitalize">
                                                                 {s.isLocal
                                                                     ? 'Local k3d'
                                                                     : `${s.provider} • ${s.role}`}
@@ -615,9 +615,9 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                         </div>
                                                     </div>
                                                     <div className="flex shrink-0 items-center gap-1.5">
-                                                        <span className="size-1.5 rounded-full bg-ok" />
+                                                        <span className="size-1.5 rounded-full bg-success" />
                                                         {isSelected && (
-                                                            <Check className="size-3.5 text-brand" />
+                                                            <Check className="size-3.5 text-primary" />
                                                         )}
                                                     </div>
                                                 </button>
@@ -647,20 +647,20 @@ export default function TrayIndex(initialProps: TrayProps) {
 
                     {/* Active Run HUD */}
                     {data.activeRun && (
-                        <div className="mt-2 flex items-center justify-between rounded-lg border border-accent/20 bg-accent-tint/60 px-2 py-1.5 text-accent shadow-2xs">
+                        <div className="mt-2 flex items-center justify-between rounded-lg border border-destructive/20 bg-destructive/60 px-2 py-1.5 text-destructive shadow-2xs">
                             <div className="flex items-center gap-1.5 overflow-hidden">
                                 <span className="relative flex size-2 shrink-0">
-                                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                                    <span className="relative inline-flex size-2 rounded-full bg-accent" />
+                                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+                                    <span className="relative inline-flex size-2 rounded-full bg-primary" />
                                 </span>
-                                <span className="truncate text-[11px] font-medium">
+                                <span className="truncate text-xs font-medium">
                                     {data.activeRun.label}
                                 </span>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => void openMainWindow()}
-                                className="inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold underline underline-offset-2 hover:opacity-80"
+                                className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold underline underline-offset-2 hover:opacity-80"
                             >
                                 <Activity className="size-2.5" /> View
                             </button>
@@ -668,7 +668,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                     )}
 
                     {actionMessage && !data.activeRun && (
-                        <div className="animate-fade-in mt-1.5 rounded-md bg-badge px-2 py-1 text-center text-[10px] font-medium text-soft">
+                        <div className="animate-fade-in mt-1.5 rounded-md bg-muted px-2 py-1 text-center text-xs font-medium text-muted-foreground">
                             {actionMessage}
                         </div>
                     )}
@@ -679,33 +679,33 @@ export default function TrayIndex(initialProps: TrayProps) {
                     {activeTab === 'projects' ? (
                         <div className="space-y-2">
                             <div className="flex items-center justify-between px-0.5">
-                                <span className="flex items-center gap-1 text-[11px] font-semibold tracking-wider text-soft uppercase">
-                                    <FolderGit2 className="size-3 text-brand" />{' '}
+                                <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                                    <FolderGit2 className="size-3 text-primary" />{' '}
                                     Local Projects (
                                     {(data.localProjects ?? []).length})
                                 </span>
                                 <button
                                     type="button"
                                     onClick={() => void openMainWindow()}
-                                    className="inline-flex items-center gap-1 text-[10px] text-soft transition hover:text-ink"
+                                    className="inline-flex items-center gap-1 text-xs text-muted-foreground transition hover:text-foreground"
                                 >
                                     <Plus className="size-3" /> Add Project
                                 </button>
                             </div>
 
                             {(data.localProjects ?? []).length === 0 ? (
-                                <div className="rounded-lg border border-dashed border-line p-4 text-center">
-                                    <p className="text-xs font-medium text-ink">
+                                <div className="rounded-lg border border-dashed border-border p-4 text-center">
+                                    <p className="text-xs font-medium text-foreground">
                                         No local projects
                                     </p>
-                                    <p className="mt-1 text-[11px] text-soft">
+                                    <p className="mt-1 text-xs text-muted-foreground">
                                         Register projects in LaraKube to control
                                         workloads from your menu bar.
                                     </p>
                                     <button
                                         type="button"
                                         onClick={() => void openMainWindow()}
-                                        className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-accent px-2.5 py-1 text-xs font-medium text-white shadow-xs hover:bg-accent/90"
+                                        className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground shadow-xs hover:bg-primary/90"
                                     >
                                         <Plus className="size-3" /> Add Project
                                     </button>
@@ -733,8 +733,8 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                     className={cn(
                                                         'group flex items-center justify-between rounded-xl border p-2 shadow-2xs transition',
                                                         isRunning
-                                                            ? 'border-ok/30 bg-surface/90 hover:border-ok/60'
-                                                            : 'border-line bg-surface/60 hover:border-soft/40',
+                                                            ? 'border-success/30 bg-card/90 hover:border-success/60'
+                                                            : 'border-border bg-card/60 hover:border-muted-foreground/40',
                                                     )}
                                                 >
                                                     <button
@@ -749,40 +749,40 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                         {/* Status indicator dot */}
                                                         <span className="relative flex size-2 shrink-0">
                                                             {isRunning && (
-                                                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-75" />
+                                                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
                                                             )}
                                                             <span
                                                                 className={cn(
                                                                     'relative inline-flex size-2 rounded-full',
                                                                     isRunning &&
-                                                                        'bg-ok',
+                                                                        'bg-success',
                                                                     isPaused &&
                                                                         'bg-amber-500',
                                                                     (isStarting ||
                                                                         isStopping) &&
-                                                                        'animate-pulse bg-accent',
+                                                                        'animate-pulse bg-primary',
                                                                     isDown &&
-                                                                        'bg-faint',
+                                                                        'bg-muted-foreground',
                                                                 )}
                                                             />
                                                         </span>
 
                                                         <div className="min-w-0 truncate">
                                                             <div className="flex items-center gap-1.5 truncate">
-                                                                <span className="truncate text-xs font-semibold text-ink group-hover:text-brand">
+                                                                <span className="truncate text-xs font-semibold text-foreground group-hover:text-primary">
                                                                     {
                                                                         project.name
                                                                     }
                                                                 </span>
                                                                 {project.framework && (
-                                                                    <span className="py-0.2 rounded bg-badge px-1 text-[9px] font-medium text-soft uppercase">
+                                                                    <span className="py-0.2 rounded bg-muted px-1 text-xs font-medium text-muted-foreground">
                                                                         {
                                                                             project.framework
                                                                         }
                                                                     </span>
                                                                 )}
                                                             </div>
-                                                            <div className="flex items-center gap-1.5 truncate text-[10px] text-soft">
+                                                            <div className="flex items-center gap-1.5 truncate text-xs text-muted-foreground">
                                                                 {project.webHost ? (
                                                                     <span className="truncate font-mono">
                                                                         {
@@ -799,7 +799,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                 {isRunning &&
                                                                     project.readyReplicas !==
                                                                         undefined && (
-                                                                        <span className="shrink-0 text-[9.5px] text-ok">
+                                                                        <span className="shrink-0 text-xs text-success">
                                                                             •{' '}
                                                                             {
                                                                                 project.readyReplicas
@@ -828,7 +828,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                             `http://${project.webHost}`,
                                                                         )
                                                                     }
-                                                                    className="inline-flex size-6 items-center justify-center rounded-md text-soft transition hover:bg-badge hover:text-ink"
+                                                                    className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
                                                                 >
                                                                     <ExternalLink className="size-3" />
                                                                 </button>
@@ -843,7 +843,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                     project.id,
                                                                 )
                                                             }
-                                                            className="inline-flex size-6 items-center justify-center rounded-md text-soft transition hover:bg-badge hover:text-ink"
+                                                            className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
                                                         >
                                                             <EditorLogo
                                                                 slug={
@@ -868,7 +868,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                         'stop',
                                                                     )
                                                                 }
-                                                                className="inline-flex size-6 items-center justify-center rounded-md text-soft transition hover:bg-amber-500/15 hover:text-amber-600 disabled:opacity-40"
+                                                                className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition hover:bg-amber-500/15 hover:text-amber-600 disabled:opacity-40"
                                                             >
                                                                 <Square className="size-3 text-amber-500" />
                                                             </button>
@@ -886,9 +886,9 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                         'start',
                                                                     )
                                                                 }
-                                                                className="inline-flex size-6 items-center justify-center rounded-md text-soft transition hover:bg-ok/15 hover:text-ok disabled:opacity-40"
+                                                                className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition hover:bg-success/15 hover:text-success disabled:opacity-40"
                                                             >
-                                                                <Play className="size-3 text-ok" />
+                                                                <Play className="size-3 text-success" />
                                                             </button>
                                                         ) : (
                                                             <button
@@ -904,9 +904,9 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                         'up',
                                                                     )
                                                                 }
-                                                                className="inline-flex size-6 items-center justify-center rounded-md text-soft transition hover:bg-ok/15 hover:text-ok disabled:opacity-40"
+                                                                className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition hover:bg-success/15 hover:text-success disabled:opacity-40"
                                                             >
-                                                                <Play className="size-3 text-soft hover:text-ok" />
+                                                                <Play className="size-3 text-muted-foreground hover:text-success" />
                                                             </button>
                                                         )}
                                                     </div>
@@ -921,13 +921,13 @@ export default function TrayIndex(initialProps: TrayProps) {
                         <>
                             {/* Plex Commons Status & Engines */}
                             {data.plex?.initialized ? (
-                                <div className="relative overflow-hidden rounded-xl border border-violet-500/25 bg-gradient-to-b from-violet-500/8 to-surface p-2.5 shadow-2xs">
+                                <div className="relative overflow-hidden rounded-xl border border-violet-500/25 bg-gradient-to-b from-violet-500/8 to-card p-2.5 shadow-2xs">
                                     <div className="mb-2 flex items-center justify-between">
                                         <div className="flex items-center gap-1.5">
                                             <span className="flex size-4.5 items-center justify-center rounded-md bg-violet-600/15 text-violet-600 dark:text-violet-400">
                                                 <Layers className="size-3" />
                                             </span>
-                                            <span className="text-[11px] font-semibold tracking-wider text-ink uppercase">
+                                            <span className="text-xs font-medium text-foreground">
                                                 Plex Commons
                                             </span>
                                         </div>
@@ -935,7 +935,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                         <div className="flex items-center gap-2">
                                             {/* 3-Ring Concentric Gauge Key */}
                                             <div
-                                                className="flex items-center gap-1.5 font-mono text-[8.5px] text-soft"
+                                                className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground"
                                                 title="Concentric Multi-Ring Gauge: Outer = RAM, Middle = CPU, Inner = Capacity/Slots"
                                             >
                                                 <span className="inline-flex items-center gap-0.5">
@@ -960,7 +960,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                     )
                                                 }
                                                 title="Open Plex Commons in Main Window"
-                                                className="p-0.5 text-soft transition hover:text-ink"
+                                                className="p-0.5 text-muted-foreground transition hover:text-foreground"
                                             >
                                                 <ExternalLink className="size-2.5" />
                                             </button>
@@ -994,7 +994,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                     <div
                                                         key={engine.driver}
                                                         title={tooltip}
-                                                        className="group flex items-center gap-2 rounded-xl border border-line bg-surface/90 p-2 text-left shadow-2xs transition hover:border-violet-500/40 hover:bg-surface"
+                                                        className="group flex items-center gap-2 rounded-xl border border-border bg-card/90 p-2 text-left shadow-2xs transition hover:border-violet-500/40 hover:bg-card"
                                                     >
                                                         {/* 3-Ring Concentric Radial Gauge */}
                                                         <ConcentricRadialGauge
@@ -1026,8 +1026,8 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                     className={cn(
                                                                         'size-1.5 rounded-full',
                                                                         isOk
-                                                                            ? 'bg-ok'
-                                                                            : 'bg-warn',
+                                                                            ? 'bg-success'
+                                                                            : 'bg-warning',
                                                                     )}
                                                                 />
                                                             )}
@@ -1036,7 +1036,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                         {/* Engine Identity & 3-line micro telemetry */}
                                                         <div className="min-w-0 flex-1">
                                                             <div className="flex items-center justify-between gap-1">
-                                                                <span className="truncate text-[10px] leading-tight font-semibold text-ink">
+                                                                <span className="truncate text-xs leading-tight font-semibold text-foreground">
                                                                     {
                                                                         engine.name
                                                                     }
@@ -1045,14 +1045,14 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                     className={cn(
                                                                         'size-1.5 shrink-0 rounded-full',
                                                                         isOk
-                                                                            ? 'bg-ok'
-                                                                            : 'bg-warn',
+                                                                            ? 'bg-success'
+                                                                            : 'bg-warning',
                                                                     )}
                                                                 />
                                                             </div>
 
-                                                            <div className="mt-1 flex flex-col gap-0.5 font-mono text-[8.5px] leading-none">
-                                                                <div className="flex items-center justify-between text-soft">
+                                                            <div className="mt-1 flex flex-col gap-0.5 font-mono text-xs leading-none">
+                                                                <div className="flex items-center justify-between text-muted-foreground">
                                                                     <span className="flex items-center gap-1">
                                                                         <span className="size-1 rounded-full bg-emerald-500" />
                                                                         <span>
@@ -1070,7 +1070,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                                         0) >=
                                                                                     70
                                                                                   ? 'text-amber-500'
-                                                                                  : 'text-ink',
+                                                                                  : 'text-foreground',
                                                                         )}
                                                                     >
                                                                         {ram !==
@@ -1079,7 +1079,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                             : '—'}
                                                                     </span>
                                                                 </div>
-                                                                <div className="flex items-center justify-between text-soft">
+                                                                <div className="flex items-center justify-between text-muted-foreground">
                                                                     <span className="flex items-center gap-1">
                                                                         <span className="size-1 rounded-full bg-sky-500" />
                                                                         <span>
@@ -1097,7 +1097,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                                         0) >=
                                                                                     70
                                                                                   ? 'text-amber-500'
-                                                                                  : 'text-ink',
+                                                                                  : 'text-foreground',
                                                                         )}
                                                                     >
                                                                         {cpu !==
@@ -1106,7 +1106,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                             : '—'}
                                                                     </span>
                                                                 </div>
-                                                                <div className="flex items-center justify-between text-soft">
+                                                                <div className="flex items-center justify-between text-muted-foreground">
                                                                     <span className="flex items-center gap-1">
                                                                         <span className="size-1 rounded-full bg-violet-500" />
                                                                         <span className="max-w-[36px] truncate">
@@ -1125,7 +1125,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                                 : cap >=
                                                                                     70
                                                                                   ? 'text-amber-500'
-                                                                                  : 'text-ink',
+                                                                                  : 'text-foreground',
                                                                         )}
                                                                     >
                                                                         {cap}%
@@ -1144,22 +1144,22 @@ export default function TrayIndex(initialProps: TrayProps) {
                             {/* Deployed Projects Section for Selected Server */}
                             <div>
                                 <div className="mb-1.5 flex items-center justify-between px-0.5">
-                                    <span className="flex items-center gap-1 text-[11px] font-semibold tracking-wider text-soft uppercase">
-                                        <FolderGit2 className="size-3 text-brand" />{' '}
+                                    <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                                        <FolderGit2 className="size-3 text-primary" />{' '}
                                         Deployed Projects (
                                         {data.projects.length})
                                     </span>
                                     <button
                                         type="button"
                                         onClick={() => void openMainWindow()}
-                                        className="text-[10px] text-soft transition hover:text-ink"
+                                        className="text-xs text-muted-foreground transition hover:text-foreground"
                                     >
                                         View all
                                     </button>
                                 </div>
 
                                 {data.projects.length === 0 ? (
-                                    <div className="rounded-lg border border-dashed border-line p-3 text-center text-[11px] text-soft">
+                                    <div className="rounded-lg border border-dashed border-border p-3 text-center text-xs text-muted-foreground">
                                         No projects deployed to{' '}
                                         {activeServer?.name ?? 'this cluster'}{' '}
                                         yet.
@@ -1169,7 +1169,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                         {data.projects.map((project) => (
                                             <div
                                                 key={project.id}
-                                                className="group flex items-center justify-between rounded-lg border border-line bg-surface p-1.5 shadow-2xs transition hover:border-brand/40"
+                                                className="group flex items-center justify-between rounded-lg border border-border bg-card p-1.5 shadow-2xs transition hover:border-primary/40"
                                             >
                                                 <button
                                                     type="button"
@@ -1184,16 +1184,16 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                         className={cn(
                                                             'size-2 shrink-0 rounded-full',
                                                             project.exists
-                                                                ? 'bg-ok'
-                                                                : 'bg-faint',
+                                                                ? 'bg-success'
+                                                                : 'bg-muted-foreground',
                                                         )}
                                                     />
                                                     <div className="truncate">
-                                                        <div className="truncate text-xs font-medium text-ink group-hover:text-brand">
+                                                        <div className="truncate text-xs font-medium text-foreground group-hover:text-primary">
                                                             {project.name}
                                                         </div>
                                                         {project.webHost && (
-                                                            <div className="truncate font-mono text-[10px] text-soft">
+                                                            <div className="truncate font-mono text-xs text-muted-foreground">
                                                                 {
                                                                     project.webHost
                                                                 }
@@ -1212,7 +1212,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                     `https://${project.webHost}`,
                                                                 )
                                                             }
-                                                            className="inline-flex size-6 items-center justify-center rounded-md text-soft transition hover:bg-badge hover:text-ink"
+                                                            className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
                                                         >
                                                             <ExternalLink className="size-3" />
                                                         </button>
@@ -1226,7 +1226,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                 project.id,
                                                             )
                                                         }
-                                                        className="inline-flex size-6 items-center justify-center rounded-md text-soft transition hover:bg-badge hover:text-ink"
+                                                        className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
                                                     >
                                                         <EditorLogo
                                                             slug={defaultEditor}
@@ -1243,9 +1243,9 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                                 project.id,
                                                             )
                                                         }
-                                                        className="inline-flex size-6 items-center justify-center rounded-md text-soft transition hover:bg-badge hover:text-ink disabled:opacity-40"
+                                                        className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:opacity-40"
                                                     >
-                                                        <Play className="size-3 text-ok" />
+                                                        <Play className="size-3 text-success" />
                                                     </button>
                                                 </div>
                                             </div>
@@ -1258,8 +1258,8 @@ export default function TrayIndex(initialProps: TrayProps) {
                             {data.tools.length > 0 && (
                                 <div>
                                     <div className="mb-1.5 flex items-center justify-between px-0.5">
-                                        <span className="flex items-center gap-1 text-[11px] font-semibold tracking-wider text-soft uppercase">
-                                            <Wrench className="size-3 text-tools" />{' '}
+                                        <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                                            <Wrench className="size-3 text-primary" />{' '}
                                             Cluster Tools (
                                             {activeServer?.name ?? 'Active'})
                                         </span>
@@ -1276,17 +1276,17 @@ export default function TrayIndex(initialProps: TrayProps) {
                                                         tool.url,
                                                     )
                                                 }
-                                                className="flex items-center gap-1.5 rounded-lg border border-line bg-surface p-1.5 text-left shadow-2xs transition hover:border-tools/40 disabled:opacity-50"
+                                                className="flex items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 text-left shadow-2xs transition hover:border-primary/40 disabled:opacity-50"
                                             >
                                                 <ToolLogo
                                                     slug={tool.tool}
                                                     size="sm"
                                                 />
                                                 <div className="truncate">
-                                                    <div className="truncate text-xs font-medium text-ink capitalize">
+                                                    <div className="truncate text-xs font-medium text-foreground capitalize">
                                                         {tool.tool}
                                                     </div>
-                                                    <div className="truncate text-[9px] text-soft">
+                                                    <div className="truncate text-xs text-muted-foreground">
                                                         {tool.host
                                                             ? 'Online'
                                                             : 'Installed'}
@@ -1302,14 +1302,15 @@ export default function TrayIndex(initialProps: TrayProps) {
                 </div>
 
                 {/* Footer Controls */}
-                <div className="border-t border-line bg-paper/60 p-2.5 backdrop-blur-xs">
+                <div className="border-t border-border bg-muted/60 p-2.5 backdrop-blur-xs">
                     <div className="flex items-center justify-between gap-1.5">
                         <button
                             type="button"
                             onClick={() => void openMainWindow()}
-                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-medium text-ink shadow-2xs transition hover:bg-paper"
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 py-1.5 text-xs font-medium text-foreground shadow-2xs transition hover:bg-muted/50"
                         >
-                            <Maximize2 className="size-3 text-brand" /> Open App
+                            <Maximize2 className="size-3 text-primary" /> Open
+                            App
                         </button>
 
                         <button
@@ -1317,7 +1318,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                             onClick={stopLocalFleet}
                             disabled={actionPending}
                             title="Stop all local workloads on this computer"
-                            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-accent shadow-2xs transition hover:bg-accent-tint disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-destructive shadow-2xs transition hover:bg-destructive/10 disabled:opacity-50"
                         >
                             <PowerOff className="size-3" /> Stop Local
                         </button>
@@ -1326,7 +1327,7 @@ export default function TrayIndex(initialProps: TrayProps) {
                             type="button"
                             onClick={() => void openSettings()}
                             title="Open Settings in Main Window"
-                            className="inline-flex size-7.5 items-center justify-center rounded-lg border border-line bg-surface text-soft shadow-2xs transition hover:bg-paper hover:text-ink"
+                            className="inline-flex size-7.5 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-2xs transition hover:bg-muted/50 hover:text-foreground"
                         >
                             <Settings className="size-3.5" />
                         </button>

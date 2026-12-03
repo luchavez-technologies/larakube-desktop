@@ -139,20 +139,20 @@ export default function PhpExtensionsCard({
         <Card
             label="PHP Runtime & Extensions"
             action={
-                <span className="font-mono text-[11px] text-soft">
+                <span className="text-xs text-muted-foreground">
                     {extensions.length} installed
                 </span>
             }
         >
             <div className="space-y-4">
                 {/* Runtime Configuration Panel */}
-                <div className="rounded-xl border border-line bg-paper/50 p-3">
+                <div className="rounded-xl border border-border bg-muted/50 p-3">
                     <div className="mb-2 flex items-center justify-between">
-                        <span className="text-xs font-semibold text-ink">
+                        <span className="text-xs font-semibold text-foreground">
                             Runtime Configuration
                         </span>
                         {isRuntimeDirty && (
-                            <span className="font-mono text-[10px] font-medium text-warn">
+                            <span className="text-xs font-medium text-warning">
                                 Unsaved changes
                             </span>
                         )}
@@ -160,14 +160,14 @@ export default function PhpExtensionsCard({
 
                     <div className="grid grid-cols-2 gap-2">
                         <div>
-                            <label className="mb-1 block text-[11px] text-soft">
+                            <label className="mb-1 block text-xs text-muted-foreground">
                                 PHP Version
                             </label>
                             <select
                                 value={selectedPhp}
                                 disabled={updatingRuntime}
                                 onChange={(e) => setSelectedPhp(e.target.value)}
-                                className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 font-mono text-xs text-ink focus:border-brand focus:outline-hidden"
+                                className="w-full rounded-lg border border-border bg-card px-2 py-1.5 font-mono text-xs text-foreground focus:border-primary focus:outline-hidden"
                             >
                                 {/* From the CLI, so a new PHP release appears without a Desktop change. Until
                                     they arrive, the project's own version is the only choice. */}
@@ -190,7 +190,7 @@ export default function PhpExtensionsCard({
                             </select>
                         </div>
                         <div>
-                            <label className="mb-1 block text-[11px] text-soft">
+                            <label className="mb-1 block text-xs text-muted-foreground">
                                 Server
                             </label>
                             <select
@@ -199,7 +199,7 @@ export default function PhpExtensionsCard({
                                 onChange={(e) =>
                                     setSelectedServer(e.target.value)
                                 }
-                                className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 font-mono text-xs text-ink focus:border-brand focus:outline-hidden"
+                                className="w-full rounded-lg border border-border bg-card px-2 py-1.5 font-mono text-xs text-foreground focus:border-primary focus:outline-hidden"
                             >
                                 <option value="fpm-nginx">fpm-nginx</option>
                                 <option value="frankenphp">frankenphp</option>
@@ -209,7 +209,7 @@ export default function PhpExtensionsCard({
                     </div>
 
                     {isRuntimeDirty && (
-                        <div className="mt-3 flex items-center justify-end gap-2 border-t border-line/60 pt-2.5">
+                        <div className="mt-3 flex items-center justify-end gap-2 border-t border-border/60 pt-2.5">
                             <Button
                                 type="button"
                                 variant="ghost"
@@ -232,7 +232,7 @@ export default function PhpExtensionsCard({
                                 onClick={() => setConfirmRuntimeOpen(true)}
                                 className="h-7 gap-1.5 px-2.5 text-xs"
                             >
-                                <Save className="size-3 text-brand" />
+                                <Save className="size-3 text-primary" />
                                 <span>Save Runtime</span>
                             </Button>
                         </div>
@@ -242,13 +242,13 @@ export default function PhpExtensionsCard({
                 {/* Active Extensions */}
                 <div>
                     <div className="mb-2 flex items-center justify-between text-xs">
-                        <span className="font-semibold text-ink">
+                        <span className="font-semibold text-foreground">
                             Active Extensions
                         </span>
                     </div>
 
                     {extensions.length === 0 ? (
-                        <div className="rounded-xl border border-dashed border-line bg-paper/30 p-3 text-center text-xs text-soft">
+                        <div className="rounded-xl border border-dashed border-border bg-muted/30 p-3 text-center text-xs text-muted-foreground">
                             No custom PHP extensions configured. Standard core
                             modules (PDO, mbstring, Redis, cURL) are
                             pre-installed in the SSU image.
@@ -258,7 +258,7 @@ export default function PhpExtensionsCard({
                             {extensions.map((ext) => (
                                 <span
                                     key={ext}
-                                    className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface py-1 pr-1.5 pl-2 font-mono text-xs font-medium text-ink shadow-2xs"
+                                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card py-1 pr-1.5 pl-2 font-mono text-xs font-medium text-foreground shadow-2xs"
                                 >
                                     <span>{ext}</span>
                                     <button
@@ -267,7 +267,7 @@ export default function PhpExtensionsCard({
                                             submitting || removingExt === ext
                                         }
                                         onClick={() => handleRemove(ext)}
-                                        className="rounded p-0.5 text-soft transition hover:bg-accent-tint hover:text-accent disabled:opacity-50"
+                                        className="rounded p-0.5 text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
                                         title={`Remove ${ext}`}
                                     >
                                         {removingExt === ext ? (
@@ -285,8 +285,8 @@ export default function PhpExtensionsCard({
                 {/* Popular Presets */}
                 {availablePresets.length > 0 && (
                     <div>
-                        <div className="mb-1.5 flex items-center gap-1.5 text-xs text-soft">
-                            <Sparkles className="size-3 text-brand" />
+                        <div className="mb-1.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                            <Sparkles className="size-3 text-primary" />
                             <span>Quick Add Presets</span>
                         </div>
                         <div className="flex flex-wrap gap-1">
@@ -296,10 +296,10 @@ export default function PhpExtensionsCard({
                                     type="button"
                                     disabled={submitting}
                                     onClick={() => handleAdd(preset)}
-                                    className="inline-flex items-center gap-1 rounded-md border border-line bg-paper/50 px-2 py-0.5 font-mono text-[11px] text-soft transition hover:border-brand/40 hover:bg-paper hover:text-ink disabled:opacity-50"
+                                    className="inline-flex items-center gap-1 rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-xs text-muted-foreground transition hover:border-primary/40 hover:bg-muted/50 hover:text-foreground disabled:opacity-50"
                                     title={`Add ${preset} extension`}
                                 >
-                                    <Plus className="size-2.5 text-brand" />
+                                    <Plus className="size-2.5 text-primary" />
                                     <span>{preset}</span>
                                 </button>
                             ))}
@@ -322,7 +322,7 @@ export default function PhpExtensionsCard({
                             value={customExt}
                             onChange={(e) => setCustomExt(e.target.value)}
                             disabled={submitting}
-                            className="h-8 flex-1 rounded-lg border border-line bg-surface px-3 font-mono text-xs text-ink placeholder:text-soft focus:border-brand focus:outline-hidden"
+                            className="h-8 flex-1 rounded-lg border border-border bg-card px-3 font-mono text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-hidden"
                         />
                         <Button
                             type="submit"
@@ -343,10 +343,10 @@ export default function PhpExtensionsCard({
                 </div>
 
                 {/* Rebuild image prompt */}
-                <div className="rounded-xl border border-line bg-paper/40 p-3">
-                    <p className="text-[11px] leading-relaxed text-soft">
+                <div className="rounded-xl border border-border bg-muted/40 p-3">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                         Modifying runtime or extensions updates{' '}
-                        <code className="font-mono text-ink">
+                        <code className="font-mono text-foreground">
                             Dockerfile.php
                         </code>
                         .{' '}
@@ -365,7 +365,7 @@ export default function PhpExtensionsCard({
                                 className="w-full justify-center gap-1.5 text-xs"
                                 title="Rebuild container image with current extensions"
                             >
-                                <ArrowUpCircle className="size-3.5 text-brand" />
+                                <ArrowUpCircle className="size-3.5 text-primary" />
                                 <span>
                                     {rebuilding
                                         ? 'Rebuilding…'
@@ -380,27 +380,27 @@ export default function PhpExtensionsCard({
             {/* Confirmation Modal for PHP Runtime */}
             {confirmRuntimeOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl">
+                    <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl">
                         <div className="flex items-start gap-3.5">
-                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20">
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
                                 <Save className="size-5" />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <h3 className="text-base font-semibold text-ink">
+                                <h3 className="text-base font-semibold text-foreground">
                                     Update PHP Runtime?
                                 </h3>
-                                <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                                     Updating runtime to{' '}
-                                    <span className="font-semibold text-ink">
+                                    <span className="font-semibold text-foreground">
                                         PHP {selectedPhp} ({selectedServer})
                                     </span>{' '}
                                     will rewrite your{' '}
-                                    <code className="font-mono text-ink">
+                                    <code className="font-mono text-foreground">
                                         Dockerfile.php
                                     </code>{' '}
                                     and auto-heal your Kubernetes manifests.
                                 </p>
-                                <div className="mt-3 rounded-lg border border-warn/30 bg-warn-tint/60 p-2.5 text-xs font-medium text-ink">
+                                <div className="mt-3 rounded-lg border border-warning/30 bg-warning-soft/60 p-2.5 text-xs font-medium text-foreground">
                                     A project Rebuild / Up is needed for changes
                                     to take effect in your cluster.
                                 </div>

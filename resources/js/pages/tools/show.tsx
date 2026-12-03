@@ -183,7 +183,7 @@ export default function ShowTool({
             <Link
                 href={toolsIndex(server.name).url}
                 preserveScroll
-                className="mb-3 inline-block text-xs text-soft hover:text-ink"
+                className="mb-3 inline-block text-xs text-muted-foreground hover:text-foreground"
             >
                 ← Apps on {server.name}
             </Link>
@@ -227,7 +227,7 @@ export default function ShowTool({
                 <div
                     role="tablist"
                     aria-label={`${name} sections`}
-                    className="mb-5 flex gap-1 border-b border-line"
+                    className="mb-5 flex gap-1 border-b border-border"
                 >
                     {tabs.map((item) => (
                         <button
@@ -237,10 +237,10 @@ export default function ShowTool({
                             aria-selected={tab === item.key}
                             onClick={() => selectTab(item.key)}
                             className={cn(
-                                '-mb-px cursor-pointer border-b-2 px-3 py-2 text-[13px] font-medium transition',
+                                '-mb-px cursor-pointer border-b-2 px-3 py-2 text-sm font-medium transition',
                                 tab === item.key
-                                    ? 'border-ink text-ink'
-                                    : 'border-transparent text-soft hover:text-ink',
+                                    ? 'border-foreground text-foreground'
+                                    : 'border-transparent text-muted-foreground hover:text-foreground',
                             )}
                         >
                             {item.label}
@@ -278,7 +278,7 @@ export default function ShowTool({
                 <Card
                     label={`Images (${tool.update?.containers?.length ?? 0})`}
                 >
-                    <p className="mb-3 text-xs leading-relaxed text-soft">
+                    <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
                         Exactly what runs. Copy an image to look it up on its
                         registry; "Pulled" is the exact build the pods run.
                     </p>
@@ -286,9 +286,9 @@ export default function ShowTool({
                         {(tool.update?.containers ?? []).map((container) => (
                             <div
                                 key={`${container.component}/${container.container}`}
-                                className="rounded-xl bg-paper p-3"
+                                className="rounded-xl bg-muted/50 p-3"
                             >
-                                <div className="mb-1 text-[11px] font-medium text-soft">
+                                <div className="mb-1 text-xs font-medium text-muted-foreground">
                                     {container.component}
                                     {container.container !==
                                         container.component &&
@@ -356,7 +356,7 @@ export default function ShowTool({
                                                     {comp.role}
                                                 </StatusPill>
                                                 {comp.backup && (
-                                                    <span className="rounded border border-brand/20 bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium text-brand">
+                                                    <span className="rounded border border-primary/20 bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary">
                                                         Backed up
                                                     </span>
                                                 )}
@@ -365,15 +365,15 @@ export default function ShowTool({
                                     >
                                         <div className="py-0.5">
                                             <div className="flex items-center gap-2">
-                                                <span className="text-[13px] font-semibold text-ink">
+                                                <span className="text-sm font-semibold text-foreground">
                                                     {comp.label}
                                                 </span>
-                                                <span className="font-mono text-xs text-soft">
+                                                <span className="font-mono text-xs text-muted-foreground">
                                                     {comp.deployment}
                                                 </span>
                                             </div>
                                             {comp.description && (
-                                                <p className="mt-0.5 text-xs text-soft">
+                                                <p className="mt-0.5 text-xs text-muted-foreground">
                                                     {comp.description}
                                                 </p>
                                             )}
@@ -388,7 +388,7 @@ export default function ShowTool({
                                 services={backing}
                                 hasCommons
                                 footer={
-                                    <p className="rounded-xl border border-line bg-paper p-3 text-[11px] leading-relaxed text-soft">
+                                    <p className="rounded-xl border border-border bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground">
                                         {name} keeps its data on this
                                         server&apos;s shared Plex Commons
                                         instead of running its own copies, which
@@ -520,7 +520,7 @@ export default function ShowTool({
                             </Card>
                         )}
                         <Card label="Danger zone" tone="danger">
-                            <p className="mt-1 mb-3 text-[13px] leading-relaxed text-soft">
+                            <p className="mt-1 mb-3 text-sm leading-relaxed text-muted-foreground">
                                 Removes {name} and its data from {server.name}.
                                 Anything signing in through it loses access.
                             </p>
@@ -537,12 +537,12 @@ export default function ShowTool({
 
             {!tool.installed && (
                 <Card>
-                    <p className="py-2 text-sm text-soft">
+                    <p className="py-2 text-sm text-muted-foreground">
                         {name} isn't installed on {server.name}. Install it from
                         the{' '}
                         <Link
                             href={toolsIndex(server.name).url}
-                            className="text-ink underline"
+                            className="text-foreground underline"
                         >
                             Apps list
                         </Link>
@@ -553,19 +553,19 @@ export default function ShowTool({
 
             {removing && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6"
                     onClick={() => setRemoving(false)}
                 >
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="w-full max-w-[460px] rounded-2xl bg-surface p-7 shadow-2xl"
+                        className="w-full max-w-[460px] rounded-xl bg-card p-7 shadow-2xl"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <h2 className="text-xl font-semibold tracking-[-0.02em]">
                             Remove {name}?
                         </h2>
-                        <p className="mt-2 text-sm leading-relaxed text-soft">
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                             This deletes {name} and its data from {server.name}.
                             It can't be undone.
                         </p>
@@ -605,7 +605,7 @@ function RemoveForm({
                         <input type="hidden" name="domain" value={tool.host} />
                     )}
                     <label className="block">
-                        <span className="mb-1.5 block text-xs font-medium text-soft">
+                        <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
                             Type {tool.tool} to confirm
                         </span>
                         <input
@@ -615,24 +615,24 @@ function RemoveForm({
                             autoFocus
                             autoComplete="off"
                             spellCheck={false}
-                            className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-tools"
+                            className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                         />
                         {errors.confirm && (
-                            <span className="mt-1 block text-xs text-accent">
+                            <span className="mt-1 block text-xs text-destructive">
                                 {errors.confirm}
                             </span>
                         )}
                     </label>
-                    <label className="mt-4 flex items-start gap-2.5 rounded-lg bg-accent-tint p-3">
+                    <label className="mt-4 flex items-start gap-2.5 rounded-lg bg-destructive/10 p-3">
                         <input
                             type="checkbox"
                             name="purge"
                             value="1"
                             checked={purge}
                             onChange={(event) => setPurge(event.target.checked)}
-                            className="mt-0.5 accent-accent"
+                            className="mt-0.5 accent-primary"
                         />
-                        <span className="text-xs leading-relaxed text-ink">
+                        <span className="text-xs leading-relaxed text-foreground">
                             <span className="font-medium">
                                 Also destroy its data
                             </span>{' '}

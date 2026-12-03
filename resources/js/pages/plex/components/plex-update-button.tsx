@@ -81,7 +81,7 @@ export default function PlexUpdateButton({
                 <ArrowUpCircle className="size-3.5" />
                 <span>Update</span>
                 {service === undefined && (
-                    <span className="rounded-full bg-surface/20 px-1.5 text-[11px] font-semibold">
+                    <span className="rounded-full bg-card/20 px-1.5 text-xs font-semibold">
                         {shown.length}
                     </span>
                 )}
@@ -107,23 +107,25 @@ export default function PlexUpdateButton({
                     <ul className="space-y-1.5">
                         {shown.map((change) => (
                             <li key={change.service} className="text-xs">
-                                <span className="font-semibold text-ink">
+                                <span className="font-semibold text-foreground">
                                     {change.service}
                                 </span>
-                                <span className="text-soft">: </span>
+                                <span className="text-muted-foreground">
+                                    :{' '}
+                                </span>
                                 {change.from !== change.to ? (
-                                    <span className="font-mono text-[11px] text-soft">
+                                    <span className="font-mono text-xs text-muted-foreground">
                                         {change.from ?? '—'} →{' '}
                                         {change.to ?? '—'}
                                     </span>
                                 ) : (
-                                    <span className="text-soft">
+                                    <span className="text-muted-foreground">
                                         same image, new settings (probes, limits
                                         or config)
                                     </span>
                                 )}
                                 {change.paused && (
-                                    <span className="text-soft">
+                                    <span className="text-muted-foreground">
                                         {' '}
                                         · paused, applies when resumed
                                     </span>

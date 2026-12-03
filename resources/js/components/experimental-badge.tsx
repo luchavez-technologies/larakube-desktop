@@ -31,7 +31,7 @@ export default function ExperimentalBadge({
                 align={align}
                 side={side}
                 trigger={
-                    <FlaskConical className="size-3.5 text-warn hover:text-warn/80" />
+                    <FlaskConical className="size-3.5 text-warning hover:text-warning/80" />
                 }
             >
                 {EXPLANATION}

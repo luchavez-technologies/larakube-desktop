@@ -1,6 +1,11 @@
 import { Info } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import type { ReactNode } from 'react';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -16,58 +21,11 @@ type Props = {
     interactive?: boolean;
 };
 
-const GAP = 6;
-
-/** Fixed-position coordinates for the panel, computed from the trigger's own live screen position — not CSS relative/absolute positioning, which a narrow or `overflow`/stacking-context ancestor (a sidebar, a sticky header) can clip or bury behind itself regardless of z-index. */
-function place(
-    rect: DOMRect,
-    side: NonNullable<Props['side']>,
-    align: NonNullable<Props['align']>,
-): { top: number; left: number; transform: string } {
-    switch (side) {
-        case 'right':
-            return {
-                top: rect.top + rect.height / 2,
-                left: rect.right + GAP,
-                transform: 'translateY(-50%)',
-            };
-        case 'left':
-            return {
-                top: rect.top + rect.height / 2,
-                left: rect.left - GAP,
-                transform: 'translate(-100%, -50%)',
-            };
-        case 'bottom':
-            return {
-                top: rect.bottom + GAP,
-                left:
-                    align === 'right' ? rect.right : rect.left + rect.width / 2,
-                transform:
-                    align === 'right'
-                        ? 'translateX(-100%)'
-                        : 'translateX(-50%)',
-            };
-        case 'top':
-        default:
-            return {
-                top: rect.top - GAP,
-                left:
-                    align === 'right' ? rect.right : rect.left + rect.width / 2,
-                transform:
-                    align === 'right'
-                        ? 'translate(-100%, -100%)'
-                        : 'translate(-50%, -100%)',
-            };
-    }
-}
-
 /**
  * A small "?" info affordance for explaining a badge or label inline, without
  * needing a real nested <button> (so it's safe inside already-clickable rows).
- * The panel itself renders through a portal at a fixed, measured position —
- * never nested CSS-relative inside the trigger — so it's never clipped by a
- * narrow or `overflow` ancestor and always paints above a sticky sibling
- * (e.g. a filter bar), regardless of either one's stacking context.
+ * Built on the Cloud tooltip primitive, so the panel renders in a portal and is
+ * never clipped by a narrow or `overflow` ancestor.
  */
 export default function InfoTooltip({
     children,
@@ -77,67 +35,42 @@ export default function InfoTooltip({
     side = 'top',
     interactive = false,
 }: Props) {
-    const [open, setOpen] = useState(false);
-    const anchorRef = useRef<HTMLSpanElement>(null);
-    const [position, setPosition] = useState<{
-        top: number;
-        left: number;
-        transform: string;
-    } | null>(null);
-
-    useEffect(() => {
-        if (!open || !anchorRef.current) {
-            setPosition(null);
-            return;
-        }
-        setPosition(
-            place(anchorRef.current.getBoundingClientRect(), side, align),
-        );
-    }, [open, side, align]);
-
     return (
-        <span
-            className={cn('relative inline-flex', className)}
-            onMouseEnter={() => setOpen(true)}
-            onMouseLeave={() => setOpen(false)}
-            onClick={
-                interactive ? undefined : (event) => event.stopPropagation()
-            }
-        >
+        <TooltipProvider>
             <span
-                ref={anchorRef}
-                tabIndex={interactive ? undefined : 0}
-                role={interactive ? undefined : 'button'}
-                aria-label={interactive ? undefined : 'More information'}
-                onFocus={() => setOpen(true)}
-                onBlur={() => setOpen(false)}
-                className={cn(
-                    'inline-flex items-center outline-none',
-                    interactive ? undefined : 'cursor-help',
-                    trigger || interactive
-                        ? undefined
-                        : 'size-3.5 justify-center rounded-full text-faint hover:text-soft',
-                )}
+                className={cn('relative inline-flex', className)}
+                onClick={
+                    interactive ? undefined : (event) => event.stopPropagation()
+                }
             >
-                {trigger ?? <Info className="size-3.5" />}
-            </span>
-
-            {open &&
-                position &&
-                createPortal(
-                    <div
-                        role="tooltip"
-                        style={{
-                            top: position.top,
-                            left: position.left,
-                            transform: position.transform,
-                        }}
-                        className="animate-in fade-in zoom-in-95 pointer-events-none fixed z-[100] w-52 rounded-xl bg-ink px-3 py-2 text-[11px] leading-relaxed whitespace-normal text-surface shadow-2xl duration-100"
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <span
+                            tabIndex={interactive ? undefined : 0}
+                            role={interactive ? undefined : 'button'}
+                            aria-label={
+                                interactive ? undefined : 'More information'
+                            }
+                            className={cn(
+                                'inline-flex items-center outline-none',
+                                interactive ? undefined : 'cursor-help',
+                                trigger || interactive
+                                    ? undefined
+                                    : 'size-3.5 justify-center rounded-full text-muted-foreground hover:text-foreground',
+                            )}
+                        >
+                            {trigger ?? <Info className="size-3.5" />}
+                        </span>
+                    </TooltipTrigger>
+                    <TooltipContent
+                        side={side}
+                        align={align === 'right' ? 'end' : 'center'}
+                        className="w-52 leading-relaxed whitespace-normal"
                     >
                         {children}
-                    </div>,
-                    document.body,
-                )}
-        </span>
+                    </TooltipContent>
+                </Tooltip>
+            </span>
+        </TooltipProvider>
     );
 }

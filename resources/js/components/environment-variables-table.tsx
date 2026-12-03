@@ -281,7 +281,7 @@ function renderStatusBadge(
 }
 
 const cellInputClass =
-    'w-full bg-transparent px-2.5 py-2 font-mono text-xs text-ink placeholder:text-faint focus:bg-brand/5 focus:ring-2 focus:ring-brand focus:outline-hidden focus:ring-inset';
+    'w-full bg-transparent px-2.5 py-2 font-mono text-xs text-foreground placeholder:text-muted-foreground focus:bg-primary/5 focus:ring-2 focus:ring-primary focus:outline-hidden focus:ring-inset';
 
 export default function EnvironmentVariablesTable({
     rows,
@@ -690,13 +690,13 @@ export default function EnvironmentVariablesTable({
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                     <div className="relative">
-                        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-soft" />
+                        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <input
                             type="text"
                             placeholder="Search variables…"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="h-8 rounded-lg border border-line bg-surface pr-3 pl-8 text-xs text-ink placeholder:text-soft focus:border-brand focus:outline-hidden"
+                            className="h-8 rounded-lg border border-border bg-card pr-3 pl-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-hidden"
                         />
                     </div>
 
@@ -707,8 +707,8 @@ export default function EnvironmentVariablesTable({
                             className={cn(
                                 'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                                 filter === 'all'
-                                    ? 'bg-paper font-semibold text-ink'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-muted/50 font-semibold text-foreground'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             All
@@ -719,8 +719,8 @@ export default function EnvironmentVariablesTable({
                             className={cn(
                                 'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                                 filter === 'secrets'
-                                    ? 'bg-paper font-semibold text-ink'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-muted/50 font-semibold text-foreground'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             Secrets
@@ -731,8 +731,8 @@ export default function EnvironmentVariablesTable({
                             className={cn(
                                 'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                                 filter === 'config'
-                                    ? 'bg-paper font-semibold text-ink'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-muted/50 font-semibold text-foreground'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             Config
@@ -744,8 +744,8 @@ export default function EnvironmentVariablesTable({
                                 className={cn(
                                     'cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                                     filter === 'drift'
-                                        ? 'bg-paper font-semibold text-ink'
-                                        : 'text-soft hover:text-ink',
+                                        ? 'bg-muted/50 font-semibold text-foreground'
+                                        : 'text-muted-foreground hover:text-foreground',
                                 )}
                             >
                                 Drifted
@@ -768,13 +768,13 @@ export default function EnvironmentVariablesTable({
             </div>
 
             {/* Excel-style Grid */}
-            <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+            <div className="overflow-x-auto rounded-xl border border-border bg-card">
                 <table
                     ref={tableRef}
                     className="w-full border-collapse text-left text-xs"
                 >
                     <thead>
-                        <tr className="divide-x divide-line border-b border-line bg-paper/70 text-[11px] font-semibold tracking-wider text-soft uppercase">
+                        <tr className="divide-x divide-border border-b border-border bg-muted/70 text-xs font-medium text-muted-foreground">
                             <th className="w-10 px-2 py-2 text-center">#</th>
                             <th className="w-[28%] min-w-[200px] px-3 py-2">
                                 Variable
@@ -789,12 +789,12 @@ export default function EnvironmentVariablesTable({
                             </th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-line bg-surface">
+                    <tbody className="divide-y divide-border bg-card">
                         {loading && rows.length === 0 ? (
                             <tr>
                                 <td
                                     colSpan={totalCols}
-                                    className="px-4 py-8 text-center text-soft"
+                                    className="px-4 py-8 text-center text-muted-foreground"
                                 >
                                     Loading environment variables…
                                 </td>
@@ -806,7 +806,7 @@ export default function EnvironmentVariablesTable({
                                         <tr>
                                             <td
                                                 colSpan={totalCols}
-                                                className="px-4 py-8 text-center text-soft"
+                                                className="px-4 py-8 text-center text-muted-foreground"
                                             >
                                                 {search
                                                     ? 'No variables match your search.'
@@ -847,16 +847,16 @@ export default function EnvironmentVariablesTable({
                                         <tr
                                             key={row.key}
                                             className={cn(
-                                                'divide-x divide-line transition-colors hover:bg-paper/30',
-                                                isManaged && 'bg-paper/20',
+                                                'divide-x divide-border transition-colors hover:bg-muted/30',
+                                                isManaged && 'bg-muted/20',
                                                 isStaged &&
                                                     !isDeleted &&
-                                                    'bg-brand/5',
+                                                    'bg-primary/5',
                                                 isDeleted &&
-                                                    'bg-accent-tint/30 opacity-60',
+                                                    'bg-destructive/30 opacity-60',
                                             )}
                                         >
-                                            <td className="bg-paper/40 px-2 py-2 text-center font-mono text-[11px] text-faint select-none">
+                                            <td className="bg-muted/40 px-2 py-2 text-center font-mono text-xs text-muted-foreground select-none">
                                                 {idx + 1}
                                             </td>
 
@@ -873,7 +873,7 @@ export default function EnvironmentVariablesTable({
                                                     )}
                                                     <span
                                                         className={cn(
-                                                            'font-semibold text-ink',
+                                                            'font-semibold text-foreground',
                                                             isDeleted &&
                                                                 'line-through',
                                                         )}
@@ -883,8 +883,8 @@ export default function EnvironmentVariablesTable({
                                                     {isManaged && (
                                                         <InfoTooltip
                                                             trigger={
-                                                                <span className="inline-flex items-center gap-1 rounded-full bg-badge px-1.5 py-0.5 font-sans text-[10px] font-medium text-soft">
-                                                                    <ShieldCheck className="size-2.5 text-brand" />
+                                                                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-1.5 py-0.5 font-sans text-xs font-medium text-muted-foreground">
+                                                                    <ShieldCheck className="size-2.5 text-primary" />
                                                                     <span>
                                                                         Managed
                                                                         by
@@ -902,7 +902,7 @@ export default function EnvironmentVariablesTable({
                                                         !isStaticSite && (
                                                             <InfoTooltip
                                                                 trigger={
-                                                                    <span className="inline-flex items-center gap-1 rounded-full bg-paper px-1.5 py-0.5 font-sans text-[10px] font-medium text-soft">
+                                                                    <span className="inline-flex items-center gap-1 rounded-full bg-muted/50 px-1.5 py-0.5 font-sans text-xs font-medium text-muted-foreground">
                                                                         <Package className="size-2.5" />
                                                                         <span>
                                                                             Build
@@ -920,7 +920,7 @@ export default function EnvironmentVariablesTable({
                                                         row.status ===
                                                             'rotated (excluded)') && (
                                                         <span
-                                                            className="rounded-full bg-ok-tint px-1.5 py-0.5 text-[10px] font-medium text-ok"
+                                                            className="rounded-full bg-success-soft px-1.5 py-0.5 text-xs font-medium text-success"
                                                             title="Generated or rotated by OpenBao Vault"
                                                         >
                                                             Vault
@@ -962,7 +962,7 @@ export default function EnvironmentVariablesTable({
                                                                         );
                                                                     }
                                                                 }}
-                                                                className="flex h-full w-full cursor-pointer items-center gap-1.5 px-3 py-2 text-left font-mono text-[11px] text-ink transition hover:bg-brand/5"
+                                                                className="flex h-full w-full cursor-pointer items-center gap-1.5 px-3 py-2 text-left font-mono text-xs text-foreground transition hover:bg-primary/5"
                                                             >
                                                                 {effectiveSecret ? (
                                                                     <>
@@ -1004,7 +1004,7 @@ export default function EnvironmentVariablesTable({
                                                     <InfoTooltip
                                                         className="w-full"
                                                         trigger={
-                                                            <div className="w-full px-3 py-2 font-mono text-[11px] text-soft">
+                                                            <div className="w-full px-3 py-2 font-mono text-xs text-muted-foreground">
                                                                 .env (mounted)
                                                             </div>
                                                         }
@@ -1019,7 +1019,7 @@ export default function EnvironmentVariablesTable({
                                                     <InfoTooltip
                                                         className="w-full"
                                                         trigger={
-                                                            <div className="w-full px-3 py-2 font-mono text-[11px] text-soft">
+                                                            <div className="w-full px-3 py-2 font-mono text-xs text-muted-foreground">
                                                                 {!isLocalEnv &&
                                                                 isStaticSite
                                                                     ? 'Build-Time (.env)'
@@ -1054,7 +1054,7 @@ export default function EnvironmentVariablesTable({
                                                                 );
                                                             }}
                                                             title="Click to enter a new secret value, or click Reveal above to inspect"
-                                                            className="w-full cursor-text px-2.5 py-2 text-left font-mono text-xs text-soft transition hover:bg-brand/5 hover:text-ink"
+                                                            className="w-full cursor-text px-2.5 py-2 text-left font-mono text-xs text-muted-foreground transition hover:bg-primary/5 hover:text-foreground"
                                                         >
                                                             ••••••••••••
                                                         </button>
@@ -1154,22 +1154,22 @@ export default function EnvironmentVariablesTable({
                                                         />
                                                     )
                                                 ) : (
-                                                    <div className="px-2.5 py-2 font-mono text-xs break-all text-ink">
+                                                    <div className="px-2.5 py-2 font-mono text-xs break-all text-foreground">
                                                         {isDeleted ? (
-                                                            <span className="text-soft italic">
+                                                            <span className="text-muted-foreground italic">
                                                                 (pending
                                                                 removal)
                                                             </span>
                                                         ) : row.value ===
                                                           null ? (
-                                                            <span className="text-soft italic">
+                                                            <span className="text-muted-foreground italic">
                                                                 (not on disk)
                                                             </span>
                                                         ) : row.isSecret &&
                                                           !reveal ? (
                                                             '••••••••••••'
                                                         ) : row.value === '' ? (
-                                                            <span className="text-soft italic">
+                                                            <span className="text-muted-foreground italic">
                                                                 (empty)
                                                             </span>
                                                         ) : (
@@ -1203,7 +1203,7 @@ export default function EnvironmentVariablesTable({
                                                                         row.key,
                                                                     )
                                                                 }
-                                                                className="cursor-pointer rounded p-1 text-brand transition-colors hover:bg-paper"
+                                                                className="cursor-pointer rounded p-1 text-primary transition-colors hover:bg-muted/50"
                                                                 title={
                                                                     isDeleted
                                                                         ? `Restore ${row.key}`
@@ -1233,7 +1233,7 @@ export default function EnvironmentVariablesTable({
                                                                                     : row.key,
                                                                             )
                                                                         }
-                                                                        className="cursor-pointer rounded p-1 text-soft transition-colors hover:bg-paper hover:text-ink disabled:opacity-50"
+                                                                        className="cursor-pointer rounded p-1 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground disabled:opacity-50"
                                                                         title={`Classify ${row.key} (env:mark)`}
                                                                     >
                                                                         {markingKey ===
@@ -1246,7 +1246,7 @@ export default function EnvironmentVariablesTable({
 
                                                                     {openMenuKey ===
                                                                         row.key && (
-                                                                        <div className="absolute top-full right-0 z-30 mt-1 w-48 rounded-lg border border-line bg-surface p-1 text-left shadow-lg">
+                                                                        <div className="absolute top-full right-0 z-30 mt-1 w-48 rounded-lg border border-border bg-card p-1 text-left shadow-lg">
                                                                             <button
                                                                                 type="button"
                                                                                 onClick={() => {
@@ -1258,7 +1258,7 @@ export default function EnvironmentVariablesTable({
                                                                                         'secret',
                                                                                     );
                                                                                 }}
-                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink hover:bg-paper"
+                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-foreground hover:bg-muted/50"
                                                                             >
                                                                                 <Lock className="size-3.5 text-amber-500" />
                                                                                 <span>
@@ -1278,7 +1278,7 @@ export default function EnvironmentVariablesTable({
                                                                                         'setting',
                                                                                     );
                                                                                 }}
-                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink hover:bg-paper"
+                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-foreground hover:bg-muted/50"
                                                                             >
                                                                                 <Globe className="size-3.5 text-blue-500" />
                                                                                 <span>
@@ -1300,9 +1300,9 @@ export default function EnvironmentVariablesTable({
                                                                                             : 'build',
                                                                                     );
                                                                                 }}
-                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink hover:bg-paper"
+                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-foreground hover:bg-muted/50"
                                                                             >
-                                                                                <Package className="size-3.5 text-brand" />
+                                                                                <Package className="size-3.5 text-primary" />
                                                                                 <span>
                                                                                     Mark
                                                                                     as
@@ -1320,9 +1320,9 @@ export default function EnvironmentVariablesTable({
                                                                                         'runtime',
                                                                                     );
                                                                                 }}
-                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink hover:bg-paper"
+                                                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-foreground hover:bg-muted/50"
                                                                             >
-                                                                                <Server className="size-3.5 text-soft" />
+                                                                                <Server className="size-3.5 text-muted-foreground" />
                                                                                 <span>
                                                                                     Mark
                                                                                     as
@@ -1343,7 +1343,7 @@ export default function EnvironmentVariablesTable({
                                                                                             'reset',
                                                                                         );
                                                                                     }}
-                                                                                    className="flex w-full cursor-pointer items-center gap-2 rounded-md border-t border-line/70 px-2.5 pt-2 pb-1.5 text-xs text-soft hover:bg-paper hover:text-ink"
+                                                                                    className="flex w-full cursor-pointer items-center gap-2 rounded-md border-t border-border/70 px-2.5 pt-2 pb-1.5 text-xs text-muted-foreground hover:bg-muted/50 hover:text-foreground"
                                                                                 >
                                                                                     <RotateCcw className="size-3.5" />
                                                                                     <span>
@@ -1366,7 +1366,7 @@ export default function EnvironmentVariablesTable({
                                                                         row.isSecret,
                                                                     )
                                                                 }
-                                                                className="cursor-pointer rounded p-1 text-soft transition-colors hover:bg-paper hover:text-accent"
+                                                                className="cursor-pointer rounded p-1 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-destructive"
                                                                 title={`Delete ${row.key}`}
                                                             >
                                                                 <Trash2 className="size-3.5" />
@@ -1400,13 +1400,13 @@ export default function EnvironmentVariablesTable({
                                         <tr
                                             key={draft.id}
                                             className={cn(
-                                                'divide-x divide-line transition-colors',
+                                                'divide-x divide-border transition-colors',
                                                 isBlank
-                                                    ? 'bg-paper/20 hover:bg-paper/40'
-                                                    : 'bg-brand/5',
+                                                    ? 'bg-muted/20 hover:bg-muted/40'
+                                                    : 'bg-primary/5',
                                             )}
                                         >
-                                            <td className="bg-paper/40 px-2 py-2 text-center font-mono text-[11px] text-faint select-none">
+                                            <td className="bg-muted/40 px-2 py-2 text-center font-mono text-xs text-muted-foreground select-none">
                                                 {rowNumber}
                                             </td>
 
@@ -1475,7 +1475,7 @@ export default function EnvironmentVariablesTable({
                                                     />
                                                     {isDuplicateExisting && (
                                                         <span
-                                                            className="mr-2 shrink-0 rounded bg-warn-tint px-1.5 py-0.5 text-[10px] font-medium text-warn"
+                                                            className="mr-2 shrink-0 rounded bg-warning-soft px-1.5 py-0.5 text-xs font-medium text-warning"
                                                             title="Key already exists above — saving will overwrite its value"
                                                         >
                                                             Overwrite
@@ -1502,7 +1502,7 @@ export default function EnvironmentVariablesTable({
                                                                         },
                                                                     )
                                                                 }
-                                                                className="flex h-full w-full cursor-pointer items-center gap-1.5 px-3 py-2 text-left font-mono text-[11px] text-soft transition hover:bg-brand/5 hover:text-ink"
+                                                                className="flex h-full w-full cursor-pointer items-center gap-1.5 px-3 py-2 text-left font-mono text-xs text-muted-foreground transition hover:bg-primary/5 hover:text-foreground"
                                                             >
                                                                 {draft.isSecret ? (
                                                                     <>
@@ -1537,7 +1537,7 @@ export default function EnvironmentVariablesTable({
                                                     <InfoTooltip
                                                         className="w-full"
                                                         trigger={
-                                                            <div className="flex h-full w-full items-center gap-1.5 px-3 py-2 font-mono text-[11px] whitespace-nowrap text-soft">
+                                                            <div className="flex h-full w-full items-center gap-1.5 px-3 py-2 font-mono text-xs whitespace-nowrap text-muted-foreground">
                                                                 <span>
                                                                     {draft.isSecret &&
                                                                     !isStaticSite
@@ -1550,7 +1550,7 @@ export default function EnvironmentVariablesTable({
                                                                 </span>
                                                                 {draft.build &&
                                                                     !isStaticSite && (
-                                                                        <span className="inline-flex items-center gap-0.5 rounded-full bg-paper px-1.5 py-0.5 font-sans text-[10px] font-medium text-soft">
+                                                                        <span className="inline-flex items-center gap-0.5 rounded-full bg-muted/50 px-1.5 py-0.5 font-sans text-xs font-medium text-muted-foreground">
                                                                             <Package className="size-2.5" />
                                                                             <span>
                                                                                 Build
@@ -1635,7 +1635,7 @@ export default function EnvironmentVariablesTable({
                                                                 draft.id,
                                                             )
                                                         }
-                                                        className="cursor-pointer rounded p-1 text-soft transition-colors hover:bg-paper hover:text-accent"
+                                                        className="cursor-pointer rounded p-1 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-destructive"
                                                         title="Remove row"
                                                     >
                                                         <X className="size-3.5" />
@@ -1652,16 +1652,16 @@ export default function EnvironmentVariablesTable({
             </div>
 
             {editable && (
-                <p className="text-[11px] text-soft">
+                <p className="text-xs text-muted-foreground">
                     Click any value cell to edit inline, type into the bottom
                     row or click <span className="font-medium">Add Row</span>{' '}
                     for multiple entries, press{' '}
-                    <kbd className="rounded border border-line bg-paper px-1 font-mono text-[10px]">
+                    <kbd className="rounded border border-border bg-muted/50 px-1 font-mono text-xs">
                         Enter
                     </kbd>{' '}
                     to jump to the next row, or paste{' '}
-                    <code className="font-mono text-ink">KEY=value</code> lines
-                    to import in bulk.
+                    <code className="font-mono text-foreground">KEY=value</code>{' '}
+                    lines to import in bulk.
                 </p>
             )}
         </div>

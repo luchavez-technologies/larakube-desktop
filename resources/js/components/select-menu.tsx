@@ -15,23 +15,10 @@ export type SelectMenuOption = {
 
 type Accent = 'brand' | 'servers' | 'tools' | 'setup';
 
-const accentRing: Record<Accent, { open: string; hover: string }> = {
-    brand: {
-        open: 'ring-2 ring-brand',
-        hover: 'ring-line hover:ring-brand/50',
-    },
-    servers: {
-        open: 'ring-2 ring-servers',
-        hover: 'ring-line hover:ring-servers/50',
-    },
-    tools: {
-        open: 'ring-2 ring-tools',
-        hover: 'ring-line hover:ring-tools/50',
-    },
-    setup: {
-        open: 'ring-2 ring-setup',
-        hover: 'ring-line hover:ring-setup/50',
-    },
+/** Cloud's input focus ring; `accent` is kept for callers but no longer changes the colour. */
+const triggerFocus = {
+    open: 'border-ring ring-[3px] ring-ring/50',
+    hover: 'hover:border-ring/60',
 };
 
 type Props = {
@@ -75,7 +62,6 @@ export default function SelectMenu({
     placeholder = 'Select…',
     panelLabel,
     footer,
-    accent = 'brand',
     name,
     disabled = false,
     className,
@@ -123,7 +109,6 @@ export default function SelectMenu({
     }, [open, searchable]);
 
     const selected = options.find((option) => option.value === value);
-    const ring = accentRing[accent];
     let lastGroup: string | undefined;
 
     const needle = query.trim().toLowerCase();
@@ -152,8 +137,8 @@ export default function SelectMenu({
                 aria-expanded={open}
                 aria-haspopup="listbox"
                 className={cn(
-                    'flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg bg-surface px-3 py-2 text-left text-sm ring-1 transition outline-none disabled:cursor-not-allowed disabled:opacity-45',
-                    open ? ring.open : ring.hover,
+                    'flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-left text-sm shadow-xs transition-[color,box-shadow] outline-none disabled:cursor-not-allowed disabled:opacity-50',
+                    open ? triggerFocus.open : triggerFocus.hover,
                     triggerClassName,
                 )}
             >
@@ -169,14 +154,14 @@ export default function SelectMenu({
                                     {triggerBadge && selected.badge}
                                 </>
                             ) : (
-                                <span className="text-faint">
+                                <span className="text-muted-foreground">
                                     {placeholder}
                                 </span>
                             )}
                         </span>
                         <ChevronDown
                             className={cn(
-                                'size-3.5 shrink-0 text-soft transition-transform duration-200',
+                                'size-3.5 shrink-0 text-muted-foreground transition-transform duration-200',
                                 open && 'rotate-180',
                             )}
                         />
@@ -188,7 +173,7 @@ export default function SelectMenu({
                 <div
                     onClick={(event) => event.stopPropagation()}
                     className={cn(
-                        'absolute z-50 max-h-80 min-w-max overflow-y-auto rounded-2xl bg-surface p-1.5 shadow-2xl ring-1 ring-line',
+                        'absolute z-50 max-h-80 min-w-max overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md',
                         side === 'right'
                             ? 'top-0 left-full ml-2 w-64'
                             : cn(
@@ -199,8 +184,8 @@ export default function SelectMenu({
                     )}
                 >
                     {searchable && (
-                        <div className="sticky top-0 z-10 mb-1 flex items-center gap-1.5 rounded-xl bg-surface px-2.5 py-1.5 ring-1 ring-line">
-                            <Search className="size-3.5 shrink-0 text-faint" />
+                        <div className="sticky top-0 z-10 mb-1 flex h-8 items-center gap-1.5 rounded-md border border-input bg-transparent px-2">
+                            <Search className="size-3.5 shrink-0 text-muted-foreground" />
                             <input
                                 ref={searchRef}
                                 type="text"
@@ -210,19 +195,19 @@ export default function SelectMenu({
                                 }
                                 onClick={(event) => event.stopPropagation()}
                                 placeholder="Filter…"
-                                className="w-full bg-transparent text-xs outline-none placeholder:text-faint"
+                                className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
                             />
                         </div>
                     )}
 
                     {panelLabel && (
-                        <div className="px-2.5 py-1.5 text-[10px] font-semibold tracking-wider text-faint uppercase">
+                        <div className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
                             {panelLabel}
                         </div>
                     )}
 
                     {searchable && visibleOptions.length === 0 && (
-                        <p className="px-2.5 py-3 text-center text-xs text-faint">
+                        <p className="px-2.5 py-3 text-center text-xs text-muted-foreground">
                             No matches for "{query}".
                         </p>
                     )}
@@ -238,7 +223,7 @@ export default function SelectMenu({
                             return (
                                 <div key={option.value}>
                                     {showGroupHeader && (
-                                        <div className="mt-1 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-faint uppercase first:mt-0">
+                                        <div className="mt-1 px-2 py-1 text-xs font-medium text-muted-foreground first:mt-0">
                                             {option.group}
                                         </div>
                                     )}
@@ -254,10 +239,10 @@ export default function SelectMenu({
                                             setOpen(false);
                                         }}
                                         className={cn(
-                                            'flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition disabled:cursor-not-allowed disabled:opacity-40',
+                                            'flex w-full cursor-pointer items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-50',
                                             isSelected
-                                                ? 'bg-brand/10 font-semibold text-brand'
-                                                : 'text-ink hover:bg-badge/60',
+                                                ? 'bg-accent font-medium text-accent-foreground'
+                                                : 'text-foreground hover:bg-accent hover:text-accent-foreground',
                                         )}
                                     >
                                         <div className="flex min-w-0 items-center gap-2.5">
@@ -270,14 +255,14 @@ export default function SelectMenu({
                                                     {option.badge}
                                                 </div>
                                                 {option.description && (
-                                                    <div className="mt-0.5 truncate font-mono text-[10px] font-normal text-soft">
+                                                    <div className="mt-0.5 truncate font-mono text-xs font-normal text-muted-foreground">
                                                         {option.description}
                                                     </div>
                                                 )}
                                             </div>
                                         </div>
                                         {isSelected && (
-                                            <Check className="size-3.5 shrink-0 text-brand" />
+                                            <Check className="size-3.5 shrink-0 text-primary" />
                                         )}
                                     </button>
                                 </div>
@@ -287,7 +272,7 @@ export default function SelectMenu({
 
                     {footer && (
                         <>
-                            <div className="my-1 border-t border-line/60" />
+                            <div className="my-1 border-t border-border/60" />
                             {footer}
                         </>
                     )}

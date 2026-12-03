@@ -107,17 +107,17 @@ function HealthGroup({
                 aria-expanded={open}
                 className="flex w-full cursor-pointer items-start gap-2.5 text-left disabled:cursor-default"
             >
-                <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warn" />
+                <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" />
                 <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-2 text-sm font-medium text-ink">
+                    <span className="flex items-center gap-2 text-sm font-medium text-foreground">
                         {title}
                         {!single && (
-                            <span className="rounded-full bg-warn/15 px-1.5 text-[11px] font-semibold text-warn">
+                            <span className="rounded-full bg-warning/15 px-1.5 text-xs font-semibold text-warning">
                                 {issues.length}
                             </span>
                         )}
                     </span>
-                    <span className="mt-0.5 block text-xs text-soft">
+                    <span className="mt-0.5 block text-xs text-muted-foreground">
                         {single
                             ? issues[0].description.replace(/^✗ /, '')
                             : `${issues.length} affected. ${open ? 'Hide' : 'Show'} which.`}
@@ -126,7 +126,7 @@ function HealthGroup({
                 {!single && (
                     <ChevronDown
                         className={cn(
-                            'mt-1 size-3.5 shrink-0 text-soft transition',
+                            'mt-1 size-3.5 shrink-0 text-muted-foreground transition',
                             open && 'rotate-180',
                         )}
                     />
@@ -134,7 +134,7 @@ function HealthGroup({
             </button>
 
             {open && !single && (
-                <ul className="mt-2 ml-6.5 space-y-0.5 font-mono text-[11px] text-soft">
+                <ul className="mt-2 ml-6.5 space-y-0.5 text-xs text-muted-foreground">
                     {issues.map((issue, index) => (
                         <li key={index} className="truncate">
                             {issue.description
@@ -148,11 +148,11 @@ function HealthGroup({
             {command === 'larakube trust:prune' && <PruneCertificates />}
 
             {advice && command !== 'larakube trust:prune' && (
-                <div className="mt-1.5 ml-6.5 flex items-center gap-1.5 text-xs text-soft">
+                <div className="mt-1.5 ml-6.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                     <span>Fix:</span>
                     {command ? (
                         <>
-                            <code className="rounded bg-paper px-1.5 py-0.5 font-mono text-[11px] text-ink">
+                            <code className="rounded bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-foreground">
                                 {command}
                             </code>
                             <CopyButton
@@ -213,7 +213,11 @@ function HealthCard({ health }: { health?: LocalHealthReport }) {
             method="post"
             as="button"
             preserveScroll
-            className={buttonClass('ghost', 'sm', 'gap-1 text-soft')}
+            className={buttonClass(
+                'ghost',
+                'sm',
+                'gap-1 text-muted-foreground',
+            )}
             title="Check again"
         >
             <RotateCw className="size-3.5" />
@@ -224,7 +228,7 @@ function HealthCard({ health }: { health?: LocalHealthReport }) {
     if (health === undefined) {
         return (
             <Card label="Health" action={action}>
-                <div className="h-10 animate-pulse rounded-xl bg-paper" />
+                <div className="h-10 animate-pulse rounded-xl bg-muted/50" />
             </Card>
         );
     }
@@ -232,7 +236,7 @@ function HealthCard({ health }: { health?: LocalHealthReport }) {
     if (!health.checked) {
         return (
             <Card label="Health" action={action}>
-                <p className="text-xs text-soft">
+                <p className="text-xs text-muted-foreground">
                     Could not run the checks. Is the LaraKube CLI installed?
                 </p>
             </Card>
@@ -242,8 +246,8 @@ function HealthCard({ health }: { health?: LocalHealthReport }) {
     if (health.issues.length === 0) {
         return (
             <Card label="Health" action={action}>
-                <p className="flex items-center gap-2 text-sm text-ink">
-                    <CheckCircle2 className="size-4 text-ok" />
+                <p className="flex items-center gap-2 text-sm text-foreground">
+                    <CheckCircle2 className="size-4 text-success" />
                     All good: container runtime, local cluster, Traefik, and the
                     Local CA and DNS for your local domains.
                 </p>
@@ -253,7 +257,7 @@ function HealthCard({ health }: { health?: LocalHealthReport }) {
 
     return (
         <Card label="Health" tone="warn" action={action}>
-            <ul className="divide-y divide-warn-line/60">
+            <ul className="divide-y divide-warning-border/60">
                 {groupIssues(health.issues).map((group) => (
                     <HealthGroup key={group.title} {...group} />
                 ))}
@@ -276,26 +280,28 @@ function Meter({
     return (
         <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-2 text-xs">
-                <span className="font-medium text-soft">{label}</span>
-                <span className="font-mono text-ink">
+                <span className="font-medium text-muted-foreground">
+                    {label}
+                </span>
+                <span className="text-foreground">
                     {percent !== null ? `${percent}%` : '—'}
                 </span>
             </div>
-            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-paper ring-1 ring-line/60">
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted/50 ring-1 ring-border/60">
                 <div
                     className={cn(
                         'h-full rounded-full transition-all',
                         value >= 85
-                            ? 'bg-accent'
+                            ? 'bg-primary'
                             : value >= 65
-                              ? 'bg-warn'
-                              : 'bg-ok',
+                              ? 'bg-warning'
+                              : 'bg-success',
                     )}
                     style={{ width: `${Math.min(100, value)}%` }}
                 />
             </div>
             {detail && (
-                <p className="mt-1 font-mono text-[10px] text-faint">
+                <p className="mt-1 font-mono text-xs text-muted-foreground">
                     {detail}
                 </p>
             )}
@@ -351,15 +357,17 @@ function LocalClusterCard({
                     <Laptop className="size-5" />
                 </span>
                 <div className="min-w-0">
-                    <p className="text-sm font-semibold text-ink">
+                    <p className="text-sm font-semibold text-foreground">
                         {engine.engine}
                     </p>
-                    <p className="text-xs text-soft">{engine.status}</p>
+                    <p className="text-xs text-muted-foreground">
+                        {engine.status}
+                    </p>
                 </div>
             </div>
 
             {metrics === undefined ? (
-                <div className="mt-4 h-10 animate-pulse rounded-xl bg-paper" />
+                <div className="mt-4 h-10 animate-pulse rounded-xl bg-muted/50" />
             ) : metrics?.available ? (
                 <div className="mt-4 flex gap-4">
                     <Meter
@@ -374,23 +382,25 @@ function LocalClusterCard({
                     />
                 </div>
             ) : (
-                <p className="mt-4 text-xs text-soft">
+                <p className="mt-4 text-xs text-muted-foreground">
                     Usage is unavailable: the cluster's metrics server is not
                     answering.
                 </p>
             )}
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line/60 pt-3 text-xs text-soft">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/60 pt-3 text-xs text-muted-foreground">
                 <Link
                     href={projectsIndex().url}
-                    className="inline-flex items-center gap-1.5 hover:text-ink"
+                    className="inline-flex items-center gap-1.5 hover:text-foreground"
                 >
-                    <span className="font-semibold text-ink">{running}</span>{' '}
+                    <span className="font-semibold text-foreground">
+                        {running}
+                    </span>{' '}
                     running
                     {paused > 0 && (
                         <>
                             {' · '}
-                            <span className="font-semibold text-ink">
+                            <span className="font-semibold text-foreground">
                                 {paused}
                             </span>{' '}
                             paused
@@ -440,8 +450,8 @@ export default function LocalIndex({
                 title="Local Dev"
                 subtitle={`Your machine's cluster: what runs on it, the dev tools every project shares, and whether *.${localTld} works.`}
                 badge={
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-2.5 py-0.5 text-xs font-medium text-soft ring-1 ring-line">
-                        <Laptop className="size-3 text-brand" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-muted/50 px-2.5 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border">
+                        <Laptop className="size-3 text-primary" />
                         {engine.engine}
                     </span>
                 }

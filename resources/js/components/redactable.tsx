@@ -57,7 +57,7 @@ export default function Redactable({
             className="ml-1"
         >
             {copied ? (
-                <Check className="size-3 text-ok" />
+                <Check className="size-3 text-success" />
             ) : (
                 <Copy className="size-3" />
             )}
@@ -141,7 +141,7 @@ function Control({
                 }
             }}
             className={cn(
-                'inline-flex cursor-pointer items-center text-faint hover:text-soft',
+                'inline-flex cursor-pointer items-center text-muted-foreground hover:text-muted-foreground',
                 className,
             )}
         >

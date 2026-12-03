@@ -82,10 +82,10 @@ const CLASS_MAP: Record<GroupColor, GroupColorClasses> = {
 };
 
 const DEFAULT_CLASSES: GroupColorClasses = {
-    icon: 'bg-brand/10 text-brand ring-brand/20',
-    dot: 'bg-brand',
-    chip: 'bg-brand/10 text-brand ring-brand/20',
-    wash: 'bg-surface/70 ring-line/80',
+    icon: 'bg-primary/10 text-primary ring-primary/20',
+    dot: 'bg-primary',
+    chip: 'bg-primary/10 text-primary ring-primary/20',
+    wash: 'bg-card/70 ring-border/80',
 };
 
 export function groupColorClasses(color?: string | null): GroupColorClasses {

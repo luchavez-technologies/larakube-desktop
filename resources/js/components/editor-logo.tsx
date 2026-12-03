@@ -131,7 +131,7 @@ function resolveVisual(slug: string): Visual {
         case 'cursor':
             return {
                 icon: <SiCursor />,
-                containerClass: 'bg-ink/10 text-ink border-line',
+                containerClass: 'bg-black/10 text-foreground border-border',
             };
         case 'zed':
             return {
@@ -183,7 +183,7 @@ function resolveVisual(slug: string): Visual {
         default:
             return {
                 icon: <Code2 className="size-full shrink-0" />,
-                containerClass: 'bg-brand/10 text-brand border-brand/25',
+                containerClass: 'bg-primary/10 text-primary border-primary/25',
             };
     }
 }

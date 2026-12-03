@@ -50,14 +50,14 @@ function ServiceOptionPill({
     if (option.enabled) {
         return (
             <span
-                className="inline-flex items-center gap-1 rounded-md bg-ok-tint px-2 py-0.5 text-xs font-semibold text-ok ring-1 ring-ok/30 dark:bg-emerald-500/15 dark:text-emerald-400 dark:ring-emerald-500/30"
+                className="inline-flex items-center gap-1 rounded-md bg-success-soft px-2 py-0.5 text-xs font-semibold text-success ring-1 ring-success/30 dark:bg-emerald-500/15 dark:text-emerald-400 dark:ring-emerald-500/30"
                 title={`Active: ${option.label}${compatLabel}`}
             >
-                <Check className="size-3 text-ok dark:text-emerald-400" />
+                <Check className="size-3 text-success dark:text-emerald-400" />
                 {mark}
                 {option.label}
                 {dbSummary && dbSummary.counts.total > 0 && (
-                    <span className="ml-0.5 rounded bg-ok/15 px-1 text-[10px] font-medium">
+                    <span className="ml-0.5 rounded bg-success/15 px-1 text-xs font-medium">
                         {dbSummary.counts.total} apps
                     </span>
                 )}
@@ -68,10 +68,10 @@ function ServiceOptionPill({
     if (!option.ready) {
         return (
             <span
-                className="inline-flex items-center gap-1 rounded-md bg-badge/70 px-2 py-0.5 text-xs text-soft opacity-60 ring-1 ring-line/50 grayscale"
+                className="inline-flex items-center gap-1 rounded-md bg-muted/70 px-2 py-0.5 text-xs text-muted-foreground opacity-60 ring-1 ring-border/50 grayscale"
                 title={`${option.label} isn't wired up yet — coming soon`}
             >
-                {mark ?? <Icon className="size-3 text-soft" />}
+                {mark ?? <Icon className="size-3 text-muted-foreground" />}
                 {option.label}
             </span>
         );
@@ -81,14 +81,14 @@ function ServiceOptionPill({
         <button
             type="button"
             onClick={() => onRequestAdd(option)}
-            className="inline-flex items-center gap-1 rounded-md bg-badge/70 px-2 py-0.5 text-xs text-soft ring-1 ring-line/50 transition hover:bg-badge hover:text-ink"
+            className="inline-flex items-center gap-1 rounded-md bg-muted/70 px-2 py-0.5 text-xs text-muted-foreground ring-1 ring-border/50 transition hover:bg-muted hover:text-foreground"
             title={`Add ${option.label} to this Commons${compatLabel}`}
         >
             <Plus className="size-3" />
             {mark}
             {option.label}
             {dbSummary && dbSummary.counts.total > 0 && (
-                <span className="ml-0.5 rounded bg-surface px-1 text-[10px] font-medium text-soft">
+                <span className="ml-0.5 rounded bg-card px-1 text-xs font-medium text-muted-foreground">
                     {dbSummary.counts.total} apps
                 </span>
             )}
@@ -109,19 +109,19 @@ function AddServiceConfirmDialog({
 }) {
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6"
             onClick={onCancel}
         >
             <div
                 role="dialog"
                 aria-modal="true"
-                className="w-full max-w-[440px] rounded-2xl bg-surface p-7 shadow-2xl"
+                className="w-full max-w-[440px] rounded-xl bg-card p-7 shadow-2xl"
                 onClick={(event) => event.stopPropagation()}
             >
                 <h2 className="text-xl font-semibold tracking-[-0.02em]">
                     Add {option.label} to this Commons?
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-soft">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     Deploys a new shared {option.label} instance that runs
                     continuously for every tenant on this server — extra CPU,
                     memory, and disk, on top of what&apos;s already running.
@@ -129,8 +129,8 @@ function AddServiceConfirmDialog({
                     instance.
                 </p>
                 {dbSummary && dbSummary.counts.total > 0 && (
-                    <div className="mt-3 rounded-xl border border-line bg-paper p-3">
-                        <div className="text-xs font-medium text-ink">
+                    <div className="mt-3 rounded-xl border border-border bg-muted/50 p-3">
+                        <div className="text-xs font-medium text-foreground">
                             Unlocks shared database wiring for{' '}
                             {dbSummary.counts.total} catalog{' '}
                             {dbSummary.counts.total === 1 ? 'app' : 'apps'}
@@ -140,7 +140,7 @@ function AddServiceConfirmDialog({
                                 {dbSummary.highlights.map((app) => (
                                     <span
                                         key={app.slug}
-                                        className="rounded bg-surface px-1.5 py-0.5 text-[11px] text-soft ring-1 ring-line/60"
+                                        className="rounded bg-card px-1.5 py-0.5 text-xs text-muted-foreground ring-1 ring-border/60"
                                     >
                                         {app.name}
                                     </span>
@@ -188,7 +188,7 @@ function ServiceCategoryRow({
     return (
         <div className="py-3 first:pt-0 last:pb-0">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span className="w-28 shrink-0 text-xs font-medium text-soft">
+                <span className="w-28 shrink-0 text-xs font-medium text-muted-foreground">
                     {category.label}
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -209,7 +209,7 @@ function ServiceCategoryRow({
                 </div>
             </div>
             {activeOptions.some((option) => option.details.length > 0) && (
-                <div className="mt-1.5 space-y-0.5 pl-[7.5rem] text-[11px] text-soft">
+                <div className="mt-1.5 space-y-0.5 pl-[7.5rem] text-xs text-muted-foreground">
                     {activeOptions
                         .filter((option) => option.details.length > 0)
                         .map((option) => (
@@ -218,14 +218,14 @@ function ServiceCategoryRow({
                                 className="flex flex-wrap gap-x-4 gap-y-0.5"
                             >
                                 {activeOptions.length > 1 && (
-                                    <span className="font-medium text-ink">
+                                    <span className="font-medium text-foreground">
                                         {option.label}:
                                     </span>
                                 )}
                                 {option.details.map((row) => (
                                     <span key={row.label}>
                                         {row.label}:{' '}
-                                        <span className="font-mono text-ink">
+                                        <span className="font-mono text-foreground">
                                             {row.value ?? '••••••••'}
                                         </span>
                                     </span>
@@ -255,14 +255,14 @@ export default function PlexCommonsServicesCard({
     return (
         <Card label="Commons Services" className={cn(className)}>
             {services === undefined ? (
-                <div className="h-32 animate-pulse rounded-xl bg-paper" />
+                <div className="h-32 animate-pulse rounded-xl bg-muted/50" />
             ) : services === null ? (
-                <p className="text-xs text-warn">
+                <p className="text-xs text-warning">
                     This LaraKube CLI can&apos;t describe the services yet.
                     Update it from Setup.
                 </p>
             ) : (
-                <div className="divide-y divide-line">
+                <div className="divide-y divide-border">
                     {services.categories.map((category) => (
                         <ServiceCategoryRow
                             key={category.key}

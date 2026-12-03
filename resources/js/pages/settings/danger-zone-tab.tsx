@@ -80,9 +80,9 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                     <button
                         type="button"
                         onClick={() => setOpen(!open)}
-                        className="flex w-full cursor-pointer items-center justify-between text-xs font-medium text-soft transition-colors hover:text-ink"
+                        className="flex w-full cursor-pointer items-center justify-between text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
                     >
-                        <span className="flex items-center gap-1.5 font-semibold text-accent">
+                        <span className="flex items-center gap-1.5 font-semibold text-destructive">
                             <AlertTriangle className="size-3.5" />
                             Uninstall LaraKube Desktop & Clean Up
                         </span>
@@ -94,8 +94,8 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                     </button>
 
                     {open && (
-                        <div className="mt-2 space-y-4 rounded-xl border border-accent/20 bg-accent/[0.03] p-4 text-xs">
-                            <p className="leading-relaxed text-soft">
+                        <div className="mt-2 space-y-4 rounded-xl border border-destructive/20 bg-primary/[0.03] p-4 text-xs">
+                            <p className="leading-relaxed text-muted-foreground">
                                 Configure what components are removed from this
                                 computer. You can choose to preserve CLI tools
                                 if you wish to continue using them from your
@@ -113,16 +113,16 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                                                 setRemoveShellPath(false);
                                             }
                                         }}
-                                        className="mt-0.5 size-4 rounded border-line text-accent accent-accent focus:ring-accent"
+                                        className="mt-0.5 size-4 rounded border-border text-destructive accent-primary focus:ring-destructive"
                                     />
                                     <div>
-                                        <span className="font-medium text-ink">
+                                        <span className="font-medium text-foreground">
                                             Remove LaraKube CLI & Companion
                                             Tools
                                         </span>
-                                        <span className="block text-[11px] text-soft">
+                                        <span className="block text-xs text-muted-foreground">
                                             Deletes{' '}
-                                            <code className="font-mono text-ink">
+                                            <code className="font-mono text-foreground">
                                                 ~/.larakube/bin
                                             </code>{' '}
                                             (contains larakube, kubectl, tofu,
@@ -138,24 +138,24 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                                         onChange={(e) =>
                                             setRemoveShellPath(e.target.checked)
                                         }
-                                        className="mt-0.5 size-4 rounded border-line text-accent accent-accent focus:ring-accent"
+                                        className="mt-0.5 size-4 rounded border-border text-destructive accent-primary focus:ring-destructive"
                                     />
                                     <div>
-                                        <span className="font-medium text-ink">
+                                        <span className="font-medium text-foreground">
                                             Remove PATH Export from Shell
                                             Profiles
                                         </span>
-                                        <span className="block text-[11px] text-soft">
+                                        <span className="block text-xs text-muted-foreground">
                                             Cleans PATH lines from{' '}
-                                            <code className="font-mono text-ink">
+                                            <code className="font-mono text-foreground">
                                                 ~/.zshrc
                                             </code>
                                             ,{' '}
-                                            <code className="font-mono text-ink">
+                                            <code className="font-mono text-foreground">
                                                 ~/.bashrc
                                             </code>
                                             , and{' '}
-                                            <code className="font-mono text-ink">
+                                            <code className="font-mono text-foreground">
                                                 ~/.profile
                                             </code>
                                             .
@@ -172,16 +172,16 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                                                 e.target.checked,
                                             )
                                         }
-                                        className="mt-0.5 size-4 rounded border-line text-accent accent-accent focus:ring-accent"
+                                        className="mt-0.5 size-4 rounded border-border text-destructive accent-primary focus:ring-destructive"
                                     />
                                     <div>
-                                        <span className="font-medium text-ink">
+                                        <span className="font-medium text-foreground">
                                             Purge Cluster Credentials & Local
                                             State
                                         </span>
-                                        <span className="block text-[11px] text-amber-600 dark:text-amber-400">
+                                        <span className="block text-xs text-amber-600 dark:text-amber-400">
                                             ⚠️ Deletes{' '}
-                                            <code className="font-mono text-ink">
+                                            <code className="font-mono text-foreground">
                                                 ~/.larakube
                                             </code>{' '}
                                             (kubeconfigs, OpenTofu state,
@@ -199,20 +199,20 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                                             onChange={(e) =>
                                                 setRemoveWsl(e.target.checked)
                                             }
-                                            className="mt-0.5 size-4 rounded border-line text-accent accent-accent focus:ring-accent"
+                                            className="mt-0.5 size-4 rounded border-border text-destructive accent-primary focus:ring-destructive"
                                         />
                                         <div>
-                                            <span className="font-medium text-ink">
+                                            <span className="font-medium text-foreground">
                                                 Remove LaraKube Linux
                                             </span>
-                                            <span className="block text-[11px] text-soft">
+                                            <span className="block text-xs text-muted-foreground">
                                                 Unregisters{' '}
-                                                <code className="font-mono text-ink">
+                                                <code className="font-mono text-foreground">
                                                     larakube-ubuntu
                                                 </code>{' '}
                                                 to reclaim disk space. Projects
                                                 are backed up to{' '}
-                                                <code className="font-mono text-ink">
+                                                <code className="font-mono text-foreground">
                                                     %LOCALAPPDATA%\LaraKube\backups
                                                 </code>{' '}
                                                 first.
@@ -228,13 +228,13 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                                         onChange={(e) =>
                                             setPurgeAppData(e.target.checked)
                                         }
-                                        className="mt-0.5 size-4 rounded border-line text-accent accent-accent focus:ring-accent"
+                                        className="mt-0.5 size-4 rounded border-border text-destructive accent-primary focus:ring-destructive"
                                     />
                                     <div>
-                                        <span className="font-medium text-ink">
+                                        <span className="font-medium text-foreground">
                                             Purge Local Application Cache & Logs
                                         </span>
-                                        <span className="block text-[11px] text-soft">
+                                        <span className="block text-xs text-muted-foreground">
                                             Clears cached session files, logs,
                                             and internal desktop database.
                                         </span>
@@ -251,15 +251,15 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                                                     e.target.checked,
                                                 )
                                             }
-                                            className="mt-0.5 size-4 rounded border-line text-accent accent-accent focus:ring-accent"
+                                            className="mt-0.5 size-4 rounded border-border text-destructive accent-primary focus:ring-destructive"
                                         />
                                         <div>
-                                            <span className="font-medium text-ink">
+                                            <span className="font-medium text-foreground">
                                                 Move LaraKube.app to macOS Trash
                                             </span>
-                                            <span className="block text-[11px] text-soft">
+                                            <span className="block text-xs text-muted-foreground">
                                                 Moves{' '}
-                                                <code className="font-mono text-ink">
+                                                <code className="font-mono text-foreground">
                                                     /Applications/LaraKube.app
                                                 </code>{' '}
                                                 to Trash and exits.
@@ -275,14 +275,14 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                                     <span>{successMessage}</span>
                                 </div>
                             ) : confirming ? (
-                                <div className="space-y-3 border-t border-accent/20 pt-2">
-                                    <div className="flex items-start gap-2 text-accent">
+                                <div className="space-y-3 border-t border-destructive/20 pt-2">
+                                    <div className="flex items-start gap-2 text-destructive">
                                         <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                                         <div>
                                             <p className="font-semibold">
                                                 Confirm Uninstallation
                                             </p>
-                                            <p className="mt-0.5 text-[11px] text-soft">
+                                            <p className="mt-0.5 text-xs text-muted-foreground">
                                                 This will execute the selected
                                                 cleanup actions and close
                                                 LaraKube Desktop immediately.
@@ -322,7 +322,7 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="border-t border-accent/20 pt-2">
+                                <div className="border-t border-destructive/20 pt-2">
                                     <Button
                                         type="button"
                                         variant="danger"
@@ -335,7 +335,9 @@ export default function DangerZoneTab({ windows = false }: DangerZoneTabProps) {
                             )}
 
                             {error && (
-                                <p className="text-xs text-accent">{error}</p>
+                                <p className="text-xs text-destructive">
+                                    {error}
+                                </p>
                             )}
                         </div>
                     )}

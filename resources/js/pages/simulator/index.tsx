@@ -69,9 +69,9 @@ function SimulatorCanvas({
                 variant={BackgroundVariant.Dots}
                 gap={18}
                 size={1}
-                color="var(--color-line, #e4e4e8)"
+                color="var(--color-border)"
             />
-            <Controls className="!rounded-xl !border !border-line !bg-surface !shadow-md" />
+            <Controls className="!rounded-xl !border !border-border !bg-card !shadow-md" />
         </ReactFlow>
     );
 }
@@ -267,7 +267,7 @@ export default function SimulatorIndex({
                             preserveScroll
                             className={cn(
                                 buttonClass('secondary', 'sm'),
-                                'gap-1.5 text-xs font-semibold text-ink shadow-2xs hover:border-brand/40',
+                                'gap-1.5 text-xs font-semibold text-foreground shadow-2xs hover:border-primary/40',
                             )}
                             title="Exit Simulator and return"
                         >
@@ -275,23 +275,23 @@ export default function SimulatorIndex({
                             <span>{backLabel}</span>
                         </Link>
 
-                        <div className="h-4 w-px bg-line" />
+                        <div className="h-4 w-px bg-border" />
 
                         <div className="flex items-center gap-2">
-                            <span className="flex size-7 items-center justify-center rounded-xl bg-brand/15 text-brand">
+                            <span className="flex size-7 items-center justify-center rounded-xl bg-primary/15 text-primary">
                                 <Network className="size-4" />
                             </span>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h1 className="text-base font-bold tracking-tight text-ink">
+                                    <h1 className="text-base font-bold tracking-tight text-foreground">
                                         Life of a Request Simulator
                                     </h1>
-                                    <span className="flex items-center gap-1 rounded-full bg-ok/15 px-2 py-0.5 text-[10px] font-semibold text-ok">
+                                    <span className="flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 text-xs font-semibold text-success">
                                         <Sparkles className="size-3" />{' '}
                                         Interactive
                                     </span>
                                 </div>
-                                <p className="text-[11px] text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     Trace packets from browser through
                                     Cloudflare, Ingress, Pods, and Databases.
                                 </p>
@@ -301,16 +301,16 @@ export default function SimulatorIndex({
 
                     <div className="flex items-center gap-2">
                         {servers.length > 0 && (
-                            <span className="hidden rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-soft shadow-2xs md:inline-block">
+                            <span className="hidden rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground shadow-2xs md:inline-block">
                                 Cluster:{' '}
-                                <span className="font-semibold text-ink">
+                                <span className="font-semibold text-foreground">
                                     {servers[0]?.name}
                                 </span>
                             </span>
                         )}
-                        <span className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink shadow-2xs">
+                        <span className="rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground shadow-2xs">
                             Host:{' '}
-                            <span className="font-mono text-brand">
+                            <span className="font-mono text-primary">
                                 {activeTarget.host}
                             </span>
                         </span>
@@ -331,7 +331,7 @@ export default function SimulatorIndex({
                 </div>
 
                 {/* Main Workspace: Full Canvas + Flush Inspector Sidebar */}
-                <div className="relative flex flex-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-xs">
+                <div className="relative flex flex-1 overflow-hidden rounded-xl border border-border bg-card shadow-xs">
                     {/* React Flow Canvas (with Auto-centering Provider) */}
                     <div className="h-full min-w-0 flex-1">
                         <ReactFlowProvider>
@@ -346,7 +346,7 @@ export default function SimulatorIndex({
 
                     {/* Step Inspector Sidebar (Flush, native panel) */}
                     {showInspector && activeHop && (
-                        <aside className="w-[340px] shrink-0 border-l border-line bg-surface">
+                        <aside className="w-[340px] shrink-0 border-l border-border bg-card">
                             <StepInspector
                                 hop={activeHop}
                                 stepIndex={currentStepIndex}

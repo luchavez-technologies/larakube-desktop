@@ -96,9 +96,9 @@ function TopologyFlow({
                 variant={BackgroundVariant.Dots}
                 gap={18}
                 size={1}
-                color="var(--color-line, #e4e4e8)"
+                color="var(--color-border)"
             />
-            <Controls className="!rounded-xl !border !border-line !bg-surface !shadow-md" />
+            <Controls className="!rounded-xl !border !border-border !bg-card !shadow-md" />
         </ReactFlow>
     );
 }
@@ -1263,19 +1263,19 @@ export default function PlexTopologyCanvas({
             className={cn(
                 'flex flex-col gap-3 transition-all',
                 isFullscreen
-                    ? 'bg-background/95 fixed inset-0 z-50 p-6 backdrop-blur-md'
+                    ? 'fixed inset-0 z-50 bg-background/95 p-6 backdrop-blur-md'
                     : 'relative',
             )}
         >
             {/* Toolbar Header */}
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
-                    <span className="flex items-center gap-1.5 rounded-xl border border-line bg-paper/50 px-3 py-1 font-mono text-xs font-semibold text-ink">
-                        <Network className="size-3.5 text-brand" />
+                    <span className="flex items-center gap-1.5 rounded-xl border border-border bg-muted/50 px-3 py-1 font-mono text-xs font-semibold text-foreground">
+                        <Network className="size-3.5 text-primary" />
                         <span>Cluster Context: {server.name}</span>
                     </span>
 
-                    <div className="flex items-center gap-2 font-mono text-[11px] text-faint">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
                         <span>{projects.length} Apps</span>
                         <span>•</span>
                         <span>{toolGroups.length} Tools</span>
@@ -1292,15 +1292,15 @@ export default function PlexTopologyCanvas({
                     </div>
 
                     {/* Consumer Filter Tabs */}
-                    <div className="flex items-center rounded-lg border border-line bg-paper/70 p-0.5 text-xs">
+                    <div className="flex items-center rounded-lg border border-border bg-muted/70 p-0.5 text-xs">
                         <button
                             type="button"
                             onClick={() => setConsumerFilter('all')}
                             className={cn(
                                 'flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition',
                                 consumerFilter === 'all'
-                                    ? 'bg-surface font-semibold text-ink shadow-xs'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-card font-semibold text-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             <Boxes className="size-3" />
@@ -1318,8 +1318,8 @@ export default function PlexTopologyCanvas({
                             className={cn(
                                 'flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition',
                                 consumerFilter === 'apps'
-                                    ? 'bg-surface font-semibold text-ink shadow-xs'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-card font-semibold text-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             <Code2 className="size-3" />
@@ -1331,8 +1331,8 @@ export default function PlexTopologyCanvas({
                             className={cn(
                                 'flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition',
                                 consumerFilter === 'tools'
-                                    ? 'bg-surface font-semibold text-ink shadow-xs'
-                                    : 'text-soft hover:text-ink',
+                                    ? 'bg-card font-semibold text-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             <Wrench className="size-3" />
@@ -1345,8 +1345,8 @@ export default function PlexTopologyCanvas({
                                 className={cn(
                                     'flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition',
                                     consumerFilter === 'custom'
-                                        ? 'bg-surface font-semibold text-ink shadow-xs'
-                                        : 'text-soft hover:text-ink',
+                                        ? 'bg-card font-semibold text-foreground shadow-xs'
+                                        : 'text-muted-foreground hover:text-foreground',
                                 )}
                             >
                                 <Layers className="size-3 text-emerald-500" />
@@ -1357,19 +1357,19 @@ export default function PlexTopologyCanvas({
 
                     {/* Search Consumer Filter */}
                     <div className="relative">
-                        <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
+                        <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Find consumer..."
-                            className="h-7 w-32 rounded-lg border border-line bg-paper/60 pr-6 pl-7 text-xs text-ink transition-all outline-none placeholder:text-faint focus:w-44 focus:border-brand focus:bg-surface focus:ring-1 focus:ring-brand"
+                            className="h-7 w-32 rounded-lg border border-border bg-muted/60 pr-6 pl-7 text-xs text-foreground transition-all outline-none placeholder:text-muted-foreground focus:w-44 focus:border-primary focus:bg-card focus:ring-1 focus:ring-primary"
                         />
                         {searchQuery && (
                             <button
                                 type="button"
                                 onClick={() => setSearchQuery('')}
-                                className="absolute top-1/2 right-2 -translate-y-1/2 text-faint hover:text-ink"
+                                className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                             >
                                 <X className="size-3" />
                             </button>
@@ -1382,7 +1382,7 @@ export default function PlexTopologyCanvas({
                         variant="secondary"
                         size="sm"
                         onClick={() => setShowInspector(!showInspector)}
-                        className="gap-1.5 text-xs text-soft hover:text-ink"
+                        className="gap-1.5 text-xs text-muted-foreground hover:text-foreground"
                     >
                         <PanelRight className="size-3.5" />
                         <span>
@@ -1396,7 +1396,7 @@ export default function PlexTopologyCanvas({
                         variant="secondary"
                         size="sm"
                         onClick={() => setIsFullscreen(!isFullscreen)}
-                        className="gap-1.5 text-xs text-soft hover:text-ink"
+                        className="gap-1.5 text-xs text-muted-foreground hover:text-foreground"
                         title={
                             isFullscreen
                                 ? 'Exit Fullscreen (Esc)'
@@ -1421,7 +1421,7 @@ export default function PlexTopologyCanvas({
             {/* Canvas Container */}
             <div
                 className={cn(
-                    'relative flex overflow-hidden rounded-2xl border border-line bg-surface shadow-xs transition-all duration-200',
+                    'relative flex overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-all duration-200',
                     isFullscreen ? 'min-h-0 flex-1' : 'h-[620px]',
                 )}
             >

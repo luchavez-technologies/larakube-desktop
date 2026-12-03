@@ -299,7 +299,7 @@ export default function WorkloadsPodsCard({
                                 size="sm"
                                 disabled={launchingK9s}
                                 onClick={onOpenK9s}
-                                className="gap-1.5 text-xs font-medium text-brand hover:bg-brand/10 hover:text-brand"
+                                className="gap-1.5 text-xs font-medium text-primary hover:bg-primary/10 hover:text-primary"
                                 title={
                                     k9sInstalled
                                         ? `Open k9s terminal UI scoped to ${activeEnv}`
@@ -326,7 +326,7 @@ export default function WorkloadsPodsCard({
                             size="sm"
                             disabled={refreshing}
                             onClick={handleRefresh}
-                            className="gap-1 text-xs text-soft hover:text-ink"
+                            className="gap-1 text-xs text-muted-foreground hover:text-foreground"
                             title="Refresh pods list now"
                         >
                             <RotateCw
@@ -348,11 +348,11 @@ export default function WorkloadsPodsCard({
                                     <Pause className="size-5" />
                                 </div>
                                 <div>
-                                    <h4 className="text-sm font-semibold text-ink">
+                                    <h4 className="text-sm font-semibold text-foreground">
                                         Workloads are currently paused
                                         {serverName ? ` on ${serverName}` : ''}
                                     </h4>
-                                    <p className="mt-1 text-xs text-soft">
+                                    <p className="mt-1 text-xs text-muted-foreground">
                                         All deployment replicas are scaled to
                                         zero. Public traffic is halted, while
                                         databases and persistent volumes (PVCs)
@@ -382,11 +382,11 @@ export default function WorkloadsPodsCard({
                     </div>
                 ) : pods.length === 0 ? (
                     <div className="py-6 text-center">
-                        <Layers className="mx-auto size-7 text-faint" />
-                        <p className="mt-2 text-xs font-medium text-ink">
+                        <Layers className="mx-auto size-7 text-muted-foreground" />
+                        <p className="mt-2 text-xs font-medium text-foreground">
                             No pods running in this environment
                         </p>
-                        <p className="mt-0.5 text-xs text-soft">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             Start or Up this environment to launch project
                             containers.
                         </p>
@@ -395,7 +395,7 @@ export default function WorkloadsPodsCard({
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs">
                             <thead>
-                                <tr className="border-b border-line text-[11px] font-medium tracking-wider text-soft uppercase">
+                                <tr className="border-b border-border text-xs font-medium text-muted-foreground">
                                     <th className="pr-3 pb-2.5 whitespace-nowrap">
                                         Workload / Pod
                                     </th>
@@ -416,25 +416,25 @@ export default function WorkloadsPodsCard({
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-line/60">
+                            <tbody className="divide-y divide-border/60">
                                 {pods.map((pod) => (
                                     <tr
                                         key={pod.name}
-                                        className="transition-colors hover:bg-paper/40"
+                                        className="transition-colors hover:bg-muted/40"
                                     >
                                         <td className="py-3 pr-3">
                                             <div className="flex items-center gap-2">
-                                                <span className="font-semibold text-ink">
+                                                <span className="font-semibold text-foreground">
                                                     {pod.componentLabel}
                                                 </span>
-                                                <span className="rounded bg-line/60 px-1.5 py-0.5 font-mono text-[10px] text-soft">
+                                                <span className="rounded bg-border/60 px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
                                                     {pod.component}
                                                 </span>
                                                 {reloadedTargets.includes(
                                                     pod.component,
                                                 ) && <LiveReloadBadge />}
                                             </div>
-                                            <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] text-soft">
+                                            <div className="mt-0.5 flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
                                                 <span
                                                     className="max-w-[200px] truncate md:max-w-xs"
                                                     title={pod.name}
@@ -454,21 +454,21 @@ export default function WorkloadsPodsCard({
                                                 {pod.statusText}
                                             </StatusPill>
                                         </td>
-                                        <td className="py-3 pr-3 font-mono text-soft">
+                                        <td className="py-3 pr-3 text-muted-foreground">
                                             {pod.ready}
                                         </td>
-                                        <td className="py-3 pr-3 font-mono">
+                                        <td className="py-3 pr-3">
                                             {pod.restarts > 0 ? (
-                                                <span className="inline-flex rounded bg-accent/10 px-1.5 py-0.5 text-[11px] font-semibold text-accent">
+                                                <span className="inline-flex rounded bg-destructive/10 px-1.5 py-0.5 text-xs font-semibold text-destructive">
                                                     {pod.restarts}
                                                 </span>
                                             ) : (
-                                                <span className="text-soft">
+                                                <span className="text-muted-foreground">
                                                     0
                                                 </span>
                                             )}
                                         </td>
-                                        <td className="py-3 pr-3 font-mono text-soft">
+                                        <td className="py-3 pr-3 text-muted-foreground">
                                             {pod.age}
                                         </td>
                                         <td className="py-3 text-right">
@@ -546,7 +546,7 @@ export default function WorkloadsPodsCard({
                                                                     pod.name,
                                                                 )
                                                             }
-                                                            className="gap-1 text-xs text-soft hover:text-ink"
+                                                            className="gap-1 text-xs text-muted-foreground hover:text-foreground"
                                                             title={`Restart pod ${pod.name}`}
                                                         >
                                                             <RotateCw
@@ -579,17 +579,17 @@ export default function WorkloadsPodsCard({
             {/* Container Logs Modal */}
             {selectedPodForLogs && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-                    <div className="flex max-h-[85vh] w-full max-w-3xl flex-col rounded-2xl bg-surface p-5 shadow-2xl ring-1 ring-line">
-                        <div className="flex items-center justify-between border-b border-line pb-3">
+                    <div className="flex max-h-[85vh] w-full max-w-3xl flex-col rounded-xl bg-card p-5 shadow-2xl ring-1 ring-border">
+                        <div className="flex items-center justify-between border-b border-border pb-3">
                             <div className="flex min-w-0 items-center gap-2.5">
-                                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                     <Terminal className="size-3.5" />
                                 </span>
                                 <div className="min-w-0">
-                                    <h3 className="truncate text-sm font-semibold text-ink">
+                                    <h3 className="truncate text-sm font-semibold text-foreground">
                                         Logs: {selectedPodForLogs.name}
                                     </h3>
-                                    <p className="text-[11px] text-soft">
+                                    <p className="text-xs text-muted-foreground">
                                         {selectedPodForLogs.componentLabel} ·{' '}
                                         {activeEnv}
                                     </p>
@@ -603,8 +603,8 @@ export default function WorkloadsPodsCard({
                                     className={cn(
                                         'flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors',
                                         liveLogs
-                                            ? 'border-brand/40 bg-brand/10 text-brand'
-                                            : 'border-line text-soft hover:bg-paper hover:text-ink',
+                                            ? 'border-primary/40 bg-primary/10 text-primary'
+                                            : 'border-border text-muted-foreground hover:bg-muted/50 hover:text-foreground',
                                     )}
                                     title={
                                         liveLogs
@@ -617,7 +617,7 @@ export default function WorkloadsPodsCard({
                                             'size-2 rounded-full',
                                             liveLogs
                                                 ? 'animate-pulse bg-emerald-500'
-                                                : 'bg-soft',
+                                                : 'bg-muted-foreground',
                                         )}
                                     />
                                     <span>
@@ -677,7 +677,7 @@ export default function WorkloadsPodsCard({
                                 <button
                                     type="button"
                                     onClick={() => setSelectedPodForLogs(null)}
-                                    className="cursor-pointer rounded-lg p-1 text-soft transition-colors hover:text-ink focus:outline-none"
+                                    className="cursor-pointer rounded-lg p-1 text-muted-foreground transition-colors hover:text-foreground focus:outline-none"
                                 >
                                     <X className="size-4" />
                                 </button>
@@ -686,8 +686,8 @@ export default function WorkloadsPodsCard({
 
                         {/* Multi-container switcher tabs */}
                         {selectedPodForLogs.containers.length > 1 && (
-                            <div className="flex items-center gap-1.5 border-b border-line pt-3 pb-2.5">
-                                <span className="text-[11px] font-medium text-soft uppercase">
+                            <div className="flex items-center gap-1.5 border-b border-border pt-3 pb-2.5">
+                                <span className="text-xs font-medium text-muted-foreground">
                                     Container:
                                 </span>
                                 {selectedPodForLogs.containers.map(
@@ -704,8 +704,8 @@ export default function WorkloadsPodsCard({
                                             className={cn(
                                                 'cursor-pointer rounded-lg px-2.5 py-1 font-mono text-xs transition-colors',
                                                 selectedContainer === container
-                                                    ? 'bg-brand/10 font-semibold text-brand ring-1 ring-brand/30'
-                                                    : 'text-soft hover:bg-paper hover:text-ink',
+                                                    ? 'bg-primary/10 font-semibold text-primary ring-1 ring-primary/30'
+                                                    : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground',
                                             )}
                                         >
                                             {container}
@@ -735,25 +735,25 @@ export default function WorkloadsPodsCard({
             {/* Confirmation Modal for Cloud Workload Pause */}
             {confirmPauseOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl">
+                    <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl">
                         <div className="flex items-start gap-3.5">
                             <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500 ring-1 ring-amber-500/20">
                                 <Pause className="size-5" />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <h3 className="text-base font-semibold text-ink">
+                                <h3 className="text-base font-semibold text-foreground">
                                     Pause {activeEnv.toUpperCase()} Workloads?
                                 </h3>
-                                <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                                     This will run{' '}
-                                    <code className="rounded bg-paper px-1 py-0.5 font-mono text-ink">
+                                    <code className="rounded bg-muted/50 px-1 py-0.5 font-mono text-foreground">
                                         larakube stop {activeEnv}
                                     </code>
                                     {serverName ? ` on ${serverName}` : ''}. All
                                     public-facing web and worker pods will be
                                     scaled to zero, halting public traffic.
                                 </p>
-                                <p className="mt-2 text-[11px] text-faint">
+                                <p className="mt-2 text-xs text-muted-foreground">
                                     Persistent databases, storage volumes
                                     (PVCs), and configurations remain completely
                                     safe and untouched. You can resume at any
@@ -799,16 +799,16 @@ export function WorkloadsPodsCardSkeleton() {
             label="Workloads & Pods"
             action={
                 <div className="flex flex-wrap items-center gap-2">
-                    <div className="h-7 w-20 animate-pulse rounded-lg bg-paper ring-1 ring-line/60" />
-                    <div className="h-7 w-28 animate-pulse rounded-lg bg-paper ring-1 ring-line/60" />
-                    <div className="h-7 w-16 animate-pulse rounded-lg bg-paper ring-1 ring-line/60" />
+                    <div className="h-7 w-20 animate-pulse rounded-lg bg-muted/50 ring-1 ring-border/60" />
+                    <div className="h-7 w-28 animate-pulse rounded-lg bg-muted/50 ring-1 ring-border/60" />
+                    <div className="h-7 w-16 animate-pulse rounded-lg bg-muted/50 ring-1 ring-border/60" />
                 </div>
             }
         >
             <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                     <thead>
-                        <tr className="border-b border-line text-[11px] font-medium tracking-wider text-soft uppercase">
+                        <tr className="border-b border-border text-xs font-medium text-muted-foreground">
                             <th className="pr-3 pb-2.5 whitespace-nowrap">
                                 Workload / Pod
                             </th>
@@ -829,33 +829,33 @@ export function WorkloadsPodsCardSkeleton() {
                             </th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-line/60">
+                    <tbody className="divide-y divide-border/60">
                         {[1, 2].map((i) => (
                             <tr key={i} className="animate-pulse">
                                 <td className="py-3 pr-3">
                                     <div className="flex items-center gap-2">
-                                        <div className="h-4 w-24 rounded bg-paper" />
-                                        <div className="h-4 w-10 rounded bg-paper" />
+                                        <div className="h-4 w-24 rounded bg-muted/50" />
+                                        <div className="h-4 w-10 rounded bg-muted/50" />
                                     </div>
-                                    <div className="mt-1.5 h-3 w-36 rounded bg-paper" />
+                                    <div className="mt-1.5 h-3 w-36 rounded bg-muted/50" />
                                 </td>
                                 <td className="py-3 pr-3">
-                                    <div className="h-5 w-20 rounded-full bg-paper" />
+                                    <div className="h-5 w-20 rounded-full bg-muted/50" />
                                 </td>
                                 <td className="py-3 pr-3">
-                                    <div className="h-4 w-6 rounded bg-paper" />
+                                    <div className="h-4 w-6 rounded bg-muted/50" />
                                 </td>
                                 <td className="py-3 pr-3">
-                                    <div className="h-4 w-4 rounded bg-paper" />
+                                    <div className="h-4 w-4 rounded bg-muted/50" />
                                 </td>
                                 <td className="py-3 pr-3">
-                                    <div className="h-4 w-8 rounded bg-paper" />
+                                    <div className="h-4 w-8 rounded bg-muted/50" />
                                 </td>
                                 <td className="py-3 text-right">
                                     <div className="flex items-center justify-end gap-1.5">
-                                        <div className="h-7 w-18 rounded-lg bg-paper ring-1 ring-line/60" />
-                                        <div className="h-7 w-14 rounded-lg bg-paper ring-1 ring-line/60" />
-                                        <div className="h-7 w-16 rounded-lg bg-paper ring-1 ring-line/60" />
+                                        <div className="h-7 w-18 rounded-lg bg-muted/50 ring-1 ring-border/60" />
+                                        <div className="h-7 w-14 rounded-lg bg-muted/50 ring-1 ring-border/60" />
+                                        <div className="h-7 w-16 rounded-lg bg-muted/50 ring-1 ring-border/60" />
                                     </div>
                                 </td>
                             </tr>

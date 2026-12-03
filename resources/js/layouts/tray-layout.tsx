@@ -40,7 +40,7 @@ export default function TrayLayout({
     }, [props.theme]);
 
     return (
-        <div className="flex h-screen w-full flex-col overflow-hidden bg-surface font-sans text-xs text-ink antialiased select-none">
+        <div className="flex h-screen w-full flex-col overflow-hidden bg-card font-sans text-xs text-foreground antialiased select-none">
             <Head title={title} />
             {children}
         </div>

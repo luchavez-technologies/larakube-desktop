@@ -68,19 +68,19 @@ export default function DevBoxGrantModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-            <div className="w-full max-w-lg rounded-2xl bg-surface p-6 shadow-2xl ring-1 ring-line">
-                <div className="flex items-center justify-between border-b border-line pb-4">
+            <div className="w-full max-w-lg rounded-xl bg-card p-6 shadow-2xl ring-1 ring-border">
+                <div className="flex items-center justify-between border-b border-border pb-4">
                     <div className="flex items-center gap-2.5">
-                        <div className="flex size-9 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/20">
+                        <div className="flex size-9 items-center justify-center rounded-xl bg-destructive/10 text-destructive ring-1 ring-destructive/20">
                             <UserPlus className="size-5" />
                         </div>
                         <div>
-                            <h3 className="text-base font-semibold text-ink">
+                            <h3 className="text-base font-semibold text-foreground">
                                 Grant Dev Box Access
                             </h3>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 Authorize SSH access to{' '}
-                                <span className="font-mono font-medium text-ink">
+                                <span className="font-mono font-medium text-foreground">
                                     {box}
                                 </span>
                             </p>
@@ -89,18 +89,20 @@ export default function DevBoxGrantModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="hover:bg-hover rounded-lg p-1 text-soft transition-colors hover:text-ink"
+                        className="hover:bg-hover rounded-lg p-1 text-muted-foreground transition-colors hover:text-foreground"
                     >
                         <X className="size-4" />
                     </button>
                 </div>
 
                 <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                    <div className="flex items-start gap-2.5 rounded-xl border border-line bg-badge/20 p-3.5 text-xs text-soft">
-                        <Shield className="mt-0.5 size-4 shrink-0 text-accent" />
+                    <div className="flex items-start gap-2.5 rounded-xl border border-border bg-muted/20 p-3.5 text-xs text-muted-foreground">
+                        <Shield className="mt-0.5 size-4 shrink-0 text-destructive" />
                         <div className="leading-relaxed">
                             Grants SSH access to the{' '}
-                            <span className="font-mono text-ink">larakube</span>{' '}
+                            <span className="font-mono text-foreground">
+                                larakube
+                            </span>{' '}
                             user without sharing your private root credentials.
                             You can revoke collaborator keys at any time.
                         </div>
@@ -108,7 +110,7 @@ export default function DevBoxGrantModal({
 
                     {/* Mode Selector */}
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-soft">
+                        <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
                             Authorization Method
                         </label>
                         <div className="grid grid-cols-2 gap-2">
@@ -118,8 +120,8 @@ export default function DevBoxGrantModal({
                                 className={cn(
                                     'flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-medium transition-all',
                                     mode === 'github'
-                                        ? 'border-accent bg-accent/10 text-ink shadow-xs ring-1 ring-accent'
-                                        : 'border-line text-soft hover:border-soft/60 hover:text-ink',
+                                        ? 'border-destructive bg-destructive/10 text-foreground shadow-xs ring-1 ring-destructive'
+                                        : 'border-border text-muted-foreground hover:border-muted-foreground/60 hover:text-foreground',
                                 )}
                             >
                                 <SiGithub className="size-4" />
@@ -131,8 +133,8 @@ export default function DevBoxGrantModal({
                                 className={cn(
                                     'flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-medium transition-all',
                                     mode === 'key'
-                                        ? 'border-accent bg-accent/10 text-ink shadow-xs ring-1 ring-accent'
-                                        : 'border-line text-soft hover:border-soft/60 hover:text-ink',
+                                        ? 'border-destructive bg-destructive/10 text-foreground shadow-xs ring-1 ring-destructive'
+                                        : 'border-border text-muted-foreground hover:border-muted-foreground/60 hover:text-foreground',
                                 )}
                             >
                                 <Key className="size-4" />
@@ -143,20 +145,20 @@ export default function DevBoxGrantModal({
 
                     {mode === 'github' ? (
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-soft">
+                            <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
                                 GitHub Username
                             </label>
                             <div className="relative">
-                                <SiGithub className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-soft" />
+                                <SiGithub className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
                                 <input
                                     type="text"
                                     value={github}
                                     onChange={(e) => setGithub(e.target.value)}
                                     placeholder="e.g. alice or @alice"
-                                    className="w-full rounded-xl border border-line bg-surface py-2 pr-3 pl-9 font-mono text-xs text-ink ring-1 ring-line/50 ring-inset placeholder:text-soft/60 focus:border-accent focus:outline-hidden"
+                                    className="w-full rounded-xl border border-border bg-card py-2 pr-3 pl-9 font-mono text-xs text-foreground ring-1 ring-border/50 ring-inset placeholder:text-muted-foreground/60 focus:border-destructive focus:outline-hidden"
                                 />
                             </div>
-                            <p className="mt-1 text-[11px] text-soft">
+                            <p className="mt-1 text-xs text-muted-foreground">
                                 LaraKube fetches their verified public keys
                                 directly from GitHub.
                             </p>
@@ -168,7 +170,7 @@ export default function DevBoxGrantModal({
                         </div>
                     ) : (
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-soft">
+                            <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
                                 SSH Public Key
                             </label>
                             <textarea
@@ -176,7 +178,7 @@ export default function DevBoxGrantModal({
                                 onChange={(e) => setPubkey(e.target.value)}
                                 placeholder="ssh-ed25519 AAAAC3... teammate@example.com"
                                 rows={4}
-                                className="w-full resize-none rounded-xl border border-line bg-surface p-3 font-mono text-xs leading-relaxed text-ink ring-1 ring-line/50 ring-inset placeholder:text-soft/60 focus:border-accent focus:outline-hidden"
+                                className="w-full resize-none rounded-xl border border-border bg-card p-3 font-mono text-xs leading-relaxed text-foreground ring-1 ring-border/50 ring-inset placeholder:text-muted-foreground/60 focus:border-destructive focus:outline-hidden"
                             />
                             {(errors.pubkey || pageErrors.pubkey) && (
                                 <p className="mt-1 text-xs text-red-500">
@@ -186,7 +188,7 @@ export default function DevBoxGrantModal({
                         </div>
                     )}
 
-                    <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-line pt-4">
+                    <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-border pt-4">
                         <Button
                             type="button"
                             variant="ghost"

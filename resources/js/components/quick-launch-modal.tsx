@@ -686,29 +686,29 @@ export default function QuickLaunchModal({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex justify-end bg-ink/45 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
             onClick={handleClose}
         >
             <div
                 role="dialog"
                 aria-modal="true"
                 className={cn(
-                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-surface shadow-2xl ring-1 ring-line transition-transform duration-300 ease-out',
+                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-card shadow-2xl ring-1 ring-border transition-transform duration-300 ease-out',
                     slidIn ? 'translate-x-0' : 'translate-x-full',
                 )}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Stepper Header */}
-                <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
+                <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
                     <div className="flex items-center gap-2.5">
-                        <div className="flex size-9 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                        <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                             <Zap className="size-5" />
                         </div>
                         <div>
-                            <h2 className="text-base font-semibold text-ink">
+                            <h2 className="text-base font-semibold text-foreground">
                                 Quick Launch
                             </h2>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 {launchedRun ? (
                                     launchedRun.status === 'running' ? (
                                         `Deploying ${currentApp.name}…`
@@ -733,7 +733,7 @@ export default function QuickLaunchModal({
                         type="button"
                         onClick={handleClose}
                         aria-label="Close dialog"
-                        className="rounded-lg p-1.5 text-soft transition hover:bg-badge hover:text-ink"
+                        className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
                     >
                         <X className="size-4" />
                     </button>
@@ -741,7 +741,7 @@ export default function QuickLaunchModal({
 
                 {/* Stepper Navigation Progress Bar */}
                 {!launchedRun && (
-                    <div className="border-b border-line/70 bg-paper/50 px-4 py-2 sm:px-6">
+                    <div className="border-b border-border/70 bg-muted/50 px-4 py-2 sm:px-6">
                         <nav
                             aria-label="Progress"
                             className="flex items-center justify-between"
@@ -765,20 +765,20 @@ export default function QuickLaunchModal({
                                         className={cn(
                                             'flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium transition',
                                             isCurrent
-                                                ? 'text-brand'
+                                                ? 'text-primary'
                                                 : isCompleted
-                                                  ? 'cursor-pointer text-ink hover:text-brand'
-                                                  : 'cursor-not-allowed text-faint',
+                                                  ? 'cursor-pointer text-foreground hover:text-primary'
+                                                  : 'cursor-not-allowed text-muted-foreground',
                                         )}
                                     >
                                         <span
                                             className={cn(
-                                                'flex size-5 items-center justify-center rounded-full text-[10px] font-bold transition',
+                                                'flex size-5 items-center justify-center rounded-full text-xs font-bold transition',
                                                 isCurrent
-                                                    ? 'bg-brand text-white shadow-2xs'
+                                                    ? 'bg-primary text-primary-foreground shadow-2xs'
                                                     : isCompleted
-                                                      ? 'bg-ok text-white'
-                                                      : 'bg-badge text-faint',
+                                                      ? 'bg-success text-white'
+                                                      : 'bg-muted text-muted-foreground',
                                             )}
                                         >
                                             {isCompleted ? '✓' : stepNum}
@@ -832,10 +832,10 @@ export default function QuickLaunchModal({
                             {currentStep === 1 && (
                                 <div className="space-y-4">
                                     <div>
-                                        <h3 className="text-sm font-semibold text-ink">
+                                        <h3 className="text-sm font-semibold text-foreground">
                                             Choose Application
                                         </h3>
-                                        <p className="text-xs text-soft">
+                                        <p className="text-xs text-muted-foreground">
                                             Select a production-grade companion
                                             workload to deploy to your fleet.
                                         </p>
@@ -855,8 +855,8 @@ export default function QuickLaunchModal({
                                                     className={cn(
                                                         'flex flex-col justify-between rounded-xl p-3.5 text-left ring-1 transition',
                                                         isSelected
-                                                            ? 'bg-brand/5 shadow-xs ring-2 ring-brand'
-                                                            : 'bg-paper/60 ring-line/70 hover:bg-surface hover:ring-line',
+                                                            ? 'bg-primary/5 shadow-xs ring-2 ring-primary'
+                                                            : 'bg-muted/60 ring-border/70 hover:bg-card hover:ring-border',
                                                     )}
                                                 >
                                                     <div className="space-y-2">
@@ -886,14 +886,14 @@ export default function QuickLaunchModal({
                                                                 size="md"
                                                             />
                                                             {isSelected && (
-                                                                <span className="flex size-4.5 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white">
+                                                                <span className="flex size-4.5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                                                                     ✓
                                                                 </span>
                                                             )}
                                                         </div>
                                                         <div>
                                                             <div className="flex flex-wrap items-center gap-1.5">
-                                                                <h4 className="text-xs font-bold text-ink">
+                                                                <h4 className="text-xs font-bold text-foreground">
                                                                     {app.name}
                                                                 </h4>
                                                                 {untested.tools.includes(
@@ -902,11 +902,11 @@ export default function QuickLaunchModal({
                                                                     <ExperimentalBadge />
                                                                 )}
                                                             </div>
-                                                            <p className="text-[10px] text-faint">
+                                                            <p className="text-xs text-muted-foreground">
                                                                 {app.tagline}
                                                             </p>
                                                         </div>
-                                                        <p className="line-clamp-2 min-h-[30px] text-[11px] leading-relaxed text-soft">
+                                                        <p className="line-clamp-2 min-h-[30px] text-xs leading-relaxed text-muted-foreground">
                                                             {app.description}
                                                         </p>
                                                         <CommonsCapabilityPills
@@ -925,14 +925,14 @@ export default function QuickLaunchModal({
                                     </div>
 
                                     {/* App Feature Highlight */}
-                                    <div className="rounded-xl border border-line/60 bg-paper/50 p-3 text-xs">
-                                        <div className="flex items-center gap-1.5 font-medium text-ink">
-                                            <Sparkles className="size-3.5 text-brand" />
+                                    <div className="rounded-xl border border-border/60 bg-muted/50 p-3 text-xs">
+                                        <div className="flex items-center gap-1.5 font-medium text-foreground">
+                                            <Sparkles className="size-3.5 text-primary" />
                                             <span>
                                                 {currentApp.name} Overview
                                             </span>
                                         </div>
-                                        <p className="mt-1 leading-relaxed text-soft">
+                                        <p className="mt-1 leading-relaxed text-muted-foreground">
                                             {currentApp.description}
                                             {(currentApp.capabilities.databases
                                                 ?.length ?? 0) > 1 ? (
@@ -951,10 +951,10 @@ export default function QuickLaunchModal({
                             {currentStep === 2 && (
                                 <div className="space-y-4">
                                     <div>
-                                        <h3 className="text-sm font-semibold text-ink">
+                                        <h3 className="text-sm font-semibold text-foreground">
                                             Choose Target Cluster
                                         </h3>
-                                        <p className="text-xs text-soft">
+                                        <p className="text-xs text-muted-foreground">
                                             Select the running Kubernetes server
                                             that will host {currentApp.name}.
                                         </p>
@@ -979,8 +979,8 @@ export default function QuickLaunchModal({
                                                             className={cn(
                                                                 'flex items-center justify-between rounded-xl p-3.5 text-left ring-1 transition',
                                                                 isSelected
-                                                                    ? 'bg-brand/5 shadow-xs ring-2 ring-brand'
-                                                                    : 'bg-paper/60 ring-line/70 hover:bg-surface hover:ring-line',
+                                                                    ? 'bg-primary/5 shadow-xs ring-2 ring-primary'
+                                                                    : 'bg-muted/60 ring-border/70 hover:bg-card hover:ring-border',
                                                             )}
                                                         >
                                                             <div className="flex items-center gap-3">
@@ -992,18 +992,18 @@ export default function QuickLaunchModal({
                                                                 />
                                                                 <div>
                                                                     <div className="flex items-center gap-2">
-                                                                        <span className="text-xs font-semibold text-ink">
+                                                                        <span className="text-xs font-semibold text-foreground">
                                                                             {
                                                                                 s.name
                                                                             }
                                                                         </span>
-                                                                        <span className="rounded-full bg-badge px-1.5 py-0.5 font-mono text-[10px] text-soft uppercase">
+                                                                        <span className="rounded-full bg-muted px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
                                                                             {
                                                                                 s.provider
                                                                             }
                                                                         </span>
                                                                         {s.region && (
-                                                                            <span className="text-[10px] text-faint">
+                                                                            <span className="text-xs text-muted-foreground">
                                                                                 ·{' '}
                                                                                 {
                                                                                     s.region
@@ -1011,7 +1011,7 @@ export default function QuickLaunchModal({
                                                                             </span>
                                                                         )}
                                                                     </div>
-                                                                    <p className="mt-0.5 font-mono text-[11px] text-soft">
+                                                                    <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                                                                         {s.ip ? (
                                                                             <>
                                                                                 IP:{' '}
@@ -1035,7 +1035,7 @@ export default function QuickLaunchModal({
                                                                     s.name
                                                                 ] ??
                                                                 s.hasExternalDns) ? (
-                                                                    <span className="inline-flex items-center gap-1 rounded-full bg-ok-tint px-2 py-0.5 text-[10px] font-medium text-ok dark:bg-emerald-500/20 dark:text-emerald-300">
+                                                                    <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-xs font-medium text-success dark:bg-emerald-500/20 dark:text-emerald-300">
                                                                         <Sparkles className="size-2.5" />
                                                                         ExternalDNS
                                                                         Active
@@ -1073,7 +1073,7 @@ export default function QuickLaunchModal({
                                                                     // "Ready" badge landing at the same x position. Spelled
                                                                     // out with a label + its own info icon, not a bare
                                                                     // circle: that read as an unexplained decoration.
-                                                                    <span className="inline-flex items-center gap-1 rounded-full bg-badge px-2 py-0.5 text-[10px] font-medium text-faint">
+                                                                    <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                                                         <Circle className="size-2.5" />
                                                                         Manual
                                                                         DNS
@@ -1105,7 +1105,7 @@ export default function QuickLaunchModal({
                                                                         </InfoTooltip>
                                                                     </span>
                                                                 )}
-                                                                <span className="inline-flex items-center gap-1 rounded-full bg-ok-tint px-2 py-0.5 text-[10px] font-medium text-ok">
+                                                                <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-xs font-medium text-success">
                                                                     <Check className="size-3" />{' '}
                                                                     Ready
                                                                 </span>
@@ -1114,10 +1114,10 @@ export default function QuickLaunchModal({
                                                                     clicked, which is what looked "wrong" about it. */}
                                                                 <span
                                                                     className={cn(
-                                                                        'flex size-4.5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold transition-colors',
+                                                                        'flex size-4.5 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors',
                                                                         isSelected
-                                                                            ? 'bg-brand text-white'
-                                                                            : 'text-line ring-1 ring-line',
+                                                                            ? 'bg-primary text-primary-foreground'
+                                                                            : 'text-border ring-1 ring-border',
                                                                     )}
                                                                 >
                                                                     {isSelected
@@ -1131,8 +1131,8 @@ export default function QuickLaunchModal({
                                             </div>
 
                                             {/* Action to create a new server */}
-                                            <div className="mt-3 flex items-center justify-between rounded-xl border border-line/80 bg-paper/40 p-3 text-xs">
-                                                <span className="text-soft">
+                                            <div className="mt-3 flex items-center justify-between rounded-xl border border-border/80 bg-muted/40 p-3 text-xs">
+                                                <span className="text-muted-foreground">
                                                     Need a fresh server or
                                                     different cloud provider?
                                                 </span>
@@ -1152,15 +1152,15 @@ export default function QuickLaunchModal({
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="rounded-2xl border border-warn/30 bg-warn/10 p-5 text-xs text-ink ring-1 ring-warn/20">
+                                        <div className="rounded-xl border border-warning/30 bg-warning/10 p-5 text-xs text-foreground ring-1 ring-warning/20">
                                             <div className="flex items-start gap-3">
-                                                <AlertCircle className="mt-0.5 size-5 shrink-0 text-warn" />
+                                                <AlertCircle className="mt-0.5 size-5 shrink-0 text-warning" />
                                                 <div className="flex-1 space-y-2">
-                                                    <p className="text-sm font-semibold text-warn">
+                                                    <p className="text-sm font-semibold text-warning">
                                                         No ready Kubernetes
                                                         servers available
                                                     </p>
-                                                    <p className="text-xs leading-relaxed text-soft">
+                                                    <p className="text-xs leading-relaxed text-muted-foreground">
                                                         To deploy companion
                                                         applications, you need
                                                         an active cluster.
@@ -1203,10 +1203,10 @@ export default function QuickLaunchModal({
                             {currentStep === 3 && (
                                 <div className="space-y-4">
                                     <div>
-                                        <h3 className="text-sm font-semibold text-ink">
+                                        <h3 className="text-sm font-semibold text-foreground">
                                             Configure {currentApp.name}
                                         </h3>
-                                        <p className="text-xs text-soft">
+                                        <p className="text-xs text-muted-foreground">
                                             Set your routing address, database
                                             engine, and administrator
                                             credentials.
@@ -1251,7 +1251,7 @@ export default function QuickLaunchModal({
                                     {/* Admin Email */}
                                     {needsAdminEmail && (
                                         <div>
-                                            <label className="mb-1.5 block text-xs font-medium text-soft">
+                                            <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
                                                 Administrator Email
                                             </label>
                                             <div className="relative">
@@ -1264,23 +1264,23 @@ export default function QuickLaunchModal({
                                                         )
                                                     }
                                                     placeholder="admin@example.com"
-                                                    className="w-full rounded-xl border-0 bg-surface py-2.5 pr-3 pl-9 text-sm text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+                                                    className="w-full rounded-xl border-0 bg-card py-2.5 pr-3 pl-9 text-sm text-foreground ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                                 />
-                                                <Mail className="pointer-events-none absolute top-3 left-3 size-4 text-soft" />
+                                                <Mail className="pointer-events-none absolute top-3 left-3 size-4 text-muted-foreground" />
                                             </div>
                                         </div>
                                     )}
 
                                     {/* Integrations & Wiring */}
                                     {!appSupportsMail && !appSupportsSso ? (
-                                        <div className="rounded-xl border border-line/70 bg-badge/30 p-3.5 text-xs">
-                                            <div className="flex items-center gap-2 font-medium text-ink">
-                                                <Sparkles className="size-3.5 text-brand" />
+                                        <div className="rounded-xl border border-border/70 bg-muted/30 p-3.5 text-xs">
+                                            <div className="flex items-center gap-2 font-medium text-foreground">
+                                                <Sparkles className="size-3.5 text-primary" />
                                                 <span>
                                                     Standalone Deployment
                                                 </span>
                                             </div>
-                                            <p className="mt-1 text-[11px] leading-relaxed text-soft">
+                                            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                                                 {currentApp.name} operates 100%
                                                 self-contained with built-in
                                                 authentication
@@ -1293,14 +1293,14 @@ export default function QuickLaunchModal({
                                             </p>
                                         </div>
                                     ) : (
-                                        <div className="space-y-2.5 rounded-xl bg-badge/40 p-3.5 ring-1 ring-line/50">
-                                            <span className="block text-xs font-semibold text-ink">
+                                        <div className="space-y-2.5 rounded-xl bg-muted/40 p-3.5 ring-1 ring-border/50">
+                                            <span className="block text-xs font-semibold text-foreground">
                                                 Companion Integrations
                                             </span>
                                             <div className="flex flex-col gap-2.5">
                                                 {appSupportsMail &&
                                                     (clusterHasMail ? (
-                                                        <label className="flex cursor-pointer items-start gap-2.5 text-xs text-ink">
+                                                        <label className="flex cursor-pointer items-start gap-2.5 text-xs text-foreground">
                                                             <input
                                                                 type="checkbox"
                                                                 checked={
@@ -1312,7 +1312,7 @@ export default function QuickLaunchModal({
                                                                             .checked,
                                                                     )
                                                                 }
-                                                                className="mt-0.5 rounded border-line text-brand focus:ring-brand"
+                                                                className="mt-0.5 rounded border-border text-primary focus:ring-primary"
                                                             />
                                                             <div>
                                                                 <span className="font-medium">
@@ -1321,7 +1321,7 @@ export default function QuickLaunchModal({
                                                                     Mail Relay
                                                                     (SMTP)
                                                                 </span>
-                                                                <p className="text-[11px] text-soft">
+                                                                <p className="text-xs text-muted-foreground">
                                                                     Stalwart
                                                                     detected on
                                                                     cluster.
@@ -1334,16 +1334,16 @@ export default function QuickLaunchModal({
                                                             </div>
                                                         </label>
                                                     ) : (
-                                                        <div className="flex items-start gap-2 rounded-lg bg-surface/70 p-2.5 text-xs text-soft ring-1 ring-line/60">
-                                                            <Mail className="mt-0.5 size-3.5 shrink-0 text-faint" />
+                                                        <div className="flex items-start gap-2 rounded-lg bg-card/70 p-2.5 text-xs text-muted-foreground ring-1 ring-border/60">
+                                                            <Mail className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                                                             <div>
-                                                                <span className="font-medium text-ink">
+                                                                <span className="font-medium text-foreground">
                                                                     Stalwart
                                                                     Mail Relay:
                                                                     Not
                                                                     installed
                                                                 </span>
-                                                                <p className="text-[11px] text-faint">
+                                                                <p className="text-xs text-muted-foreground">
                                                                     {
                                                                         currentApp.name
                                                                     }{' '}
@@ -1362,7 +1362,7 @@ export default function QuickLaunchModal({
 
                                                 {appSupportsSso &&
                                                     (clusterHasSso ? (
-                                                        <label className="flex cursor-pointer items-start gap-2.5 text-xs text-ink">
+                                                        <label className="flex cursor-pointer items-start gap-2.5 text-xs text-foreground">
                                                             <input
                                                                 type="checkbox"
                                                                 checked={
@@ -1374,7 +1374,7 @@ export default function QuickLaunchModal({
                                                                             .checked,
                                                                     )
                                                                 }
-                                                                className="mt-0.5 rounded border-line text-brand focus:ring-brand"
+                                                                className="mt-0.5 rounded border-border text-primary focus:ring-primary"
                                                             />
                                                             <div>
                                                                 <span className="font-medium">
@@ -1384,7 +1384,7 @@ export default function QuickLaunchModal({
                                                                     Sign-On
                                                                     (OIDC)
                                                                 </span>
-                                                                <p className="text-[11px] text-soft">
+                                                                <p className="text-xs text-muted-foreground">
                                                                     Zitadel
                                                                     detected on
                                                                     cluster.
@@ -1397,15 +1397,15 @@ export default function QuickLaunchModal({
                                                             </div>
                                                         </label>
                                                     ) : (
-                                                        <div className="flex items-start gap-2 rounded-lg bg-surface/70 p-2.5 text-xs text-soft ring-1 ring-line/60">
-                                                            <Shield className="mt-0.5 size-3.5 shrink-0 text-faint" />
+                                                        <div className="flex items-start gap-2 rounded-lg bg-card/70 p-2.5 text-xs text-muted-foreground ring-1 ring-border/60">
+                                                            <Shield className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                                                             <div>
-                                                                <span className="font-medium text-ink">
+                                                                <span className="font-medium text-foreground">
                                                                     Zitadel SSO:
                                                                     Not
                                                                     installed
                                                                 </span>
-                                                                <p className="text-[11px] text-faint">
+                                                                <p className="text-xs text-muted-foreground">
                                                                     App will use
                                                                     standard
                                                                     administrator
@@ -1425,17 +1425,17 @@ export default function QuickLaunchModal({
                             {currentStep === 4 && (
                                 <div className="space-y-4">
                                     <div>
-                                        <h3 className="text-sm font-semibold text-ink">
+                                        <h3 className="text-sm font-semibold text-foreground">
                                             Review Deployment
                                         </h3>
-                                        <p className="text-xs text-soft">
+                                        <p className="text-xs text-muted-foreground">
                                             Double-check your parameters before
                                             launching to the cluster.
                                         </p>
                                     </div>
 
-                                    <div className="space-y-3.5 rounded-xl border border-line bg-paper/60 p-4">
-                                        <div className="flex items-center gap-3 border-b border-line/60 pb-3">
+                                    <div className="space-y-3.5 rounded-xl border border-border bg-muted/60 p-4">
+                                        <div className="flex items-center gap-3 border-b border-border/60 pb-3">
                                             <ToolLogo
                                                 tool={{
                                                     tool: currentApp.id,
@@ -1457,10 +1457,10 @@ export default function QuickLaunchModal({
                                                 size="lg"
                                             />
                                             <div>
-                                                <h4 className="text-sm font-bold text-ink">
+                                                <h4 className="text-sm font-bold text-foreground">
                                                     {currentApp.name}
                                                 </h4>
-                                                <p className="text-xs text-soft">
+                                                <p className="text-xs text-muted-foreground">
                                                     {currentApp.tagline}
                                                 </p>
                                             </div>
@@ -1468,15 +1468,15 @@ export default function QuickLaunchModal({
 
                                         <div className="grid grid-cols-2 gap-3 text-xs">
                                             <div>
-                                                <span className="block text-[10px] text-faint uppercase">
+                                                <span className="block text-xs text-muted-foreground">
                                                     Target Cluster
                                                 </span>
-                                                <span className="font-semibold text-ink">
+                                                <span className="font-semibold text-foreground">
                                                     {currentServer?.name} (
                                                     {currentServer?.provider.toUpperCase()}
                                                     )
                                                 </span>
-                                                <span className="block font-mono text-[11px] text-soft">
+                                                <span className="block font-mono text-xs text-muted-foreground">
                                                     {currentServer?.ip ? (
                                                         <>
                                                             IP:{' '}
@@ -1495,20 +1495,20 @@ export default function QuickLaunchModal({
                                                 </span>
                                             </div>
                                             <div>
-                                                <span className="block text-[10px] text-faint uppercase">
+                                                <span className="block text-xs text-muted-foreground">
                                                     Live Address
                                                 </span>
-                                                <span className="font-mono font-semibold text-brand">
+                                                <span className="font-mono font-semibold text-primary">
                                                     https://{domain}
                                                 </span>
                                             </div>
                                             <div>
-                                                <span className="block text-[10px] text-faint uppercase">
+                                                <span className="block text-xs text-muted-foreground">
                                                     Routing & DNS
                                                 </span>
-                                                <span className="font-semibold text-ink">
+                                                <span className="font-semibold text-foreground">
                                                     {hasExternalDns ? (
-                                                        <span className="inline-flex items-center gap-1 text-ok dark:text-emerald-400">
+                                                        <span className="inline-flex items-center gap-1 text-success dark:text-emerald-400">
                                                             <Check className="size-3" />{' '}
                                                             ExternalDNS
                                                             Auto-Sync
@@ -1517,7 +1517,7 @@ export default function QuickLaunchModal({
                                                         'Manual A-Record'
                                                     )}
                                                 </span>
-                                                <span className="block text-[11px] text-soft">
+                                                <span className="block text-xs text-muted-foreground">
                                                     {hasExternalDns ? (
                                                         'Cloudflare managed'
                                                     ) : currentServer?.ip ? (
@@ -1536,19 +1536,19 @@ export default function QuickLaunchModal({
                                                 </span>
                                             </div>
                                             <div>
-                                                <span className="block text-[10px] text-faint uppercase">
+                                                <span className="block text-xs text-muted-foreground">
                                                     Database Engine
                                                 </span>
-                                                <span className="font-semibold text-ink">
+                                                <span className="font-semibold text-foreground">
                                                     {databaseEngineLabel}
                                                 </span>
                                             </div>
                                             {needsAdminEmail && (
                                                 <div className="col-span-2">
-                                                    <span className="block text-[10px] text-faint uppercase">
+                                                    <span className="block text-xs text-muted-foreground">
                                                         Admin Email
                                                     </span>
-                                                    <span className="font-semibold text-ink">
+                                                    <span className="font-semibold text-foreground">
                                                         {adminEmail ||
                                                             `admin@${domain}`}
                                                     </span>
@@ -1557,19 +1557,19 @@ export default function QuickLaunchModal({
                                         </div>
 
                                         {(wireMail || wireSso) && (
-                                            <div className="border-t border-line/60 pt-2.5 text-xs">
-                                                <span className="block text-[10px] text-faint uppercase">
+                                            <div className="border-t border-border/60 pt-2.5 text-xs">
+                                                <span className="block text-xs text-muted-foreground">
                                                     Active Integrations
                                                 </span>
                                                 <div className="mt-1 flex flex-wrap gap-1.5">
                                                     {wireMail && (
-                                                        <span className="rounded-full bg-badge px-2 py-0.5 text-[10px] font-medium text-ink">
+                                                        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
                                                             ✉️ Stalwart SMTP
                                                             Mail
                                                         </span>
                                                     )}
                                                     {wireSso && (
-                                                        <span className="rounded-full bg-badge px-2 py-0.5 text-[10px] font-medium text-ink">
+                                                        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
                                                             🔑 Zitadel SSO
                                                             (OIDC)
                                                         </span>
@@ -1585,14 +1585,14 @@ export default function QuickLaunchModal({
                                             <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-500" />
                                             <div className="flex-1 space-y-1.5">
                                                 <div className="flex items-center justify-between">
-                                                    <span className="font-semibold text-ink">
+                                                    <span className="font-semibold text-foreground">
                                                         Shared Commons Services
                                                     </span>
-                                                    <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">
+                                                    <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
                                                         Redis / Databases
                                                     </span>
                                                 </div>
-                                                <p className="text-[11px] leading-relaxed text-soft">
+                                                <p className="text-xs leading-relaxed text-muted-foreground">
                                                     Deploying companion apps
                                                     that join the shared Commons
                                                     may restart shared cluster
@@ -1615,9 +1615,9 @@ export default function QuickLaunchModal({
                                                                     .checked,
                                                             )
                                                         }
-                                                        className="size-4 rounded border-line text-brand focus:ring-brand"
+                                                        className="size-4 rounded border-border text-primary focus:ring-primary"
                                                     />
-                                                    <span className="text-[11px] font-medium text-ink">
+                                                    <span className="text-xs font-medium text-foreground">
                                                         I confirm and allow
                                                         Commons service restarts
                                                         if required
@@ -1633,16 +1633,16 @@ export default function QuickLaunchModal({
                                                 Won&apos;t fit on{' '}
                                                 {selectedServerName}
                                             </p>
-                                            <p className="mt-1 text-[11px] text-soft">
+                                            <p className="mt-1 text-xs text-muted-foreground">
                                                 Needs{' '}
-                                                <strong className="font-mono text-ink">
+                                                <strong className="text-foreground">
                                                     {formatMemoryBytes(
                                                         fitAssessment.demand
                                                             ?.memory_bytes ?? 0,
                                                     )}
                                                 </strong>{' '}
                                                 RAM · Free:{' '}
-                                                <strong className="font-mono text-ink">
+                                                <strong className="text-foreground">
                                                     {formatMemoryBytes(
                                                         fitAssessment.node
                                                             .free_memory_bytes,
@@ -1653,20 +1653,20 @@ export default function QuickLaunchModal({
                                             {(fitAssessment.pause_candidates
                                                 ?.length ?? 0) > 0 && (
                                                 <div className="mt-3 space-y-1.5">
-                                                    <p className="text-[11px] font-medium text-ink">
+                                                    <p className="text-xs font-medium text-foreground">
                                                         1. Pause unused apps
                                                     </p>
                                                     {fitAssessment.pause_candidates?.map(
                                                         (candidate) => (
                                                             <div
                                                                 key={`${candidate.tool}-${candidate.instance ?? ''}`}
-                                                                className="flex items-center justify-between rounded-lg border border-line bg-surface px-2.5 py-1.5"
+                                                                className="flex items-center justify-between rounded-lg border border-border bg-card px-2.5 py-1.5"
                                                             >
-                                                                <span className="text-[11px] text-ink">
+                                                                <span className="text-xs text-foreground">
                                                                     {
                                                                         candidate.label
                                                                     }{' '}
-                                                                    <span className="font-mono text-faint">
+                                                                    <span className="font-mono text-muted-foreground">
                                                                         (
                                                                         {formatMemoryBytes(
                                                                             candidate.memory_bytes,
@@ -1756,13 +1756,13 @@ export default function QuickLaunchModal({
                                     )}
 
                                     {/* Readiness Notice */}
-                                    <div className="rounded-xl border border-line bg-surface p-3 text-xs text-soft">
-                                        <p className="font-medium text-ink">
+                                    <div className="rounded-xl border border-border bg-card p-3 text-xs text-muted-foreground">
+                                        <p className="font-medium text-foreground">
                                             Ready to deploy?
                                         </p>
-                                        <p className="mt-0.5 text-[11px] leading-relaxed">
+                                        <p className="mt-0.5 text-xs leading-relaxed">
                                             Clicking{' '}
-                                            <strong className="text-ink">
+                                            <strong className="text-foreground">
                                                 Launch
                                             </strong>{' '}
                                             triggers LaraKube's orchestrator to
@@ -1777,14 +1777,14 @@ export default function QuickLaunchModal({
                         </div>
 
                         {submitError && (
-                            <div className="mx-5 mb-3 flex items-start gap-2 rounded-xl border border-accent/30 bg-accent-tint px-3 py-2.5 text-xs text-accent sm:mx-6">
+                            <div className="mx-5 mb-3 flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-xs text-destructive sm:mx-6">
                                 <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
                                 <span>{submitError}</span>
                             </div>
                         )}
 
                         {/* Modal Footer Actions */}
-                        <div className="flex items-center justify-between border-t border-line px-5 py-4 sm:px-6">
+                        <div className="flex items-center justify-between border-t border-border px-5 py-4 sm:px-6">
                             <div>
                                 {currentStep > 1 ? (
                                     <Button
@@ -1862,13 +1862,13 @@ export default function QuickLaunchModal({
 
             {showRestartConfirmDialog && (
                 <div
-                    className="fixed inset-0 z-60 flex items-center justify-center bg-ink/50 p-6 backdrop-blur-xs"
+                    className="fixed inset-0 z-60 flex items-center justify-center bg-black/50 p-6 backdrop-blur-xs"
                     onClick={() => setShowRestartConfirmDialog(false)}
                 >
                     <div
                         role="dialog"
                         aria-modal="true"
-                        className="w-full max-w-[460px] rounded-2xl border border-line bg-surface p-6 shadow-2xl"
+                        className="w-full max-w-[460px] rounded-xl border border-border bg-card p-6 shadow-2xl"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-center gap-3">
@@ -1876,30 +1876,30 @@ export default function QuickLaunchModal({
                                 <AlertTriangle className="size-5" />
                             </div>
                             <div>
-                                <h3 className="text-base font-bold text-ink">
+                                <h3 className="text-base font-bold text-foreground">
                                     Restart Shared Services?
                                 </h3>
-                                <p className="text-xs text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     Shared Commons services may restart
                                 </p>
                             </div>
                         </div>
 
-                        <div className="mt-4 space-y-2 rounded-xl border border-line bg-paper/60 p-3.5 text-xs leading-relaxed text-soft">
+                        <div className="mt-4 space-y-2 rounded-xl border border-border bg-muted/60 p-3.5 text-xs leading-relaxed text-muted-foreground">
                             <p>
                                 Deploying{' '}
-                                <strong className="text-ink">
+                                <strong className="text-foreground">
                                     {currentApp.name}
                                 </strong>{' '}
                                 onto{' '}
-                                <strong className="text-ink">
+                                <strong className="text-foreground">
                                     {currentServer?.name}
                                 </strong>{' '}
                                 joins the cluster's shared Commons
                                 infrastructure (e.g. <strong>Redis</strong> or
                                 databases).
                             </p>
-                            <p className="text-[11px] text-faint">
+                            <p className="text-xs text-muted-foreground">
                                 ⚠️ <strong>Notice:</strong> If this deployment
                                 requires updating or restarting Redis, any
                                 companion apps sharing Redis on this cluster

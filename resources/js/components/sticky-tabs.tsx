@@ -29,7 +29,7 @@ export default function StickyTabs<T extends string = string>({
     return (
         <div
             className={cn(
-                'sticky top-0 z-20 flex border-b border-line bg-paper',
+                'sticky top-0 z-20 flex border-b border-border bg-muted/50',
                 bleed
                     ? '-mx-6 px-6 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10'
                     : '-mx-2 px-2',
@@ -53,11 +53,11 @@ export default function StickyTabs<T extends string = string>({
                                 'relative flex cursor-pointer items-center gap-2 px-4 py-3 text-xs font-medium transition',
                                 isActive
                                     ? isDanger
-                                        ? 'text-accent'
-                                        : 'text-brand'
+                                        ? 'text-destructive'
+                                        : 'text-primary'
                                     : isDanger
-                                      ? 'text-accent/80 hover:text-accent'
-                                      : 'text-soft hover:text-ink',
+                                      ? 'text-destructive/80 hover:text-destructive'
+                                      : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
                             <Icon className="size-4 shrink-0" />
@@ -65,12 +65,12 @@ export default function StickyTabs<T extends string = string>({
                             {tab.badge !== undefined && (
                                 <span
                                     className={cn(
-                                        'rounded-full px-1.5 py-0.5 text-[10px] font-semibold',
+                                        'rounded-full px-1.5 py-0.5 text-xs font-semibold',
                                         isWarnBadge
-                                            ? 'bg-warn-tint text-warn'
+                                            ? 'bg-warning-soft text-warning'
                                             : isActive
-                                              ? 'bg-brand/10 text-brand'
-                                              : 'bg-badge text-soft',
+                                              ? 'bg-primary/10 text-primary'
+                                              : 'bg-muted text-muted-foreground',
                                     )}
                                 >
                                     {tab.badge}
@@ -80,7 +80,7 @@ export default function StickyTabs<T extends string = string>({
                                 <div
                                     className={cn(
                                         'absolute inset-x-0 bottom-0 h-0.5',
-                                        isDanger ? 'bg-accent' : 'bg-brand',
+                                        isDanger ? 'bg-primary' : 'bg-primary',
                                     )}
                                 />
                             )}

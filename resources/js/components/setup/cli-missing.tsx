@@ -45,7 +45,7 @@ export default function CliMissing({
                     <h2 className="text-lg font-semibold tracking-[-0.015em]">
                         Install the LaraKube CLI
                     </h2>
-                    <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-soft">
+                    <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
                         LaraKube Desktop runs everything through the LaraKube
                         CLI. Install it in one click without touching the
                         terminal, or run the command below.
@@ -53,8 +53,8 @@ export default function CliMissing({
                 </div>
 
                 {/* Release Channel Selector */}
-                <div className="flex items-center gap-2 rounded-xl bg-surface px-3 py-2 ring-1 ring-line">
-                    <span className="text-xs font-medium text-soft">
+                <div className="flex items-center gap-2 rounded-xl bg-card px-3 py-2 ring-1 ring-border">
+                    <span className="text-xs font-medium text-muted-foreground">
                         Channel:
                     </span>
                     <button
@@ -62,8 +62,8 @@ export default function CliMissing({
                         onClick={() => onChannelChange('canary')}
                         className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                             channel === 'canary'
-                                ? 'bg-brand text-white shadow-2xs'
-                                : 'hover:text-foreground text-soft'
+                                ? 'bg-primary text-primary-foreground shadow-2xs'
+                                : 'text-muted-foreground hover:text-foreground'
                         }`}
                     >
                         Canary
@@ -73,8 +73,8 @@ export default function CliMissing({
                         onClick={() => onChannelChange('stable')}
                         className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                             channel === 'stable'
-                                ? 'bg-brand text-white shadow-2xs'
-                                : 'hover:text-foreground text-soft'
+                                ? 'bg-primary text-primary-foreground shadow-2xs'
+                                : 'text-muted-foreground hover:text-foreground'
                         }`}
                     >
                         Stable
@@ -103,11 +103,11 @@ export default function CliMissing({
                 </Button>
             </div>
 
-            <div className="mt-6 border-t border-line/60 pt-4">
-                <p className="mb-2 text-xs text-soft">
+            <div className="mt-6 border-t border-border/60 pt-4">
+                <p className="mb-2 text-xs text-muted-foreground">
                     Or install manually via Terminal:
                 </p>
-                <div className="flex max-w-2xl items-center justify-between gap-3 rounded-[10px] bg-surface px-3 py-2.5 ring-1 ring-line">
+                <div className="flex max-w-2xl items-center justify-between gap-3 rounded-[10px] bg-card px-3 py-2.5 ring-1 ring-border">
                     <code className="truncate font-mono text-xs">
                         $ {command}
                     </code>

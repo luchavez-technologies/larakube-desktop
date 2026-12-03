@@ -82,7 +82,7 @@ export default function SidebarServerPicker({
                     value={current.name}
                     accent="servers"
                     aria-label={`Server: ${current.name}`}
-                    triggerClassName="size-9 justify-center rounded-[10px] bg-transparent p-0 ring-0 hover:bg-paper"
+                    triggerClassName="size-9 justify-center rounded-[10px] bg-transparent p-0 ring-0 hover:bg-muted/50"
                     trigger={
                         <ProviderLogo
                             slug={current.provider}
@@ -98,31 +98,31 @@ export default function SidebarServerPicker({
 
                 <div
                     role="tooltip"
-                    className="pointer-events-none absolute top-0 left-full z-40 ml-2 hidden w-56 rounded-xl bg-surface p-3 shadow-xl ring-1 ring-line group-hover:block group-has-[[aria-expanded=true]]:hidden"
+                    className="pointer-events-none absolute top-0 left-full z-40 ml-2 hidden w-56 rounded-xl bg-card p-3 shadow-xl ring-1 ring-border group-hover:block group-has-[[aria-expanded=true]]:hidden"
                 >
                     <div className="flex items-center gap-2">
-                        <span className="truncate text-sm font-semibold text-ink">
+                        <span className="truncate text-sm font-semibold text-foreground">
                             {current.name}
                         </span>
                         <span
                             className={cn(
-                                'rounded px-1.5 py-0.5 text-[10px] font-semibold',
+                                'rounded px-1.5 py-0.5 text-xs font-semibold',
                                 kindBadgeClasses[kind],
                             )}
                         >
                             {kind}
                         </span>
                     </div>
-                    <p className="mt-1 text-xs text-soft">
+                    <p className="mt-1 text-xs text-muted-foreground">
                         {providerName(current.provider)}
                         {current.region ? ` · ${current.region}` : ''}
                     </p>
                     {current.ip && (
-                        <p className="mt-1 font-mono text-[11px] text-soft">
+                        <p className="mt-1 font-mono text-xs text-muted-foreground">
                             <Redactable value={current.ip} kind="ip" />
                         </p>
                     )}
-                    <p className="mt-2 border-t border-line/60 pt-2 text-[11px] text-faint">
+                    <p className="mt-2 border-t border-border/60 pt-2 text-xs text-muted-foreground">
                         Click to switch server
                     </p>
                 </div>
@@ -132,7 +132,7 @@ export default function SidebarServerPicker({
 
     return (
         <div className="mb-3 px-1">
-            <span className="mb-1 block px-1 text-[10px] font-semibold tracking-wider text-faint uppercase">
+            <span className="mb-1 block px-1 text-xs font-medium text-muted-foreground">
                 Server
             </span>
             <SelectMenu

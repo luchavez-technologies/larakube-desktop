@@ -110,10 +110,10 @@ export default function ProjectGroupCombobox({
                     type="button"
                     onClick={() => setIsOpen(!isOpen)}
                     className={cn(
-                        'rounded-lg p-1.5 transition hover:bg-paper focus:outline-none',
+                        'rounded-lg p-1.5 transition hover:bg-muted/50 focus:outline-none',
                         project.group
-                            ? 'text-brand hover:text-brand'
-                            : 'text-soft hover:text-ink',
+                            ? 'text-primary hover:text-primary'
+                            : 'text-muted-foreground hover:text-foreground',
                     )}
                     title={
                         project.group
@@ -128,7 +128,7 @@ export default function ProjectGroupCombobox({
                 <button
                     type="button"
                     onClick={() => setIsOpen(!isOpen)}
-                    className="group inline-flex items-center gap-1.5 rounded-md bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand ring-1 ring-brand/20 transition hover:bg-brand/15 hover:ring-brand/30 focus:outline-none"
+                    className="group inline-flex items-center gap-1.5 rounded-md bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary ring-1 ring-primary/20 transition hover:bg-primary/15 hover:ring-primary/30 focus:outline-none"
                     title={`Group: ${project.group} (Click to change)`}
                 >
                     <FolderTree className="size-3 shrink-0" />
@@ -141,7 +141,7 @@ export default function ProjectGroupCombobox({
                 <button
                     type="button"
                     onClick={() => setIsOpen(!isOpen)}
-                    className="inline-flex items-center gap-1 rounded-md border border-dashed border-line px-2 py-0.5 text-xs font-normal text-faint transition hover:border-brand/40 hover:bg-brand/5 hover:text-brand focus:outline-none"
+                    className="inline-flex items-center gap-1 rounded-md border border-dashed border-border px-2 py-0.5 text-xs font-normal text-muted-foreground transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary focus:outline-none"
                     title="Add to project group"
                 >
                     <Plus className="size-3 shrink-0" />
@@ -153,13 +153,13 @@ export default function ProjectGroupCombobox({
             {isOpen && (
                 <div
                     className={cn(
-                        'animate-in fade-in zoom-in-95 absolute top-full z-50 mt-1.5 w-64 rounded-xl bg-surface p-2 shadow-xl ring-1 ring-line duration-100',
+                        'absolute top-full z-50 mt-1.5 w-64 animate-in rounded-xl bg-card p-2 shadow-xl ring-1 ring-border duration-100 zoom-in-95 fade-in',
                         align === 'right' ? 'right-0' : 'left-0',
                     )}
                 >
                     {/* Search / Input Field */}
                     <div className="relative mb-2">
-                        <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-soft" />
+                        <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <input
                             ref={inputRef}
                             type="text"
@@ -167,13 +167,13 @@ export default function ProjectGroupCombobox({
                             onChange={(e) => setQuery(e.target.value)}
                             onKeyDown={handleInputKeyDown}
                             placeholder="Search or type group…"
-                            className="w-full rounded-lg border border-line bg-paper py-1.5 pr-7 pl-8 text-xs text-ink outline-none placeholder:text-soft focus:border-brand focus:ring-1 focus:ring-brand"
+                            className="w-full rounded-lg border border-border bg-muted/50 py-1.5 pr-7 pl-8 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary"
                         />
                         {query && (
                             <button
                                 type="button"
                                 onClick={() => setQuery('')}
-                                className="absolute top-1/2 right-2 -translate-y-1/2 text-soft hover:text-ink"
+                                className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                             >
                                 <X className="size-3" />
                             </button>
@@ -187,7 +187,7 @@ export default function ProjectGroupCombobox({
                             <button
                                 type="button"
                                 onClick={() => handleSelect(trimmedQuery)}
-                                className="flex w-full items-center gap-2 rounded-lg bg-brand/5 px-2.5 py-1.5 text-left text-xs font-medium text-brand transition hover:bg-brand/10"
+                                className="flex w-full items-center gap-2 rounded-lg bg-primary/5 px-2.5 py-1.5 text-left text-xs font-medium text-primary transition hover:bg-primary/10"
                             >
                                 <Plus className="size-3.5 shrink-0" />
                                 <span className="truncate">
@@ -207,18 +207,18 @@ export default function ProjectGroupCombobox({
                                     className={cn(
                                         'flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs transition',
                                         isCurrent
-                                            ? 'bg-brand/10 font-semibold text-brand'
-                                            : 'text-ink hover:bg-paper',
+                                            ? 'bg-primary/10 font-semibold text-primary'
+                                            : 'text-foreground hover:bg-muted/50',
                                     )}
                                 >
                                     <div className="flex min-w-0 items-center gap-2">
-                                        <FolderTree className="size-3.5 shrink-0 text-soft" />
+                                        <FolderTree className="size-3.5 shrink-0 text-muted-foreground" />
                                         <span className="truncate">
                                             {group}
                                         </span>
                                     </div>
                                     {isCurrent && (
-                                        <Check className="size-3.5 shrink-0 text-brand" />
+                                        <Check className="size-3.5 shrink-0 text-primary" />
                                     )}
                                 </button>
                             );
@@ -226,7 +226,7 @@ export default function ProjectGroupCombobox({
 
                         {/* No matches and no query */}
                         {filteredGroups.length === 0 && !trimmedQuery && (
-                            <p className="px-2.5 py-2 text-center text-xs text-soft">
+                            <p className="px-2.5 py-2 text-center text-xs text-muted-foreground">
                                 No groups yet. Type a name above to create one.
                             </p>
                         )}
@@ -234,11 +234,11 @@ export default function ProjectGroupCombobox({
 
                     {/* Remove from Group Option */}
                     {project.group && (
-                        <div className="mt-1.5 border-t border-line/60 pt-1.5">
+                        <div className="mt-1.5 border-t border-border/60 pt-1.5">
                             <button
                                 type="button"
                                 onClick={() => handleSelect(null)}
-                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-accent transition hover:bg-accent/10"
+                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-destructive transition hover:bg-destructive/10"
                             >
                                 <FolderMinus className="size-3.5 shrink-0" />
                                 <span>Remove from group</span>

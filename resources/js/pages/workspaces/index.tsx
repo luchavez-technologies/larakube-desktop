@@ -78,7 +78,7 @@ const statusTone: Record<Workspace['status'], [string, Tone]> = {
 };
 
 const inputClass =
-    'w-full rounded-lg border border-line bg-surface px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-brand';
+    'w-full rounded-lg border border-border bg-card px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-primary';
 
 export default function Workspaces({
     servers,
@@ -137,11 +137,11 @@ export default function Workspaces({
             />
 
             {servers.length === 0 ? (
-                <div className="rounded-2xl bg-surface px-8 py-14 text-center ring-1 ring-line ring-inset">
+                <div className="rounded-xl bg-card px-8 py-14 text-center ring-1 ring-border ring-inset">
                     <p className="text-lg font-semibold tracking-[-0.015em]">
                         You need a server first
                     </p>
-                    <p className="mx-auto mt-1.5 max-w-sm text-sm text-soft">
+                    <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
                         A workspace runs on a server of yours. Prefer a separate
                         one for development, not the one that runs your
                         production apps.
@@ -157,7 +157,7 @@ export default function Workspaces({
                 <div className="space-y-5">
                     {(servers.find((s) => s.name === server)?.bindings.length ??
                         0) > 0 && (
-                        <p className="rounded-lg bg-warn-tint px-3 py-2 text-sm text-warn">
+                        <p className="rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning">
                             {server} already runs{' '}
                             {servers
                                 .find((s) => s.name === server)
@@ -180,7 +180,7 @@ export default function Workspaces({
                         data="workspaces"
                         fallback={
                             <Card label="Workspaces on this server">
-                                <p className="text-sm text-soft">
+                                <p className="text-sm text-muted-foreground">
                                     Asking the server…
                                 </p>
                             </Card>
@@ -188,12 +188,12 @@ export default function Workspaces({
                     >
                         <Card label="Workspaces on this server">
                             {workspaces == null ? (
-                                <p className="text-sm text-soft">
+                                <p className="text-sm text-muted-foreground">
                                     This server did not answer. Check that it is
                                     running, then reload.
                                 </p>
                             ) : workspaces.length === 0 ? (
-                                <p className="text-sm text-soft">
+                                <p className="text-sm text-muted-foreground">
                                     None yet. Create one above.
                                 </p>
                             ) : (
@@ -251,7 +251,7 @@ function NewWorkspace({
         <Card label="New workspace">
             <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
                 <label className="block">
-                    <span className="mb-1 block text-xs font-medium text-soft">
+                    <span className="mb-1 block text-xs font-medium text-muted-foreground">
                         Name
                     </span>
                     <input
@@ -261,13 +261,13 @@ function NewWorkspace({
                         className={inputClass}
                     />
                     {form.errors.name && (
-                        <span className="text-xs text-accent">
+                        <span className="text-xs text-destructive">
                             Lowercase letters, digits and dashes.
                         </span>
                     )}
                 </label>
                 <label className="block">
-                    <span className="mb-1 block text-xs font-medium text-soft">
+                    <span className="mb-1 block text-xs font-medium text-muted-foreground">
                         Repository
                     </span>
                     <input
@@ -277,7 +277,7 @@ function NewWorkspace({
                         className={inputClass}
                     />
                     {form.errors.repo && (
-                        <span className="text-xs text-accent">
+                        <span className="text-xs text-destructive">
                             Use an https://, git@ or ssh:// repository address.
                             A server of your own with SSH on another port is
                             ssh://git@host:2222/owner/repo.git.
@@ -285,7 +285,7 @@ function NewWorkspace({
                     )}
                 </label>
                 <div className="block">
-                    <label className="mb-1 block text-xs font-medium text-soft">
+                    <label className="mb-1 block text-xs font-medium text-muted-foreground">
                         Framework
                     </label>
                     <SelectMenu
@@ -308,7 +308,7 @@ function NewWorkspace({
                     />
                 </div>
                 <div className="block">
-                    <label className="mb-1 block text-xs font-medium text-soft">
+                    <label className="mb-1 block text-xs font-medium text-muted-foreground">
                         {runtime?.label ?? 'Runtime'} version
                     </label>
                     <SelectMenu
@@ -328,7 +328,7 @@ function NewWorkspace({
                     />
                 </div>
                 <label className="block">
-                    <span className="mb-1 block text-xs font-medium text-soft">
+                    <span className="mb-1 block text-xs font-medium text-muted-foreground">
                         Branch to work on
                     </span>
                     <input
@@ -338,7 +338,7 @@ function NewWorkspace({
                     />
                 </label>
                 <div className="block">
-                    <label className="mb-1 block text-xs font-medium text-soft">
+                    <label className="mb-1 block text-xs font-medium text-muted-foreground">
                         Size
                     </label>
                     <SelectMenu
@@ -352,7 +352,7 @@ function NewWorkspace({
                     />
                 </div>
                 <div className="flex items-center justify-between gap-4 sm:col-span-2">
-                    <p className="text-xs leading-relaxed text-soft">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                         The first one takes a few minutes: LaraKube builds the
                         editor image and sends it to the server. You get a
                         deploy key to add to the repository, so the workspace
@@ -390,7 +390,7 @@ function WorkspaceRow({
     const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
     return (
-        <div className="border-t border-line py-4 first:border-t-0 first:pt-0">
+        <div className="border-t border-border py-4 first:border-t-0 first:pt-0">
             <div className="flex items-center justify-between gap-4">
                 <div className="min-w-0">
                     <div className="flex items-center gap-2.5">
@@ -399,7 +399,7 @@ function WorkspaceRow({
                         </span>
                         <StatusPill tone={tone}>{label}</StatusPill>
                     </div>
-                    <p className="mt-0.5 truncate font-mono text-xs text-soft">
+                    <p className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
                         {workspace.repo} · {workspace.branch} · {workspace.size}{' '}
                         · {workspace.runtime} {workspace.runtimeVersion}
                     </p>
@@ -460,14 +460,14 @@ function WorkspaceRow({
                 </div>
             </div>
             {editorUrl && (
-                <p className="mt-2 text-xs text-soft">
+                <p className="mt-2 text-xs text-muted-foreground">
                     The tunnel to the editor is open at{' '}
                     <span className="font-mono">{editorUrl}</span>. It closes
                     when you stop it in Activity.
                 </p>
             )}
             {editor && workspace.devPorts.length > 0 && (
-                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-soft">
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     <span>Once the app is running, open it here:</span>
                     {workspace.devPorts.map((dev) => {
                         const local = editor.apps[String(dev.port)];

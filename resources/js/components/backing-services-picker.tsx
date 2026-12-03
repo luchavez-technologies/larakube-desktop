@@ -93,13 +93,13 @@ export function eligibleBackingServices(
 function ServiceIcon({ kind }: { kind: EligibleBackingService['kind'] }) {
     switch (kind) {
         case 'database':
-            return <Database className="size-3.5 text-brand" />;
+            return <Database className="size-3.5 text-primary" />;
         case 'cache':
-            return <Layers className="size-3.5 text-brand" />;
+            return <Layers className="size-3.5 text-primary" />;
         case 'storage':
-            return <HardDrive className="size-3.5 text-brand" />;
+            return <HardDrive className="size-3.5 text-primary" />;
         case 'search':
-            return <Search className="size-3.5 text-brand" />;
+            return <Search className="size-3.5 text-primary" />;
     }
 }
 
@@ -179,14 +179,14 @@ export default function BackingServicesPicker({
             ))}
 
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
-                <p className="text-xs leading-relaxed text-soft">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                     Choose whether each service deploys its own pod inside{' '}
-                    <code className="rounded bg-paper px-1 py-0.5 font-mono text-[11px] text-ink">
+                    <code className="rounded bg-muted/50 px-1 py-0.5 font-mono text-xs text-foreground">
                         {namespaceLabel}
                     </code>{' '}
                     or reuses{' '}
                     {serverName ? (
-                        <strong className="font-medium text-ink">
+                        <strong className="font-medium text-foreground">
                             {serverName}
                         </strong>
                     ) : (
@@ -205,7 +205,7 @@ export default function BackingServicesPicker({
                             onClick={() =>
                                 onChange(eligible.map((item) => item.slug))
                             }
-                            className="h-7 gap-1 px-2 text-[11px]"
+                            className="h-7 gap-1 px-2 text-xs"
                         >
                             <Share2 className="size-3" />
                             <span>Use Plex Commons</span>
@@ -216,7 +216,7 @@ export default function BackingServicesPicker({
                             variant="secondary"
                             disabled={disabled}
                             onClick={() => onChange([])}
-                            className="h-7 gap-1 px-2 text-[11px]"
+                            className="h-7 gap-1 px-2 text-xs"
                         >
                             <Box className="size-3" />
                             <span>Use Own Pods</span>
@@ -243,51 +243,51 @@ export default function BackingServicesPicker({
                     return (
                         <div
                             key={service.slug}
-                            className="flex flex-col gap-2.5 rounded-xl border border-line/80 bg-surface p-3 sm:flex-row sm:items-center sm:justify-between"
+                            className="flex flex-col gap-2.5 rounded-xl border border-border/80 bg-card p-3 sm:flex-row sm:items-center sm:justify-between"
                         >
                             <div className="min-w-0 space-y-1">
                                 <div className="flex flex-wrap items-center gap-1.5">
                                     <ServiceIcon kind={service.kind} />
-                                    <span className="text-xs font-semibold text-ink">
+                                    <span className="text-xs font-semibold text-foreground">
                                         {service.label}
                                     </span>
-                                    <span className="text-[11px] text-soft">
+                                    <span className="text-xs text-muted-foreground">
                                         · {service.category}
                                     </span>
                                 </div>
 
-                                <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                                <div className="flex flex-wrap items-center gap-1.5 text-xs">
                                     {isConnected && (
-                                        <span className="rounded bg-tools-tint px-1.5 py-0.5 font-medium text-tools ring-1 ring-tools/20">
+                                        <span className="rounded bg-muted px-1.5 py-0.5 font-medium text-primary ring-1 ring-primary/20">
                                             Connected on cluster
                                         </span>
                                     )}
                                     {!isConnected && isPending && (
-                                        <span className="rounded bg-warn/10 px-1.5 py-0.5 font-medium text-warn ring-1 ring-warn/25">
+                                        <span className="rounded bg-warning/10 px-1.5 py-0.5 font-medium text-warning ring-1 ring-warning/25">
                                             Pending deploy
                                         </span>
                                     )}
                                     {!isConnected &&
                                         !isPending &&
                                         isExternalManaged && (
-                                            <span className="rounded bg-line/60 px-1.5 py-0.5 font-medium text-soft">
+                                            <span className="rounded bg-border/60 px-1.5 py-0.5 font-medium text-muted-foreground">
                                                 Cloud managed
                                             </span>
                                         )}
                                     {serverPlex &&
                                         (activeOnServer ? (
-                                            <span className="rounded bg-ok/10 px-1.5 py-0.5 font-medium text-ok">
+                                            <span className="rounded bg-success/10 px-1.5 py-0.5 font-medium text-success">
                                                 Active on{' '}
                                                 {serverName ?? 'server'}
                                             </span>
                                         ) : serverPlex.initialized ? (
-                                            <span className="rounded bg-paper px-1.5 py-0.5 text-soft ring-1 ring-line">
+                                            <span className="rounded bg-muted/50 px-1.5 py-0.5 text-muted-foreground ring-1 ring-border">
                                                 {isCommons
                                                     ? 'Will enable on deploy'
                                                     : 'Not enabled in Commons'}
                                             </span>
                                         ) : (
-                                            <span className="rounded bg-paper px-1.5 py-0.5 text-soft ring-1 ring-line">
+                                            <span className="rounded bg-muted/50 px-1.5 py-0.5 text-muted-foreground ring-1 ring-border">
                                                 {isCommons
                                                     ? 'Commons initializes on deploy'
                                                     : 'Commons not installed'}
@@ -299,7 +299,7 @@ export default function BackingServicesPicker({
                             <div
                                 role="group"
                                 aria-label={`${service.label} placement`}
-                                className="inline-flex shrink-0 rounded-lg border border-line bg-paper p-0.5"
+                                className="inline-flex shrink-0 rounded-lg border border-border bg-muted/50 p-0.5"
                             >
                                 <button
                                     type="button"
@@ -308,10 +308,10 @@ export default function BackingServicesPicker({
                                         setServiceMode(service.slug, 'pod')
                                     }
                                     className={cn(
-                                        'inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition disabled:cursor-not-allowed disabled:opacity-60',
+                                        'inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-60',
                                         !isCommons && !isExternal
-                                            ? 'bg-surface text-ink shadow-2xs ring-1 ring-line/60'
-                                            : 'text-soft hover:text-ink',
+                                            ? 'bg-card text-foreground shadow-2xs ring-1 ring-border/60'
+                                            : 'text-muted-foreground hover:text-foreground',
                                     )}
                                 >
                                     <Box className="size-3" />
@@ -324,10 +324,10 @@ export default function BackingServicesPicker({
                                         setServiceMode(service.slug, 'commons')
                                     }
                                     className={cn(
-                                        'inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition disabled:cursor-not-allowed disabled:opacity-60',
+                                        'inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-60',
                                         isCommons
-                                            ? 'bg-tools-tint text-tools shadow-2xs ring-1 ring-tools/25'
-                                            : 'text-soft hover:text-ink',
+                                            ? 'bg-muted text-primary shadow-2xs ring-1 ring-primary/25'
+                                            : 'text-muted-foreground hover:text-foreground',
                                     )}
                                 >
                                     <Share2 className="size-3" />
@@ -345,10 +345,10 @@ export default function BackingServicesPicker({
                                         }
                                         title="Hosted outside the cluster, e.g. AWS RDS. You fill in its connection details in the environment's .env."
                                         className={cn(
-                                            'inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition disabled:cursor-not-allowed disabled:opacity-60',
+                                            'inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-60',
                                             isExternal
-                                                ? 'bg-surface text-ink shadow-2xs ring-1 ring-line/60'
-                                                : 'text-soft hover:text-ink',
+                                                ? 'bg-card text-foreground shadow-2xs ring-1 ring-border/60'
+                                                : 'text-muted-foreground hover:text-foreground',
                                         )}
                                     >
                                         <Cloud className="size-3" />
@@ -362,8 +362,8 @@ export default function BackingServicesPicker({
             </div>
 
             {disconnectedLiveServices.length > 0 && (
-                <div className="flex items-start gap-2 rounded-xl border border-warn/30 bg-warn/10 px-3 py-2.5 text-[11px] leading-relaxed text-ink">
-                    <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-warn" />
+                <div className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning/10 px-3 py-2.5 text-xs leading-relaxed text-foreground">
+                    <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-warning" />
                     <p>
                         Switching{' '}
                         <strong className="font-semibold">
@@ -372,11 +372,11 @@ export default function BackingServicesPicker({
                         to Own pod updates the blueprint and manifests so
                         self-hosted pods return on next deploy. Existing Plex
                         Commons data is kept untouched until you run{' '}
-                        <code className="rounded bg-surface px-1 py-0.5 font-mono text-[10px]">
+                        <code className="rounded bg-card px-1 py-0.5 font-mono text-xs">
                             Disconnect Commons
                         </code>{' '}
                         or{' '}
-                        <code className="rounded bg-surface px-1 py-0.5 font-mono text-[10px]">
+                        <code className="rounded bg-card px-1 py-0.5 font-mono text-xs">
                             larakube plex:leave {envLabel} --restore
                         </code>
                         .

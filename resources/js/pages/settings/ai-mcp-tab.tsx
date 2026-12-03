@@ -145,7 +145,7 @@ export default function AiMcpTab({ mcpHttp }: AiMcpTabProps) {
                 }
             >
                 <div className="space-y-4">
-                    <p className="text-xs leading-relaxed text-soft">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                         Runs a persistent local HTTP listener with Bearer token
                         authentication. AI assistants (such as Claude Code,
                         Antigravity CLI, OpenCode, and Codex) can connect via a
@@ -154,15 +154,15 @@ export default function AiMcpTab({ mcpHttp }: AiMcpTabProps) {
                     </p>
 
                     {/* Enable Toggle */}
-                    <div className="space-y-3 rounded-xl border border-line bg-paper p-3.5">
+                    <div className="space-y-3 rounded-xl border border-border bg-muted/50 p-3.5">
                         <label className="flex cursor-pointer items-start justify-between gap-3">
                             <div className="space-y-0.5">
-                                <span className="block text-xs font-semibold text-ink">
+                                <span className="block text-xs font-semibold text-foreground">
                                     Enable MCP HTTP Server
                                 </span>
-                                <span className="block text-[11px] leading-relaxed text-soft">
+                                <span className="block text-xs leading-relaxed text-muted-foreground">
                                     Binds to{' '}
-                                    <code className="font-mono text-ink">
+                                    <code className="font-mono text-foreground">
                                         127.0.0.1:{port}
                                     </code>{' '}
                                     and services incoming JSON-RPC calls.
@@ -175,18 +175,18 @@ export default function AiMcpTab({ mcpHttp }: AiMcpTabProps) {
                                 onChange={(e) =>
                                     toggleEnabled(e.target.checked)
                                 }
-                                className="mt-1 size-4 rounded border-line text-brand accent-brand focus:ring-brand"
+                                className="mt-1 size-4 rounded border-border text-primary accent-primary focus:ring-primary"
                             />
                         </label>
 
                         {/* Allow Edits Toggle */}
-                        <div className="border-t border-line/60 pt-3">
+                        <div className="border-t border-border/60 pt-3">
                             <label className="flex cursor-pointer items-start justify-between gap-3">
                                 <div className="space-y-0.5">
-                                    <span className="block text-xs font-semibold text-ink">
+                                    <span className="block text-xs font-semibold text-foreground">
                                         Allow MCP clients to edit
                                     </span>
-                                    <span className="block text-[11px] leading-relaxed text-soft">
+                                    <span className="block text-xs leading-relaxed text-muted-foreground">
                                         Permits AI clients to run write actions
                                         (bring projects up/down, heal
                                         infrastructure, install/remove cluster
@@ -200,7 +200,7 @@ export default function AiMcpTab({ mcpHttp }: AiMcpTabProps) {
                                     onChange={(e) =>
                                         toggleAllowEdits(e.target.checked)
                                     }
-                                    className="mt-1 size-4 rounded border-line text-brand accent-brand focus:ring-brand"
+                                    className="mt-1 size-4 rounded border-border text-primary accent-primary focus:ring-primary"
                                 />
                             </label>
                         </div>
@@ -209,8 +209,8 @@ export default function AiMcpTab({ mcpHttp }: AiMcpTabProps) {
                     {isEnabled && (
                         <div className="space-y-4 pt-1">
                             {/* Port Configuration */}
-                            <div className="space-y-2 rounded-xl border border-line bg-surface p-3.5">
-                                <label className="block text-xs font-medium text-ink">
+                            <div className="space-y-2 rounded-xl border border-border bg-card p-3.5">
+                                <label className="block text-xs font-medium text-foreground">
                                     Server Port
                                 </label>
                                 <div className="flex items-center gap-2">
@@ -225,7 +225,7 @@ export default function AiMcpTab({ mcpHttp }: AiMcpTabProps) {
                                             );
                                             setPortDirty(true);
                                         }}
-                                        className="w-32 rounded-lg border border-line bg-paper px-3 py-1.5 font-mono text-xs text-ink outline-none focus:ring-2 focus:ring-brand"
+                                        className="w-32 rounded-lg border border-border bg-muted/50 px-3 py-1.5 font-mono text-xs text-foreground outline-none focus:ring-2 focus:ring-primary"
                                     />
                                     {portDirty && (
                                         <Button
@@ -241,22 +241,22 @@ export default function AiMcpTab({ mcpHttp }: AiMcpTabProps) {
                                         </Button>
                                     )}
                                 </div>
-                                <p className="text-[11px] text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     Default port is 22222. Restarting the server
                                     will apply any changes immediately.
                                 </p>
                             </div>
 
                             {/* Access Token */}
-                            <div className="space-y-2.5 rounded-xl border border-line bg-surface p-3.5">
+                            <div className="space-y-2.5 rounded-xl border border-border bg-card p-3.5">
                                 <div className="flex items-center justify-between">
-                                    <label className="text-xs font-medium text-ink">
+                                    <label className="text-xs font-medium text-foreground">
                                         Bearer Access Token
                                     </label>
                                     <button
                                         type="button"
                                         onClick={() => setShowToken(!showToken)}
-                                        className="flex items-center gap-1 text-[11px] font-medium text-soft transition-colors hover:text-ink"
+                                        className="flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
                                     >
                                         {showToken ? (
                                             <>
@@ -277,7 +277,7 @@ export default function AiMcpTab({ mcpHttp }: AiMcpTabProps) {
                                         type={showToken ? 'text' : 'password'}
                                         readOnly
                                         value={token}
-                                        className="flex-1 rounded-lg border border-line bg-paper px-3 py-1.5 font-mono text-xs text-ink outline-none"
+                                        className="flex-1 rounded-lg border border-border bg-muted/50 px-3 py-1.5 font-mono text-xs text-foreground outline-none"
                                     />
                                     <CopyButton value={token} />
                                 </div>
@@ -327,7 +327,7 @@ export default function AiMcpTab({ mcpHttp }: AiMcpTabProps) {
                                             onClick={() =>
                                                 setConfirmingRegen(true)
                                             }
-                                            className="gap-1 px-1.5 text-[11px] text-soft hover:text-ink"
+                                            className="gap-1 px-1.5 text-xs text-muted-foreground hover:text-foreground"
                                         >
                                             <RotateCw className="size-3" />
                                             <span>Regenerate token…</span>
@@ -338,45 +338,45 @@ export default function AiMcpTab({ mcpHttp }: AiMcpTabProps) {
 
                             {/* Client Setup Snippets */}
                             <div className="space-y-3 pt-2">
-                                <p className="text-xs font-semibold text-ink">
+                                <p className="text-xs font-semibold text-foreground">
                                     Client Setup Snippets
                                 </p>
 
                                 {/* Claude Code snippet */}
-                                <div className="space-y-1.5 rounded-xl border border-line bg-paper p-3">
-                                    <div className="flex items-center justify-between text-xs font-medium text-ink">
+                                <div className="space-y-1.5 rounded-xl border border-border bg-muted/50 p-3">
+                                    <div className="flex items-center justify-between text-xs font-medium text-foreground">
                                         <span className="flex items-center gap-1.5">
-                                            <Terminal className="size-3.5 text-soft" />
+                                            <Terminal className="size-3.5 text-muted-foreground" />
                                             Claude Code / CLI
                                         </span>
                                         <CopyButton value={claudeSnippet} />
                                     </div>
-                                    <pre className="overflow-x-auto rounded-lg bg-term p-2.5 font-mono text-[11px] whitespace-pre-wrap text-term-bright">
+                                    <pre className="overflow-x-auto rounded-lg bg-term p-2.5 font-mono text-xs whitespace-pre-wrap text-term-bright">
                                         {claudeSnippetDisplay}
                                     </pre>
                                 </div>
 
                                 {/* OpenCode / Cursor snippet */}
-                                <div className="space-y-1.5 rounded-xl border border-line bg-paper p-3">
-                                    <div className="flex items-center justify-between text-xs font-medium text-ink">
+                                <div className="space-y-1.5 rounded-xl border border-border bg-muted/50 p-3">
+                                    <div className="flex items-center justify-between text-xs font-medium text-foreground">
                                         <span>
                                             OpenCode / Cursor / Codex
                                             Configuration
                                         </span>
                                         <CopyButton value={openCodeSnippet} />
                                     </div>
-                                    <pre className="overflow-x-auto rounded-lg bg-term p-2.5 font-mono text-[11px] whitespace-pre-wrap text-term-bright">
+                                    <pre className="overflow-x-auto rounded-lg bg-term p-2.5 font-mono text-xs whitespace-pre-wrap text-term-bright">
                                         {openCodeSnippetDisplay}
                                     </pre>
                                 </div>
 
                                 {/* Curl snippet */}
-                                <div className="space-y-1.5 rounded-xl border border-line bg-paper p-3">
-                                    <div className="flex items-center justify-between text-xs font-medium text-ink">
+                                <div className="space-y-1.5 rounded-xl border border-border bg-muted/50 p-3">
+                                    <div className="flex items-center justify-between text-xs font-medium text-foreground">
                                         <span>Test with cURL</span>
                                         <CopyButton value={curlSnippet} />
                                     </div>
-                                    <pre className="overflow-x-auto rounded-lg bg-term p-2.5 font-mono text-[11px] whitespace-pre-wrap text-term-bright">
+                                    <pre className="overflow-x-auto rounded-lg bg-term p-2.5 font-mono text-xs whitespace-pre-wrap text-term-bright">
                                         {curlSnippetDisplay}
                                     </pre>
                                 </div>

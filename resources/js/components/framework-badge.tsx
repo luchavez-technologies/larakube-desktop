@@ -53,11 +53,11 @@ export default function FrameworkBadge({
         return (
             <span
                 className={cn(
-                    'inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/60 px-2 py-0.5 text-xs text-soft',
+                    'inline-flex items-center gap-1.5 rounded-lg border border-border bg-card/60 px-2 py-0.5 text-xs text-muted-foreground',
                     className,
                 )}
             >
-                <Code2 className="size-3 text-soft" />
+                <Code2 className="size-3 text-muted-foreground" />
                 <span>{rawSlug === 'unknown' ? 'Unknown' : '—'}</span>
             </span>
         );
@@ -68,7 +68,7 @@ export default function FrameworkBadge({
     return (
         <span
             className={cn(
-                'hover:border-line-hover inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/90 font-medium text-ink shadow-2xs transition-colors',
+                'inline-flex items-center gap-1.5 rounded-lg border border-border bg-card/90 font-medium text-foreground shadow-2xs transition-colors hover:border-ring',
                 size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-xs',
                 className,
             )}

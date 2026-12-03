@@ -28,18 +28,18 @@ export default function ErrorPage({ status }: { status: number }) {
         <>
             <Head title={copy.title} />
             <div className="flex min-h-[70vh] items-center justify-center p-6">
-                <div className="w-full max-w-md space-y-6 rounded-2xl border border-line bg-surface p-8 text-center shadow-xl">
-                    <div className="mx-auto flex size-16 items-center justify-center rounded-2xl border border-line bg-paper shadow-xs">
-                        <ServerCrash className="size-8 text-brand" />
+                <div className="w-full max-w-md space-y-6 rounded-xl border border-border bg-card p-8 text-center shadow-xl">
+                    <div className="mx-auto flex size-16 items-center justify-center rounded-xl border border-border bg-muted/50 shadow-xs">
+                        <ServerCrash className="size-8 text-primary" />
                     </div>
                     <div className="space-y-2">
-                        <div className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-accent ring-1 ring-accent/20">
+                        <div className="inline-flex items-center gap-1.5 rounded-full bg-destructive/10 px-2.5 py-0.5 text-xs font-semibold text-destructive ring-1 ring-destructive/20">
                             {copy.badge}
                         </div>
-                        <h1 className="text-xl font-bold tracking-tight text-ink">
+                        <h1 className="text-xl font-bold tracking-tight text-foreground">
                             {copy.title}
                         </h1>
-                        <p className="text-xs leading-relaxed text-soft">
+                        <p className="text-xs leading-relaxed text-muted-foreground">
                             {copy.body}
                         </p>
                     </div>

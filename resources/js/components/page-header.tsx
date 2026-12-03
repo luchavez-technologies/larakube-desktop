@@ -21,28 +21,28 @@ export default function PageHeader({
     actions?: ReactNode;
 }) {
     return (
-        <header className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                     {icon}
-                    <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.03em] whitespace-nowrap">
+                    <h1 className="text-xl leading-tight font-semibold tracking-tight whitespace-nowrap">
                         {title}
                     </h1>
                     {badge}
                 </div>
                 {subtitle && (
-                    <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-soft">
+                    <p className="max-w-2xl text-sm text-muted-foreground">
                         {subtitle}
                     </p>
                 )}
                 {meta && (
-                    <div className="mt-2 flex flex-wrap items-center gap-4 font-mono text-xs text-soft">
+                    <div className="mt-2 flex flex-wrap items-center gap-4 font-mono text-xs text-muted-foreground">
                         {meta}
                     </div>
                 )}
             </div>
             {actions && (
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                     {actions}
                 </div>
             )}

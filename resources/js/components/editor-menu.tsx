@@ -62,10 +62,10 @@ export default function EditorMenu({
                     as="button"
                     preserveScroll
                     className={cn(
-                        'inline-flex h-7 items-center justify-center rounded-md text-ink ring-1 ring-line transition ring-inset hover:bg-paper',
+                        'inline-flex h-7 items-center justify-center rounded-md text-foreground ring-1 ring-border transition ring-inset hover:bg-muted/50',
                         showFullLabel
                             ? 'gap-2 px-2.5 text-xs font-medium'
-                            : 'px-1.5 text-soft hover:text-ink',
+                            : 'px-1.5 text-muted-foreground hover:text-foreground',
                         className,
                     )}
                     title={`Open in ${editors[0].label}`}
@@ -83,7 +83,7 @@ export default function EditorMenu({
         return (
             <div
                 className={cn(
-                    'relative inline-flex items-stretch rounded-md bg-surface shadow-2xs ring-1 ring-line ring-inset',
+                    'relative inline-flex items-stretch rounded-md bg-card shadow-2xs ring-1 ring-border ring-inset',
                     className,
                 )}
             >
@@ -95,10 +95,10 @@ export default function EditorMenu({
                     as="button"
                     preserveScroll
                     className={cn(
-                        'inline-flex h-7 items-center rounded-l-md text-ink transition hover:bg-paper focus:outline-none',
+                        'inline-flex h-7 items-center rounded-l-md text-foreground transition hover:bg-muted/50 focus:outline-none',
                         showFullLabel
                             ? 'gap-2 px-2.5 text-xs font-medium'
-                            : 'px-1.5 text-soft hover:text-ink',
+                            : 'px-1.5 text-muted-foreground hover:text-foreground',
                     )}
                     title={`Open in ${preferred.label}`}
                 >
@@ -116,7 +116,7 @@ export default function EditorMenu({
                     className="group relative flex items-stretch"
                 >
                     <summary
-                        className="flex h-7 w-6 cursor-pointer list-none items-center justify-center rounded-r-md border-l border-line text-soft transition hover:bg-paper hover:text-ink focus:outline-none"
+                        className="flex h-7 w-6 cursor-pointer list-none items-center justify-center rounded-r-md border-l border-border text-muted-foreground transition hover:bg-muted/50 hover:text-foreground focus:outline-none"
                         title="Choose code editor or AI agent"
                         aria-label="Choose code editor or AI agent"
                     >
@@ -124,12 +124,12 @@ export default function EditorMenu({
                     </summary>
                     <div
                         className={cn(
-                            'absolute top-full z-40 mt-1.5 w-52 rounded-xl bg-surface p-1 shadow-lg ring-1 ring-line',
+                            'absolute top-full z-40 mt-1.5 w-52 rounded-xl bg-card p-1 shadow-lg ring-1 ring-border',
                             align === 'left' ? 'left-0' : 'right-0',
                         )}
                     >
                         {agents.length > 0 && (
-                            <div className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-soft uppercase">
+                            <div className="px-2.5 py-1 text-xs font-medium text-muted-foreground">
                                 AI Coding Agents
                             </div>
                         )}
@@ -145,25 +145,25 @@ export default function EditorMenu({
                                     detailsRef.current?.removeAttribute('open')
                                 }
                                 className={cn(
-                                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-ink transition-colors hover:bg-paper',
+                                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-foreground transition-colors hover:bg-muted/50',
                                     agent.slug === preferred.slug &&
-                                        'bg-brand/5 text-brand',
+                                        'bg-primary/5 text-primary',
                                 )}
                             >
                                 <EditorLogo slug={agent.slug} size="xs" />
                                 <span className="truncate">{agent.label}</span>
                                 {agent.slug === defaultEditor && (
-                                    <span className="ml-auto text-[10px] font-normal text-soft">
+                                    <span className="ml-auto text-xs font-normal text-muted-foreground">
                                         Default
                                     </span>
                                 )}
                             </Link>
                         ))}
                         {agents.length > 0 && codeEditors.length > 0 && (
-                            <div className="my-1 border-t border-line/60" />
+                            <div className="my-1 border-t border-border/60" />
                         )}
                         {codeEditors.length > 0 && (
-                            <div className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-soft uppercase">
+                            <div className="px-2.5 py-1 text-xs font-medium text-muted-foreground">
                                 Code Editors
                             </div>
                         )}
@@ -179,15 +179,15 @@ export default function EditorMenu({
                                     detailsRef.current?.removeAttribute('open')
                                 }
                                 className={cn(
-                                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-ink transition-colors hover:bg-paper',
+                                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-foreground transition-colors hover:bg-muted/50',
                                     editor.slug === preferred.slug &&
-                                        'bg-brand/5 text-brand',
+                                        'bg-primary/5 text-primary',
                                 )}
                             >
                                 <EditorLogo slug={editor.slug} size="xs" />
                                 <span className="truncate">{editor.label}</span>
                                 {editor.slug === defaultEditor && (
-                                    <span className="ml-auto text-[10px] font-normal text-soft">
+                                    <span className="ml-auto text-xs font-normal text-muted-foreground">
                                         Default
                                     </span>
                                 )}
@@ -230,18 +230,18 @@ export default function EditorMenu({
                             'cursor-pointer list-none gap-2',
                         )}
                     >
-                        <TriggerIcon className="size-4 text-soft" />
+                        <TriggerIcon className="size-4 text-muted-foreground" />
                         <span>{triggerLabel}</span>
-                        <ChevronDown className="size-3 text-soft transition-transform group-open:rotate-180" />
+                        <ChevronDown className="size-3 text-muted-foreground transition-transform group-open:rotate-180" />
                     </summary>
                     <div
                         className={cn(
-                            'absolute z-10 mt-1.5 w-52 rounded-xl bg-surface p-1 shadow-lg ring-1 ring-line',
+                            'absolute z-10 mt-1.5 w-52 rounded-xl bg-card p-1 shadow-lg ring-1 ring-border',
                             align === 'left' ? 'left-0' : 'right-0',
                         )}
                     >
                         {agents.length > 0 && (
-                            <div className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-soft uppercase">
+                            <div className="px-2.5 py-1 text-xs font-medium text-muted-foreground">
                                 AI Coding Agents
                             </div>
                         )}
@@ -257,25 +257,25 @@ export default function EditorMenu({
                                     detailsRef.current?.removeAttribute('open')
                                 }
                                 className={cn(
-                                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-paper',
+                                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-foreground transition-colors hover:bg-muted/50',
                                     agent.slug === defaultEditor &&
-                                        'bg-brand/5 text-brand',
+                                        'bg-primary/5 text-primary',
                                 )}
                             >
                                 <EditorLogo slug={agent.slug} size="xs" />
                                 <span className="truncate">{agent.label}</span>
                                 {agent.slug === defaultEditor && (
-                                    <span className="ml-auto text-[10px] font-normal text-soft">
+                                    <span className="ml-auto text-xs font-normal text-muted-foreground">
                                         Default
                                     </span>
                                 )}
                             </Link>
                         ))}
                         {agents.length > 0 && codeEditors.length > 0 && (
-                            <div className="my-1 border-t border-line/60" />
+                            <div className="my-1 border-t border-border/60" />
                         )}
                         {codeEditors.length > 0 && agents.length > 0 && (
-                            <div className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-soft uppercase">
+                            <div className="px-2.5 py-1 text-xs font-medium text-muted-foreground">
                                 Code Editors
                             </div>
                         )}
@@ -291,15 +291,15 @@ export default function EditorMenu({
                                     detailsRef.current?.removeAttribute('open')
                                 }
                                 className={cn(
-                                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-paper',
+                                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-foreground transition-colors hover:bg-muted/50',
                                     editor.slug === defaultEditor &&
-                                        'bg-brand/5 text-brand',
+                                        'bg-primary/5 text-primary',
                                 )}
                             >
                                 <EditorLogo slug={editor.slug} size="xs" />
                                 <span className="truncate">{editor.label}</span>
                                 {editor.slug === defaultEditor && (
-                                    <span className="ml-auto text-[10px] font-normal text-soft">
+                                    <span className="ml-auto text-xs font-normal text-muted-foreground">
                                         Default
                                     </span>
                                 )}
@@ -309,7 +309,7 @@ export default function EditorMenu({
                 </details>
             )}
             {errors.editor && (
-                <p className="absolute right-0 mt-1.5 w-56 text-right text-xs text-accent">
+                <p className="absolute right-0 mt-1.5 w-56 text-right text-xs text-destructive">
                     {errors.editor}
                 </p>
             )}

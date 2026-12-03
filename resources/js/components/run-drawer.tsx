@@ -268,21 +268,21 @@ function TrackedRun({
                 key="expanded"
                 onMouseEnter={() => setHovered(true)}
                 onMouseLeave={() => setHovered(false)}
-                className="mb-2 flex h-[460px] w-[620px] max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+                className="mb-2 flex h-[460px] w-[620px] max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
             >
                 {/* Header */}
-                <div className="flex shrink-0 items-center justify-between border-b border-line px-4 py-3">
+                <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
                     <div className="flex min-w-0 items-center gap-2.5">
                         {isRunning && (
-                            <RefreshCw className="size-4 shrink-0 animate-spin text-brand" />
+                            <RefreshCw className="size-4 shrink-0 animate-spin text-primary" />
                         )}
                         {isSucceeded && (
-                            <CheckCircle2 className="size-4 shrink-0 text-ok" />
+                            <CheckCircle2 className="size-4 shrink-0 text-success" />
                         )}
                         {isFailed && (
-                            <AlertCircle className="size-4 shrink-0 text-accent" />
+                            <AlertCircle className="size-4 shrink-0 text-destructive" />
                         )}
-                        <span className="truncate text-sm font-semibold tracking-tight text-ink">
+                        <span className="truncate text-sm font-semibold tracking-tight text-foreground">
                             {stream.label}
                         </span>
                         <StatusPill tone={statusTone}>{statusLabel}</StatusPill>
@@ -293,14 +293,14 @@ function TrackedRun({
                             type="button"
                             title="Detach into separate window"
                             onClick={() => void detach()}
-                            className="rounded-lg p-1.5 text-soft transition hover:bg-paper hover:text-ink"
+                            className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                         >
                             <ExternalLink className="size-4" />
                         </button>
                         <Link
                             href={showRunRoute(stream.id).url}
                             title="Open full screen"
-                            className="rounded-lg p-1.5 text-soft transition hover:bg-paper hover:text-ink"
+                            className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                         >
                             <Maximize2 className="size-4" />
                         </Link>
@@ -308,7 +308,7 @@ function TrackedRun({
                             type="button"
                             title="Minimize"
                             onClick={() => onCollapse(seed.id)}
-                            className="rounded-lg p-1.5 text-soft transition hover:bg-paper hover:text-ink"
+                            className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                         >
                             <ChevronDown className="size-4" />
                         </button>
@@ -325,7 +325,7 @@ function TrackedRun({
                 </div>
 
                 {/* Footer */}
-                <div className="flex shrink-0 items-center justify-between gap-3 border-t border-line bg-surface px-4 py-2 text-xs text-soft">
+                <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border bg-card px-4 py-2 text-xs text-muted-foreground">
                     <span className="shrink-0">
                         {isRunning
                             ? 'Process running in background'
@@ -337,7 +337,7 @@ function TrackedRun({
                                 href={cancelRoute(stream.id).url}
                                 method="post"
                                 as="button"
-                                className="rounded-md border border-line px-2.5 py-1 text-xs text-accent transition hover:bg-paper"
+                                className="rounded-md border border-border px-2.5 py-1 text-xs text-destructive transition hover:bg-muted/50"
                             >
                                 Cancel process
                             </Link>
@@ -363,14 +363,14 @@ function TrackedRun({
             key="collapsed"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
-            className="relative flex items-center gap-3 overflow-hidden rounded-full border border-line bg-surface/95 px-4 py-2.5 shadow-lg backdrop-blur-md transition-colors hover:bg-surface"
+            className="relative flex items-center gap-3 overflow-hidden rounded-full border border-border bg-card/95 px-4 py-2.5 shadow-lg backdrop-blur-md transition-colors hover:bg-card"
         >
             {remainingMs !== null && closeAfter !== null && (
                 <span
                     aria-hidden
                     className={cn(
                         'absolute inset-y-0 left-0 transition-[width] duration-100 ease-linear',
-                        isSucceeded ? 'bg-ok-tint' : 'bg-paper',
+                        isSucceeded ? 'bg-success-soft' : 'bg-muted/50',
                     )}
                     style={{
                         width: `${Math.max(0, remainingMs / closeAfter) * 100}%`,
@@ -379,19 +379,23 @@ function TrackedRun({
             )}
             <div className="relative flex items-center gap-2">
                 {isRunning && (
-                    <RefreshCw className="size-3.5 animate-spin text-brand" />
+                    <RefreshCw className="size-3.5 animate-spin text-primary" />
                 )}
-                {isSucceeded && <CheckCircle2 className="size-3.5 text-ok" />}
-                {isFailed && <AlertCircle className="size-3.5 text-accent" />}
+                {isSucceeded && (
+                    <CheckCircle2 className="size-3.5 text-success" />
+                )}
+                {isFailed && (
+                    <AlertCircle className="size-3.5 text-destructive" />
+                )}
                 <span className="flex max-w-[260px] min-w-0 flex-col">
-                    <span className="truncate text-xs font-medium text-ink">
+                    <span className="truncate text-xs font-medium text-foreground">
                         {stream.label}
                     </span>
                     {isRunning && (currentStep || elapsed) && (
-                        <span className="truncate text-[11px] text-soft">
+                        <span className="truncate text-xs text-muted-foreground">
                             {currentStep ?? 'Starting…'}
                             {elapsed && (
-                                <span className="font-mono text-faint">
+                                <span className="font-mono text-muted-foreground">
                                     {' · '}
                                     {elapsed}
                                 </span>
@@ -402,11 +406,11 @@ function TrackedRun({
                 <StatusPill tone={statusTone}>{statusLabel}</StatusPill>
             </div>
 
-            <div className="relative flex items-center gap-1 border-l border-line pl-2">
+            <div className="relative flex items-center gap-1 border-l border-border pl-2">
                 <button
                     type="button"
                     onClick={() => onExpand(seed.id)}
-                    className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink transition hover:bg-paper"
+                    className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-foreground transition hover:bg-muted/50"
                 >
                     <ChevronUp className="size-3.5" />
                     <span>Logs</span>
@@ -415,7 +419,7 @@ function TrackedRun({
                     type="button"
                     title="Detach window"
                     onClick={() => void detach()}
-                    className="rounded-md p-1 text-soft transition hover:bg-paper hover:text-ink"
+                    className="rounded-md p-1 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                 >
                     <ExternalLink className="size-3.5" />
                 </button>
@@ -424,7 +428,7 @@ function TrackedRun({
                         type="button"
                         title="Dismiss"
                         onClick={() => onDismiss(seed.id)}
-                        className="rounded-md p-1 text-soft transition hover:bg-paper hover:text-ink"
+                        className="rounded-md p-1 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                     >
                         <X className="size-3.5" />
                     </button>

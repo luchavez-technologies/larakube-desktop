@@ -239,11 +239,13 @@ export function HostForm({
                     />
 
                     {errors.host && (
-                        <p className="text-xs text-accent">{errors.host}</p>
+                        <p className="text-xs text-destructive">
+                            {errors.host}
+                        </p>
                     )}
 
                     {!errors.host && isChangingLiveHost && (
-                        <p className="rounded-xl bg-paper px-3 py-2.5 text-xs text-soft ring-1 ring-line/60">
+                        <p className="rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground ring-1 ring-border/60">
                             {justSaved ? (
                                 <>
                                     Saved. <strong>{currentHost}</strong> keeps
@@ -544,10 +546,10 @@ export function CiPipelineForm({
 
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         <div>
-                            <label className="mb-1 flex items-center justify-between text-xs font-medium text-ink">
+                            <label className="mb-1 flex items-center justify-between text-xs font-medium text-foreground">
                                 <span>Git Forge Platform</span>
                                 {savingTarget && (
-                                    <span className="text-[10px] font-normal text-soft">
+                                    <span className="text-xs font-normal text-muted-foreground">
                                         Saving…
                                     </span>
                                 )}
@@ -556,7 +558,7 @@ export function CiPipelineForm({
                                 value={ciPlatform}
                                 accent="servers"
                                 disabled={processing || savingTarget}
-                                triggerClassName="py-1.5 text-[13px] rounded-xl"
+                                triggerClassName="py-1.5 text-sm rounded-xl"
                                 onChange={handleSelectPlatform}
                                 options={[
                                     {
@@ -570,7 +572,7 @@ export function CiPipelineForm({
                                         value: 'github',
                                         label: 'GitHub Actions',
                                         icon: (
-                                            <SiGithub className="size-3.5 text-ink" />
+                                            <SiGithub className="size-3.5 text-foreground" />
                                         ),
                                     },
                                     {
@@ -586,14 +588,14 @@ export function CiPipelineForm({
 
                         {remotes.length > 0 && (
                             <div>
-                                <label className="mb-1 block text-xs font-medium text-ink">
+                                <label className="mb-1 block text-xs font-medium text-foreground">
                                     Git Remote
                                 </label>
                                 <SelectMenu
                                     value={gitRemote}
                                     accent="servers"
                                     disabled={processing || savingTarget}
-                                    triggerClassName="py-1.5 text-[13px] rounded-xl"
+                                    triggerClassName="py-1.5 text-sm rounded-xl"
                                     onChange={handleSelectRemote}
                                     options={remotes.map((r) => ({
                                         value: r.name,
@@ -605,7 +607,7 @@ export function CiPipelineForm({
                                             ) : r.platform === 'forgejo' ? (
                                                 <SiForgejo className="size-3.5 text-[#FB532A]" />
                                             ) : (
-                                                <SiGithub className="size-3.5 text-ink" />
+                                                <SiGithub className="size-3.5 text-foreground" />
                                             ),
                                     }))}
                                 />
@@ -614,13 +616,13 @@ export function CiPipelineForm({
                     </div>
 
                     {ciPlatform === 'forgejo' && (
-                        <div className="space-y-2.5 rounded-xl border border-line bg-paper/70 px-3 py-2.5">
+                        <div className="space-y-2.5 rounded-xl border border-border bg-muted/70 px-3 py-2.5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div className="flex items-center gap-2 text-xs font-medium text-ink">
+                                <div className="flex items-center gap-2 text-xs font-medium text-foreground">
                                     <SiForgejo className="size-3.5 text-[#FB532A]" />
                                     <span>Forgejo CLI (tea)</span>
                                     {isTeaConnected ? (
-                                        <span className="inline-flex items-center gap-1 rounded-full bg-ok-tint px-2 py-0.5 text-[11px] font-medium text-ok">
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-xs font-medium text-success">
                                             <CheckCircle2 className="size-3" />
                                             <span>
                                                 Connected
@@ -634,7 +636,7 @@ export function CiPipelineForm({
                                             </span>
                                         </span>
                                     ) : (
-                                        <span className="inline-flex items-center gap-1 rounded-full bg-warn-tint px-2 py-0.5 text-[11px] font-medium text-warn">
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning">
                                             <AlertTriangle className="size-3" />
                                             <span>Not logged in</span>
                                         </span>
@@ -664,7 +666,7 @@ export function CiPipelineForm({
 
                             {(currentCi?.teaLogins?.length ?? 0) > 1 && (
                                 <div className="pt-0.5">
-                                    <label className="mb-1 block text-[11px] font-medium text-ink">
+                                    <label className="mb-1 block text-xs font-medium text-foreground">
                                         Forgejo Account (tea login)
                                     </label>
                                     <SelectMenu
@@ -708,7 +710,7 @@ export function CiPipelineForm({
                             )}
 
                             {forgejoConnectedJustNow && isTeaConnected && (
-                                <p className="text-[11px] text-ok">
+                                <p className="text-xs text-success">
                                     Authenticated tea CLI on{' '}
                                     <span className="font-mono">
                                         {trimmedForgejoHost}
@@ -718,20 +720,20 @@ export function CiPipelineForm({
                             )}
 
                             {showForgejoTokenForm && (
-                                <div className="space-y-2 border-t border-line/60 pt-2">
-                                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-soft">
+                                <div className="space-y-2 border-t border-border/60 pt-2">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                                         <span>
                                             Needs a token with{' '}
-                                            <code className="font-mono text-ink">
+                                            <code className="font-mono text-foreground">
                                                 read:user
                                             </code>{' '}
                                             and{' '}
-                                            <code className="font-mono text-ink">
+                                            <code className="font-mono text-foreground">
                                                 write:repository
                                             </code>{' '}
                                             scopes to connect and push secrets
                                             via{' '}
-                                            <code className="font-mono text-ink">
+                                            <code className="font-mono text-foreground">
                                                 tea
                                             </code>
                                             .
@@ -740,7 +742,7 @@ export function CiPipelineForm({
                                             <ExternalLinkButton
                                                 url={`https://${trimmedForgejoHost}/user/settings/applications`}
                                                 showIcon
-                                                className="inline-flex cursor-pointer items-center gap-1 font-medium text-brand hover:underline"
+                                                className="inline-flex cursor-pointer items-center gap-1 font-medium text-primary hover:underline"
                                             >
                                                 <span>
                                                     Create token on{' '}
@@ -762,7 +764,7 @@ export function CiPipelineForm({
                                                 connectingForgejo || processing
                                             }
                                             placeholder="git.example.com"
-                                            className="w-full rounded-xl border-0 bg-surface px-2.5 py-1.5 font-mono text-xs ring-1 ring-line outline-none focus:ring-2 focus:ring-servers sm:col-span-2"
+                                            className="w-full rounded-xl border-0 bg-card px-2.5 py-1.5 font-mono text-xs ring-1 ring-border outline-none focus:ring-2 focus:ring-primary sm:col-span-2"
                                         />
                                         <div className="flex items-center gap-2 sm:col-span-3">
                                             <input
@@ -785,7 +787,7 @@ export function CiPipelineForm({
                                                     processing
                                                 }
                                                 placeholder="Paste Forgejo access token…"
-                                                className="min-w-0 flex-1 rounded-xl border-0 bg-surface px-2.5 py-1.5 font-mono text-xs ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                                className="min-w-0 flex-1 rounded-xl border-0 bg-card px-2.5 py-1.5 font-mono text-xs ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                             />
                                             <Button
                                                 type="button"
@@ -813,7 +815,7 @@ export function CiPipelineForm({
 
                                     {(forgejoError ??
                                         errors.git_login_token) && (
-                                        <p className="text-xs text-accent">
+                                        <p className="text-xs text-destructive">
                                             {forgejoError ??
                                                 errors.git_login_token}
                                         </p>
@@ -825,14 +827,14 @@ export function CiPipelineForm({
 
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         <div>
-                            <label className="mb-1 block text-xs font-medium text-ink">
+                            <label className="mb-1 block text-xs font-medium text-foreground">
                                 Container Registry
                             </label>
                             <SelectMenu
                                 value={registry}
                                 accent="servers"
                                 disabled={processing}
-                                triggerClassName="py-1.5 text-[13px] rounded-xl"
+                                triggerClassName="py-1.5 text-sm rounded-xl"
                                 onChange={setRegistry}
                                 options={[
                                     {
@@ -860,7 +862,7 @@ export function CiPipelineForm({
                         </div>
 
                         <div>
-                            <label className="mb-1 block text-xs font-medium text-ink">
+                            <label className="mb-1 block text-xs font-medium text-foreground">
                                 Branch
                             </label>
                             <input
@@ -869,13 +871,13 @@ export function CiPipelineForm({
                                 onChange={(e) => setBranch(e.target.value)}
                                 disabled={processing}
                                 placeholder="main"
-                                className="w-full rounded-xl border-0 bg-surface px-3 py-2 font-mono text-xs ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                className="w-full rounded-xl border-0 bg-card px-3 py-2 font-mono text-xs ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label className="mb-1 block text-xs font-medium text-ink">
+                        <label className="mb-1 block text-xs font-medium text-foreground">
                             Image Name / Repository Path
                         </label>
                         <input
@@ -884,31 +886,31 @@ export function CiPipelineForm({
                             onChange={(e) => setImage(e.target.value)}
                             disabled={processing}
                             placeholder="username/repository"
-                            className="w-full rounded-xl border-0 bg-surface px-3 py-2 font-mono text-xs ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                            className="w-full rounded-xl border-0 bg-card px-3 py-2 font-mono text-xs ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                         />
                     </div>
 
                     {/* Security Gates Accordion */}
-                    <div className="rounded-xl border border-line bg-surface p-3">
+                    <div className="rounded-xl border border-border bg-card p-3">
                         <button
                             type="button"
                             onClick={() => setShowSecurity(!showSecurity)}
-                            className="flex w-full cursor-pointer items-center justify-between text-xs font-medium text-ink"
+                            className="flex w-full cursor-pointer items-center justify-between text-xs font-medium text-foreground"
                         >
                             <div className="flex items-center gap-1.5">
-                                <ShieldCheck className="size-3.5 text-brand" />
+                                <ShieldCheck className="size-3.5 text-primary" />
                                 <span>Security Audit &amp; Policy Gates</span>
                             </div>
                             <ChevronDown
                                 className={cn(
-                                    'size-3.5 text-soft transition-transform duration-200',
+                                    'size-3.5 text-muted-foreground transition-transform duration-200',
                                     showSecurity && 'rotate-180',
                                 )}
                             />
                         </button>
 
                         {showSecurity && (
-                            <div className="mt-3 space-y-2 border-t border-line/60 pt-3 text-xs">
+                            <div className="mt-3 space-y-2 border-t border-border/60 pt-3 text-xs">
                                 <label className="flex cursor-pointer items-center gap-2">
                                     <input
                                         type="checkbox"
@@ -916,7 +918,7 @@ export function CiPipelineForm({
                                         onChange={(e) =>
                                             setWithTests(e.target.checked)
                                         }
-                                        className="rounded border-line text-brand focus:ring-brand"
+                                        className="rounded border-border text-primary focus:ring-primary"
                                     />
                                     <span>
                                         Run Automated Tests before deploy
@@ -929,7 +931,7 @@ export function CiPipelineForm({
                                         onChange={(e) =>
                                             setStrict(e.target.checked)
                                         }
-                                        className="rounded border-line text-brand focus:ring-brand"
+                                        className="rounded border-border text-primary focus:ring-primary"
                                     />
                                     <span>
                                         Strict Mode (fail pipeline on any
@@ -943,7 +945,7 @@ export function CiPipelineForm({
                                         onChange={(e) =>
                                             setScanGitleaks(e.target.checked)
                                         }
-                                        className="rounded border-line text-brand focus:ring-brand"
+                                        className="rounded border-border text-primary focus:ring-primary"
                                     />
                                     <span>
                                         Scan for leaked secrets (Gitleaks)
@@ -956,7 +958,7 @@ export function CiPipelineForm({
                                         onChange={(e) =>
                                             setScanSemgrep(e.target.checked)
                                         }
-                                        className="rounded border-line text-brand focus:ring-brand"
+                                        className="rounded border-border text-primary focus:ring-primary"
                                     />
                                     <span>
                                         SAST Code Security Scan (Semgrep)
@@ -969,7 +971,7 @@ export function CiPipelineForm({
                                         onChange={(e) =>
                                             setScanTrivy(e.target.checked)
                                         }
-                                        className="rounded border-line text-brand focus:ring-brand"
+                                        className="rounded border-border text-primary focus:ring-primary"
                                     />
                                     <span>
                                         Container Vulnerability Scan (Trivy)
@@ -980,7 +982,7 @@ export function CiPipelineForm({
                     </div>
 
                     {errors.environment && (
-                        <p className="text-xs text-accent">
+                        <p className="text-xs text-destructive">
                             {errors.environment}
                         </p>
                     )}
@@ -1013,7 +1015,7 @@ export function CiPipelineForm({
                                 variant="ghost"
                                 size="sm"
                                 onClick={onSkip}
-                                className="gap-1 text-soft hover:text-ink"
+                                className="gap-1 text-muted-foreground hover:text-foreground"
                             >
                                 <span>Skip to Direct Deploy</span>
                                 <ArrowRight className="size-3" />
@@ -1182,23 +1184,23 @@ export default function EnvironmentSettingsDrawer({
                 role="dialog"
                 aria-modal="true"
                 className={cn(
-                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-surface shadow-2xl ring-1 ring-line transition-transform duration-300 ease-out md:max-w-2xl',
+                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-card shadow-2xl ring-1 ring-border transition-transform duration-300 ease-out md:max-w-2xl',
                     slidIn ? 'translate-x-0' : 'translate-x-full',
                 )}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Drawer Header */}
-                <div className="flex shrink-0 items-center justify-between border-b border-line px-6 py-4">
+                <div className="flex shrink-0 items-center justify-between border-b border-border px-6 py-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex size-9 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                        <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                             <Server className="size-5" />
                         </div>
                         <div>
-                            <h2 className="text-base font-semibold text-ink">
+                            <h2 className="text-base font-semibold text-foreground">
                                 Environment Settings ·{' '}
                                 {environment.toUpperCase()}
                             </h2>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 {project.name} · Target Server, Domain Address
                                 &amp; Delivery Pipeline
                             </p>
@@ -1208,15 +1210,15 @@ export default function EnvironmentSettingsDrawer({
                         type="button"
                         onClick={handleClose}
                         aria-label="Close drawer"
-                        className="rounded-lg p-1.5 text-soft transition hover:bg-badge hover:text-ink focus:outline-none"
+                        className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground focus:outline-none"
                     >
                         <X className="size-4" />
                     </button>
                 </div>
 
                 {/* Quick Navigation Pills */}
-                <div className="flex shrink-0 items-center gap-1.5 border-b border-line/70 bg-paper/50 px-6 py-2.5 text-xs">
-                    <span className="mr-1 text-[11px] font-semibold tracking-wider text-faint uppercase">
+                <div className="flex shrink-0 items-center gap-1.5 border-b border-border/70 bg-muted/50 px-6 py-2.5 text-xs">
+                    <span className="mr-1 text-xs font-medium text-muted-foreground">
                         Jump to:
                     </span>
                     <button
@@ -1225,8 +1227,8 @@ export default function EnvironmentSettingsDrawer({
                         className={cn(
                             'inline-flex cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition',
                             highlightedSection === 'server'
-                                ? 'bg-brand/10 text-brand'
-                                : 'text-soft hover:bg-surface hover:text-ink',
+                                ? 'bg-primary/10 text-primary'
+                                : 'text-muted-foreground hover:bg-card hover:text-foreground',
                         )}
                     >
                         <Server className="size-3" />
@@ -1238,8 +1240,8 @@ export default function EnvironmentSettingsDrawer({
                         className={cn(
                             'inline-flex cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition',
                             highlightedSection === 'address'
-                                ? 'bg-brand/10 text-brand'
-                                : 'text-soft hover:bg-surface hover:text-ink',
+                                ? 'bg-primary/10 text-primary'
+                                : 'text-muted-foreground hover:bg-card hover:text-foreground',
                         )}
                     >
                         <Globe className="size-3" />
@@ -1252,8 +1254,8 @@ export default function EnvironmentSettingsDrawer({
                             className={cn(
                                 'inline-flex cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition',
                                 highlightedSection === 'services'
-                                    ? 'bg-brand/10 text-brand'
-                                    : 'text-soft hover:bg-surface hover:text-ink',
+                                    ? 'bg-primary/10 text-primary'
+                                    : 'text-muted-foreground hover:bg-card hover:text-foreground',
                             )}
                         >
                             <Database className="size-3" />
@@ -1266,8 +1268,8 @@ export default function EnvironmentSettingsDrawer({
                         className={cn(
                             'inline-flex cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition',
                             highlightedSection === 'pipeline'
-                                ? 'bg-brand/10 text-brand'
-                                : 'text-soft hover:bg-surface hover:text-ink',
+                                ? 'bg-primary/10 text-primary'
+                                : 'text-muted-foreground hover:bg-card hover:text-foreground',
                         )}
                     >
                         <GitBranch className="size-3" />
@@ -1276,32 +1278,32 @@ export default function EnvironmentSettingsDrawer({
                 </div>
 
                 {/* Drawer Scrollable Body */}
-                <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] space-y-6 overflow-y-auto p-6">
+                <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent] space-y-6 overflow-y-auto p-6">
                     {/* Section 1: Target Server */}
                     <div
                         ref={serverRef}
                         className={cn(
-                            'rounded-2xl border border-line bg-paper/40 p-5 transition-all duration-700',
+                            'rounded-xl border border-border bg-muted/40 p-5 transition-all duration-700',
                             highlightedSection === 'server'
-                                ? 'bg-brand/5 shadow-md ring-2 ring-brand/60'
+                                ? 'bg-primary/5 shadow-md ring-2 ring-primary/60'
                                 : 'ring-0',
                         )}
                     >
-                        <div className="mb-4 flex items-center justify-between border-b border-line/60 pb-3">
+                        <div className="mb-4 flex items-center justify-between border-b border-border/60 pb-3">
                             <div className="flex items-center gap-2">
-                                <Server className="size-4 text-brand" />
-                                <h3 className="text-sm font-semibold text-ink">
+                                <Server className="size-4 text-primary" />
+                                <h3 className="text-sm font-semibold text-foreground">
                                     Target Server
                                 </h3>
                             </div>
-                            <span className="rounded-full bg-line/60 px-2 py-0.5 text-[10px] font-semibold text-soft uppercase">
+                            <span className="rounded-full bg-border/60 px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                 Runtime Host
                             </span>
                         </div>
 
                         {/* Current Server Summary Card */}
                         {activeServer ? (
-                            <div className="mb-4 flex items-center justify-between rounded-xl border border-line/60 bg-surface p-3 shadow-2xs">
+                            <div className="mb-4 flex items-center justify-between rounded-xl border border-border/60 bg-card p-3 shadow-2xs">
                                 <div className="flex items-center gap-3">
                                     <ProviderLogo
                                         provider={activeServer.provider}
@@ -1315,19 +1317,19 @@ export default function EnvironmentSettingsDrawer({
                                                         activeServer.name,
                                                     ).url
                                                 }
-                                                className="truncate text-xs font-semibold text-ink hover:underline"
+                                                className="truncate text-xs font-semibold text-foreground hover:underline"
                                             >
                                                 {activeServer.name}
                                             </a>
                                             {activeServer.provider && (
-                                                <span className="rounded bg-line/60 px-1.5 py-0.5 text-[10px] font-medium text-soft">
+                                                <span className="rounded bg-border/60 px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                                                     {providerLabels[
                                                         activeServer.provider
                                                     ] ?? activeServer.provider}
                                                 </span>
                                             )}
                                         </div>
-                                        <p className="mt-0.5 font-mono text-[11px] text-soft">
+                                        <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                                             {activeServer.ip ? (
                                                 <Redactable
                                                     value={activeServer.ip}
@@ -1339,12 +1341,12 @@ export default function EnvironmentSettingsDrawer({
                                         </p>
                                     </div>
                                 </div>
-                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ok dark:text-emerald-400">
+                                <span className="inline-flex items-center gap-1 text-xs font-medium text-success dark:text-emerald-400">
                                     <Check className="size-3" /> Bound
                                 </span>
                             </div>
                         ) : (
-                            <div className="mb-4 rounded-xl border border-dashed border-line p-3 text-center text-xs text-soft">
+                            <div className="mb-4 rounded-xl border border-dashed border-border p-3 text-center text-xs text-muted-foreground">
                                 No server linked to {environment} yet. Select a
                                 ready server below.
                             </div>
@@ -1352,7 +1354,7 @@ export default function EnvironmentSettingsDrawer({
 
                         {/* Rebind Selector Form */}
                         <div>
-                            <p className="mb-1.5 text-xs font-medium text-ink">
+                            <p className="mb-1.5 text-xs font-medium text-foreground">
                                 Rebind {environment} to another server:
                             </p>
                             <LinkServerForm
@@ -1368,20 +1370,20 @@ export default function EnvironmentSettingsDrawer({
                     <div
                         ref={addressRef}
                         className={cn(
-                            'rounded-2xl border border-line bg-paper/40 p-5 transition-all duration-700',
+                            'rounded-xl border border-border bg-muted/40 p-5 transition-all duration-700',
                             highlightedSection === 'address'
-                                ? 'bg-brand/5 shadow-md ring-2 ring-brand/60'
+                                ? 'bg-primary/5 shadow-md ring-2 ring-primary/60'
                                 : 'ring-0',
                         )}
                     >
-                        <div className="mb-4 flex items-center justify-between border-b border-line/60 pb-3">
+                        <div className="mb-4 flex items-center justify-between border-b border-border/60 pb-3">
                             <div className="flex items-center gap-2">
-                                <Globe className="size-4 text-brand" />
-                                <h3 className="text-sm font-semibold text-ink">
+                                <Globe className="size-4 text-primary" />
+                                <h3 className="text-sm font-semibold text-foreground">
                                     Public Address &amp; Routing
                                 </h3>
                             </div>
-                            <span className="rounded-full bg-line/60 px-2 py-0.5 text-[10px] font-semibold text-soft uppercase">
+                            <span className="rounded-full bg-border/60 px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                 Ingress &amp; SSL
                             </span>
                         </div>
@@ -1403,20 +1405,20 @@ export default function EnvironmentSettingsDrawer({
                         <div
                             ref={servicesRef}
                             className={cn(
-                                'rounded-2xl border border-line bg-paper/40 p-5 transition-all duration-700',
+                                'rounded-xl border border-border bg-muted/40 p-5 transition-all duration-700',
                                 highlightedSection === 'services'
-                                    ? 'bg-brand/5 shadow-md ring-2 ring-brand/60'
+                                    ? 'bg-primary/5 shadow-md ring-2 ring-primary/60'
                                     : 'ring-0',
                             )}
                         >
-                            <div className="mb-4 flex items-center justify-between border-b border-line/60 pb-3">
+                            <div className="mb-4 flex items-center justify-between border-b border-border/60 pb-3">
                                 <div className="flex items-center gap-2">
-                                    <Database className="size-4 text-brand" />
-                                    <h3 className="text-sm font-semibold text-ink">
+                                    <Database className="size-4 text-primary" />
+                                    <h3 className="text-sm font-semibold text-foreground">
                                         Backing Services
                                     </h3>
                                 </div>
-                                <span className="rounded-full bg-line/60 px-2 py-0.5 text-[10px] font-semibold text-soft uppercase">
+                                <span className="rounded-full bg-border/60 px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                     Pods vs Plex Commons
                                 </span>
                             </div>
@@ -1453,12 +1455,12 @@ export default function EnvironmentSettingsDrawer({
                                             }
                                         />
                                         {errors.plex && (
-                                            <p className="text-xs text-accent">
+                                            <p className="text-xs text-destructive">
                                                 {errors.plex}
                                             </p>
                                         )}
                                         <div className="flex items-center justify-between gap-3 pt-1">
-                                            <p className="text-[11px] text-soft">
+                                            <p className="text-xs text-muted-foreground">
                                                 Updates manifests now; cluster
                                                 Plex services provision on next
                                                 deploy or CI setup.
@@ -1494,20 +1496,20 @@ export default function EnvironmentSettingsDrawer({
                     <div
                         ref={pipelineRef}
                         className={cn(
-                            'rounded-2xl border border-line bg-paper/40 p-5 transition-all duration-700',
+                            'rounded-xl border border-border bg-muted/40 p-5 transition-all duration-700',
                             highlightedSection === 'pipeline'
-                                ? 'bg-brand/5 shadow-md ring-2 ring-brand/60'
+                                ? 'bg-primary/5 shadow-md ring-2 ring-primary/60'
                                 : 'ring-0',
                         )}
                     >
-                        <div className="mb-4 flex items-center justify-between border-b border-line/60 pb-3">
+                        <div className="mb-4 flex items-center justify-between border-b border-border/60 pb-3">
                             <div className="flex items-center gap-2">
-                                <GitBranch className="size-4 text-brand" />
-                                <h3 className="text-sm font-semibold text-ink">
+                                <GitBranch className="size-4 text-primary" />
+                                <h3 className="text-sm font-semibold text-foreground">
                                     Delivery Pipeline &amp; CI/CD
                                 </h3>
                             </div>
-                            <span className="rounded-full bg-line/60 px-2 py-0.5 text-[10px] font-semibold text-soft uppercase">
+                            <span className="rounded-full bg-border/60 px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                 Automation
                             </span>
                         </div>
@@ -1520,13 +1522,13 @@ export default function EnvironmentSettingsDrawer({
                         />
 
                         {/* Secret Rotation */}
-                        <div className="mt-5 border-t border-line/60 pt-4">
+                        <div className="mt-5 border-t border-border/60 pt-4">
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <h4 className="text-xs font-semibold text-ink">
+                                    <h4 className="text-xs font-semibold text-foreground">
                                         Scoped Deployer Secrets
                                     </h4>
-                                    <p className="text-[11px] text-soft">
+                                    <p className="text-xs text-muted-foreground">
                                         Rotate ephemeral deploy tokens stored in
                                         Git repository secrets.
                                     </p>
@@ -1547,8 +1549,8 @@ export default function EnvironmentSettingsDrawer({
                             </div>
 
                             {showRotateConfirm && (
-                                <div className="mt-3 rounded-xl border border-line bg-surface p-3">
-                                    <p className="mb-2.5 text-xs text-ink">
+                                <div className="mt-3 rounded-xl border border-border bg-card p-3">
+                                    <p className="mb-2.5 text-xs text-foreground">
                                         Rotate deployer secrets for{' '}
                                         <strong className="font-semibold">
                                             {environment}
@@ -1621,8 +1623,8 @@ export default function EnvironmentSettingsDrawer({
                 </div>
 
                 {/* Drawer Footer */}
-                <div className="flex shrink-0 items-center justify-between border-t border-line bg-paper/30 px-6 py-3.5">
-                    <p className="text-[11px] text-soft">
+                <div className="flex shrink-0 items-center justify-between border-t border-border bg-muted/30 px-6 py-3.5">
+                    <p className="text-xs text-muted-foreground">
                         Settings update the blueprint. Deploy afterward to apply
                         changes.
                     </p>

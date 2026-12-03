@@ -170,16 +170,16 @@ export default function ProjectGroupSection({
                 // backdrop-blur creates a stacking context; lift the section while a card menu inside is open.
                 'group/section relative mb-8 rounded-3xl p-5 ring-1 backdrop-blur-xs transition-all duration-200 has-[[data-open=true]]:z-40 has-[details[open]]:z-40',
                 isDragOver
-                    ? 'bg-brand/5 shadow-md ring-2 ring-brand'
-                    : [classes.wash, 'hover:ring-faint'],
+                    ? 'bg-primary/5 shadow-md ring-2 ring-primary'
+                    : [classes.wash, 'hover:ring-border'],
             )}
         >
             {/* Header: Title, Controls, and Partner Domain Chips */}
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-line/60 pb-4">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-4">
                 <div className="flex items-center gap-3">
                     <div
                         className={cn(
-                            'flex size-10 shrink-0 items-center justify-center rounded-2xl ring-1',
+                            'flex size-10 shrink-0 items-center justify-center rounded-xl ring-1',
                             classes.icon,
                         )}
                     >
@@ -200,12 +200,12 @@ export default function ProjectGroupSection({
                                     }
                                 }}
                                 autoFocus
-                                className="h-8 rounded-lg bg-surface px-2.5 text-base font-semibold text-ink ring-1 ring-brand outline-none"
+                                className="h-8 rounded-lg bg-card px-2.5 text-base font-semibold text-foreground ring-1 ring-primary outline-none"
                             />
                             <button
                                 type="button"
                                 onClick={handleSaveName}
-                                className="rounded-md p-1.5 text-soft hover:bg-surface hover:text-ink"
+                                className="rounded-md p-1.5 text-muted-foreground hover:bg-card hover:text-foreground"
                                 title="Save name"
                             >
                                 <Check className="size-4 text-emerald-500" />
@@ -216,7 +216,7 @@ export default function ProjectGroupSection({
                                     setName(group);
                                     setIsEditing(false);
                                 }}
-                                className="rounded-md p-1.5 text-soft hover:bg-surface hover:text-ink"
+                                className="rounded-md p-1.5 text-muted-foreground hover:bg-card hover:text-foreground"
                                 title="Cancel"
                             >
                                 <X className="size-4" />
@@ -227,13 +227,13 @@ export default function ProjectGroupSection({
                             ref={colorPickerRef}
                             className="relative flex items-center gap-2"
                         >
-                            <h2 className="text-lg font-semibold tracking-[-0.015em] text-ink">
+                            <h2 className="text-lg font-semibold tracking-[-0.015em] text-foreground">
                                 {group}
                             </h2>
                             <button
                                 type="button"
                                 onClick={() => setIsEditing(true)}
-                                className="rounded p-1 text-faint opacity-0 transition group-hover/section:opacity-100 hover:bg-surface hover:text-ink"
+                                className="rounded p-1 text-muted-foreground opacity-0 transition group-hover/section:opacity-100 hover:bg-card hover:text-foreground"
                                 title="Rename project group"
                             >
                                 <Edit2 className="size-3.5" />
@@ -241,20 +241,20 @@ export default function ProjectGroupSection({
                             <button
                                 type="button"
                                 onClick={() => setIsPickingColor((v) => !v)}
-                                className="rounded p-1 text-faint opacity-0 transition group-hover/section:opacity-100 hover:bg-surface hover:text-ink"
+                                className="rounded p-1 text-muted-foreground opacity-0 transition group-hover/section:opacity-100 hover:bg-card hover:text-foreground"
                                 title="Set group color"
                             >
                                 <Palette className="size-3.5" />
                             </button>
                             {isPickingColor && (
-                                <div className="absolute top-full left-0 z-10 mt-1.5 flex items-center gap-1.5 rounded-xl bg-surface p-2 shadow-xl ring-1 ring-line">
+                                <div className="absolute top-full left-0 z-10 mt-1.5 flex items-center gap-1.5 rounded-xl bg-card p-2 shadow-xl ring-1 ring-border">
                                     <button
                                         type="button"
                                         onClick={() => {
                                             onColorChange(group, null);
                                             setIsPickingColor(false);
                                         }}
-                                        className="flex size-5 shrink-0 items-center justify-center rounded-full border border-dashed border-line text-faint hover:border-brand/40 hover:text-brand"
+                                        className="flex size-5 shrink-0 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground hover:border-primary/40 hover:text-primary"
                                         title="No color"
                                     >
                                         <X className="size-3" />
@@ -271,14 +271,14 @@ export default function ProjectGroupSection({
                                                 'size-5 shrink-0 rounded-full transition hover:scale-110',
                                                 groupColorClasses(c.key).dot,
                                                 color === c.key &&
-                                                    'ring-2 ring-ink ring-offset-1 ring-offset-surface',
+                                                    'ring-offset-surface ring-2 ring-foreground ring-offset-1',
                                             )}
                                             title={c.label}
                                         />
                                     ))}
                                 </div>
                             )}
-                            <span className="rounded-full bg-badge px-2 py-0.5 text-xs font-medium text-soft ring-1 ring-line/50">
+                            <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border/50">
                                 {projects.length}{' '}
                                 {projects.length === 1
                                     ? 'codebase'
@@ -315,8 +315,8 @@ export default function ProjectGroupSection({
 
             {/* Partner Domain Helper Chips */}
             {domainsWithProjects.length > 1 && (
-                <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-paper/50 px-3.5 py-2 ring-1 ring-line/50">
-                    <span className="text-[11px] font-medium tracking-wider text-faint uppercase">
+                <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-muted/50 px-3.5 py-2 ring-1 ring-border/50">
+                    <span className="text-xs font-medium text-muted-foreground">
                         Partner URLs:
                     </span>
                     {domainsWithProjects.map((p) => {
@@ -332,10 +332,10 @@ export default function ProjectGroupSection({
                                 key={p.id}
                                 type="button"
                                 onClick={() => handleCopyHost(host)}
-                                className="group/chip inline-flex items-center gap-1.5 rounded-lg bg-surface px-2.5 py-1 font-mono text-xs text-soft ring-1 ring-line/60 transition hover:bg-surface hover:text-ink hover:ring-brand/50"
+                                className="group/chip inline-flex items-center gap-1.5 rounded-lg bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground ring-1 ring-border/60 transition hover:bg-card hover:text-foreground hover:ring-primary/50"
                                 title={`Click to copy https://${host} for .env`}
                             >
-                                <span className="font-sans font-medium text-faint">
+                                <span className="font-sans font-medium text-muted-foreground">
                                     {p.name}:
                                 </span>
                                 <span className="max-w-[180px] truncate">
@@ -344,7 +344,7 @@ export default function ProjectGroupSection({
                                 {isCopied ? (
                                     <Check className="size-3 text-emerald-500" />
                                 ) : (
-                                    <Copy className="size-3 text-faint group-hover/chip:text-brand" />
+                                    <Copy className="size-3 text-muted-foreground group-hover/chip:text-primary" />
                                 )}
                             </button>
                         );

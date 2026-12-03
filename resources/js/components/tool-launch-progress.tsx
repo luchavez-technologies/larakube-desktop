@@ -156,10 +156,10 @@ function AddressCheckPill({
         <span
             title={check?.detail ?? pending}
             className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 ring-inset',
+                'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset',
                 ready
-                    ? 'bg-ok/10 text-ok ring-ok/25'
-                    : 'bg-warn/10 text-warn ring-warn/25',
+                    ? 'bg-success/10 text-success ring-success/25'
+                    : 'bg-warning/10 text-warning ring-warning/25',
             )}
         >
             {ready ? (
@@ -225,18 +225,18 @@ export function ToolLaunchProgress({
     return (
         <div className="flex h-full flex-col overflow-hidden">
             <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-paper/60 p-4">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-muted/60 p-4">
                     <div className="flex min-w-0 items-center gap-2.5">
                         {isRunning && (
-                            <RefreshCw className="size-4 shrink-0 animate-spin text-brand" />
+                            <RefreshCw className="size-4 shrink-0 animate-spin text-primary" />
                         )}
                         {isSucceeded && (
-                            <CheckCircle2 className="size-4 shrink-0 text-ok" />
+                            <CheckCircle2 className="size-4 shrink-0 text-success" />
                         )}
                         {isFailed && (
-                            <AlertCircle className="size-4 shrink-0 text-accent" />
+                            <AlertCircle className="size-4 shrink-0 text-destructive" />
                         )}
-                        <span className="truncate text-sm font-semibold text-ink">
+                        <span className="truncate text-sm font-semibold text-foreground">
                             {run.label}
                         </span>
                     </div>
@@ -244,13 +244,13 @@ export function ToolLaunchProgress({
                 </div>
 
                 {(isRunning || isFailed) && (
-                    <div className="mt-4 rounded-xl border border-line bg-surface p-4">
+                    <div className="mt-4 rounded-xl border border-border bg-card p-4">
                         <div className="mb-3 flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-semibold tracking-wide text-soft uppercase">
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Progress
                             </span>
                             {isRunning && elapsed && (
-                                <span className="font-mono text-[11px] text-faint">
+                                <span className="text-xs text-muted-foreground">
                                     {elapsed}
                                 </span>
                             )}
@@ -260,7 +260,7 @@ export function ToolLaunchProgress({
                             status={run.status}
                         />
                         {isRunning && (
-                            <p className="mt-3 text-[11px] text-faint">
+                            <p className="mt-3 text-xs text-muted-foreground">
                                 You can close this panel: the install keeps
                                 going, and its pill at the bottom of the window
                                 shows where it is.
@@ -270,10 +270,10 @@ export function ToolLaunchProgress({
                 )}
 
                 {isSucceeded && tool && (
-                    <div className="mt-4 space-y-3 rounded-xl border border-line bg-surface p-4">
-                        <div className="flex items-center gap-2 text-ok">
+                    <div className="mt-4 space-y-3 rounded-xl border border-border bg-card p-4">
+                        <div className="flex items-center gap-2 text-success">
                             <CheckCircle2 className="size-4.5 shrink-0" />
-                            <span className="text-sm font-semibold text-ink">
+                            <span className="text-sm font-semibold text-foreground">
                                 {addressReady
                                     ? `${appName} is ready`
                                     : `${appName} is installed`}
@@ -284,12 +284,12 @@ export function ToolLaunchProgress({
                             const adminUrl = `https://${tool.domain}${adminPath ?? ''}`;
 
                             return (
-                                <div className="flex items-center justify-between gap-2 rounded-lg bg-paper/60 px-3 py-2">
+                                <div className="flex items-center justify-between gap-2 rounded-lg bg-muted/60 px-3 py-2">
                                     <div className="min-w-0">
-                                        <span className="block text-[10px] text-faint uppercase">
+                                        <span className="block text-xs text-muted-foreground">
                                             Admin URL
                                         </span>
-                                        <span className="block truncate font-mono text-xs text-brand">
+                                        <span className="block truncate font-mono text-xs text-primary">
                                             {adminUrl}
                                         </span>
                                     </div>
@@ -341,7 +341,7 @@ export function ToolLaunchProgress({
                         </div>
 
                         {credentialsLoading && (
-                            <p className="flex items-center gap-1.5 text-xs text-soft">
+                            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                                 <RefreshCw className="size-3 animate-spin" />
                                 <span>Checking for bootstrap credentials…</span>
                             </p>
@@ -367,7 +367,7 @@ export function ToolLaunchProgress({
                                         value={credentials.admin_password}
                                     />
                                 )}
-                                <p className="text-[11px] text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     Shown here once, in plain text — change this
                                     password on first login if anyone else could
                                     have seen your screen or logs.
@@ -376,7 +376,7 @@ export function ToolLaunchProgress({
                         )}
 
                         {!credentialsLoading && !hasCredentials && (
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 No seeded admin account — the first person to
                                 open the URL above claims it.
                             </p>
@@ -385,7 +385,7 @@ export function ToolLaunchProgress({
                 )}
 
                 {isFailed && (
-                    <div className="mt-4 flex items-start gap-2 rounded-xl border border-accent/30 bg-accent-tint p-4 text-xs text-accent">
+                    <div className="mt-4 flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive">
                         <AlertCircle className="mt-0.5 size-3.5 shrink-0" />
                         <span>
                             The deployment failed. Check the Activity panel at
@@ -396,10 +396,10 @@ export function ToolLaunchProgress({
                 )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-line px-5 py-4 sm:px-6">
+            <div className="flex items-center justify-between border-t border-border px-5 py-4 sm:px-6">
                 <Link
                     href={showRunRoute(run.id).url}
-                    className="inline-flex items-center gap-1 text-xs text-soft hover:text-ink hover:underline"
+                    className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground hover:underline"
                 >
                     <span>View in Activity</span>
                     <ExternalLink className="size-3" />
@@ -432,12 +432,12 @@ export function ToolLaunchProgress({
 
 function CredentialRow({ label, value }: { label: string; value: string }) {
     return (
-        <div className="flex items-center justify-between gap-2 rounded-lg bg-paper/60 px-3 py-2">
+        <div className="flex items-center justify-between gap-2 rounded-lg bg-muted/60 px-3 py-2">
             <div className="min-w-0">
-                <span className="block text-[10px] text-faint uppercase">
+                <span className="block text-xs text-muted-foreground">
                     {label}
                 </span>
-                <span className="block truncate font-mono text-xs text-ink">
+                <span className="block truncate font-mono text-xs text-foreground">
                     <Redactable value={value} kind="text" />
                 </span>
             </div>

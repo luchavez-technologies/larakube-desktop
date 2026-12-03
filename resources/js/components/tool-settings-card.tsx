@@ -176,7 +176,7 @@ export default function ToolSettingsCard({
                 </Button>
             }
         >
-            <div className="divide-y divide-line">
+            <div className="divide-y divide-border">
                 {settings.map((setting) => {
                     const value = valueOf(setting);
                     const changedFromDefault =
@@ -190,13 +190,13 @@ export default function ToolSettingsCard({
                             className="flex items-start justify-between gap-6 py-3 first:pt-0 last:pb-0"
                         >
                             <div className="min-w-0">
-                                <p className="text-sm font-medium text-ink">
+                                <p className="text-sm font-medium text-foreground">
                                     {setting.label}
                                 </p>
-                                <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-soft">
+                                <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-muted-foreground">
                                     {setting.help}
                                 </p>
-                                <p className="mt-1 font-mono text-[10px] text-faint">
+                                <p className="mt-1 font-mono text-xs text-muted-foreground">
                                     {setting.key} · default{' '}
                                     {setting.type === 'boolean'
                                         ? setting.default === 'true'
@@ -207,7 +207,7 @@ export default function ToolSettingsCard({
                                         <button
                                             type="button"
                                             onClick={() => reset(setting)}
-                                            className="ml-2 inline-flex items-center gap-1 text-brand hover:underline"
+                                            className="ml-2 inline-flex items-center gap-1 text-primary hover:underline"
                                         >
                                             <RotateCcw className="size-3" />
                                             Reset to default
@@ -233,8 +233,8 @@ export default function ToolSettingsCard({
                                         className={cn(
                                             'relative inline-flex h-5 w-9 cursor-pointer items-center rounded-full transition',
                                             value === 'true'
-                                                ? 'bg-brand'
-                                                : 'bg-line',
+                                                ? 'bg-primary'
+                                                : 'bg-border',
                                         )}
                                     >
                                         <span
@@ -247,7 +247,7 @@ export default function ToolSettingsCard({
                                         />
                                     </button>
                                 ) : (
-                                    <label className="flex items-center gap-2 text-xs text-soft">
+                                    <label className="flex items-center gap-2 text-xs text-muted-foreground">
                                         <input
                                             type="number"
                                             min={1}
@@ -260,7 +260,7 @@ export default function ToolSettingsCard({
                                                 )
                                             }
                                             aria-label={setting.label}
-                                            className="h-8 w-24 rounded-lg bg-surface px-2 text-right font-mono text-sm text-ink ring-1 ring-line focus:ring-2 focus:ring-brand focus:outline-none"
+                                            className="h-8 w-24 rounded-lg bg-card px-2 text-right font-mono text-sm text-foreground ring-1 ring-border focus:ring-2 focus:ring-primary focus:outline-none"
                                         />
                                         {setting.unit}
                                     </label>
@@ -274,7 +274,9 @@ export default function ToolSettingsCard({
                 <p
                     className={cn(
                         'mt-3 text-xs',
-                        message.type === 'ok' ? 'text-ok' : 'text-accent',
+                        message.type === 'ok'
+                            ? 'text-success'
+                            : 'text-destructive',
                     )}
                 >
                     {message.text}

@@ -28,7 +28,7 @@ export default function RadialGauge({
     const safeValue = isWarmingUp ? 0 : Math.min(100, Math.max(0, value));
 
     const dimensions = {
-        xs: { size: 44, stroke: 4, radius: 16, fontSize: 'text-[10px]' },
+        xs: { size: 44, stroke: 4, radius: 16, fontSize: 'text-xs' },
         sm: { size: 68, stroke: 6, radius: 26, fontSize: 'text-xs' },
         md: { size: 92, stroke: 8, radius: 36, fontSize: 'text-base' },
         lg: { size: 120, stroke: 10, radius: 48, fontSize: 'text-xl' },
@@ -53,11 +53,11 @@ export default function RadialGauge({
             : tone;
 
     const strokeColor = isWarmingUp
-        ? 'stroke-line'
+        ? 'stroke-border'
         : resolvedTone === 'tools'
-          ? 'stroke-tools'
+          ? 'stroke-primary'
           : resolvedTone === 'brand'
-            ? 'stroke-brand'
+            ? 'stroke-primary'
             : resolvedTone === 'bad'
               ? 'stroke-rose-500 dark:stroke-rose-400'
               : resolvedTone === 'warn'
@@ -85,7 +85,7 @@ export default function RadialGauge({
                         cx={dimensions.size / 2}
                         cy={dimensions.size / 2}
                         r={dimensions.radius}
-                        className="fill-transparent stroke-line/50"
+                        className="fill-transparent stroke-border/50"
                         strokeWidth={dimensions.stroke}
                     />
                     {/* Active Value Ring */}
@@ -108,7 +108,7 @@ export default function RadialGauge({
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                     <span
                         className={cn(
-                            'font-mono font-semibold tracking-tight text-ink',
+                            'font-semibold tracking-tight text-foreground',
                             dimensions.fontSize,
                         )}
                     >
@@ -120,10 +120,12 @@ export default function RadialGauge({
             </div>
 
             {label && (
-                <p className="mt-2 text-xs font-medium text-ink">{label}</p>
+                <p className="mt-2 text-xs font-medium text-foreground">
+                    {label}
+                </p>
             )}
             {subtext && (
-                <p className="font-mono text-[11px] text-faint">{subtext}</p>
+                <p className="text-xs text-muted-foreground">{subtext}</p>
             )}
         </div>
     );

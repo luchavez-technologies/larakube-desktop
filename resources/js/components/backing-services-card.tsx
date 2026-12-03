@@ -47,19 +47,19 @@ export default function BackingServicesCard({
             label={label}
             action={
                 hasConnectedCommons && hasPendingCommons ? (
-                    <span className="inline-flex items-center gap-1 rounded bg-tools-tint px-2 py-0.5 font-mono text-[11px] font-medium text-tools ring-1 ring-tools/20">
+                    <span className="inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 text-xs font-medium text-primary ring-1 ring-primary/20">
                         🟣 Plex Commons · Partial
                     </span>
                 ) : hasConnectedCommons ? (
-                    <span className="inline-flex items-center gap-1 rounded bg-tools-tint px-2 py-0.5 font-mono text-[11px] font-medium text-tools ring-1 ring-tools/20">
+                    <span className="inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 text-xs font-medium text-primary ring-1 ring-primary/20">
                         🟣 Plex Commons Active
                     </span>
                 ) : hasPendingCommons ? (
-                    <span className="inline-flex items-center gap-1 rounded bg-warn/10 px-2 py-0.5 font-mono text-[11px] font-medium text-warn ring-1 ring-warn/25">
+                    <span className="inline-flex items-center gap-1 rounded bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning ring-1 ring-warning/25">
                         🟣 Plex Commons · Pending
                     </span>
                 ) : (
-                    <span className="inline-flex items-center gap-1 rounded bg-line/60 px-2 py-0.5 font-mono text-[11px] text-soft">
+                    <span className="inline-flex items-center gap-1 rounded bg-border/60 px-2 py-0.5 text-xs text-muted-foreground">
                         Standalone Services
                     </span>
                 )
@@ -67,9 +67,9 @@ export default function BackingServicesCard({
         >
             <div className="space-y-4">
                 {services === undefined ? (
-                    <div className="h-32 animate-pulse rounded-xl bg-paper" />
+                    <div className="h-32 animate-pulse rounded-xl bg-muted/50" />
                 ) : services === null ? (
-                    <p className="text-xs text-warn">
+                    <p className="text-xs text-warning">
                         This LaraKube CLI can&apos;t describe the services yet.
                         Update it from Setup.
                     </p>
@@ -78,25 +78,25 @@ export default function BackingServicesCard({
                         {services.services.map((service) => (
                             <div
                                 key={service.kind}
-                                className="rounded-xl border border-line bg-paper/60 p-3"
+                                className="rounded-xl border border-border bg-muted/60 p-3"
                             >
                                 <div className="flex items-start justify-between gap-2">
                                     <div>
-                                        <span className="text-[11px] font-medium tracking-wider text-soft uppercase">
+                                        <span className="text-xs font-medium text-muted-foreground">
                                             {service.label}
                                         </span>
-                                        <div className="mt-1 text-xs font-semibold text-ink">
+                                        <div className="mt-1 text-xs font-semibold text-foreground">
                                             {service.name ?? 'None'}
                                         </div>
                                     </div>
                                     <span
                                         className={cn(
-                                            'shrink-0 rounded px-2 py-0.5 font-mono text-[11px] ring-1 ring-inset',
+                                            'shrink-0 rounded px-2 py-0.5 font-mono text-xs ring-1 ring-inset',
                                             service.mode === 'commons'
                                                 ? service.pending
-                                                    ? 'bg-warn/10 text-warn ring-warn/25'
-                                                    : 'bg-tools-tint text-tools ring-tools/20'
-                                                : 'bg-paper text-soft ring-line',
+                                                    ? 'bg-warning/10 text-warning ring-warning/25'
+                                                    : 'bg-muted text-primary ring-primary/20'
+                                                : 'bg-muted/50 text-muted-foreground ring-border',
                                         )}
                                     >
                                         {service.mode === 'commons' &&
@@ -107,7 +107,7 @@ export default function BackingServicesCard({
                                 </div>
                                 {service.mode === 'commons' &&
                                     service.pending && (
-                                        <p className="mt-1.5 text-[11px] text-soft">
+                                        <p className="mt-1.5 text-xs text-muted-foreground">
                                             Will join Plex Commons on next
                                             deploy or CI configure.
                                         </p>
@@ -117,16 +117,16 @@ export default function BackingServicesCard({
                                     service.pending
                                 ) &&
                                     service.details.length > 0 && (
-                                        <dl className="mt-3 space-y-1 text-[11px]">
+                                        <dl className="mt-3 space-y-1 text-xs">
                                             {service.details.map((row) => (
                                                 <div
                                                     key={row.label}
                                                     className="flex justify-between gap-3"
                                                 >
-                                                    <dt className="shrink-0 text-soft">
+                                                    <dt className="shrink-0 text-muted-foreground">
                                                         {row.label}
                                                     </dt>
-                                                    <dd className="min-w-0 truncate font-mono text-ink">
+                                                    <dd className="min-w-0 truncate font-mono text-foreground">
                                                         {row.value ??
                                                             '••••••••'}
                                                     </dd>

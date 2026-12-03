@@ -24,11 +24,11 @@ export default function AutoRefreshToggle({
 }) {
     return (
         <div
-            className="flex items-center rounded-lg border border-line bg-surface/80 p-0.5 shadow-2xs"
+            className="flex items-center rounded-lg border border-border bg-card/80 p-0.5 shadow-2xs"
             title={title}
         >
-            <div className="flex items-center gap-1 px-1.5 text-[10px] font-semibold tracking-wider text-soft uppercase">
-                <Clock className="size-3 text-soft" />
+            <div className="flex items-center gap-1 px-1.5 text-xs font-medium text-muted-foreground">
+                <Clock className="size-3 text-muted-foreground" />
                 <span className="hidden sm:inline-block">Auto</span>
             </div>
             {AUTO_REFRESH_OPTIONS.map((option) => (
@@ -37,10 +37,10 @@ export default function AutoRefreshToggle({
                     type="button"
                     onClick={() => onChange(option.value)}
                     className={cn(
-                        'rounded-md px-2 py-0.5 text-[11px] font-medium transition',
+                        'rounded-md px-2 py-0.5 text-xs font-medium transition',
                         value === option.value
-                            ? 'bg-brand/15 font-semibold text-brand shadow-2xs'
-                            : 'text-soft hover:text-ink',
+                            ? 'bg-primary/15 font-semibold text-primary shadow-2xs'
+                            : 'text-muted-foreground hover:text-foreground',
                     )}
                 >
                     {option.label}

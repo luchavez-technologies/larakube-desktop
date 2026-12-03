@@ -65,7 +65,7 @@ export default function SponsorCard({ className }: SponsorCardProps) {
         <Card label="Support LaraKube Development" className={className}>
             <div className="space-y-5">
                 {/* Header Banner */}
-                <div className="flex flex-col gap-4 rounded-xl border border-line/80 bg-paper/60 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 rounded-xl border border-border/80 bg-muted/60 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-3.5">
                         <img
                             src={
@@ -75,19 +75,19 @@ export default function SponsorCard({ className }: SponsorCardProps) {
                             }
                             alt="LuchTech"
                             onError={() => setAvatarError(true)}
-                            className="size-12 shrink-0 rounded-xl object-cover shadow-xs ring-1 ring-line/80"
+                            className="size-12 shrink-0 rounded-xl object-cover shadow-xs ring-1 ring-border/80"
                         />
                         <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                                <h3 className="truncate text-sm font-semibold text-ink">
+                                <h3 className="truncate text-sm font-semibold text-foreground">
                                     LuchTech Web Development Services
                                 </h3>
-                                <span className="inline-flex items-center gap-1 rounded-full bg-pink-500/10 px-2 py-0.5 text-[10px] font-medium text-pink-500">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-pink-500/10 px-2 py-0.5 text-xs font-medium text-pink-500">
                                     <Heart className="size-2.5 fill-pink-500 text-pink-500" />
                                     <span>Verified Sponsor</span>
                                 </span>
                             </div>
-                            <p className="mt-0.5 text-xs text-soft">
+                            <p className="mt-0.5 text-xs text-muted-foreground">
                                 Independent open-source creators of LaraKube
                                 Desktop & CLI
                             </p>
@@ -105,7 +105,7 @@ export default function SponsorCard({ className }: SponsorCardProps) {
                 </div>
 
                 {/* Mission statement */}
-                <p className="text-xs leading-relaxed text-soft">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                     LaraKube is 100% free and open-source software built to give
                     Laravel developers effortless, production-ready Kubernetes
                     infrastructure. Your sponsorship directly funds ongoing
@@ -115,7 +115,7 @@ export default function SponsorCard({ className }: SponsorCardProps) {
 
                 {/* Tier Selection Grid */}
                 <div>
-                    <p className="mb-2.5 text-[10px] font-semibold tracking-wider text-faint uppercase">
+                    <p className="mb-2.5 text-xs font-medium text-muted-foreground">
                         Select a sponsorship tier
                     </p>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -127,17 +127,17 @@ export default function SponsorCard({ className }: SponsorCardProps) {
                                     'group flex cursor-pointer flex-col justify-between rounded-xl border p-3 text-left transition-all',
                                     tier.featured
                                         ? 'border-pink-500/40 bg-pink-500/[0.04] hover:border-pink-500 hover:bg-pink-500/[0.08]'
-                                        : 'hover:border-line-hover border-line bg-paper/50 hover:bg-paper',
+                                        : 'border-border bg-muted/50 hover:border-ring hover:bg-muted/50',
                                 )}
                             >
                                 <div>
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-baseline gap-0.5">
-                                            <span className="text-base font-bold text-ink">
+                                            <span className="text-base font-bold text-foreground">
                                                 {tier.label}
                                             </span>
                                             {tier.cadence && (
-                                                <span className="text-[11px] font-normal text-soft">
+                                                <span className="text-xs font-normal text-muted-foreground">
                                                     {tier.cadence}
                                                 </span>
                                             )}
@@ -147,15 +147,15 @@ export default function SponsorCard({ className }: SponsorCardProps) {
                                                 'size-3.5 transition-transform group-hover:scale-110',
                                                 tier.featured
                                                     ? 'fill-pink-500 text-pink-500'
-                                                    : 'text-faint group-hover:text-pink-500',
+                                                    : 'text-muted-foreground group-hover:text-pink-500',
                                             )}
                                         />
                                     </div>
-                                    <span className="mt-1 block text-xs font-semibold text-ink">
+                                    <span className="mt-1 block text-xs font-semibold text-foreground">
                                         {tier.tier}
                                     </span>
                                 </div>
-                                <span className="mt-2 block text-[10px] leading-tight text-soft">
+                                <span className="mt-2 block text-xs leading-tight text-muted-foreground">
                                     {tier.description}
                                 </span>
                             </ExternalLinkButton>
@@ -164,7 +164,7 @@ export default function SponsorCard({ className }: SponsorCardProps) {
                 </div>
 
                 {/* Value / Impact Highlights */}
-                <div className="grid grid-cols-1 gap-3 border-t border-line/60 pt-4 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 border-t border-border/60 pt-4 sm:grid-cols-3">
                     {IMPACT_POINTS.map((point) => {
                         const Icon = point.icon;
                         return (
@@ -172,14 +172,14 @@ export default function SponsorCard({ className }: SponsorCardProps) {
                                 key={point.title}
                                 className="flex items-start gap-2.5"
                             >
-                                <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-badge text-soft">
+                                <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                                     <Icon className="size-3.5" />
                                 </div>
                                 <div className="min-w-0">
-                                    <span className="block text-xs font-medium text-ink">
+                                    <span className="block text-xs font-medium text-foreground">
                                         {point.title}
                                     </span>
-                                    <span className="block text-[11px] leading-tight text-soft">
+                                    <span className="block text-xs leading-tight text-muted-foreground">
                                         {point.detail}
                                     </span>
                                 </div>

@@ -408,7 +408,7 @@ export default function ShowProject({
             <Link
                 href={index().url}
                 preserveScroll
-                className="mb-3 inline-block text-xs text-soft hover:text-ink"
+                className="mb-3 inline-block text-xs text-muted-foreground hover:text-foreground"
             >
                 ← Projects
             </Link>
@@ -420,7 +420,7 @@ export default function ShowProject({
                     ) : undefined
                 }
                 meta={
-                    <div className="flex items-center gap-1.5 font-mono text-xs text-soft">
+                    <div className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
                         <span
                             className="max-w-md truncate"
                             title={project.path}
@@ -433,7 +433,7 @@ export default function ShowProject({
                             copiedLabel=""
                             size="xs"
                             variant="ghost"
-                            className="h-5 w-5 p-0 text-faint hover:text-ink"
+                            className="h-5 w-5 p-0 text-muted-foreground hover:text-foreground"
                             title="Copy path"
                         />
                     </div>
@@ -465,11 +465,11 @@ export default function ShowProject({
                         <Card>
                             <div className="flex items-center gap-2.5">
                                 <LiveDot />
-                                <p className="text-sm font-semibold text-ink">
+                                <p className="text-sm font-semibold text-foreground">
                                     Creating application…
                                 </p>
                             </div>
-                            <p className="mt-2 text-xs leading-relaxed text-soft">
+                            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                                 LaraKube is provisioning your app container and
                                 installing dependencies. Live terminal output is
                                 streaming on the right.
@@ -559,7 +559,7 @@ export default function ShowProject({
                                                 label="Not set up for LaraKube yet"
                                                 tone="warn"
                                             >
-                                                <p className="mb-3 text-xs text-soft">
+                                                <p className="mb-3 text-xs text-muted-foreground">
                                                     This folder was added as-is
                                                     — LaraKube hasn&apos;t
                                                     initialized it. Set it up to
@@ -622,7 +622,7 @@ export default function ShowProject({
                                             <Deferred
                                                 data="companions"
                                                 fallback={
-                                                    <div className="h-24 animate-pulse rounded-2xl bg-paper ring-1 ring-line" />
+                                                    <div className="h-24 animate-pulse rounded-xl bg-muted/50 ring-1 ring-border" />
                                                 }
                                             >
                                                 <ProjectConnectCard
@@ -693,7 +693,7 @@ export default function ShowProject({
                                                 <Card
                                                     label={`App Health & Telemetry · ${activeEnv.toUpperCase()}`}
                                                 >
-                                                    <div className="animate-pulse p-4 text-xs text-soft">
+                                                    <div className="animate-pulse p-4 text-xs text-muted-foreground">
                                                         Loading workload
                                                         telemetry…
                                                     </div>
@@ -750,7 +750,7 @@ export default function ShowProject({
                                     label="Not set up for LaraKube yet"
                                     tone="warn"
                                 >
-                                    <p className="mb-3 text-xs text-soft">
+                                    <p className="mb-3 text-xs text-muted-foreground">
                                         This folder was added as-is — LaraKube
                                         hasn&apos;t initialized it. Set it up to
                                         get the local cluster, backing services,
@@ -900,17 +900,17 @@ export default function ShowProject({
                     {/* K9s Recommendation Modal Popup */}
                     {k9sModalOpen && (
                         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-                            <div className="w-full max-w-md rounded-2xl bg-surface p-6 shadow-xl ring-1 ring-line">
+                            <div className="w-full max-w-md rounded-xl bg-card p-6 shadow-xl ring-1 ring-border">
                                 <div className="flex items-start justify-between gap-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                             <SquareTerminal className="size-5" />
                                         </div>
                                         <div>
-                                            <h3 className="text-base font-semibold text-ink">
+                                            <h3 className="text-base font-semibold text-foreground">
                                                 Real-time Pod Observability
                                             </h3>
-                                            <p className="text-xs text-soft">
+                                            <p className="text-xs text-muted-foreground">
                                                 Monitor workloads, restarts &
                                                 pod logs
                                             </p>
@@ -919,18 +919,18 @@ export default function ShowProject({
                                     <button
                                         type="button"
                                         onClick={() => setK9sModalOpen(false)}
-                                        className="cursor-pointer text-soft hover:text-ink"
+                                        className="cursor-pointer text-muted-foreground hover:text-foreground"
                                     >
                                         <X className="size-4" />
                                     </button>
                                 </div>
 
-                                <div className="mt-4 rounded-xl border border-line bg-paper/60 p-3.5 text-xs leading-relaxed text-soft">
+                                <div className="mt-4 rounded-xl border border-border bg-muted/60 p-3.5 text-xs leading-relaxed text-muted-foreground">
                                     <p>
                                         Hey, for a much better debugging and
                                         observability experience, we recommend
                                         installing{' '}
-                                        <strong className="font-semibold text-ink">
+                                        <strong className="font-semibold text-foreground">
                                             k9s
                                         </strong>
                                         .
@@ -940,7 +940,7 @@ export default function ShowProject({
                                         running pods, instant crash detection,
                                         container restarts, and streaming logs
                                         for{' '}
-                                        <code className="rounded bg-line/60 px-1 py-0.5 font-mono text-[11px] text-ink">
+                                        <code className="rounded bg-border/60 px-1 py-0.5 font-mono text-xs text-foreground">
                                             {project.name}-{activeEnv}
                                         </code>
                                         .
@@ -1036,7 +1036,7 @@ function ProjectTabAndEnvBar({
         {
             value: 'local',
             label: 'Local Dev',
-            icon: <Laptop className="size-3.5 shrink-0 text-brand" />,
+            icon: <Laptop className="size-3.5 shrink-0 text-primary" />,
             badge: isLocalRunning ? <LiveDot /> : undefined,
             description: localHost,
         },
@@ -1056,7 +1056,7 @@ function ProjectTabAndEnvBar({
 
             return {
                 value: env.name,
-                label: <span className="uppercase">{env.name}</span>,
+                label: <span>{env.name}</span>,
                 icon: serverProvider ? (
                     <ProviderLogo
                         provider={serverProvider}
@@ -1070,7 +1070,7 @@ function ProjectTabAndEnvBar({
                     env.serverName || isDeploying ? (
                         <span className="inline-flex items-center gap-1.5">
                             {env.serverName && (
-                                <span className="rounded bg-line/60 px-1.5 py-0.5 text-[10px] font-normal text-soft">
+                                <span className="rounded bg-border/60 px-1.5 py-0.5 text-xs font-normal text-muted-foreground">
                                     {env.serverName}
                                 </span>
                             )}
@@ -1083,7 +1083,7 @@ function ProjectTabAndEnvBar({
     ];
 
     return (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border">
             {/* Section Tabs (Left) */}
             <div
                 role="tablist"
@@ -1098,10 +1098,10 @@ function ProjectTabAndEnvBar({
                         aria-selected={activeTab === item.key}
                         onClick={() => onSelectTab(item.key)}
                         className={cn(
-                            '-mb-px cursor-pointer border-b-2 px-3 py-2.5 text-[13px] font-medium transition',
+                            '-mb-px cursor-pointer border-b-2 px-3 py-2.5 text-sm font-medium transition',
                             activeTab === item.key
-                                ? 'border-ink text-ink'
-                                : 'border-transparent text-soft hover:text-ink',
+                                ? 'border-foreground text-foreground'
+                                : 'border-transparent text-muted-foreground hover:text-foreground',
                         )}
                     >
                         {item.label}
@@ -1117,8 +1117,10 @@ function ProjectTabAndEnvBar({
                     </StatusPill>
                 )}
 
-                <div className="flex h-8 items-center gap-2 rounded-lg bg-surface pl-2.5 ring-1 ring-line">
-                    <span className="text-xs text-soft">Environment</span>
+                <div className="flex h-8 items-center gap-2 rounded-lg bg-card pl-2.5 ring-1 ring-border">
+                    <span className="text-xs text-muted-foreground">
+                        Environment
+                    </span>
                     <SelectMenu
                         key={menuVersion}
                         value={activeEnv}
@@ -1136,7 +1138,7 @@ function ProjectTabAndEnvBar({
                                         setMenuVersion((v) => v + 1);
                                         onAddEnv();
                                     }}
-                                    className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium text-brand transition hover:bg-brand/10"
+                                    className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium text-primary transition hover:bg-primary/10"
                                 >
                                     <Plus className="size-3.5 shrink-0" />
                                     <span>Create new environment…</span>
@@ -1148,7 +1150,7 @@ function ProjectTabAndEnvBar({
                                             setMenuVersion((v) => v + 1);
                                             onRemoveEnv(activeEnv);
                                         }}
-                                        className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium text-accent transition hover:bg-accent-tint"
+                                        className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium text-destructive transition hover:bg-destructive/10"
                                     >
                                         <Trash2 className="size-3.5 shrink-0" />
                                         <span>
@@ -1178,7 +1180,7 @@ function ProjectTabAndEnvBar({
                         onClick={() => onRemoveEnv(activeEnv)}
                         title={`Remove ${activeEnv} from this project's blueprint`}
                     >
-                        <Trash2 className="size-3.5 text-soft hover:text-accent" />
+                        <Trash2 className="size-3.5 text-muted-foreground hover:text-destructive" />
                     </Button>
                 )}
             </div>
@@ -1338,9 +1340,9 @@ function CloudEnvironmentOverviewCard({
             <div className="space-y-4">
                 <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
                     {/* Server Details */}
-                    <div className="min-w-0 rounded-xl border border-line bg-paper/60 p-3">
+                    <div className="min-w-0 rounded-xl border border-border bg-muted/60 p-3">
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-medium tracking-wider text-soft uppercase">
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Target Server
                             </span>
                             {activeServer ? (
@@ -1349,7 +1351,7 @@ function CloudEnvironmentOverviewCard({
                                     onClick={() =>
                                         openSettingsSection('server')
                                     }
-                                    className="cursor-pointer text-[11px] font-medium text-brand hover:underline focus:outline-none"
+                                    className="cursor-pointer text-xs font-medium text-primary hover:underline focus:outline-none"
                                 >
                                     Change
                                 </button>
@@ -1371,19 +1373,19 @@ function CloudEnvironmentOverviewCard({
                                                         activeServer.name,
                                                     ).url
                                                 }
-                                                className="truncate text-xs font-semibold text-ink hover:underline"
+                                                className="truncate text-xs font-semibold text-foreground hover:underline"
                                             >
                                                 {activeServer.name}
                                             </Link>
                                             {activeServerProvider && (
-                                                <span className="shrink-0 rounded bg-line/60 px-1.5 py-0.5 text-[10px] font-medium text-soft">
+                                                <span className="shrink-0 rounded bg-border/60 px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                                                     {providerLabels[
                                                         activeServerProvider
                                                     ] ?? activeServerProvider}
                                                 </span>
                                             )}
                                         </div>
-                                        <p className="mt-0.5 truncate font-mono text-[11px] text-soft">
+                                        <p className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
                                             {activeServer.ip ? (
                                                 <Redactable
                                                     value={activeServer.ip}
@@ -1397,14 +1399,14 @@ function CloudEnvironmentOverviewCard({
                                 </div>
                             </div>
                         ) : (
-                            <div className="mt-2 text-xs text-soft">
+                            <div className="mt-2 text-xs text-muted-foreground">
                                 <span>No server linked yet. </span>
                                 <button
                                     type="button"
                                     onClick={() =>
                                         openSettingsSection('server')
                                     }
-                                    className="cursor-pointer font-medium text-brand hover:underline"
+                                    className="cursor-pointer font-medium text-primary hover:underline"
                                 >
                                     Link server
                                 </button>
@@ -1413,15 +1415,15 @@ function CloudEnvironmentOverviewCard({
                     </div>
 
                     {/* Public Address Details */}
-                    <div className="min-w-0 rounded-xl border border-line bg-paper/60 p-3">
+                    <div className="min-w-0 rounded-xl border border-border bg-muted/60 p-3">
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-medium tracking-wider text-soft uppercase">
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Public Address
                             </span>
                             <button
                                 type="button"
                                 onClick={() => openSettingsSection('address')}
-                                className="cursor-pointer text-[11px] font-medium text-brand hover:underline focus:outline-none"
+                                className="cursor-pointer text-xs font-medium text-primary hover:underline focus:outline-none"
                             >
                                 {activeHost ? 'Edit' : 'Configure'}
                             </button>
@@ -1431,7 +1433,7 @@ function CloudEnvironmentOverviewCard({
                             <div className="mt-2 flex items-center justify-between">
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-1.5">
-                                        <span className="truncate font-mono text-xs font-semibold text-ink">
+                                        <span className="truncate font-mono text-xs font-semibold text-foreground">
                                             https://{activeHost}
                                         </span>
                                         <QrCodePopover
@@ -1441,13 +1443,13 @@ function CloudEnvironmentOverviewCard({
                                         />
                                         <ExternalLinkButton
                                             url={`https://${activeHost}`}
-                                            className="shrink-0 cursor-pointer text-brand hover:underline"
+                                            className="shrink-0 cursor-pointer text-primary hover:underline"
                                             title="Visit public URL"
                                         >
                                             <ExternalLink className="size-3" />
                                         </ExternalLinkButton>
                                     </div>
-                                    <p className="mt-0.5 text-[11px] text-soft">
+                                    <p className="mt-0.5 text-xs text-muted-foreground">
                                         Traefik Ingress SSL
                                     </p>
                                     <DomainStatusPills
@@ -1458,14 +1460,14 @@ function CloudEnvironmentOverviewCard({
                                 </div>
                             </div>
                         ) : (
-                            <div className="mt-2 text-xs text-soft">
+                            <div className="mt-2 text-xs text-muted-foreground">
                                 <span>No domain configured. </span>
                                 <button
                                     type="button"
                                     onClick={() =>
                                         openSettingsSection('address')
                                     }
-                                    className="cursor-pointer font-medium text-brand hover:underline"
+                                    className="cursor-pointer font-medium text-primary hover:underline"
                                 >
                                     Configure domain
                                 </button>
@@ -1474,9 +1476,9 @@ function CloudEnvironmentOverviewCard({
                     </div>
 
                     {/* Delivery Pipeline Details */}
-                    <div className="min-w-0 rounded-xl border border-line bg-paper/60 p-3">
+                    <div className="min-w-0 rounded-xl border border-border bg-muted/60 p-3">
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-medium tracking-wider text-soft uppercase">
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Delivery Pipeline
                             </span>
                             {activeCi?.hasWorkflow ? (
@@ -1486,7 +1488,7 @@ function CloudEnvironmentOverviewCard({
                                         onClick={() =>
                                             openSettingsSection('pipeline')
                                         }
-                                        className="flex cursor-pointer items-center gap-1 text-[11px] text-soft hover:text-ink focus:outline-none"
+                                        className="flex cursor-pointer items-center gap-1 text-xs text-muted-foreground hover:text-foreground focus:outline-none"
                                         title="Rotate scoped deployer secrets"
                                     >
                                         <Key className="size-2.5" />
@@ -1497,7 +1499,7 @@ function CloudEnvironmentOverviewCard({
                                         onClick={() =>
                                             openSettingsSection('pipeline')
                                         }
-                                        className="cursor-pointer text-[11px] font-medium text-brand hover:underline focus:outline-none"
+                                        className="cursor-pointer text-xs font-medium text-primary hover:underline focus:outline-none"
                                     >
                                         Edit
                                     </button>
@@ -1508,7 +1510,7 @@ function CloudEnvironmentOverviewCard({
                                     onClick={() =>
                                         openSettingsSection('pipeline')
                                     }
-                                    className="cursor-pointer text-[11px] font-medium text-brand hover:underline focus:outline-none"
+                                    className="cursor-pointer text-xs font-medium text-primary hover:underline focus:outline-none"
                                 >
                                     Set up
                                 </button>
@@ -1518,18 +1520,18 @@ function CloudEnvironmentOverviewCard({
                         {activeCi?.hasWorkflow ? (
                             <div className="mt-2.5 flex min-w-0 items-center justify-between gap-2">
                                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                                    <div className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-line/60 bg-surface shadow-2xs">
+                                    <div className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-card shadow-2xs">
                                         {activeCi.platform === 'gitlab' ? (
                                             <SiGitlab className="size-4 text-[#FC6D26]" />
                                         ) : activeCi.platform === 'forgejo' ? (
                                             <SiForgejo className="size-4 text-[#FB532A]" />
                                         ) : (
-                                            <SiGithub className="size-4 text-ink" />
+                                            <SiGithub className="size-4 text-foreground" />
                                         )}
                                     </div>
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-1.5">
-                                            <span className="truncate text-xs font-semibold text-ink">
+                                            <span className="truncate text-xs font-semibold text-foreground">
                                                 {activeCi.platform === 'gitlab'
                                                     ? 'GitLab CI'
                                                     : activeCi.platform ===
@@ -1537,12 +1539,12 @@ function CloudEnvironmentOverviewCard({
                                                       ? 'Forgejo'
                                                       : 'GitHub Actions'}
                                             </span>
-                                            <span className="shrink-0 rounded bg-line/60 px-1.5 py-0.5 text-[10px] font-medium text-soft">
+                                            <span className="shrink-0 rounded bg-border/60 px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                                                 {activeCi.branch ?? 'main'}
                                             </span>
                                         </div>
                                         <p
-                                            className="mt-0.5 truncate font-mono text-[11px] text-soft"
+                                            className="mt-0.5 truncate font-mono text-xs text-muted-foreground"
                                             title={
                                                 activeCi.registry?.image
                                                     ? `${activeCi.registry.provider ?? 'ghcr'}:${activeCi.registry.image}`
@@ -1557,14 +1559,14 @@ function CloudEnvironmentOverviewCard({
                                 </div>
                             </div>
                         ) : (
-                            <div className="mt-2 text-xs text-soft">
+                            <div className="mt-2 text-xs text-muted-foreground">
                                 <span>Automated CI/CD not configured. </span>
                                 <button
                                     type="button"
                                     onClick={() =>
                                         openSettingsSection('pipeline')
                                     }
-                                    className="cursor-pointer font-medium text-brand hover:underline"
+                                    className="cursor-pointer font-medium text-primary hover:underline"
                                 >
                                     Set up CI/CD
                                 </button>
@@ -1591,8 +1593,8 @@ function CloudEnvironmentOverviewCard({
                 )}
 
                 {/* Deploy & Workload Action Banner */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
-                    <p className="text-xs text-soft">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+                    <p className="text-xs text-muted-foreground">
                         {activeDeploy
                             ? 'Building and shipping app containers to cluster…'
                             : activeWorkloadRun
@@ -1663,56 +1665,56 @@ function AppPerformanceMetricsCard({
                         href={`/simulator?project=${projectId}`}
                         className={cn(
                             buttonClass('secondary', 'sm'),
-                            'gap-1.5 text-xs font-semibold text-ink shadow-2xs hover:border-brand/40',
+                            'gap-1.5 text-xs font-semibold text-foreground shadow-2xs hover:border-primary/40',
                         )}
                         title="Trace request flow through Cloudflare, Traefik, Pod, and Database"
                     >
-                        <Network className="size-3 text-brand" />
+                        <Network className="size-3 text-primary" />
                         <span>Trace Request</span>
                     </Link>
                 ) : undefined
             }
         >
-            <div className="grid grid-cols-1 divide-y divide-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            <div className="grid grid-cols-1 divide-y divide-border lg:grid-cols-3 lg:divide-x lg:divide-y-0">
                 {/* 1. Endpoint Latency */}
                 <div className="flex flex-col justify-between p-3.5">
                     <div>
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-semibold tracking-wider text-soft uppercase">
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Endpoint Latency
                             </span>
                             {envHealth?.isUp ? (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                                <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                                     <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
                                     Healthy ({envHealth.status ?? 200})
                                 </span>
                             ) : envHealth?.checkedAt ? (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-rose-500">
+                                <span className="inline-flex items-center gap-1 text-xs font-medium text-rose-500">
                                     <span className="size-1.5 rounded-full bg-rose-500" />
                                     Unreachable
                                 </span>
                             ) : (
-                                <span className="text-[11px] text-faint">
+                                <span className="text-xs text-muted-foreground">
                                     Idle
                                 </span>
                             )}
                         </div>
 
                         <div className="mt-2 flex items-baseline gap-2">
-                            <span className="font-mono text-2xl font-bold tracking-tight text-ink">
+                            <span className="text-2xl font-bold tracking-tight text-foreground">
                                 {envHealth?.latencyMs !== null &&
                                 envHealth?.latencyMs !== undefined
                                     ? `${envHealth.latencyMs}ms`
                                     : '—'}
                             </span>
-                            <span className="text-xs text-soft">
+                            <span className="text-xs text-muted-foreground">
                                 response time
                             </span>
                         </div>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between">
-                        <span className="font-mono text-[10px] text-faint">
+                        <span className="text-xs text-muted-foreground">
                             Recent pings (/up)
                         </span>
                         {envHealth && envHealth.history.length > 0 ? (
@@ -1724,7 +1726,7 @@ function AppPerformanceMetricsCard({
                                 unit="ms"
                             />
                         ) : (
-                            <span className="font-mono text-[10px] text-faint">
+                            <span className="text-xs text-muted-foreground">
                                 No ping history
                             </span>
                         )}
@@ -1735,10 +1737,10 @@ function AppPerformanceMetricsCard({
                 <div className="flex flex-col justify-between p-3.5">
                     <div>
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-semibold tracking-wider text-soft uppercase">
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Pod Resources
                             </span>
-                            <span className="font-mono text-[10px] text-faint">
+                            <span className="text-xs text-muted-foreground">
                                 {components.length > 0
                                     ? `${components.length} ${components.length === 1 ? 'service' : 'services'}`
                                     : 'metrics-server'}
@@ -1753,37 +1755,39 @@ function AppPerformanceMetricsCard({
                                         className="flex items-center justify-between text-xs"
                                     >
                                         <div className="flex items-center gap-1.5">
-                                            <span className="size-1.5 rounded-full bg-brand" />
-                                            <span className="font-medium text-ink capitalize">
+                                            <span className="size-1.5 rounded-full bg-primary" />
+                                            <span className="font-medium text-foreground capitalize">
                                                 {name}
                                             </span>
                                             {stat.podCount > 1 && (
-                                                <span className="font-mono text-[10px] text-faint">
+                                                <span className="text-xs text-muted-foreground">
                                                     (×{stat.podCount})
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="flex items-center gap-2 font-mono text-[11px] text-soft">
+                                        <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
                                             <span>{stat.cpu}</span>
-                                            <span className="text-line">/</span>
+                                            <span className="text-border">
+                                                /
+                                            </span>
                                             <span>{stat.memory}</span>
                                         </div>
                                     </div>
                                 ))}
                             </div>
                         ) : (
-                            <div className="mt-3 py-2 text-center text-xs text-soft">
+                            <div className="mt-3 py-2 text-center text-xs text-muted-foreground">
                                 <p>Pod telemetry warming up</p>
-                                <p className="mt-0.5 text-[10px] text-faint">
+                                <p className="mt-0.5 text-xs text-muted-foreground">
                                     Awaiting Kubernetes metrics collection
                                 </p>
                             </div>
                         )}
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between border-t border-line/50 pt-1 text-[10px] text-faint">
+                    <div className="mt-3 flex items-center justify-between border-t border-border/50 pt-1 text-xs text-muted-foreground">
                         <span>CPU / Memory</span>
-                        <span className="font-mono">
+                        <span>
                             {envPodMetrics?.updatedAt
                                 ? new Date(
                                       envPodMetrics.updatedAt,
@@ -1800,20 +1804,20 @@ function AppPerformanceMetricsCard({
                 <div className="flex flex-col justify-between p-3.5">
                     <div>
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-semibold tracking-wider text-soft uppercase">
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Deploy Health
                             </span>
-                            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-ink">
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-foreground">
                                 {envDeploy ? `${envDeploy.successRate}%` : '—'}{' '}
                                 success
                             </span>
                         </div>
 
                         <div className="mt-2 flex items-baseline gap-2">
-                            <span className="font-mono text-2xl font-bold tracking-tight text-ink">
+                            <span className="text-2xl font-bold tracking-tight text-foreground">
                                 {envDeploy?.totalDeploys ?? 0}
                             </span>
-                            <span className="text-xs text-soft">
+                            <span className="text-xs text-muted-foreground">
                                 {envDeploy?.totalDeploys === 1
                                     ? 'total deploy'
                                     : 'total deploys'}
@@ -1823,10 +1827,10 @@ function AppPerformanceMetricsCard({
 
                     <div className="mt-3 flex items-end justify-between">
                         <div>
-                            <span className="font-mono text-[10px] text-faint">
+                            <span className="text-xs text-muted-foreground">
                                 14-day cadence
                             </span>
-                            <p className="text-[10px] text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 Avg duration:{' '}
                                 {envDeploy?.avgDurationSeconds
                                     ? `${envDeploy.avgDurationSeconds}s`
@@ -1842,7 +1846,7 @@ function AppPerformanceMetricsCard({
                                 unit=" deploys"
                             />
                         ) : (
-                            <span className="font-mono text-[10px] text-faint">
+                            <span className="text-xs text-muted-foreground">
                                 No deploy activity
                             </span>
                         )}
@@ -2055,13 +2059,13 @@ function EnvironmentBackingServicesCard({
                     )}
 
                     {/* Plex Commons Status & Action Banner */}
-                    <div className="flex flex-col gap-3 rounded-xl border border-line bg-paper p-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-3 rounded-xl border border-border bg-muted/50 p-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-2.5">
-                            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-tools-tint text-base">
+                            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-base">
                                 🟣
                             </span>
                             <div>
-                                <p className="text-xs font-semibold text-ink">
+                                <p className="text-xs font-semibold text-foreground">
                                     {hasConnectedPlex && hasPendingPlex
                                         ? `Plex Commons (${currentEnv.name}) · Partial`
                                         : hasPendingPlex
@@ -2070,7 +2074,7 @@ function EnvironmentBackingServicesCard({
                                             ? `Connected to Plex Commons (${currentEnv.name})`
                                             : `Plex Commons (${currentEnv.name})`}
                                 </p>
-                                <p className="text-[11px] text-soft">
+                                <p className="text-xs text-muted-foreground">
                                     {hasConnectedPlex && hasPendingPlex
                                         ? 'Some services are active on Plex Commons; pending ones will provision on next deploy or CI/CD configure.'
                                         : hasPendingPlex
@@ -2151,18 +2155,18 @@ function EnvironmentBackingServicesCard({
                     {/* Confirmation Modal for Disconnect Commons */}
                     {confirmLeaveOpen && (
                         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                            <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl">
+                            <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl">
                                 <div className="flex items-start gap-3.5">
                                     <div className="bg-danger/10 text-danger ring-danger/20 flex size-10 shrink-0 items-center justify-center rounded-xl ring-1">
                                         <Unplug className="size-5" />
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                        <h3 className="text-base font-semibold text-ink">
+                                        <h3 className="text-base font-semibold text-foreground">
                                             Disconnect from Plex Commons
                                         </h3>
-                                        <p className="mt-1 text-xs leading-relaxed text-soft">
+                                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                                             Disconnecting{' '}
-                                            <span className="font-semibold text-ink">
+                                            <span className="font-semibold text-foreground">
                                                 {currentEnv.name}
                                             </span>{' '}
                                             restores standalone self-hosted
@@ -2174,13 +2178,13 @@ function EnvironmentBackingServicesCard({
                                 {commonsServicesList.length > 1 && (
                                     <div className="mt-4">
                                         <div className="flex items-center justify-between pb-1.5">
-                                            <span className="text-xs font-medium text-ink">
+                                            <span className="text-xs font-medium text-foreground">
                                                 Select service(s) to disconnect:
                                             </span>
                                             <button
                                                 type="button"
                                                 onClick={toggleSelectAll}
-                                                className="text-[11px] font-medium text-brand hover:underline"
+                                                className="text-xs font-medium text-primary hover:underline"
                                             >
                                                 {selectedServices.length ===
                                                 commonsServicesList.length
@@ -2188,7 +2192,7 @@ function EnvironmentBackingServicesCard({
                                                     : 'Select all'}
                                             </button>
                                         </div>
-                                        <div className="space-y-2 rounded-xl border border-line bg-paper/50 p-2.5">
+                                        <div className="space-y-2 rounded-xl border border-border bg-muted/50 p-2.5">
                                             {commonsServicesList.map((svc) => {
                                                 const checked =
                                                     selectedServices.includes(
@@ -2200,15 +2204,15 @@ function EnvironmentBackingServicesCard({
                                                         className={cn(
                                                             'flex cursor-pointer items-center justify-between rounded-lg p-2 transition-colors',
                                                             checked
-                                                                ? 'bg-surface shadow-2xs ring-1 ring-line'
-                                                                : 'hover:bg-paper',
+                                                                ? 'bg-card shadow-2xs ring-1 ring-border'
+                                                                : 'hover:bg-muted/50',
                                                         )}
                                                     >
                                                         <div className="min-w-0 flex-1 pr-3">
-                                                            <div className="text-xs font-medium text-ink">
+                                                            <div className="text-xs font-medium text-foreground">
                                                                 {svc.label}
                                                             </div>
-                                                            <div className="text-[11px] text-soft">
+                                                            <div className="text-xs text-muted-foreground">
                                                                 {svc.desc}
                                                             </div>
                                                         </div>
@@ -2220,7 +2224,7 @@ function EnvironmentBackingServicesCard({
                                                                     svc.id,
                                                                 )
                                                             }
-                                                            className="size-4 rounded border-line text-brand focus:ring-brand/30"
+                                                            className="size-4 rounded border-border text-primary focus:ring-primary/30"
                                                         />
                                                     </label>
                                                 );
@@ -2229,8 +2233,8 @@ function EnvironmentBackingServicesCard({
                                     </div>
                                 )}
 
-                                <div className="mt-4 rounded-xl border border-warn/20 bg-warn-tint/50 p-3 text-[11px] leading-relaxed text-soft">
-                                    <span className="font-semibold text-ink">
+                                <div className="mt-4 rounded-xl border border-warning/20 bg-warning-soft/50 p-3 text-xs leading-relaxed text-muted-foreground">
+                                    <span className="font-semibold text-foreground">
                                         Note on resources:
                                     </span>{' '}
                                     Standalone backing services run as dedicated
@@ -2386,22 +2390,22 @@ function DeployDialog({
     );
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6 backdrop-blur-xs">
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="deploy-dialog-title"
-                className="custom-scrollbar max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-2xl bg-surface p-6 shadow-2xl ring-1 ring-line"
+                className="custom-scrollbar max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-xl bg-card p-6 shadow-2xl ring-1 ring-border"
             >
-                <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
+                <div className="mb-4 flex items-center justify-between border-b border-border pb-4">
                     <div>
                         <h3
                             id="deploy-dialog-title"
-                            className="text-base font-semibold text-ink"
+                            className="text-base font-semibold text-foreground"
                         >
                             Deploy to {activeEnv.toUpperCase()}
                         </h3>
-                        <p className="mt-0.5 text-xs text-soft">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             Configure server, public address, and ship your
                             container image.
                         </p>
@@ -2409,7 +2413,7 @@ function DeployDialog({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1.5 text-soft transition-colors hover:bg-paper hover:text-ink"
+                        className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
                         title="Close dialog"
                     >
                         <X className="size-4" />
@@ -2423,7 +2427,7 @@ function DeployDialog({
                         done={project.initialized}
                     >
                         {project.initialized ? (
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 {project.deployable
                                     ? 'Ready.'
                                     : `LaraKube can't deploy ${project.framework ?? 'this framework'} yet.`}
@@ -2453,14 +2457,14 @@ function DeployDialog({
                                             provider={activeServerProvider}
                                             size="xs"
                                         />
-                                        <p className="text-xs text-soft">
+                                        <p className="text-xs text-muted-foreground">
                                             <Link
                                                 href={
                                                     showServer(
                                                         activeServer.name,
                                                     ).url
                                                 }
-                                                className="font-medium text-ink hover:underline"
+                                                className="font-medium text-foreground hover:underline"
                                             >
                                                 {activeServer.name}
                                             </Link>{' '}
@@ -2472,7 +2476,7 @@ function DeployDialog({
                                                 />
                                             )}
                                             {activeServerProvider && (
-                                                <span className="ml-1.5 rounded bg-line/60 px-1 text-[10px] text-soft">
+                                                <span className="ml-1.5 rounded bg-border/60 px-1 text-xs text-muted-foreground">
                                                     {providerLabels[
                                                         activeServerProvider
                                                     ] ?? activeServerProvider}
@@ -2488,7 +2492,7 @@ function DeployDialog({
                                                     !showSwitchServer,
                                                 )
                                             }
-                                            className="text-[11px] text-brand hover:underline"
+                                            className="text-xs text-primary hover:underline"
                                         >
                                             {showSwitchServer
                                                 ? 'Cancel'
@@ -2497,8 +2501,8 @@ function DeployDialog({
                                     )}
                                 </div>
                                 {showSwitchServer && (
-                                    <div className="rounded-lg border border-line bg-paper p-2.5">
-                                        <p className="mb-2 text-xs font-medium text-ink">
+                                    <div className="rounded-lg border border-border bg-muted/50 p-2.5">
+                                        <p className="mb-2 text-xs font-medium text-foreground">
                                             Rebind {activeEnv} to a different
                                             server:
                                         </p>
@@ -2551,10 +2555,10 @@ function DeployDialog({
                                 className={cn(
                                     'mt-2 text-xs',
                                     latestRun.status === 'succeeded'
-                                        ? 'font-medium text-ok'
+                                        ? 'font-medium text-success'
                                         : latestRun.status === 'running'
-                                          ? 'animate-pulse font-medium text-brand'
-                                          : 'text-accent',
+                                          ? 'animate-pulse font-medium text-primary'
+                                          : 'text-destructive',
                                 )}
                             >
                                 {latestRun.status === 'succeeded' &&
@@ -2586,10 +2590,10 @@ function DeployDialog({
                                 className={cn(
                                     'mt-2 text-xs',
                                     latestRun.status === 'succeeded'
-                                        ? 'font-medium text-ok'
+                                        ? 'font-medium text-success'
                                         : latestRun.status === 'running'
-                                          ? 'animate-pulse font-medium text-brand'
-                                          : 'text-accent',
+                                          ? 'animate-pulse font-medium text-primary'
+                                          : 'text-destructive',
                                 )}
                             >
                                 {latestRun.status === 'succeeded' &&
@@ -2612,7 +2616,7 @@ function DeployDialog({
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2.5">
-                                            <div className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-line bg-surface">
+                                            <div className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-card">
                                                 {activeCi.platform ===
                                                 'gitlab' ? (
                                                     <SiGitlab className="size-3.5 text-[#FC6D26]" />
@@ -2620,11 +2624,11 @@ function DeployDialog({
                                                   'forgejo' ? (
                                                     <SiForgejo className="size-3.5 text-[#FB532A]" />
                                                 ) : (
-                                                    <SiGithub className="size-3.5 text-ink" />
+                                                    <SiGithub className="size-3.5 text-foreground" />
                                                 )}
                                             </div>
-                                            <p className="text-xs text-soft">
-                                                <strong className="text-ink">
+                                            <p className="text-xs text-muted-foreground">
+                                                <strong className="text-foreground">
                                                     {activeCi.platform ===
                                                     'gitlab'
                                                         ? 'GitLab CI'
@@ -2634,7 +2638,7 @@ function DeployDialog({
                                                           : 'GitHub Actions'}
                                                 </strong>{' '}
                                                 · {activeCi.branch ?? 'main'} ·{' '}
-                                                <span className="font-mono text-[11px]">
+                                                <span className="font-mono text-xs">
                                                     {activeCi.registry?.image ??
                                                         project.name}
                                                 </span>
@@ -2643,12 +2647,12 @@ function DeployDialog({
                                         <button
                                             type="button"
                                             onClick={() => setShowEditCi(true)}
-                                            className="text-[11px] text-brand hover:underline"
+                                            className="text-xs text-primary hover:underline"
                                         >
                                             Reconfigure
                                         </button>
                                     </div>
-                                    <p className="text-xs text-soft">
+                                    <p className="text-xs text-muted-foreground">
                                         Automated workflow is committed to
                                         repository. Deployments trigger
                                         automatically when pushing to{' '}
@@ -2673,10 +2677,10 @@ function DeployDialog({
                                     className={cn(
                                         'mt-2 text-xs',
                                         latestRun.status === 'succeeded'
-                                            ? 'font-medium text-ok'
+                                            ? 'font-medium text-success'
                                             : latestRun.status === 'running'
-                                              ? 'animate-pulse font-medium text-brand'
-                                              : 'text-accent',
+                                              ? 'animate-pulse font-medium text-primary'
+                                              : 'text-destructive',
                                     )}
                                 >
                                     {latestRun.status === 'succeeded' &&
@@ -2705,13 +2709,13 @@ function DeployDialog({
                                         value={activeEnv}
                                     />
                                     {activeCi?.hasWorkflow && (
-                                        <div className="rounded-lg border border-line bg-paper/60 p-2.5 text-xs text-soft">
-                                            <p className="font-medium text-ink">
+                                        <div className="rounded-lg border border-border bg-muted/60 p-2.5 text-xs text-muted-foreground">
+                                            <p className="font-medium text-foreground">
                                                 Push to deploy via CI/CD
                                             </p>
                                             <p className="mt-0.5">
                                                 Pushing to{' '}
-                                                <code className="font-mono text-[11px]">
+                                                <code className="font-mono text-xs">
                                                     {activeCi.branch ?? 'main'}
                                                 </code>{' '}
                                                 will trigger your automated
@@ -2747,7 +2751,7 @@ function DeployDialog({
                                                 href={
                                                     showRun(activeDeploy.id).url
                                                 }
-                                                className="inline-flex items-center gap-1.5 text-xs font-medium text-brand hover:underline"
+                                                className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
                                             >
                                                 <LiveDot />
                                                 <span>View live progress</span>
@@ -2755,7 +2759,7 @@ function DeployDialog({
                                             </Link>
                                         )}
                                     </div>
-                                    <p className="text-xs text-soft">
+                                    <p className="text-xs text-muted-foreground">
                                         {project.framework &&
                                         STATIC.includes(project.framework)
                                             ? `Builds the site on this computer and publishes it to ${activeServer?.name ?? 'the server'}. Needs Plex Commons on the server.`
@@ -2877,25 +2881,25 @@ function AddEnvironmentDialog({
                 aria-modal="true"
                 aria-labelledby="add-env-dialog-title"
                 className={cn(
-                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-surface shadow-2xl ring-1 ring-line transition-transform duration-300 ease-out md:max-w-xl',
+                    'flex h-full w-full max-w-xl flex-col overflow-hidden bg-card shadow-2xl ring-1 ring-border transition-transform duration-300 ease-out md:max-w-xl',
                     slidIn ? 'translate-x-0' : 'translate-x-full',
                 )}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Drawer Header */}
-                <div className="flex shrink-0 items-center justify-between border-b border-line px-6 py-4">
+                <div className="flex shrink-0 items-center justify-between border-b border-border px-6 py-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex size-9 items-center justify-center rounded-xl bg-servers/10 text-servers">
+                        <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                             <Cloud className="size-5" />
                         </div>
                         <div>
                             <h2
                                 id="add-env-dialog-title"
-                                className="text-base font-semibold text-ink"
+                                className="text-base font-semibold text-foreground"
                             >
                                 Add Cloud Environment
                             </h2>
-                            <p className="text-xs text-soft">
+                            <p className="text-xs text-muted-foreground">
                                 {project.name} · Create an overlay and bind it
                                 to a server
                             </p>
@@ -2905,7 +2909,7 @@ function AddEnvironmentDialog({
                         type="button"
                         onClick={handleClose}
                         aria-label="Close drawer"
-                        className="rounded-lg p-1.5 text-soft transition hover:bg-badge hover:text-ink focus:outline-none"
+                        className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground focus:outline-none"
                     >
                         <X className="size-4" />
                     </button>
@@ -2927,11 +2931,11 @@ function AddEnvironmentDialog({
                 >
                     {({ errors, processing }) => (
                         <>
-                            <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] space-y-6 overflow-y-auto p-6">
+                            <div className="flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent] space-y-6 overflow-y-auto p-6">
                                 {/* Section: Environment Name */}
-                                <div className="rounded-2xl border border-line bg-paper/40 p-5">
-                                    <div className="mb-4 border-b border-line/60 pb-3">
-                                        <h3 className="text-sm font-semibold text-ink">
+                                <div className="rounded-xl border border-border bg-muted/40 p-5">
+                                    <div className="mb-4 border-b border-border/60 pb-3">
+                                        <h3 className="text-sm font-semibold text-foreground">
                                             Environment Name
                                         </h3>
                                     </div>
@@ -2953,24 +2957,24 @@ function AddEnvironmentDialog({
                                         }}
                                         placeholder="staging, qa, uat"
                                         spellCheck={false}
-                                        className="w-full rounded-xl border-0 bg-surface px-3 py-2.5 font-mono text-sm text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                                        className="w-full rounded-xl border-0 bg-card px-3 py-2.5 font-mono text-sm text-foreground ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                                     />
                                     {errors.environment && (
-                                        <p className="mt-1.5 text-xs text-accent">
+                                        <p className="mt-1.5 text-xs text-destructive">
                                             {errors.environment}
                                         </p>
                                     )}
-                                    <p className="mt-1.5 text-[11px] text-soft">
+                                    <p className="mt-1.5 text-xs text-muted-foreground">
                                         Lowercase letters, numbers, hyphens, and
                                         underscores only.
                                     </p>
                                 </div>
 
                                 {/* Section: Target Server */}
-                                <div className="rounded-2xl border border-line bg-paper/40 p-5">
-                                    <div className="mb-4 flex items-center gap-2 border-b border-line/60 pb-3">
-                                        <ServerIcon className="size-4 text-brand" />
-                                        <h3 className="text-sm font-semibold text-ink">
+                                <div className="rounded-xl border border-border bg-muted/40 p-5">
+                                    <div className="mb-4 flex items-center gap-2 border-b border-border/60 pb-3">
+                                        <ServerIcon className="size-4 text-primary" />
+                                        <h3 className="text-sm font-semibold text-foreground">
                                             Target Server
                                         </h3>
                                     </div>
@@ -3003,17 +3007,17 @@ function AddEnvironmentDialog({
                                         }))}
                                     />
                                     {errors.server && (
-                                        <p className="mt-1.5 text-xs text-accent">
+                                        <p className="mt-1.5 text-xs text-destructive">
                                             {errors.server}
                                         </p>
                                     )}
                                 </div>
 
                                 {/* Section: Public Address */}
-                                <div className="rounded-2xl border border-line bg-paper/40 p-5">
-                                    <div className="mb-4 flex items-center gap-2 border-b border-line/60 pb-3">
-                                        <Globe className="size-4 text-brand" />
-                                        <h3 className="text-sm font-semibold text-ink">
+                                <div className="rounded-xl border border-border bg-muted/40 p-5">
+                                    <div className="mb-4 flex items-center gap-2 border-b border-border/60 pb-3">
+                                        <Globe className="size-4 text-primary" />
+                                        <h3 className="text-sm font-semibold text-foreground">
                                             Public Address
                                         </h3>
                                     </div>
@@ -3029,7 +3033,7 @@ function AddEnvironmentDialog({
                                         disabled={processing}
                                     />
                                     {errors.web_host && (
-                                        <p className="mt-1.5 text-xs text-accent">
+                                        <p className="mt-1.5 text-xs text-destructive">
                                             {errors.web_host}
                                         </p>
                                     )}
@@ -3060,7 +3064,7 @@ function AddEnvironmentDialog({
                                                     key={service.slug}
                                                     className="mt-4"
                                                 >
-                                                    <p className="mb-1.5 text-xs font-medium text-ink">
+                                                    <p className="mb-1.5 text-xs font-medium text-foreground">
                                                         {service.label} address
                                                     </p>
                                                     <HostPicker
@@ -3094,14 +3098,14 @@ function AddEnvironmentDialog({
                                                         disabled={processing}
                                                     />
                                                     {error && (
-                                                        <p className="mt-1.5 text-xs text-accent">
+                                                        <p className="mt-1.5 text-xs text-destructive">
                                                             {error}
                                                         </p>
                                                     )}
                                                 </div>
                                             );
                                         })}
-                                    <p className="mt-2 text-[11px] text-soft">
+                                    <p className="mt-2 text-xs text-muted-foreground">
                                         Domains already connected to this
                                         server&rsquo;s cluster are detected
                                         automatically. You can change this
@@ -3110,15 +3114,15 @@ function AddEnvironmentDialog({
                                 </div>
 
                                 {eligible.length > 0 && (
-                                    <div className="rounded-2xl border border-line bg-paper/40 p-5">
-                                        <div className="mb-4 flex items-center justify-between border-b border-line/60 pb-3">
+                                    <div className="rounded-xl border border-border bg-muted/40 p-5">
+                                        <div className="mb-4 flex items-center justify-between border-b border-border/60 pb-3">
                                             <div className="flex items-center gap-2">
-                                                <Database className="size-4 text-brand" />
-                                                <h3 className="text-sm font-semibold text-ink">
+                                                <Database className="size-4 text-primary" />
+                                                <h3 className="text-sm font-semibold text-foreground">
                                                     Backing Services
                                                 </h3>
                                             </div>
-                                            <span className="rounded-full bg-line/60 px-2 py-0.5 text-[10px] font-semibold text-soft uppercase">
+                                            <span className="rounded-full bg-border/60 px-2 py-0.5 text-xs font-medium text-muted-foreground">
                                                 Pods vs Plex Commons
                                             </span>
                                         </div>
@@ -3141,10 +3145,10 @@ function AddEnvironmentDialog({
                                         />
                                         {(project.environments?.local?.plex
                                             ?.length ?? 0) > 0 && (
-                                            <p className="mt-2.5 text-[11px] text-soft">
+                                            <p className="mt-2.5 text-xs text-muted-foreground">
                                                 Local development uses Plex
                                                 Commons for{' '}
-                                                <span className="font-medium text-ink">
+                                                <span className="font-medium text-foreground">
                                                     {project.environments?.local?.plex?.join(
                                                         ', ',
                                                     )}
@@ -3157,7 +3161,7 @@ function AddEnvironmentDialog({
                             </div>
 
                             {/* Drawer Footer */}
-                            <div className="flex shrink-0 items-center justify-end gap-2.5 border-t border-line bg-paper/30 px-6 py-3.5">
+                            <div className="flex shrink-0 items-center justify-end gap-2.5 border-t border-border bg-muted/30 px-6 py-3.5">
                                 <Button
                                     type="button"
                                     variant="secondary"
@@ -3255,8 +3259,8 @@ function RemoveEnvironmentDialog({
         <label
             className={`flex cursor-pointer gap-3 rounded-xl p-3 ring-1 transition ${
                 everything === value
-                    ? 'bg-accent/5 ring-accent/40'
-                    : 'ring-line hover:bg-paper'
+                    ? 'bg-destructive/5 ring-destructive/40'
+                    : 'ring-border hover:bg-muted/50'
             }`}
         >
             <input
@@ -3264,13 +3268,13 @@ function RemoveEnvironmentDialog({
                 name="remove-env-scope"
                 checked={everything === value}
                 onChange={() => setEverything(value)}
-                className="mt-0.5 accent-[var(--color-accent)]"
+                className="mt-0.5 accent-primary"
             />
             <span className="min-w-0">
-                <span className="block text-xs font-semibold text-ink">
+                <span className="block text-xs font-semibold text-foreground">
                     {title}
                 </span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-soft">
+                <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
                     {body}
                 </span>
             </span>
@@ -3278,28 +3282,28 @@ function RemoveEnvironmentDialog({
     );
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-6 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6 backdrop-blur-xs">
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="remove-env-dialog-title"
-                className="w-full max-w-md rounded-2xl bg-surface p-6 shadow-2xl ring-1 ring-line"
+                className="w-full max-w-md rounded-xl bg-card p-6 shadow-2xl ring-1 ring-border"
             >
                 <div className="flex items-start gap-3.5">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/20">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-destructive/10 text-destructive ring-1 ring-destructive/20">
                         <Trash2 className="size-5" />
                     </div>
                     <div className="min-w-0 flex-1">
                         <h3
                             id="remove-env-dialog-title"
-                            className="text-base font-semibold text-ink"
+                            className="text-base font-semibold text-foreground"
                         >
                             Delete {environment}?
                         </h3>
                         {serverLabel === null ? (
-                            <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                                 It isn't on a server, so this removes it from{' '}
-                                <code className="font-mono text-ink">
+                                <code className="font-mono text-foreground">
                                     .larakube.json
                                 </code>{' '}
                                 with its generated manifests and deploy
@@ -3316,7 +3320,7 @@ function RemoveEnvironmentDialog({
                             'Delete everything',
                             <>
                                 Its workloads and data on{' '}
-                                <span className="font-medium text-ink">
+                                <span className="font-medium text-foreground">
                                     {serverLabel}
                                 </span>
                                 , its Plex Commons data (after a database
@@ -3335,7 +3339,7 @@ function RemoveEnvironmentDialog({
                     </div>
                 ) : null}
 
-                <p className="mt-3 text-xs text-soft">
+                <p className="mt-3 text-xs text-muted-foreground">
                     .env.{environment} and its CI secrets on your Git host are
                     left for you.
                 </p>
@@ -3393,14 +3397,14 @@ function Step({
             className={
                 last
                     ? 'flex gap-3.5 pt-3'
-                    : 'flex gap-3.5 border-b border-line py-3'
+                    : 'flex gap-3.5 border-b border-border py-3'
             }
         >
             <span
                 className={
                     done
-                        ? 'flex size-6 shrink-0 items-center justify-center rounded-full bg-ok text-xs font-semibold text-white'
-                        : 'flex size-6 shrink-0 items-center justify-center rounded-full bg-badge text-xs font-semibold text-soft'
+                        ? 'flex size-6 shrink-0 items-center justify-center rounded-full bg-success text-xs font-semibold text-white'
+                        : 'flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold text-muted-foreground'
                 }
             >
                 {done ? '✓' : number}
@@ -3467,7 +3471,7 @@ function InitForm({
                 <SelectMenu
                     value={form.data.framework}
                     accent="servers"
-                    triggerClassName="py-1.5 text-[13px]"
+                    triggerClassName="py-1.5 text-sm"
                     onChange={(value) => setData('framework', value)}
                     options={Object.entries(frameworks).map(
                         ([value, label]) => ({
@@ -3492,11 +3496,11 @@ function InitForm({
                 </Button>
             </div>
             {errors.framework && (
-                <p className="text-xs text-accent">{errors.framework}</p>
+                <p className="text-xs text-destructive">{errors.framework}</p>
             )}
             {needsEmail && (
                 <label className="block max-w-sm">
-                    <span className="mb-1 block text-xs font-medium text-soft">
+                    <span className="mb-1 block text-xs font-medium text-muted-foreground">
                         Your email
                     </span>
                     <input
@@ -3507,12 +3511,14 @@ function InitForm({
                         }
                         placeholder="you@example.com"
                         spellCheck={false}
-                        className="w-full rounded-lg border-0 px-3 py-1.5 text-[13px] ring-1 ring-line outline-none placeholder:text-faint focus:ring-2 focus:ring-servers"
+                        className="w-full rounded-lg border-0 px-3 py-1.5 text-sm ring-1 ring-border outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
                     />
                     <span
                         className={cn(
                             'mt-1 block text-xs',
-                            errors.email ? 'text-accent' : 'text-soft',
+                            errors.email
+                                ? 'text-destructive'
+                                : 'text-muted-foreground',
                         )}
                     >
                         {errors.email ??
@@ -3532,12 +3538,12 @@ function InitForm({
                         />
                     </div>
                 ) : laravelOptions === null ? (
-                    <p className="text-xs text-warn">
+                    <p className="text-xs text-warning">
                         This LaraKube CLI is too old to set up Laravel apps from
                         here. Update it from Setup.
                     </p>
                 ) : (
-                    <div className="h-10 animate-pulse rounded-lg bg-paper" />
+                    <div className="h-10 animate-pulse rounded-lg bg-muted/50" />
                 ))}
         </form>
     );
@@ -3554,10 +3560,10 @@ function InitStatus({ latestRun }: { latestRun: ProjectRun | null }) {
             className={cn(
                 'mt-2 text-xs',
                 latestRun.status === 'succeeded'
-                    ? 'font-medium text-ok'
+                    ? 'font-medium text-success'
                     : latestRun.status === 'running'
-                      ? 'animate-pulse font-medium text-brand'
-                      : 'text-accent',
+                      ? 'animate-pulse font-medium text-primary'
+                      : 'text-destructive',
             )}
         >
             {latestRun.status === 'succeeded' && '✓ Framework initialized.'}
@@ -3730,18 +3736,18 @@ function LocalClusterCard({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <div className="flex items-center gap-2">
-                            <span className="font-mono text-sm font-semibold text-ink">
+                            <span className="font-mono text-sm font-semibold text-foreground">
                                 https://{domain}
                             </span>
                             <ExternalLinkButton
                                 url={`https://${domain}`}
-                                className="inline-flex cursor-pointer items-center gap-1 text-xs text-brand hover:underline"
+                                className="inline-flex cursor-pointer items-center gap-1 text-xs text-primary hover:underline"
                             >
                                 <span>Open</span>
                                 <ExternalLink className="size-3" />
                             </ExternalLinkButton>
                         </div>
-                        <p className="mt-0.5 text-xs text-soft">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             Local cluster address (Traefik SSL)
                         </p>
                     </div>
@@ -3769,7 +3775,7 @@ function LocalClusterCard({
                         {status === 'busy' && activeLifecycle && (
                             <Link
                                 href={showRun(activeLifecycle.id).url}
-                                className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 text-xs font-medium text-brand ring-1 ring-brand/20 hover:underline"
+                                className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary ring-1 ring-primary/20 hover:underline"
                             >
                                 <LiveDot size="sm" />
                                 {activeLifecycle.label}…
@@ -3779,7 +3785,7 @@ function LocalClusterCard({
                 </div>
 
                 {/* Lifecycle Controls Toolbar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3.5">
                     <div className="flex flex-wrap items-center gap-2">
                         {/* Up / Rebuild */}
                         <Form action={up(project.id)}>
@@ -3936,28 +3942,28 @@ function LocalClusterCard({
 
                 {/* Production Preview for UI Frameworks */}
                 {isPreviewable && (
-                    <div className="border-t border-line pt-3.5">
+                    <div className="border-t border-border pt-3.5">
                         {isPreviewActive ? (
-                            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand/20 bg-brand/5 px-3.5 py-3">
+                            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 px-3.5 py-3">
                                 <div className="min-w-0">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="font-mono text-xs font-semibold text-ink">
+                                        <span className="font-mono text-xs font-semibold text-foreground">
                                             https://preview.{project.name}.
                                             {effectiveTld}
                                         </span>
                                         <ExternalLinkButton
                                             url={`https://preview.${project.name}.${effectiveTld}`}
-                                            className="inline-flex cursor-pointer items-center gap-1 text-xs text-brand hover:underline"
+                                            className="inline-flex cursor-pointer items-center gap-1 text-xs text-primary hover:underline"
                                         >
                                             <span>Open</span>
                                             <ExternalLink className="size-3" />
                                         </ExternalLinkButton>
-                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
+                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
                                             <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
                                             Preview Active (Caddy)
                                         </span>
                                     </div>
-                                    <p className="mt-0.5 text-[11px] text-soft">
+                                    <p className="mt-0.5 text-xs text-muted-foreground">
                                         Running alongside dev server · Static
                                         bundle with production cache & security
                                         headers
@@ -4002,7 +4008,7 @@ function LocalClusterCard({
                                                     isPreviewBusy || processing
                                                 }
                                                 title="Stop and tear down preview workload (larakube preview:down)"
-                                                className="gap-1.5 hover:border-accent/40 hover:text-accent"
+                                                className="gap-1.5 hover:border-destructive/40 hover:text-destructive"
                                             >
                                                 <PowerOff className="size-3.5" />
                                                 <span>
@@ -4016,21 +4022,21 @@ function LocalClusterCard({
                                 </div>
                             </div>
                         ) : (
-                            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line/60 bg-paper/40 px-3.5 py-2.5">
+                            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/60 bg-muted/40 px-3.5 py-2.5">
                                 <div className="flex items-center gap-2.5">
-                                    <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-surface text-soft ring-1 ring-line">
+                                    <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-card text-muted-foreground ring-1 ring-border">
                                         <Eye className="size-3.5" />
                                     </div>
                                     <div>
                                         <div className="flex items-center gap-1.5">
-                                            <span className="text-xs font-semibold text-ink">
+                                            <span className="text-xs font-semibold text-foreground">
                                                 Production Preview
                                             </span>
-                                            <span className="rounded bg-line/60 px-1.5 py-0.5 text-[10px] font-medium text-soft">
+                                            <span className="rounded bg-border/60 px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                                                 Caddy
                                             </span>
                                         </div>
-                                        <p className="text-[11px] text-soft">
+                                        <p className="text-xs text-muted-foreground">
                                             Rehearse static production bundle
                                             with production headers locally
                                         </p>
@@ -4069,7 +4075,7 @@ function LocalClusterCard({
                     onToggle={liveReload.setEnabled}
                 />
 
-                <div className="border-t border-line pt-2.5">
+                <div className="border-t border-border pt-2.5">
                     <ProjectTldForm project={project} />
                 </div>
             </div>
@@ -4077,28 +4083,28 @@ function LocalClusterCard({
             {/* Confirmation Modal for Down */}
             {confirmDownOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl">
+                    <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl">
                         <div className="flex items-start gap-3.5">
-                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/20">
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-destructive/10 text-destructive ring-1 ring-destructive/20">
                                 <PowerOff className="size-5" />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <h3 className="text-base font-semibold text-ink">
+                                <h3 className="text-base font-semibold text-foreground">
                                     Tear Down Local Environment?
                                 </h3>
-                                <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                                     This will run{' '}
-                                    <code className="rounded bg-paper px-1 py-0.5 font-mono text-ink">
+                                    <code className="rounded bg-muted/50 px-1 py-0.5 font-mono text-foreground">
                                         larakube down
                                     </code>{' '}
                                     to remove all Kubernetes pods, deployments,
                                     services, and ingress for{' '}
-                                    <strong className="text-ink">
+                                    <strong className="text-foreground">
                                         {project.name}
                                     </strong>{' '}
                                     on your local cluster.
                                 </p>
-                                <p className="mt-2 text-[11px] text-faint">
+                                <p className="mt-2 text-xs text-muted-foreground">
                                     Your project files, source repository, and
                                     database volumes remain safe and untouched.
                                 </p>
@@ -4147,7 +4153,7 @@ function ProjectTldForm({ project }: { project: Project }) {
         >
             {({ processing }) => (
                 <>
-                    <span className="text-soft">TLD override:</span>
+                    <span className="text-muted-foreground">TLD override:</span>
                     <SelectMenu
                         name="tld"
                         value={tldValue}
@@ -4219,14 +4225,14 @@ function ProjectSettingsCard({ project }: { project: Project }) {
 
     return (
         <Card label="Project Settings">
-            <div className="divide-y divide-line">
+            <div className="divide-y divide-border">
                 {/* Infrastructure Maintenance */}
                 <div className="flex flex-col gap-3 pb-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
-                        <h4 className="text-xs font-semibold text-ink">
+                        <h4 className="text-xs font-semibold text-foreground">
                             Infrastructure Maintenance
                         </h4>
-                        <p className="mt-1 text-xs leading-relaxed text-soft">
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                             Regenerates Dockerfiles and Kubernetes manifests
                             from your blueprint DNA without touching databases
                             or live workloads.
@@ -4241,7 +4247,7 @@ function ProjectSettingsCard({ project }: { project: Project }) {
                         className="shrink-0 gap-1.5"
                         title="Regenerate manifests from .larakube.json"
                     >
-                        <HeartPulse className="size-3.5 text-brand" />
+                        <HeartPulse className="size-3.5 text-primary" />
                         <span>
                             {healing ? 'Healing…' : 'Heal Infrastructure'}
                         </span>
@@ -4251,10 +4257,10 @@ function ProjectSettingsCard({ project }: { project: Project }) {
                 {/* Remove Project */}
                 <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
-                        <h4 className="text-xs font-semibold text-ink">
+                        <h4 className="text-xs font-semibold text-foreground">
                             Remove from LaraKube Desktop
                         </h4>
-                        <p className="mt-1 text-xs leading-relaxed text-soft">
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                             Only forgets the project in Desktop by default. Your
                             local files, database, and cloud servers stay
                             untouched unless you choose to delete the folder
@@ -4277,35 +4283,35 @@ function ProjectSettingsCard({ project }: { project: Project }) {
             {/* Confirmation Modal for Heal */}
             {confirmHealOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl">
+                    <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl">
                         <div className="flex items-start gap-3.5">
-                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20">
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
                                 <HeartPulse className="size-5" />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <h3 className="text-base font-semibold text-ink">
+                                <h3 className="text-base font-semibold text-foreground">
                                     Heal Project Infrastructure?
                                 </h3>
-                                <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                                     This runs{' '}
-                                    <code className="rounded bg-paper px-1 py-0.5 font-mono text-ink">
+                                    <code className="rounded bg-muted/50 px-1 py-0.5 font-mono text-foreground">
                                         larakube heal --force --prune
                                     </code>{' '}
                                     to regenerate your{' '}
-                                    <code className="font-mono text-ink">
+                                    <code className="font-mono text-foreground">
                                         .infrastructure/k8s/
                                     </code>{' '}
                                     manifests,{' '}
-                                    <code className="font-mono text-ink">
+                                    <code className="font-mono text-foreground">
                                         Dockerfile.php
                                     </code>
                                     , and{' '}
-                                    <code className="font-mono text-ink">
+                                    <code className="font-mono text-foreground">
                                         Dockerfile.node
                                     </code>{' '}
                                     matching your blueprint.
                                 </p>
-                                <p className="mt-2 text-xs font-medium text-ink">
+                                <p className="mt-2 text-xs font-medium text-foreground">
                                     Your databases, persistent storage, and live
                                     cluster state will remain untouched.
                                 </p>
@@ -4352,40 +4358,40 @@ function ProjectSettingsCard({ project }: { project: Project }) {
             {/* Confirmation Modal for Remove / Delete */}
             {confirmDeleteOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl">
+                    <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl">
                         <div className="flex items-start gap-3.5">
-                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-tint text-accent ring-1 ring-accent-line">
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-destructive/10 text-destructive ring-1 ring-destructive/30">
                                 <Trash2 className="size-5" />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <h3 className="text-base font-semibold text-ink">
+                                <h3 className="text-base font-semibold text-foreground">
                                     Remove "{project.name ?? project.path}" from
                                     LaraKube Desktop?
                                 </h3>
-                                <p className="mt-1.5 text-xs leading-relaxed text-soft">
+                                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                                     Only forgets the project in Desktop. Your
                                     local files, database, and cloud servers
                                     stay untouched — unless you check the box
                                     below.
                                 </p>
 
-                                <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-lg bg-paper p-3 ring-1 ring-line">
+                                <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-lg bg-muted/50 p-3 ring-1 ring-border">
                                     <input
                                         type="checkbox"
                                         checked={deleteFolder}
                                         onChange={(e) =>
                                             setDeleteFolder(e.target.checked)
                                         }
-                                        className="mt-0.5 size-3.5 rounded border-line text-accent accent-accent focus:ring-accent"
+                                        className="mt-0.5 size-3.5 rounded border-border text-destructive accent-primary focus:ring-destructive"
                                     />
-                                    <span className="text-xs leading-relaxed text-ink">
+                                    <span className="text-xs leading-relaxed text-foreground">
                                         Also permanently delete the local folder
                                         at{' '}
-                                        <span className="font-mono text-ink">
+                                        <span className="font-mono text-foreground">
                                             {project.path}
                                         </span>
                                         {deleteFolder && (
-                                            <span className="mt-1 block font-medium text-accent">
+                                            <span className="mt-1 block font-medium text-destructive">
                                                 This cannot be undone.
                                             </span>
                                         )}

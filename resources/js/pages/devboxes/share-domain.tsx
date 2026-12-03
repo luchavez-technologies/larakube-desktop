@@ -96,11 +96,11 @@ export default function ShareDomain({
                         }}
                         autoFocus
                         spellCheck={false}
-                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-[13px] ring-1 ring-line outline-none focus:ring-2 focus:ring-servers"
+                        className="w-full rounded-lg border-0 px-3 py-2 font-mono text-sm ring-1 ring-border outline-none focus:ring-2 focus:ring-primary"
                     />
                 </Field>
-                <div className="rounded-lg bg-paper px-3.5 py-3 text-[13px] leading-relaxed text-soft ring-1 ring-line ring-inset">
-                    <p className="font-medium text-ink">
+                <div className="rounded-lg bg-muted/50 px-3.5 py-3 text-sm leading-relaxed text-muted-foreground ring-1 ring-border ring-inset">
+                    <p className="font-medium text-foreground">
                         Create the token in Cloudflare with:
                     </p>
                     <ul className="mt-1 list-disc pl-5">
@@ -166,8 +166,8 @@ export default function ShareDomain({
                         </div>
                     </>
                 )}
-                {error && <p className="text-sm text-accent">{error}</p>}
-                <p className="text-[13px] leading-relaxed text-soft">
+                {error && <p className="text-sm text-destructive">{error}</p>}
+                <p className="text-sm leading-relaxed text-muted-foreground">
                     Anyone with the link can open the app. Add a login with
                     Cloudflare Access if it should not be public.
                 </p>
@@ -194,12 +194,14 @@ function Field({
 }) {
     return (
         <div className="block">
-            <label className="mb-1 block text-xs font-medium text-soft">
+            <label className="mb-1 block text-xs font-medium text-muted-foreground">
                 {label}
             </label>
             {children}
             {hint && (
-                <span className="mt-1 block text-xs text-soft">{hint}</span>
+                <span className="mt-1 block text-xs text-muted-foreground">
+                    {hint}
+                </span>
             )}
         </div>
     );

@@ -10,10 +10,10 @@ import type { Server } from '@/types/larakube';
 type Accent = 'brand' | 'servers' | 'tools' | 'setup';
 
 export const kindBadgeClasses: Record<ServerKind, string> = {
-    VPS: 'bg-servers/10 text-servers ring-1 ring-servers/25',
-    Managed: 'bg-brand/10 text-brand ring-1 ring-brand/25',
-    Local: 'bg-badge text-soft ring-1 ring-line/80',
-    External: 'bg-badge text-soft ring-1 ring-line/80',
+    VPS: 'bg-primary/10 text-primary ring-1 ring-primary/25',
+    Managed: 'bg-primary/10 text-primary ring-1 ring-primary/25',
+    Local: 'bg-muted text-muted-foreground ring-1 ring-border/80',
+    External: 'bg-muted text-muted-foreground ring-1 ring-border/80',
 };
 
 /**
@@ -39,8 +39,8 @@ export default function ServerSwitcher({
     useNativeEventReload(NativeEvents.serversSynced, ['servers']);
 
     return (
-        <div className="flex h-9 items-center gap-2.5 rounded-lg bg-surface pl-3 ring-1 ring-line">
-            <span className="text-xs text-soft">Server</span>
+        <div className="flex h-9 items-center gap-2.5 rounded-lg bg-card pl-3 ring-1 ring-border">
+            <span className="text-xs text-muted-foreground">Server</span>
             <SelectMenu
                 value={value}
                 accent={accent}
@@ -66,7 +66,7 @@ export function serverOptions(
             badge: (
                 <span
                     className={cn(
-                        'inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[10px] leading-none font-medium',
+                        'inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-xs leading-none font-medium',
                         kindBadgeClasses[kind],
                     )}
                 >

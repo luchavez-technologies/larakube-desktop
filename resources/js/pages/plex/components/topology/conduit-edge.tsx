@@ -34,7 +34,7 @@ function getEdgeColor(serviceType: TopologyConduitData['serviceType']) {
         default:
             return {
                 stroke: '#3b82f6',
-                bg: 'bg-brand/15 border-brand/30 text-brand',
+                bg: 'bg-primary/15 border-primary/30 text-primary',
             };
     }
 }
@@ -126,9 +126,7 @@ function ConduitEdgeComponent({
                 markerEnd={markerEnd}
                 style={{
                     strokeWidth: isSelected ? 4 : 2.5,
-                    stroke: isSelected
-                        ? visual.stroke
-                        : 'var(--color-line, #e4e4e8)',
+                    stroke: isSelected ? visual.stroke : 'var(--color-border)',
                     opacity: isSelected ? 1 : isDimmed ? 0.2 : 0.65,
                     transition: 'all 0.25s ease',
                     ...style,
@@ -178,9 +176,9 @@ function ConduitEdgeComponent({
                     <div className="flex items-center justify-center">
                         <span
                             className={cn(
-                                'rounded-full border px-2 py-0.5 font-mono text-[9px] font-semibold shadow-xs backdrop-blur-md transition-all duration-150',
+                                'rounded-full border px-2 py-0.5 font-mono text-xs font-semibold shadow-xs backdrop-blur-md transition-all duration-150',
                                 isSelected
-                                    ? 'scale-115 shadow-md ring-2 ring-brand/50'
+                                    ? 'scale-115 shadow-md ring-2 ring-primary/50'
                                     : 'opacity-85 hover:opacity-100',
                                 visual.bg,
                             )}

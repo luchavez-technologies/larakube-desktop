@@ -102,26 +102,26 @@ export default function PlexProvisionModal({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-6 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-6 backdrop-blur-xs"
             onClick={onClose}
         >
             <div
                 role="dialog"
                 aria-modal="true"
-                className="w-full max-w-[500px] rounded-2xl bg-surface p-7 shadow-2xl ring-1 ring-line"
+                className="w-full max-w-[500px] rounded-xl bg-card p-7 shadow-2xl ring-1 ring-border"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-2.5">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-tools/10 text-tools">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                             <KeyRound className="size-5" />
                         </span>
                         <div>
-                            <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">
+                            <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
                                 Provision Custom Credentials
                             </h2>
-                            <p className="mt-0.5 text-xs text-soft">
+                            <p className="mt-0.5 text-xs text-muted-foreground">
                                 On-demand backing credentials for external pods
                                 or sidecars.
                             </p>
@@ -131,7 +131,7 @@ export default function PlexProvisionModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1 text-faint transition hover:bg-paper hover:text-ink"
+                        className="rounded-lg p-1 text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
                     >
                         <X className="size-5" />
                     </button>
@@ -144,10 +144,10 @@ export default function PlexProvisionModal({
                     className="mt-6 space-y-4"
                 >
                     <div>
-                        <label className="block text-xs font-semibold text-ink">
+                        <label className="block text-xs font-semibold text-foreground">
                             Tenant identifier
                         </label>
-                        <p className="mt-0.5 text-[11px] text-soft">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             A unique slug identifying this workload (e.g.{' '}
                             <code className="font-mono">analytics-worker</code>
                             ).
@@ -166,15 +166,15 @@ export default function PlexProvisionModal({
                             placeholder="e.g. analytics-worker"
                             required
                             autoFocus
-                            className="placeholder:text-muted mt-2 w-full rounded-lg border border-line bg-paper/60 px-3 py-2 font-mono text-sm text-ink transition outline-none focus:border-brand focus:bg-surface focus:ring-1 focus:ring-brand"
+                            className="mt-2 w-full rounded-lg border border-border bg-muted/60 px-3 py-2 font-mono text-sm text-foreground transition outline-none placeholder:text-muted focus:border-primary focus:bg-card focus:ring-1 focus:ring-primary"
                         />
                     </div>
 
                     <div>
-                        <label className="block text-xs font-semibold text-ink">
+                        <label className="block text-xs font-semibold text-foreground">
                             Requested Services
                         </label>
-                        <p className="mt-0.5 text-[11px] text-soft">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             Select which Commons backends this tenant will
                             receive slices for.
                         </p>
@@ -187,9 +187,9 @@ export default function PlexProvisionModal({
                                         'flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-xs transition',
                                         available
                                             ? selected.includes(service)
-                                                ? 'border-brand/60 bg-brand/5 text-ink'
-                                                : 'border-line bg-paper/40 text-soft hover:bg-paper'
-                                            : 'cursor-not-allowed border-line/40 bg-paper/20 text-faint',
+                                                ? 'border-primary/60 bg-primary/5 text-foreground'
+                                                : 'border-border bg-muted/40 text-muted-foreground hover:bg-muted/50'
+                                            : 'cursor-not-allowed border-border/40 bg-muted/20 text-muted-foreground',
                                     )}
                                 >
                                     <input
@@ -202,14 +202,14 @@ export default function PlexProvisionModal({
                                         }
                                         disabled={!available}
                                         onChange={() => toggle(service)}
-                                        className="size-4 rounded border-line text-brand focus:ring-brand"
+                                        className="size-4 rounded border-border text-primary focus:ring-primary"
                                     />
                                     <div className="min-w-0">
-                                        <span className="font-medium text-ink">
+                                        <span className="font-medium text-foreground">
                                             {label}
                                         </span>
                                         {!available && (
-                                            <span className="block text-[10px] text-faint">
+                                            <span className="block text-xs text-muted-foreground">
                                                 No active engine in this
                                                 category yet.
                                             </span>
@@ -220,13 +220,13 @@ export default function PlexProvisionModal({
                         </div>
                     </div>
 
-                    <div className="rounded-xl border border-line bg-paper/60 p-3 text-[11px] leading-relaxed text-soft">
+                    <div className="rounded-xl border border-border bg-muted/60 p-3 text-xs leading-relaxed text-muted-foreground">
                         ⚠️ <strong>Single-Use Credentials:</strong> Generated
                         database passwords and S3 keys are presented once on
                         creation and never stored in plain text.
                     </div>
 
-                    <div className="mt-6 flex justify-end gap-2.5 border-t border-line/60 pt-2">
+                    <div className="mt-6 flex justify-end gap-2.5 border-t border-border/60 pt-2">
                         <Button variant="secondary" onClick={onClose}>
                             Cancel
                         </Button>

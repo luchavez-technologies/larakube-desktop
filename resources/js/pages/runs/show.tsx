@@ -160,19 +160,19 @@ export default function ShowRun({ run }: { run: Run }) {
                 <Link
                     href={backLink(run).href}
                     preserveScroll
-                    className="mb-3 inline-block text-xs text-soft hover:text-ink"
+                    className="mb-3 inline-block text-xs text-muted-foreground hover:text-foreground"
                 >
                     ← {backLink(run).label}
                 </Link>
             )}
             <header className="mb-5 flex items-center justify-between gap-6">
                 <div className="min-w-0">
-                    <h1 className="truncate text-[28px] leading-tight font-semibold tracking-[-0.03em]">
+                    <h1 className="truncate text-3xl leading-tight font-semibold tracking-[-0.03em]">
                         {run.label}
                     </h1>
                     <div className="mt-2 flex items-center gap-3">
                         <StatusPill tone={tone}>{label}</StatusPill>
-                        <span className="font-mono text-xs text-soft">
+                        <span className="text-xs text-muted-foreground">
                             {elapsed(run)}
                         </span>
                     </div>
@@ -375,12 +375,12 @@ export default function ShowRun({ run }: { run: Run }) {
                 )}
             {run.status === 'failed' && (
                 <Card tone="error" className="mb-4">
-                    <p className="text-base font-semibold text-accent">
+                    <p className="text-base font-semibold text-destructive">
                         {isCreate
                             ? `The ${isDevBox ? 'dev box' : 'server'} couldn't be created`
                             : 'This run failed'}
                     </p>
-                    <p className="mt-1 text-[13px] leading-relaxed">
+                    <p className="mt-1 text-sm leading-relaxed">
                         {typeof run.result?.error === 'string'
                             ? run.result.error
                             : 'See the log below for what went wrong.'}
@@ -389,10 +389,10 @@ export default function ShowRun({ run }: { run: Run }) {
             )}
             {run.status === 'cancelled' && (
                 <Card tone="warn" className="mb-4">
-                    <p className="text-base font-semibold text-warn">
+                    <p className="text-base font-semibold text-warning">
                         Cancelled
                     </p>
-                    <p className="mt-1 text-[13px] leading-relaxed">
+                    <p className="mt-1 text-sm leading-relaxed">
                         {isCreate
                             ? 'The provider finishes the step it already started and LaraKube keeps track of everything it made. Open the server to destroy what was created.'
                             : 'The run was stopped before it finished.'}
@@ -411,12 +411,14 @@ export default function ShowRun({ run }: { run: Run }) {
                 <button
                     type="button"
                     onClick={() => setShowLog(true)}
-                    className="flex w-full items-center justify-between rounded-xl bg-surface px-4.5 py-3 text-left ring-1 ring-line ring-inset"
+                    className="flex w-full items-center justify-between rounded-xl bg-card px-4.5 py-3 text-left ring-1 ring-border ring-inset"
                 >
-                    <span className="text-[13px] font-medium">
+                    <span className="text-sm font-medium">
                         Full log · {run.output.split('\n').length} lines
                     </span>
-                    <span className="text-[13px] text-soft">Show ▾</span>
+                    <span className="text-sm text-muted-foreground">
+                        Show ▾
+                    </span>
                 </button>
             )}
         </>
@@ -424,7 +426,7 @@ export default function ShowRun({ run }: { run: Run }) {
 
     if (isDetached) {
         return (
-            <div className="min-h-screen bg-surface p-6 text-ink">
+            <div className="min-h-screen bg-card p-6 text-foreground">
                 <Head title={run.label} />
                 {content}
             </div>
@@ -469,7 +471,7 @@ function SharedLinkCard({ run }: { run: Run }) {
 
     return (
         <Card className="mb-4 p-5.5">
-            <h2 className="text-[11px] font-medium tracking-[0.06em] text-ok uppercase">
+            <h2 className="text-sm font-medium text-success">
                 Your project is public (the names stay the same)
             </h2>
             {web ? (
@@ -487,15 +489,15 @@ function SharedLinkCard({ run }: { run: Run }) {
                     </ExternalLinkButton>
                 </div>
             ) : (
-                <p className="mt-3 text-sm text-soft">
+                <p className="mt-3 text-sm text-muted-foreground">
                     The names were made but are not in the result. See the log.
                 </p>
             )}
             {others.length > 0 && (
-                <ul className="mt-3 space-y-1 text-[13px]">
+                <ul className="mt-3 space-y-1 text-sm">
                     {others.map(([key, url]) => (
                         <li key={key} className="flex items-center gap-2">
-                            <span className="w-28 text-soft">
+                            <span className="w-28 text-muted-foreground">
                                 {serviceLabels[key] ?? key}
                             </span>
                             <span className="font-mono break-all">{url}</span>
@@ -504,7 +506,7 @@ function SharedLinkCard({ run }: { run: Run }) {
                     ))}
                 </ul>
             )}
-            <p className="mt-4 text-[13px] leading-relaxed text-soft">
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 The app is set to use these names, also after Up. Who can open
                 them is set in Cloudflare; add a login there (Cloudflare Access)
                 if the app should not be open to everyone. Take them down from
@@ -520,26 +522,30 @@ function DevBoxCreatedCard({ run }: { run: Run }) {
 
     return (
         <Card className="mb-4 p-5.5">
-            <h2 className="text-[11px] font-medium tracking-[0.06em] text-ok uppercase">
+            <h2 className="text-sm font-medium text-success">
                 Your dev box is ready
             </h2>
             <dl className="mt-3 flex flex-wrap gap-10">
                 {typeof result.ip === 'string' && (
                     <div>
-                        <dt className="text-xs text-soft">IP address</dt>
+                        <dt className="text-xs text-muted-foreground">
+                            IP address
+                        </dt>
                         <dd className="mt-1 font-mono text-sm font-medium">
                             <Redactable value={result.ip} kind="ip" />
                         </dd>
                     </div>
                 )}
                 <div>
-                    <dt className="text-xs text-soft">Connect</dt>
+                    <dt className="text-xs text-muted-foreground">Connect</dt>
                     <dd className="mt-1 font-mono text-sm font-medium">
                         ssh {name}
                     </dd>
                 </div>
                 <div>
-                    <dt className="text-xs text-soft">Make an app there</dt>
+                    <dt className="text-xs text-muted-foreground">
+                        Make an app there
+                    </dt>
                     <dd className="mt-1 font-mono text-sm font-medium">
                         larakube new my-app
                     </dd>
@@ -566,13 +572,15 @@ function CreatedCard({ run }: { run: Run }) {
 
     return (
         <Card className="mb-4 p-5.5">
-            <h2 className="text-[11px] font-medium tracking-[0.06em] text-ok uppercase">
+            <h2 className="text-sm font-medium text-success">
                 Your server is ready
             </h2>
             <dl className="mt-3 flex flex-wrap gap-10">
                 {facts.map(([term, value, kind]) => (
                     <div key={term}>
-                        <dt className="text-xs text-soft">{term}</dt>
+                        <dt className="text-xs text-muted-foreground">
+                            {term}
+                        </dt>
                         <dd className="mt-1 font-mono text-sm font-medium">
                             {kind ? (
                                 <Redactable value={value} kind={kind} />
@@ -583,7 +591,7 @@ function CreatedCard({ run }: { run: Run }) {
                     </div>
                 ))}
             </dl>
-            <p className="mt-4 text-[13px] text-soft">
+            <p className="mt-4 text-sm text-muted-foreground">
                 Connecting a domain and automatic SSL certificates need a
                 Cloudflare token, so they were skipped. Set them up now, or
                 later from the server page.
@@ -698,22 +706,22 @@ function ClusterGrantCard({ run }: { run: Run }) {
     };
 
     return (
-        <Card className="mb-4 divide-y divide-line p-5">
+        <Card className="mb-4 divide-y divide-border p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
                 <div className="flex items-center gap-3">
-                    <div className="flex size-9 items-center justify-center rounded-xl bg-ok/10 text-ok">
+                    <div className="flex size-9 items-center justify-center rounded-xl bg-success/10 text-success">
                         <ShieldCheck className="size-5" />
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h3 className="text-sm font-semibold text-ink">
+                            <h3 className="text-sm font-semibold text-foreground">
                                 Access Granted to {teammate}
                             </h3>
-                            <span className="rounded bg-paper px-2 py-0.5 font-mono text-xs font-semibold text-ink ring-1 ring-line">
+                            <span className="rounded bg-muted/50 px-2 py-0.5 font-mono text-xs font-semibold text-foreground ring-1 ring-border">
                                 {role}
                             </span>
                         </div>
-                        <p className="mt-0.5 text-xs text-soft">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             {scope}
                             {server ? ` · ${server}` : ''}
                         </p>
@@ -730,26 +738,26 @@ function ClusterGrantCard({ run }: { run: Run }) {
                 )}
             </div>
 
-            <div className="py-3 text-xs leading-relaxed text-soft">
+            <div className="py-3 text-xs leading-relaxed text-muted-foreground">
                 Kubernetes RBAC permissions have been applied to the cluster.
                 Deliver the standalone kubeconfig file securely to{' '}
-                <strong className="text-ink">{teammate}</strong> so they can
-                import it via{' '}
-                <code className="rounded bg-paper px-1 py-0.5 font-mono text-[11px] text-ink">
+                <strong className="text-foreground">{teammate}</strong> so they
+                can import it via{' '}
+                <code className="rounded bg-muted/50 px-1 py-0.5 font-mono text-xs text-foreground">
                     larakube context:import
                 </code>
                 .
             </div>
 
             <div className="grid gap-3 pt-3 sm:grid-cols-2">
-                <div className="rounded-xl bg-paper/60 p-3.5 ring-1 ring-line">
+                <div className="rounded-xl bg-muted/60 p-3.5 ring-1 ring-border">
                     <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5 text-xs font-medium text-ink">
-                            <KeyRound className="size-3.5 text-brand" />
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                            <KeyRound className="size-3.5 text-primary" />
                             <span>Kubeconfig Credential</span>
                         </div>
                     </div>
-                    <p className="mt-1 font-mono text-[11px] break-all text-soft">
+                    <p className="mt-1 font-mono text-xs break-all text-muted-foreground">
                         {kubeconfigPath || 'Saved in Downloads'}
                     </p>
                     <div className="mt-3 flex items-center gap-2">
@@ -769,7 +777,7 @@ function ClusterGrantCard({ run }: { run: Run }) {
                             className={buttonClass('secondary', 'sm')}
                         >
                             {copiedKube ? (
-                                <Check className="size-3.5 text-ok" />
+                                <Check className="size-3.5 text-success" />
                             ) : (
                                 <Copy className="size-3.5" />
                             )}
@@ -778,14 +786,14 @@ function ClusterGrantCard({ run }: { run: Run }) {
                     </div>
                 </div>
 
-                <div className="rounded-xl bg-paper/60 p-3.5 ring-1 ring-line">
+                <div className="rounded-xl bg-muted/60 p-3.5 ring-1 ring-border">
                     <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5 text-xs font-medium text-ink">
-                            <FileCode className="size-3.5 text-soft" />
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                            <FileCode className="size-3.5 text-muted-foreground" />
                             <span>Applied RBAC Manifest</span>
                         </div>
                     </div>
-                    <p className="mt-1 font-mono text-[11px] break-all text-soft">
+                    <p className="mt-1 font-mono text-xs break-all text-muted-foreground">
                         {rbacPath || 'Applied directly to cluster'}
                     </p>
                     <div className="mt-3 flex items-center gap-2">
@@ -805,7 +813,7 @@ function ClusterGrantCard({ run }: { run: Run }) {
                             className={buttonClass('secondary', 'sm')}
                         >
                             {copiedRbac ? (
-                                <Check className="size-3.5 text-ok" />
+                                <Check className="size-3.5 text-success" />
                             ) : (
                                 <Copy className="size-3.5" />
                             )}
@@ -839,20 +847,20 @@ function AppReadyCard({ run }: { run: Run }) {
     };
 
     return (
-        <Card className="mb-4 divide-y divide-line p-5">
+        <Card className="mb-4 divide-y divide-border p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
                 <div className="flex items-center gap-3">
-                    <div className="flex size-9 items-center justify-center rounded-xl bg-ok/10 text-ok">
+                    <div className="flex size-9 items-center justify-center rounded-xl bg-success/10 text-success">
                         <Check className="size-5" />
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h3 className="text-sm font-semibold text-ink">
+                            <h3 className="text-sm font-semibold text-foreground">
                                 {appName} is Live & Ready
                             </h3>
                             <StatusPill tone="ok">Deployed</StatusPill>
                         </div>
-                        <p className="mt-0.5 text-xs text-soft">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             Successfully deployed on {serverName ?? 'cluster'}{' '}
                             with active SSL & ingress routing.
                         </p>
@@ -874,11 +882,11 @@ function AppReadyCard({ run }: { run: Run }) {
             <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
                 {url && (
                     <div>
-                        <span className="block text-[11px] font-medium tracking-wider text-soft uppercase">
+                        <span className="block text-xs font-medium text-muted-foreground">
                             Live URL
                         </span>
                         <div className="mt-1 flex items-center gap-2">
-                            <span className="font-mono text-xs font-semibold text-ink select-all">
+                            <span className="font-mono text-xs font-semibold text-foreground select-all">
                                 {url}
                             </span>
                             <CopyButton value={url} />
@@ -888,11 +896,11 @@ function AppReadyCard({ run }: { run: Run }) {
 
                 {adminEmail && (
                     <div>
-                        <span className="block text-[11px] font-medium tracking-wider text-soft uppercase">
+                        <span className="block text-xs font-medium text-muted-foreground">
                             Administrator Email
                         </span>
                         <div className="mt-1 flex items-center gap-2">
-                            <span className="font-mono text-xs text-ink select-all">
+                            <span className="font-mono text-xs text-foreground select-all">
                                 {adminEmail}
                             </span>
                             <CopyButton value={adminEmail} />
@@ -902,10 +910,10 @@ function AppReadyCard({ run }: { run: Run }) {
 
                 {database && (
                     <div>
-                        <span className="block text-[11px] font-medium tracking-wider text-soft uppercase">
+                        <span className="block text-xs font-medium text-muted-foreground">
                             Database Engine
                         </span>
-                        <p className="mt-1 text-xs font-medium text-ink capitalize">
+                        <p className="mt-1 text-xs font-medium text-foreground capitalize">
                             {database}
                         </p>
                     </div>
@@ -913,10 +921,10 @@ function AppReadyCard({ run }: { run: Run }) {
 
                 {serverName && (
                     <div>
-                        <span className="block text-[11px] font-medium tracking-wider text-soft uppercase">
+                        <span className="block text-xs font-medium text-muted-foreground">
                             Target Server
                         </span>
-                        <p className="mt-1 text-xs font-medium text-ink">
+                        <p className="mt-1 text-xs font-medium text-foreground">
                             {serverName}
                         </p>
                     </div>
@@ -953,23 +961,25 @@ function ToolReboundCard({ run }: { run: Run }) {
     };
 
     return (
-        <Card className="mb-4 divide-y divide-line p-5">
+        <Card className="mb-4 divide-y divide-border p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
                 <div className="flex items-center gap-3">
-                    <div className="flex size-9 items-center justify-center rounded-xl bg-ok/10 text-ok">
+                    <div className="flex size-9 items-center justify-center rounded-xl bg-success/10 text-success">
                         <Check className="size-5" />
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h3 className="text-sm font-semibold text-ink">
+                            <h3 className="text-sm font-semibold text-foreground">
                                 {appName} Rebound Successfully
                             </h3>
                             <StatusPill tone="ok">Rebound</StatusPill>
                         </div>
-                        <p className="mt-0.5 text-xs text-soft">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                             Routing and ingress updated to{' '}
                             {newHost ? (
-                                <strong className="text-ink">{newHost}</strong>
+                                <strong className="text-foreground">
+                                    {newHost}
+                                </strong>
                             ) : (
                                 'new domain'
                             )}
@@ -1024,11 +1034,11 @@ function ToolReboundCard({ run }: { run: Run }) {
             <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
                 {url && (
                     <div>
-                        <span className="block text-[11px] font-medium tracking-wider text-soft uppercase">
+                        <span className="block text-xs font-medium text-muted-foreground">
                             Active Live URL
                         </span>
                         <div className="mt-1 flex items-center gap-2">
-                            <span className="font-mono text-xs font-semibold text-ink select-all">
+                            <span className="font-mono text-xs font-semibold text-foreground select-all">
                                 {url}
                             </span>
                             <CopyButton value={url} />
@@ -1038,11 +1048,11 @@ function ToolReboundCard({ run }: { run: Run }) {
 
                 {currentHost && (
                     <div>
-                        <span className="block text-[11px] font-medium tracking-wider text-soft uppercase">
+                        <span className="block text-xs font-medium text-muted-foreground">
                             Previous Domain
                         </span>
                         <div className="mt-1 flex items-center gap-2">
-                            <span className="font-mono text-xs text-soft line-through select-all">
+                            <span className="font-mono text-xs text-muted-foreground line-through select-all">
                                 {currentHost}
                             </span>
                         </div>
@@ -1051,20 +1061,20 @@ function ToolReboundCard({ run }: { run: Run }) {
 
                 {serverName && (
                     <div>
-                        <span className="block text-[11px] font-medium tracking-wider text-soft uppercase">
+                        <span className="block text-xs font-medium text-muted-foreground">
                             Target Server
                         </span>
-                        <p className="mt-1 text-xs font-medium text-ink">
+                        <p className="mt-1 text-xs font-medium text-foreground">
                             {serverName}
                         </p>
                     </div>
                 )}
 
                 <div>
-                    <span className="block text-[11px] font-medium tracking-wider text-soft uppercase">
+                    <span className="block text-xs font-medium text-muted-foreground">
                         SSO Wiring
                     </span>
-                    <p className="mt-1 text-xs font-medium text-ink">
+                    <p className="mt-1 text-xs font-medium text-foreground">
                         {wireSso ? 'Configured & Synced' : 'Unchanged'}
                     </p>
                 </div>
