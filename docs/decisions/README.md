@@ -39,3 +39,5 @@ One decision per file, `NNNN-kebab-title.md`, with **Status / Context / Decision
 | [0025](0025-no-native-browser-dialogs.md)                                    | No native browser dialogs (`window.confirm`, `alert`, or `prompt`); use `<ConfirmModal>`                | Accepted |
 | [0026](0026-published-electron-project-upgrades.md)                          | The published Electron project is upgraded by three-way merge, against a written list of our changes    | Accepted |
 | [0027](0027-desktop-follows-cloud-design-system.md)                          | LaraKube Desktop follows LaraKube Cloud's design system (shadcn neutral, colour only for status)        | Accepted |
+
+Cross-cutting decisions recorded in the LaraKube CLI repo also apply to Desktop, e.g. [CLI ADR 0046: versioning across LaraKube software](../../../cli/docs/decisions/0046-versioning-across-larakube-software.md).
