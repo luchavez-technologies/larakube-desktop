@@ -590,7 +590,7 @@ export default function EnvironmentSecretsCard({
                     {isOpenBaoActive && (
                         <span
                             className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-primary"
-                            title="OpenBao Vault is active on this cluster. Secrets are synced directly to app-secrets."
+                            title="OpenBao Vault is active on this cluster. Secrets are synced directly to laravel-secrets."
                         >
                             <Shield className="size-3" />
                             <span>OpenBao Vault</span>
@@ -646,7 +646,7 @@ export default function EnvironmentSecretsCard({
                             {isStaticCloud
                                 ? `${ciPlatformLabel} (${buildSecretName})`
                                 : data?.namespace
-                                  ? `${data.namespace} (app-secrets / app-config)`
+                                  ? `${data.namespace} (laravel-secrets / laravel-config)`
                                   : 'Cluster Secret / ConfigMap'}
                         </span>
                         {isStaticCloud && onOpenPipelineSettings && (
@@ -823,7 +823,7 @@ export default function EnvironmentSecretsCard({
                                     </strong>
                                     ). Secret keys are synced to{' '}
                                     <code className="font-mono text-foreground">
-                                        app-secrets
+                                        laravel-secrets
                                     </code>
                                     .
                                 </>
@@ -964,8 +964,8 @@ export default function EnvironmentSecretsCard({
                     showStatusColumn
                     isLocalEnv={isLocalEnv}
                     isStaticSite={isStaticSpa}
-                    secretTargetLabel="app-secrets"
-                    configTargetLabel="app-config"
+                    secretTargetLabel="laravel-secrets"
+                    configTargetLabel="laravel-config"
                     onMarkKey={editable && markUrl ? handleMarkKey : undefined}
                     markingKey={markingKey}
                     onClassifyKey={
@@ -997,7 +997,7 @@ export default function EnvironmentSecretsCard({
                             <span>
                                 Secrets synced directly to{' '}
                                 <code className="font-mono text-foreground">
-                                    app-secrets
+                                    laravel-secrets
                                 </code>{' '}
                                 or OpenBao. No sensitive credentials reach CI.
                             </span>
@@ -1070,7 +1070,7 @@ export default function EnvironmentSecretsCard({
                                             disk and pushes secret keys to the
                                             cluster (
                                             <code className="font-mono">
-                                                app-secrets
+                                                laravel-secrets
                                             </code>{' '}
                                             / OpenBao). Running pods are not
                                             restarted.
@@ -1160,7 +1160,7 @@ export default function EnvironmentSecretsCard({
                                     Pushes secret keys from {envFilename} on
                                     disk into the cluster&apos;s{' '}
                                     <code className="font-mono">
-                                        app-secrets
+                                        laravel-secrets
                                     </code>{' '}
                                     Secret (and OpenBao when active).
                                 </InfoTooltip>
@@ -1187,7 +1187,7 @@ export default function EnvironmentSecretsCard({
                                     Pulls secret keys from the cluster (OpenBao
                                     or{' '}
                                     <code className="font-mono">
-                                        app-secrets
+                                        laravel-secrets
                                     </code>
                                     ) into your local {envFilename} file.
                                 </InfoTooltip>

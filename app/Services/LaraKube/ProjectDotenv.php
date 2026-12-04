@@ -172,7 +172,7 @@ class ProjectDotenv
 
     /**
      * Update environment variables on local disk (.env or .env.{environment}),
-     * push to the cluster (OpenBao / app-secrets) or CI ({ENV}_BUILD_ENV for
+     * push to the cluster (OpenBao / laravel-secrets) or CI ({ENV}_BUILD_ENV for
      * static sites), and optionally trigger rolling restart.
      *
      * @param  array<string, string|null>  $variables  Map of key => value (or null to remove)
@@ -243,7 +243,7 @@ class ProjectDotenv
         if ($cli !== null) {
             try {
                 $cmd = [$cli, 'dotenv:push', $environment, '--json', '--no-interaction'];
-                $result = $this->locator->run($cmd, 60, cwd: $projectPath);
+                $result = $this->locator->run($cmd, 300, cwd: $projectPath);
                 $lines = preg_split('/\R/', trim($result->output())) ?: [];
                 $decoded = json_decode((string) end($lines), true);
 
