@@ -35,6 +35,7 @@ import {
     mark as markRoute,
     pull as pullRoute,
     push as pushRoute,
+    redeploy as redeployRoute,
     status as statusRoute,
     update as updateRoute,
 } from '@/routes/projects/dotenv';
@@ -143,6 +144,7 @@ export default function EnvironmentSecretsCard({
         push?: string;
         pull?: string;
         update?: string;
+        redeploy?: string;
         classify?: string;
         mark?: string;
     };
@@ -192,6 +194,11 @@ export default function EnvironmentSecretsCard({
     const updateUrl =
         customEndpoints?.update ??
         (project.id ? updateRoute({ project: project.id }).url : '');
+    const redeployUrl =
+        customEndpoints?.redeploy ??
+        (project.id && !customEndpoints
+            ? redeployRoute({ project: project.id }).url
+            : '');
     const classifyUrl = customEndpoints
         ? (customEndpoints.classify ?? '')
         : project.id
@@ -449,7 +456,17 @@ export default function EnvironmentSecretsCard({
             });
 
             const result = await response.json();
-            if (result.success) {
+            if (result.success && result.started) {
+                // Pushing and restarting run in the background; their progress shows in the run panel.
+                setMessage({
+                    text: result.message,
+                    type: 'ok',
+                    progress: true,
+                });
+                setStagedChanges({});
+                setDraftRows([createDraftRow()]);
+                router.reload({ only: ['runs', 'latestRun'] });
+            } else if (result.success) {
                 setMessage({
                     text: result.message,
                     type: result.warning ? 'warn' : 'ok',
@@ -479,6 +496,28 @@ export default function EnvironmentSecretsCard({
         } finally {
             setSaving(false);
         }
+    }
+
+    function executeRedeploy() {
+        if (!redeployUrl) return;
+        setSaving(true);
+        router.post(
+            redeployUrl,
+            { environment: activeEnv },
+            {
+                preserveScroll: true,
+                preserveState: true,
+                only: ['runs', 'latestRun'],
+                onSuccess: () => {
+                    setMessage({
+                        text: `Restarting the app's pods in ${activeEnv}…`,
+                        type: 'ok',
+                        progress: true,
+                    });
+                },
+                onFinish: () => setSaving(false),
+            },
+        );
     }
 
     function handlePush() {
@@ -1192,27 +1231,30 @@ export default function EnvironmentSecretsCard({
                                     ) into your local {envFilename} file.
                                 </InfoTooltip>
 
-                                {activeEnv !== 'local' && editable && (
-                                    <InfoTooltip
-                                        interactive
-                                        align="right"
-                                        trigger={
-                                            <Button
-                                                variant="secondary"
-                                                size="sm"
-                                                disabled={saving}
-                                                onClick={() => handleSave(true)}
-                                            >
-                                                <RotateCw className="size-3.5 text-foreground" />
-                                                <span>Redeploy Pods</span>
-                                            </Button>
-                                        }
-                                    >
-                                        Triggers a zero-downtime rolling restart
-                                        across all application pods so updated
-                                        variables take effect.
-                                    </InfoTooltip>
-                                )}
+                                {activeEnv !== 'local' &&
+                                    editable &&
+                                    redeployUrl && (
+                                        <InfoTooltip
+                                            interactive
+                                            align="right"
+                                            trigger={
+                                                <Button
+                                                    variant="secondary"
+                                                    size="sm"
+                                                    disabled={saving}
+                                                    onClick={executeRedeploy}
+                                                >
+                                                    <RotateCw className="size-3.5 text-foreground" />
+                                                    <span>Redeploy Pods</span>
+                                                </Button>
+                                            }
+                                        >
+                                            Restarts the app's pods one at a
+                                            time, so values already pushed to
+                                            the cluster take effect. Databases
+                                            and caches are left alone.
+                                        </InfoTooltip>
+                                    )}
                             </>
                         )}
                     </div>

@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Inertia\Testing\AssertableInertia;
+use Native\Desktop\Events\ChildProcess\ProcessExited;
 use Native\Desktop\Facades\ChildProcess;
 
 /**
@@ -2180,59 +2181,6 @@ test('saving backing services passes external services, and clears them when non
     File::deleteDirectory($sandbox['home']);
 });
 
-test('save and redeploy restarts the deployments on the environment\'s own cluster, and only reports it when the restart worked', function () {
-    $sandbox = projectsSandbox();
-    projectsStacks();
-    projectsFrameworks();
-
-    File::put("{$sandbox['app']}/.larakube.json", json_encode([
-        'name' => 'shop',
-        'framework' => 'laravel',
-        'environments' => ['staging' => []],
-    ]));
-    File::put("{$sandbox['app']}/.env.staging", "APP_NAME=Shop\n");
-
-    $project = Project::create(['path' => $sandbox['app']]);
-
-    $fakes = fn (bool $restartWorks): array => [
-        '*cloud:stacks*' => Process::result(output: json_encode(['success' => true, 'stacks' => []])),
-        '*new:frameworks*' => Process::result(output: json_encode(['success' => true, 'categories' => [], 'frameworks' => []])),
-        '*dotenv:push*' => Process::result(output: json_encode(['success' => true])),
-        '*dotenv*--json*' => Process::result(output: json_encode([
-            'success' => true,
-            'environment' => 'staging',
-            'namespace' => 'shop-staging',
-            'context' => 'larakube-203.0.113.21',
-            'items' => [],
-            'summary' => ['drift' => 0, 'onlyLocal' => 0, 'onlyCluster' => 0, 'hidden' => 0, 'inSync' => 0, 'rotated' => 0, 'canReadSecrets' => true],
-        ])),
-        // Arguments are matched shell-quoted ('rollout' 'restart'), so the pattern can't span them.
-        '*rollout*restart*' => $restartWorks
-            ? Process::result(output: 'deployment.apps/web restarted')
-            : Process::result(errorOutput: 'No resources found', exitCode: 1),
-    ];
-
-    Process::fake($fakes(true));
-    $this->postJson(route('projects.dotenv.update', $project), [
-        'environment' => 'staging',
-        'variables' => ['DB_CONNECTION' => 'pgsql'],
-        'redeploy' => true,
-    ])->assertOk()->assertJsonPath('rolled', true);
-
-    Process::assertRan(fn ($process) => str_contains(implode(' ', (array) $process->command), 'rollout restart')
-        && str_contains(implode(' ', (array) $process->command), '--context larakube-203.0.113.21')
-        && str_contains(implode(' ', (array) $process->command), '-n shop-staging'));
-
-    Process::fake($fakes(false));
-    $this->postJson(route('projects.dotenv.update', $project), [
-        'environment' => 'staging',
-        'variables' => ['DB_CONNECTION' => 'pgsql'],
-        'redeploy' => true,
-    ])->assertOk()->assertJsonPath('rolled', false);
-
-    File::deleteDirectory($sandbox['home']);
-});
-
 test('up refuses a cloud environment, which it would otherwise build on this computer', function () {
     $sandbox = projectsSandbox();
     $project = Project::create(['path' => $sandbox['app']]);
@@ -2242,6 +2190,80 @@ test('up refuses a cloud environment, which it would otherwise build on this com
     $this->post(route('projects.groups.up', 'shop'), ['environment' => 'production'])->assertSessionHasErrors('environment');
 
     expect(Run::count())->toBe(0);
+
+    File::deleteDirectory($sandbox['home']);
+});
+
+test('Redeploy Pods starts a restart run for the environment, with progress, instead of a blocking request', function () {
+    $sandbox = projectsSandbox();
+    ChildProcess::fake();
+
+    File::put("{$sandbox['app']}/.larakube.json", json_encode([
+        'name' => 'shop',
+        'framework' => 'laravel',
+        'environments' => ['production' => []],
+    ]));
+    $project = Project::create(['path' => $sandbox['app']]);
+
+    $this->post(route('projects.dotenv.redeploy', $project), ['environment' => 'production'])->assertRedirect();
+
+    $run = Run::latest('id')->first();
+    expect($run->kind)->toBe(RunKind::RestartProject)
+        ->and($run->environment)->toBe('production')
+        ->and($run->command)->toContain('restart', 'production');
+
+    File::deleteDirectory($sandbox['home']);
+});
+
+test('Save & Redeploy writes the file, pushes as a run, and restarts once the push succeeds', function () {
+    $sandbox = projectsSandbox();
+    $fake = ChildProcess::fake();
+
+    File::put("{$sandbox['app']}/.larakube.json", json_encode([
+        'name' => 'shop',
+        'framework' => 'laravel',
+        'environments' => ['production' => []],
+    ]));
+    File::put("{$sandbox['app']}/.env.production", "APP_NAME=Shop\nOLD_KEY=gone\n");
+    $project = Project::create(['path' => $sandbox['app']]);
+
+    $this->postJson(route('projects.dotenv.update', $project), [
+        'environment' => 'production',
+        'variables' => ['APP_NAME' => 'Shop 2', 'OLD_KEY' => null],
+        'redeploy' => true,
+    ])->assertOk()
+        ->assertJsonPath('success', true)
+        ->assertJsonPath('started', true);
+
+    expect(File::get("{$sandbox['app']}/.env.production"))->toContain('APP_NAME=')->not->toContain('OLD_KEY=');
+
+    $push = Run::latest('id')->first();
+    expect($push->kind)->toBe(RunKind::DotenvPush)
+        ->and($push->meta['restart_after'])->toBe('1');
+
+    event(new ProcessExited($push->alias(), 0));
+
+    $restart = Run::latest('id')->first();
+    expect($restart->kind)->toBe(RunKind::RestartProject)
+        ->and($restart->project_id)->toBe($project->id)
+        ->and($restart->command)->toContain('restart', 'production');
+
+    File::deleteDirectory($sandbox['home']);
+});
+
+test('a failed push never restarts the pods', function () {
+    $sandbox = projectsSandbox();
+    ChildProcess::fake();
+
+    File::put("{$sandbox['app']}/.larakube.json", json_encode(['name' => 'shop', 'framework' => 'laravel', 'environments' => ['production' => []]]));
+    $project = Project::create(['path' => $sandbox['app']]);
+
+    $this->postJson(route('projects.dotenv.update', $project), ['environment' => 'production', 'variables' => ['A' => 'b'], 'redeploy' => true])->assertOk();
+    $push = Run::latest('id')->first();
+
+    event(new ProcessExited($push->alias(), 1));
+
+    expect(Run::latest('id')->first()->is($push))->toBeTrue();
 
     File::deleteDirectory($sandbox['home']);
 });

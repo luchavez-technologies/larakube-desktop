@@ -42,6 +42,20 @@ class ProjectDotenvController extends Controller
         $variables = (array) $request->input('variables', []);
         $redeploy = $request->boolean('redeploy');
 
+        // Pushing and restarting can take minutes, so Save & Redeploy runs both as runs with live
+        // progress; the restart starts once the push has succeeded (RecordRunOutput).
+        if ($redeploy && $environment !== 'local' && ! $this->isStatic($project)) {
+            $filename = $this->dotenv->write($project->path, $environment, $variables);
+            $this->dotenv->forgetRemoteCiCache($project->path, $environment);
+            $this->start($project, RunKind::DotenvPush, "Push secret keys to {$environment}", ['dotenv:push', $environment], $environment, ['restart_after' => '1']);
+
+            return response()->json([
+                'success' => true,
+                'started' => true,
+                'message' => "Saved to {$filename}. Pushing to {$environment}, then restarting the app's pods…",
+            ]);
+        }
+
         $result = $this->dotenv->update($project->path, $environment, $variables, $redeploy);
         $inspection = $this->inspector->inspect($project->path);
         $result['pushMeta'] = $this->dotenv->pushMetadata($project, $environment, $inspection);
@@ -101,9 +115,7 @@ class ProjectDotenvController extends Controller
     public function push(Request $request, Project $project): RedirectResponse
     {
         $environment = (string) $request->input('environment', 'production');
-        $framework = strtolower((string) ($this->inspector->inspect($project->path)['framework'] ?? ''));
-        $isStatic = in_array($framework, ['astro', 'vite', 'vue', 'react', 'svelte', 'solid', 'docusaurus'], true);
-        $label = $isStatic && $environment !== 'local'
+        $label = $this->isStatic($project) && $environment !== 'local'
             ? "Push build environment to CI ({$environment})"
             : "Push secret keys to {$environment}";
 
@@ -120,10 +132,37 @@ class ProjectDotenvController extends Controller
         return $this->run($project, RunKind::DotenvPull, $label, ['dotenv:pull', $environment], $environment);
     }
 
+    /** A rolling restart of the environment's app pods, so they pick up its current settings. */
+    public function redeploy(Request $request, Project $project): RedirectResponse
+    {
+        $environment = (string) $request->input('environment', 'production');
+
+        return $this->run($project, RunKind::RestartProject, "Restart app pods ({$environment})", ['restart', $environment], $environment);
+    }
+
+    /** Static sites build their environment into CI; there are no app pods to restart. */
+    private function isStatic(Project $project): bool
+    {
+        $framework = strtolower((string) ($this->inspector->inspect($project->path)['framework'] ?? ''));
+
+        return in_array($framework, ['astro', 'vite', 'vue', 'react', 'svelte', 'solid', 'docusaurus'], true);
+    }
+
     /**
      * @param  list<string>  $arguments
      */
     private function run(Project $project, RunKind $kind, string $label, array $arguments, string $environment): RedirectResponse
+    {
+        $this->start($project, $kind, $label, $arguments, $environment);
+
+        return back();
+    }
+
+    /**
+     * @param  list<string>  $arguments
+     * @param  array<string, string>  $meta
+     */
+    private function start(Project $project, RunKind $kind, string $label, array $arguments, string $environment, array $meta = []): void
     {
         abort_unless($project->existsOnHost(), 404);
 
@@ -137,6 +176,7 @@ class ProjectDotenvController extends Controller
             meta: [
                 'project' => (string) $project->id,
                 'environment' => $environment,
+                ...$meta,
             ],
             cwd: $project->path,
             targetType: 'project',
@@ -145,7 +185,5 @@ class ProjectDotenvController extends Controller
             projectName: $projectName,
             environment: $environment,
         );
-
-        return back();
     }
 }

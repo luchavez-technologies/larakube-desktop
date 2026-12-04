@@ -217,6 +217,7 @@ Route::get('/projects/{project}/dotenv/status', [ProjectDotenvController::class,
 Route::post('/projects/{project}/dotenv/update', [ProjectDotenvController::class, 'update'])->name('projects.dotenv.update');
 Route::post('/projects/{project}/dotenv/push', [ProjectDotenvController::class, 'push'])->name('projects.dotenv.push');
 Route::post('/projects/{project}/dotenv/pull', [ProjectDotenvController::class, 'pull'])->name('projects.dotenv.pull');
+Route::post('/projects/{project}/dotenv/redeploy', [ProjectDotenvController::class, 'redeploy'])->name('projects.dotenv.redeploy');
 Route::get('/projects/{project}/dotenv/classify', [ProjectDotenvController::class, 'classify'])->name('projects.dotenv.classify');
 Route::post('/projects/{project}/dotenv/mark', [ProjectDotenvController::class, 'mark'])->name('projects.dotenv.mark');
 

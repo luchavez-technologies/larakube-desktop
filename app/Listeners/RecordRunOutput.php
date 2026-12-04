@@ -145,6 +145,11 @@ class RecordRunOutput
             SyncLocalWorkloadsJob::dispatch();
         }
 
+        // Save & Redeploy: the restart follows the push, so the pods start on the values just pushed.
+        if ($run->kind === RunKind::DotenvPush && ($run->meta['restart_after'] ?? '0') === '1' && $status === RunStatus::Succeeded) {
+            $this->restartProjectAfterPush($run);
+        }
+
         $context = $run->meta['context'] ?? null;
         $server = $context !== null ? Server::firstWhere('context', $context) : null;
 
@@ -277,6 +282,30 @@ class RecordRunOutput
             }
             SyncServersJob::dispatch();
         }
+    }
+
+    private function restartProjectAfterPush(Run $run): void
+    {
+        $project = $run->project_id !== null ? Project::find($run->project_id) : null;
+        $environment = (string) ($run->environment ?? $run->meta['environment'] ?? '');
+
+        if ($project === null || $environment === '') {
+            return;
+        }
+
+        app(CliRunner::class)->start(
+            label: "Restart app pods ({$environment})",
+            arguments: ['restart', $environment],
+            kind: RunKind::RestartProject,
+            subject: $run->subject,
+            meta: ['project' => (string) $project->id, 'environment' => $environment],
+            cwd: $project->path,
+            targetType: 'project',
+            targetName: $run->target_name,
+            projectId: $project->id,
+            projectName: $run->project_name,
+            environment: $environment,
+        );
     }
 
     private function recordActivity(Run $run, Server $server): void

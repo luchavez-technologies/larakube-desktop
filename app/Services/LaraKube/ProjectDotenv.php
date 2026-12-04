@@ -171,14 +171,12 @@ class ProjectDotenv
     }
 
     /**
-     * Update environment variables on local disk (.env or .env.{environment}),
-     * push to the cluster (OpenBao / laravel-secrets) or CI ({ENV}_BUILD_ENV for
-     * static sites), and optionally trigger rolling restart.
+     * Apply staged changes to the environment's file on disk (.env or .env.{environment}) without
+     * pushing them anywhere. Returns the file's name.
      *
      * @param  array<string, string|null>  $variables  Map of key => value (or null to remove)
-     * @return array{success: bool, warning?: bool, message: string, status: array<string, mixed>|null, rolled: bool}
      */
-    public function update(string $projectPath, string $environment, array $variables, bool $redeploy = false): array
+    public function write(string $projectPath, string $environment, array $variables): string
     {
         $filename = $environment === 'local' ? '.env' : ".env.{$environment}";
         $filePath = rtrim($projectPath, '/').'/'.$filename;
@@ -235,6 +233,21 @@ class ProjectDotenv
             $content .= "\n";
         }
         file_put_contents($hostPath, $content);
+
+        return $filename;
+    }
+
+    /**
+     * Update environment variables on local disk (.env or .env.{environment}),
+     * push to the cluster (OpenBao / laravel-secrets) or CI ({ENV}_BUILD_ENV for
+     * static sites), and optionally trigger rolling restart.
+     *
+     * @param  array<string, string|null>  $variables  Map of key => value (or null to remove)
+     * @return array{success: bool, warning?: bool, message: string, status: array<string, mixed>|null, rolled: bool}
+     */
+    public function update(string $projectPath, string $environment, array $variables, bool $redeploy = false): array
+    {
+        $filename = $this->write($projectPath, $environment, $variables);
 
         // Push to cluster or CI (for static sites / hybrid apps)
         $pushData = null;

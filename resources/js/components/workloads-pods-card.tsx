@@ -90,6 +90,7 @@ export default function WorkloadsPodsCard({
                 'stop-project',
                 'heal-project',
                 'reload-project',
+                'restart-project',
             ].includes(run.kind ?? '') &&
             ['succeeded', 'running'].includes(run.status) &&
             (run.environment === activeEnv ||

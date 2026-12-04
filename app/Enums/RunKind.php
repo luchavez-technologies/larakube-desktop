@@ -75,6 +75,7 @@ enum RunKind: string
     case UpProject = 'up-project';
     case HealProject = 'heal-project';
     case ReloadProject = 'reload-project';
+    case RestartProject = 'restart-project';
     case DownProject = 'down-project';
     case StartProject = 'start-project';
     case StopProject = 'stop-project';
