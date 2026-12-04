@@ -27,6 +27,8 @@ enum RunKind: string
     case RestartServer = 'restart-server';
     /** A server LaraKube already manages, re-run through k3s provisioning without destroying it. */
     case RepairServer = 'repair-server';
+    /** A server Desktop just set up, attached to LaraKube Cloud with a one-time code from a larakube:// link (cloud:attach). */
+    case AttachServerToCloud = 'attach-server-to-cloud';
     /** A server's VM resized (CPU/RAM/disk) live via OpenTofu. */
     case ResizeServer = 'resize-server';
     /** Migrating a stack's local OpenTofu state file to remote Cloudflare R2 storage. */

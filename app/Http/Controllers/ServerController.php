@@ -29,6 +29,7 @@ use App\Services\LaraKube\StackCatalog;
 use App\Services\LaraKube\ToolCatalog;
 use App\Services\SshKeyInspector;
 use App\Services\TerminalLauncher;
+use App\Support\CloudAttachLink;
 use Carbon\CarbonInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -156,6 +157,14 @@ class ServerController extends Controller
         return array_values(array_filter($stacks, fn (array $stack): bool => ! in_array($stack['name'], $hidden, true)));
     }
 
+    /** @return array{name: string, cloud: string}|null */
+    private function cloudAttachFor(string $name): ?array
+    {
+        $link = $name !== '' ? CloudAttachLink::pending($name) : null;
+
+        return $link === null ? null : ['name' => $link['name'], 'cloud' => (string) parse_url($link['cloud'], PHP_URL_HOST)];
+    }
+
     public function create(Request $request, ReadinessCheck $readiness, GlobalSettings $settings, SshKeyInspector $inspector): Response
     {
         $project = $request->integer('project') > 0 ? Project::find($request->integer('project')) : null;
@@ -165,6 +174,7 @@ class ServerController extends Controller
             'project' => $project ? ['id' => $project->id, 'name' => basename($project->path)] : null,
             'defaultProvider' => $settings->get()['defaultCloudProvider'],
             'detectedKeys' => $inspector->detectCommonKeys(),
+            'cloudAttach' => $this->cloudAttachFor($request->string('cloud_attach')->toString()),
         ]);
     }
 
@@ -232,6 +242,20 @@ class ServerController extends Controller
 
             $sshPortArg = ($sshPort > 0 && $sshPort !== 22) ? ["--ssh-port={$sshPort}"] : [];
 
+            // Sent by LaraKube Cloud: once set up, AttachServerToCloud attaches it with the held code.
+            $attach = $stackName !== '' && $request->string('cloud_attach')->toString() === $stackName
+                && CloudAttachLink::pending($stackName) !== null;
+            if ($attach) {
+                CloudAttachLink::holdPassphrase($stackName, $sshPassphrase);
+            }
+            $attachMeta = $attach ? [
+                'cloudAttach' => $stackName,
+                'sshHost' => $ip,
+                'sshUser' => $sshUser,
+                'sshKey' => $sshKey,
+                'sshPort' => (string) $sshPort,
+            ] : [];
+
             $run = $runner->start(
                 label: "Provision existing server {$stackName} ({$ip})",
                 arguments: [
@@ -241,6 +265,7 @@ class ServerController extends Controller
                     "--ssh-key={$sshKey}",
                     ...$sshPortArg,
                     "--stack-name={$stackName}",
+                    ...($attach ? ["--context={$stackName}"] : []),
                     '--json',
                     ...$dnsArgs,
                     ...($project !== null ? [ProjectController::ENVIRONMENT] : []),
@@ -248,7 +273,7 @@ class ServerController extends Controller
                 secretEnvironment: $secretEnv,
                 kind: RunKind::CreateServer,
                 subject: $stackName,
-                meta: ['targetKind' => 'vps', 'provider' => 'custom', ...($project !== null ? ['project' => (string) $project->id] : [])],
+                meta: ['targetKind' => 'vps', 'provider' => 'custom', ...($project !== null ? ['project' => (string) $project->id] : []), ...$attachMeta],
                 cwd: $project?->path,
                 targetType: 'server',
                 targetName: $stackName,

@@ -1,0 +1,1 @@
+- See `cloud/plans/active/attach-ssh-only-server.md` (Desktop: deep link + init→attach chain).

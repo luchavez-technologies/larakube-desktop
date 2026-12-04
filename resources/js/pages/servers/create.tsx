@@ -59,11 +59,14 @@ export default function CreateServer({
     kind = 'server',
     defaultProvider,
     detectedKeys = [],
+    cloudAttach = null,
 }: {
     providers?: Provider[] | null;
     project: { id: number; name: string } | null;
     kind?: 'server' | 'dev-box';
     defaultProvider?: string;
+    /** Sent from LaraKube Cloud: set this server up, then attach it there. */
+    cloudAttach?: { name: string; cloud: string } | null;
     detectedKeys?: Array<{
         path: string;
         label: string;
@@ -84,6 +87,14 @@ export default function CreateServer({
                         : 'A single-node Kubernetes server (k3s), hardened and ready for Cluster Tools. Takes about 5 minutes and is billed by your provider.'
                 }
             />
+            {cloudAttach && (
+                <p className="mb-5 max-w-3xl rounded-lg bg-info-soft px-3 py-2 text-sm text-info">
+                    From LaraKube Cloud ({cloudAttach.cloud}): add the server's
+                    IP address and your SSH key. When the setup finishes,
+                    Desktop connects {cloudAttach.name} to LaraKube Cloud. Your
+                    SSH key stays on this computer.
+                </p>
+            )}
             {project && (
                 <p className="mb-5 max-w-3xl rounded-lg bg-info-soft px-3 py-2 text-sm text-info">
                     For project {project.name}: its production environment will
@@ -97,6 +108,7 @@ export default function CreateServer({
                     devBox={devBox}
                     defaultProvider={defaultProvider}
                     detectedKeys={detectedKeys}
+                    cloudAttach={cloudAttach}
                 />
             ) : (
                 <p className="text-sm text-muted-foreground">
@@ -113,11 +125,13 @@ function ServerForm({
     devBox,
     defaultProvider,
     detectedKeys = [],
+    cloudAttach = null,
 }: {
     providers: Provider[];
     projectId: number | null;
     devBox: boolean;
     defaultProvider?: string;
+    cloudAttach?: { name: string; cloud: string } | null;
     detectedKeys?: Array<{
         path: string;
         label: string;
@@ -163,6 +177,9 @@ function ServerForm({
                 ? (candidate.defaultDevBoxSize ?? candidate.defaultVpsSize)
                 : candidate.defaultVpsSize;
     const initial =
+        (cloudAttach
+            ? allProviders.find((provider) => provider.slug === 'existing')
+            : undefined) ??
         allProviders.find(
             (provider) =>
                 provider.slug === defaultProvider && provider.credentials.ready,
@@ -171,7 +188,8 @@ function ServerForm({
         allProviders[0];
     const form = useForm('servers.create', {
         provider: initial.slug,
-        stack_name: '',
+        stack_name: cloudAttach?.name ?? '',
+        cloud_attach: cloudAttach?.name ?? '',
         region: initial.defaultRegion,
         size: startSize(initial, 'vps'),
         target_kind: 'vps' as 'vps' | 'managed',
