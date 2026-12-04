@@ -22,7 +22,6 @@ import {
     Cloud,
     X,
     XCircle,
-    Folder,
     RotateCw,
     Share2,
     Unplug,
@@ -142,6 +141,7 @@ const STATIC = ['vite', 'astro', 'docusaurus'];
 const PROJECT_TABS = [
     { key: 'overview', label: 'Overview', localOnly: false },
     { key: 'logs', label: 'Logs', localOnly: false },
+    { key: 'variables', label: 'Environment Variables', localOnly: false },
     { key: 'configuration', label: 'Configuration', localOnly: false },
     { key: 'settings', label: 'Settings', localOnly: false },
 ] as const;
@@ -203,6 +203,7 @@ export default function ShowProject({
     latestRun,
     scaffold,
     editors,
+    defaultEditor,
     wizardFrameworks,
     email,
     laravelOptions,
@@ -225,6 +226,7 @@ export default function ShowProject({
     latestRun: ProjectRun | null;
     scaffold: { id: number; status: RunStatus; canRetry: boolean } | null;
     editors: Editor[];
+    defaultEditor?: string;
     wizardFrameworks: string[];
     email: string;
     laravelOptions?: NewAppQuestion[] | null;
@@ -441,19 +443,28 @@ export default function ShowProject({
                 actions={
                     <div className="flex items-center gap-2.5">
                         {project.exists && (
-                            <Link
-                                href={showFolder(project.id).url}
-                                method="post"
-                                as="button"
-                                preserveScroll
-                                className={buttonClass('secondary')}
-                            >
-                                <Folder className="size-4" />
-                                <span>Show folder</span>
-                            </Link>
+                            <ProjectTabAndEnvBar
+                                part="env"
+                                project={project}
+                                visibleTabs={visibleTabs}
+                                activeTab={activeTab}
+                                onSelectTab={selectTab}
+                                activeEnv={activeEnv}
+                                onSelectEnv={handleSelectEnv}
+                                cloudEnvs={cloudEnvs}
+                                readyServers={readyServers}
+                                onAddEnv={() => setAddEnvModalOpen(true)}
+                                onRemoveEnv={setRemoveEnvTarget}
+                                runs={runs}
+                            />
                         )}
                         {project.exists && (
-                            <EditorMenu project={project} editors={editors} />
+                            <EditorMenu
+                                project={project}
+                                editors={editors}
+                                folderUrl={showFolder(project.id).url}
+                                defaultEditor={defaultEditor}
+                            />
                         )}
                     </div>
                 }
@@ -522,6 +533,7 @@ export default function ShowProject({
                 <div className="space-y-5">
                     {/* Unified Section Tabs + Environment Dropdown Bar */}
                     <ProjectTabAndEnvBar
+                        part="tabs"
                         project={project}
                         visibleTabs={visibleTabs}
                         activeTab={activeTab}
@@ -743,6 +755,31 @@ export default function ShowProject({
                         </div>
                     )}
 
+                    {activeTab === 'variables' &&
+                        (activeEnv === 'local' && !project.initialized ? (
+                            <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+                                Set this project up for LaraKube on the
+                                Configuration tab first; its environment
+                                variables appear here afterwards.
+                            </p>
+                        ) : (
+                            <EnvironmentSecretsCard
+                                project={project}
+                                activeEnv={activeEnv}
+                                activeEnvConfig={activeEnvConfig}
+                                refreshKey={
+                                    latestRun
+                                        ? `${latestRun.id}:${latestRun.status}`
+                                        : null
+                                }
+                                onOpenPipelineSettings={
+                                    activeEnv !== 'local'
+                                        ? () => setSettingsSection('pipeline')
+                                        : undefined
+                                }
+                            />
+                        ))}
+
                     {activeTab === 'configuration' && (
                         <div className="space-y-5">
                             {activeEnv === 'local' && !project.initialized ? (
@@ -765,24 +802,7 @@ export default function ShowProject({
                                     />
                                     <InitStatus latestRun={latestRun} />
                                 </Card>
-                            ) : (
-                                <EnvironmentSecretsCard
-                                    project={project}
-                                    activeEnv={activeEnv}
-                                    activeEnvConfig={activeEnvConfig}
-                                    refreshKey={
-                                        latestRun
-                                            ? `${latestRun.id}:${latestRun.status}`
-                                            : null
-                                    }
-                                    onOpenPipelineSettings={
-                                        activeEnv !== 'local'
-                                            ? () =>
-                                                  setSettingsSection('pipeline')
-                                            : undefined
-                                    }
-                                />
-                            )}
+                            ) : null}
 
                             {(project.initialized || activeEnv !== 'local') &&
                                 (project.framework === 'laravel' ||
@@ -978,8 +998,9 @@ export default function ShowProject({
     );
 }
 
-/** Unified section tablist + right-aligned Environment dropdown & New Environment button */
+/** The section tablist (part "tabs") or the environment picker (part "env"), from one set of props. */
 function ProjectTabAndEnvBar({
+    part,
     project,
     visibleTabs,
     activeTab,
@@ -1007,6 +1028,7 @@ function ProjectTabAndEnvBar({
     onAddEnv: () => void;
     onRemoveEnv: (env: string) => void;
     runs: RecentRun[];
+    part: 'tabs' | 'env';
 }) {
     const [menuVersion, setMenuVersion] = useState(0);
     const isLocalActive = activeEnv === 'local';
@@ -1066,21 +1088,64 @@ function ProjectTabAndEnvBar({
                 ) : (
                     <Cloud className="size-3.5 shrink-0 text-sky-500" />
                 ),
-                badge:
-                    env.serverName || isDeploying ? (
-                        <span className="inline-flex items-center gap-1.5">
-                            {env.serverName && (
-                                <span className="rounded bg-border/60 px-1.5 py-0.5 text-xs font-normal text-muted-foreground">
-                                    {env.serverName}
-                                </span>
-                            )}
-                            {isDeploying && <LiveDot />}
-                        </span>
-                    ) : undefined,
-                description: env.webHost ?? 'No domain configured',
+                badge: isDeploying ? <LiveDot /> : undefined,
+                description: [env.serverName, env.webHost ?? 'No domain yet']
+                    .filter(Boolean)
+                    .join(' · '),
             };
         }),
     ];
+
+    if (part === 'env') {
+        return (
+            <div className="flex items-center gap-2">
+                {!isLocalActive && activeDeploy && (
+                    <StatusPill tone="busy">
+                        {`Deploying (${activeEnv})`}
+                    </StatusPill>
+                )}
+
+                <SelectMenu
+                    key={menuVersion}
+                    value={activeEnv}
+                    onChange={onSelectEnv}
+                    align="right"
+                    panelLabel="Project Environments"
+                    aria-label="Select project environment"
+                    triggerClassName="min-w-44"
+                    options={envOptions}
+                    footer={
+                        <div className="flex flex-col gap-0.5">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setMenuVersion((v) => v + 1);
+                                    onAddEnv();
+                                }}
+                                className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium text-primary transition hover:bg-primary/10"
+                            >
+                                <Plus className="size-3.5 shrink-0" />
+                                <span>Create new environment…</span>
+                            </button>
+                            {!isLocalActive && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setMenuVersion((v) => v + 1);
+                                        onRemoveEnv(activeEnv);
+                                    }}
+                                    className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium text-destructive transition hover:bg-destructive/10"
+                                >
+                                    <Trash2 className="size-3.5 shrink-0" />
+                                    <span>Remove {activeEnv} environment…</span>
+                                </button>
+                            )}
+                        </div>
+                    }
+                />
+            </div>
+        );
+    }
 
     return (
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border">
@@ -1107,82 +1172,6 @@ function ProjectTabAndEnvBar({
                         {item.label}
                     </button>
                 ))}
-            </div>
-
-            {/* Environment Dropdown + New Environment Button (Right) */}
-            <div className="flex flex-wrap items-center gap-2 pb-1.5">
-                {!isLocalActive && activeDeploy && (
-                    <StatusPill tone="busy">
-                        {`Deploying (${activeEnv})`}
-                    </StatusPill>
-                )}
-
-                <div className="flex h-8 items-center gap-2 rounded-lg bg-card pl-2.5 ring-1 ring-border">
-                    <span className="text-xs text-muted-foreground">
-                        Environment
-                    </span>
-                    <SelectMenu
-                        key={menuVersion}
-                        value={activeEnv}
-                        onChange={onSelectEnv}
-                        align="right"
-                        panelLabel="Project Environments"
-                        aria-label="Select project environment"
-                        triggerClassName="h-8 rounded-lg bg-transparent px-2 text-xs font-semibold ring-0 hover:ring-0"
-                        options={envOptions}
-                        footer={
-                            <div className="flex flex-col gap-0.5">
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setMenuVersion((v) => v + 1);
-                                        onAddEnv();
-                                    }}
-                                    className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium text-primary transition hover:bg-primary/10"
-                                >
-                                    <Plus className="size-3.5 shrink-0" />
-                                    <span>Create new environment…</span>
-                                </button>
-                                {!isLocalActive && (
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setMenuVersion((v) => v + 1);
-                                            onRemoveEnv(activeEnv);
-                                        }}
-                                        className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium text-destructive transition hover:bg-destructive/10"
-                                    >
-                                        <Trash2 className="size-3.5 shrink-0" />
-                                        <span>
-                                            Remove {activeEnv} environment…
-                                        </span>
-                                    </button>
-                                )}
-                            </div>
-                        }
-                    />
-                </div>
-
-                <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={onAddEnv}
-                    title="Create a cloud environment, such as staging or production"
-                >
-                    <Plus className="size-3.5" />
-                    <span>New Environment</span>
-                </Button>
-
-                {!isLocalActive && (
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => onRemoveEnv(activeEnv)}
-                        title={`Remove ${activeEnv} from this project's blueprint`}
-                    >
-                        <Trash2 className="size-3.5 text-muted-foreground hover:text-destructive" />
-                    </Button>
-                )}
             </div>
         </div>
     );

@@ -1,4 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import {
+    type KeyboardEvent as ReactKeyboardEvent,
+    useEffect,
+    useRef,
+    useState,
+} from 'react';
 import {
     Globe,
     Lock,
@@ -200,7 +205,16 @@ function renderStatusBadge(
     }
     if (status === 'in_sync' || status === 'in-sync') {
         return (
-            <InfoTooltip trigger={<StatusPill tone="ok">In Sync</StatusPill>}>
+            <InfoTooltip
+                trigger={
+                    <span
+                        role="img"
+                        title="In sync"
+                        aria-label="In sync"
+                        className="inline-block size-2 rounded-full bg-success"
+                    />
+                }
+            >
                 Local .env and the cluster ConfigMap/Secret hold the exact same
                 value.
             </InfoTooltip>
@@ -450,6 +464,117 @@ export default function EnvironmentVariablesTable({
                 tableRef.current?.querySelector<HTMLInputElement>(selector);
             el?.focus();
         });
+    }
+
+    /**
+     * Move focus across the grid. dRow moves to the nearest visible row that
+     * has an input in the same column; dCol moves to the adjacent input in the
+     * same row. Cells that render as text or buttons carry no data-row/data-col
+     * and are skipped.
+     */
+    function moveFocus(from: HTMLElement, dRow: number, dCol: number) {
+        const container = tableRef.current;
+        if (!container) {
+            return;
+        }
+
+        const cells = Array.from(
+            container.querySelectorAll<HTMLInputElement>(
+                'input[data-row][data-col]',
+            ),
+        );
+        const columnOrder = ['name', 'value'];
+        const fromRow = Number(from.dataset.row);
+        const fromCol = from.dataset.col ?? '';
+        const fromColIndex = columnOrder.indexOf(fromCol);
+
+        let candidates: HTMLInputElement[] = [];
+        if (dRow !== 0) {
+            candidates = cells
+                .filter((cell) => cell.dataset.col === fromCol)
+                .filter((cell) => {
+                    const row = Number(cell.dataset.row);
+
+                    return dRow > 0 ? row > fromRow : row < fromRow;
+                })
+                .sort(
+                    (a, b) =>
+                        (Number(a.dataset.row) - Number(b.dataset.row)) * dRow,
+                );
+        } else if (dCol !== 0) {
+            candidates = cells
+                .filter((cell) => Number(cell.dataset.row) === fromRow)
+                .filter((cell) => {
+                    const index = columnOrder.indexOf(cell.dataset.col ?? '');
+
+                    return dCol > 0
+                        ? index > fromColIndex
+                        : index < fromColIndex;
+                })
+                .sort(
+                    (a, b) =>
+                        (columnOrder.indexOf(a.dataset.col ?? '') -
+                            columnOrder.indexOf(b.dataset.col ?? '')) *
+                        dCol,
+                );
+        }
+
+        const target = candidates[0];
+        if (!target) {
+            return;
+        }
+
+        target.focus();
+        target.select();
+    }
+
+    function handleCellKeyDown(
+        event: ReactKeyboardEvent<HTMLInputElement>,
+        onEnter: () => void,
+    ) {
+        if (event.nativeEvent.isComposing) {
+            return;
+        }
+
+        const input = event.currentTarget;
+        const caretCollapsed = input.selectionStart === input.selectionEnd;
+
+        switch (event.key) {
+            case 'ArrowDown':
+                event.preventDefault();
+                moveFocus(input, 1, 0);
+                break;
+            case 'ArrowUp':
+                event.preventDefault();
+                moveFocus(input, -1, 0);
+                break;
+            case 'Enter':
+                event.preventDefault();
+                if (event.shiftKey) {
+                    moveFocus(input, -1, 0);
+                } else {
+                    onEnter();
+                }
+                break;
+            case 'ArrowLeft':
+                if (caretCollapsed && input.selectionStart === 0) {
+                    event.preventDefault();
+                    moveFocus(input, 0, -1);
+                }
+                break;
+            case 'ArrowRight':
+                if (
+                    caretCollapsed &&
+                    input.selectionEnd === input.value.length
+                ) {
+                    event.preventDefault();
+                    moveFocus(input, 0, 1);
+                }
+                break;
+            case 'Escape':
+                input.blur();
+                break;
+        }
     }
 
     function appendDraftRow() {
@@ -774,7 +899,7 @@ export default function EnvironmentVariablesTable({
                     className="w-full border-collapse text-left text-xs"
                 >
                     <thead>
-                        <tr className="divide-x divide-border border-b border-border bg-muted/70 text-xs font-medium text-muted-foreground">
+                        <tr className="border-b border-border bg-muted/70 text-xs font-medium text-muted-foreground">
                             <th className="w-10 px-2 py-2 text-center">#</th>
                             <th className="w-[28%] min-w-[200px] px-3 py-2">
                                 Variable
@@ -847,7 +972,7 @@ export default function EnvironmentVariablesTable({
                                         <tr
                                             key={row.key}
                                             className={cn(
-                                                'divide-x divide-border transition-colors hover:bg-muted/30',
+                                                'group/row h-10 transition-colors hover:bg-muted/40',
                                                 isManaged && 'bg-muted/20',
                                                 isStaged &&
                                                     !isDeleted &&
@@ -856,7 +981,7 @@ export default function EnvironmentVariablesTable({
                                                     'bg-destructive/30 opacity-60',
                                             )}
                                         >
-                                            <td className="bg-muted/40 px-2 py-2 text-center font-mono text-xs text-muted-foreground select-none">
+                                            <td className="bg-muted/40 px-2 py-2 text-center text-xs text-muted-foreground tabular-nums select-none">
                                                 {idx + 1}
                                             </td>
 
@@ -864,16 +989,16 @@ export default function EnvironmentVariablesTable({
                                                 <div className="flex flex-wrap items-center gap-2">
                                                     {effectiveSecret ? (
                                                         <span title="Secret">
-                                                            <Lock className="size-3 shrink-0 text-amber-500" />
+                                                            <Lock className="size-3.5 shrink-0 text-amber-500" />
                                                         </span>
                                                     ) : (
                                                         <span title="Config">
-                                                            <Globe className="size-3 shrink-0 text-blue-500" />
+                                                            <Globe className="size-3.5 shrink-0 text-muted-foreground" />
                                                         </span>
                                                     )}
                                                     <span
                                                         className={cn(
-                                                            'font-semibold text-foreground',
+                                                            'font-mono text-sm font-medium text-foreground',
                                                             isDeleted &&
                                                                 'line-through',
                                                         )}
@@ -883,13 +1008,13 @@ export default function EnvironmentVariablesTable({
                                                     {isManaged && (
                                                         <InfoTooltip
                                                             trigger={
-                                                                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-1.5 py-0.5 font-sans text-xs font-medium text-muted-foreground">
-                                                                    <ShieldCheck className="size-2.5 text-primary" />
-                                                                    <span>
-                                                                        Managed
-                                                                        by
-                                                                        LaraKube
-                                                                    </span>
+                                                                <span
+                                                                    role="img"
+                                                                    title="Managed by LaraKube"
+                                                                    aria-label="Managed by LaraKube"
+                                                                    className="inline-flex shrink-0"
+                                                                >
+                                                                    <ShieldCheck className="size-3.5 text-muted-foreground" />
                                                                 </span>
                                                             }
                                                         >
@@ -962,11 +1087,11 @@ export default function EnvironmentVariablesTable({
                                                                         );
                                                                     }
                                                                 }}
-                                                                className="flex h-full w-full cursor-pointer items-center gap-1.5 px-3 py-2 text-left font-mono text-xs text-foreground transition hover:bg-primary/5"
+                                                                className="flex h-full w-full cursor-pointer items-center gap-1.5 px-3 py-2 text-left font-mono text-xs text-muted-foreground transition hover:bg-primary/5 hover:text-foreground"
                                                             >
                                                                 {effectiveSecret ? (
                                                                     <>
-                                                                        <Lock className="size-3 text-amber-500" />
+                                                                        <Lock className="size-3.5 text-amber-500" />
                                                                         <span>
                                                                             {
                                                                                 secretTargetLabel
@@ -975,7 +1100,7 @@ export default function EnvironmentVariablesTable({
                                                                     </>
                                                                 ) : (
                                                                     <>
-                                                                        <Globe className="size-3 text-blue-500" />
+                                                                        <Globe className="size-3.5 text-muted-foreground" />
                                                                         <span>
                                                                             {
                                                                                 configTargetLabel
@@ -1061,6 +1186,8 @@ export default function EnvironmentVariablesTable({
                                                     ) : (
                                                         <input
                                                             type="text"
+                                                            data-row={idx}
+                                                            data-col="value"
                                                             data-row-value={
                                                                 row.key
                                                             }
@@ -1122,32 +1249,17 @@ export default function EnvironmentVariablesTable({
                                                                     e.preventDefault();
                                                                 }
                                                             }}
-                                                            onKeyDown={(e) => {
-                                                                if (
-                                                                    e.key ===
-                                                                    'Enter'
-                                                                ) {
-                                                                    e.preventDefault();
-                                                                    const nextRow =
-                                                                        filteredExisting[
-                                                                            idx +
-                                                                                1
-                                                                        ];
-                                                                    if (
-                                                                        nextRow
-                                                                    ) {
-                                                                        focusCell(
-                                                                            `input[data-row-value="${nextRow.key}"]`,
-                                                                        );
-                                                                    } else if (
-                                                                        filteredDrafts[0]
-                                                                    ) {
-                                                                        focusCell(
-                                                                            `input[data-draft-key="${filteredDrafts[0].id}"]`,
-                                                                        );
-                                                                    }
-                                                                }
-                                                            }}
+                                                            onKeyDown={(e) =>
+                                                                handleCellKeyDown(
+                                                                    e,
+                                                                    () =>
+                                                                        moveFocus(
+                                                                            e.currentTarget,
+                                                                            1,
+                                                                            0,
+                                                                        ),
+                                                                )
+                                                            }
                                                             className={
                                                                 cellInputClass
                                                             }
@@ -1217,7 +1329,13 @@ export default function EnvironmentVariablesTable({
                                                             !isDeleted && (
                                                                 <div
                                                                     data-env-mark-menu
-                                                                    className="relative"
+                                                                    className={cn(
+                                                                        'relative transition-opacity',
+                                                                        openMenuKey ===
+                                                                            row.key
+                                                                            ? 'opacity-100'
+                                                                            : 'opacity-0 group-focus-within/row:opacity-100 group-hover/row:opacity-100',
+                                                                    )}
                                                                 >
                                                                     <button
                                                                         type="button"
@@ -1366,7 +1484,7 @@ export default function EnvironmentVariablesTable({
                                                                         row.isSecret,
                                                                     )
                                                                 }
-                                                                className="cursor-pointer rounded p-1 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-destructive"
+                                                                className="cursor-pointer rounded p-1 text-muted-foreground opacity-0 transition-colors group-focus-within/row:opacity-100 group-hover/row:opacity-100 hover:bg-muted/50 hover:text-destructive"
                                                                 title={`Delete ${row.key}`}
                                                             >
                                                                 <Trash2 className="size-3.5" />
@@ -1381,8 +1499,9 @@ export default function EnvironmentVariablesTable({
 
                                 {/* Multi-row Excel Draft Rows */}
                                 {filteredDrafts.map((draft, dIdx) => {
-                                    const rowNumber =
-                                        filteredExisting.length + dIdx + 1;
+                                    const rowIndex =
+                                        filteredExisting.length + dIdx;
+                                    const rowNumber = rowIndex + 1;
                                     const normalizedKey = normalizeEnvKey(
                                         draft.key,
                                     );
@@ -1400,13 +1519,13 @@ export default function EnvironmentVariablesTable({
                                         <tr
                                             key={draft.id}
                                             className={cn(
-                                                'divide-x divide-border transition-colors',
+                                                'group/row h-10 transition-colors',
                                                 isBlank
                                                     ? 'bg-muted/20 hover:bg-muted/40'
                                                     : 'bg-primary/5',
                                             )}
                                         >
-                                            <td className="bg-muted/40 px-2 py-2 text-center font-mono text-xs text-muted-foreground select-none">
+                                            <td className="bg-muted/40 px-2 py-2 text-center text-xs text-muted-foreground tabular-nums select-none">
                                                 {rowNumber}
                                             </td>
 
@@ -1414,15 +1533,17 @@ export default function EnvironmentVariablesTable({
                                                 <div className="flex items-center pl-3">
                                                     {draft.isSecret ? (
                                                         <span title="Secret (sensitive)">
-                                                            <Lock className="size-3 shrink-0 text-amber-500" />
+                                                            <Lock className="size-3.5 shrink-0 text-amber-500" />
                                                         </span>
                                                     ) : (
                                                         <span title="Non-secret configuration">
-                                                            <Globe className="size-3 shrink-0 text-blue-500" />
+                                                            <Globe className="size-3.5 shrink-0 text-muted-foreground" />
                                                         </span>
                                                     )}
                                                     <input
                                                         type="text"
+                                                        data-row={rowIndex}
+                                                        data-col="name"
                                                         data-draft-key={
                                                             draft.id
                                                         }
@@ -1457,20 +1578,18 @@ export default function EnvironmentVariablesTable({
                                                                 e.preventDefault();
                                                             }
                                                         }}
-                                                        onKeyDown={(e) => {
-                                                            if (
-                                                                e.key ===
-                                                                'Enter'
-                                                            ) {
-                                                                e.preventDefault();
-                                                                handleDraftEnter(
-                                                                    draft.id,
-                                                                );
-                                                            }
-                                                        }}
+                                                        onKeyDown={(e) =>
+                                                            handleCellKeyDown(
+                                                                e,
+                                                                () =>
+                                                                    handleDraftEnter(
+                                                                        draft.id,
+                                                                    ),
+                                                            )
+                                                        }
                                                         className={cn(
                                                             cellInputClass,
-                                                            'font-semibold',
+                                                            'text-sm font-medium',
                                                         )}
                                                     />
                                                     {isDuplicateExisting && (
@@ -1506,7 +1625,7 @@ export default function EnvironmentVariablesTable({
                                                             >
                                                                 {draft.isSecret ? (
                                                                     <>
-                                                                        <Lock className="size-3 shrink-0 text-amber-500" />
+                                                                        <Lock className="size-3.5 shrink-0 text-amber-500" />
                                                                         <span>
                                                                             {
                                                                                 secretTargetLabel
@@ -1515,7 +1634,7 @@ export default function EnvironmentVariablesTable({
                                                                     </>
                                                                 ) : (
                                                                     <>
-                                                                        <Globe className="size-3 shrink-0 text-blue-500" />
+                                                                        <Globe className="size-3.5 shrink-0 text-muted-foreground" />
                                                                         <span>
                                                                             {
                                                                                 configTargetLabel
@@ -1576,6 +1695,8 @@ export default function EnvironmentVariablesTable({
                                             <td className="p-0">
                                                 <input
                                                     type="text"
+                                                    data-row={rowIndex}
+                                                    data-col="value"
                                                     data-draft-value={draft.id}
                                                     value={draft.value}
                                                     placeholder="Value"
@@ -1604,14 +1725,15 @@ export default function EnvironmentVariablesTable({
                                                             e.preventDefault();
                                                         }
                                                     }}
-                                                    onKeyDown={(e) => {
-                                                        if (e.key === 'Enter') {
-                                                            e.preventDefault();
-                                                            handleDraftEnter(
-                                                                draft.id,
-                                                            );
-                                                        }
-                                                    }}
+                                                    onKeyDown={(e) =>
+                                                        handleCellKeyDown(
+                                                            e,
+                                                            () =>
+                                                                handleDraftEnter(
+                                                                    draft.id,
+                                                                ),
+                                                        )
+                                                    }
                                                     className={cellInputClass}
                                                 />
                                             </td>
@@ -1635,7 +1757,7 @@ export default function EnvironmentVariablesTable({
                                                                 draft.id,
                                                             )
                                                         }
-                                                        className="cursor-pointer rounded p-1 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-destructive"
+                                                        className="cursor-pointer rounded p-1 text-muted-foreground opacity-0 transition-colors group-focus-within/row:opacity-100 group-hover/row:opacity-100 hover:bg-muted/50 hover:text-destructive"
                                                         title="Remove row"
                                                     >
                                                         <X className="size-3.5" />
@@ -1659,7 +1781,7 @@ export default function EnvironmentVariablesTable({
                     <kbd className="rounded border border-border bg-muted/50 px-1 font-mono text-xs">
                         Enter
                     </kbd>{' '}
-                    to jump to the next row, or paste{' '}
+                    to move down a row (↑ ↓ ← → also navigate), or paste{' '}
                     <code className="font-mono text-foreground">KEY=value</code>{' '}
                     lines to import in bulk.
                 </p>

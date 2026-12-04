@@ -1,3 +1,4 @@
+import SelectMenu from '@/components/select-menu';
 import { useEffect, useState } from 'react';
 import { router } from '@inertiajs/react';
 import {
@@ -158,20 +159,19 @@ export default function PhpExtensionsCard({
                         )}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 gap-3">
                         <div>
                             <label className="mb-1 block text-xs text-muted-foreground">
                                 PHP Version
                             </label>
-                            <select
+                            {/* From the CLI, so a new PHP release appears without a Desktop change. Until
+                                they arrive, the project's own version is the only choice. */}
+                            <SelectMenu
                                 value={selectedPhp}
                                 disabled={updatingRuntime}
-                                onChange={(e) => setSelectedPhp(e.target.value)}
-                                className="w-full rounded-lg border border-border bg-card px-2 py-1.5 font-mono text-xs text-foreground focus:border-primary focus:outline-hidden"
-                            >
-                                {/* From the CLI, so a new PHP release appears without a Desktop change. Until
-                                    they arrive, the project's own version is the only choice. */}
-                                {(phpVersions && phpVersions.length > 0
+                                onChange={setSelectedPhp}
+                                panelLabel="PHP version"
+                                options={(phpVersions && phpVersions.length > 0
                                     ? phpVersions
                                     : [
                                           {
@@ -179,32 +179,36 @@ export default function PhpExtensionsCard({
                                               label: `PHP ${phpVersion}`,
                                           },
                                       ]
-                                ).map((option) => (
-                                    <option
-                                        key={option.value}
-                                        value={option.value}
-                                    >
-                                        {option.label}
-                                    </option>
-                                ))}
-                            </select>
+                                ).map((option) => ({
+                                    value: option.value,
+                                    label: option.label,
+                                }))}
+                            />
                         </div>
                         <div>
                             <label className="mb-1 block text-xs text-muted-foreground">
                                 Server
                             </label>
-                            <select
+                            <SelectMenu
                                 value={selectedServer}
                                 disabled={updatingRuntime}
-                                onChange={(e) =>
-                                    setSelectedServer(e.target.value)
-                                }
-                                className="w-full rounded-lg border border-border bg-card px-2 py-1.5 font-mono text-xs text-foreground focus:border-primary focus:outline-hidden"
-                            >
-                                <option value="fpm-nginx">fpm-nginx</option>
-                                <option value="frankenphp">frankenphp</option>
-                                <option value="fpm-apache">fpm-apache</option>
-                            </select>
+                                onChange={setSelectedServer}
+                                panelLabel="Web server"
+                                options={[
+                                    {
+                                        value: 'frankenphp',
+                                        label: 'FrankenPHP',
+                                    },
+                                    {
+                                        value: 'fpm-nginx',
+                                        label: 'PHP-FPM + Nginx',
+                                    },
+                                    {
+                                        value: 'fpm-apache',
+                                        label: 'PHP-FPM + Apache',
+                                    },
+                                ]}
+                            />
                         </div>
                     </div>
 

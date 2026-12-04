@@ -689,6 +689,7 @@ class ProjectController extends Controller
                 'environment' => $latestRun->environment ?: $this->resolveRunEnvironment($latestRun),
             ] : null,
             'editors' => $editors->available($inspection['framework'] ?? $inspection['detectedFramework'] ?? null),
+            'defaultEditor' => rescue(fn () => app(GlobalSettings::class)->getDefaultEditor(), 'vscode', false),
             'readyServers' => array_map(function (array $stack) use ($plexCatalog): array {
                 $context = is_string($stack['context'] ?? null) ? $stack['context'] : '';
                 $plexData = $context !== '' ? $plexCatalog->forContext($context) : null;
