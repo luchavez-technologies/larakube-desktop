@@ -9,12 +9,14 @@
 Read these first:
 
 - `AGENTS.md`;
-- desktop ADR 0001 (drive the CLI as a subprocess), ADR 0002 (isolated environment per call), ADR 0007 (Windows runs the CLI in WSL) and ADR 0027 (design system);
+- desktop ADR 0001 (drive the CLI as a subprocess), ADR 0002 (isolated environment per call), ADR 0007 (Windows runs the CLI in WSL), ADR 0027 (design system) and **ADR 0028 (Desktop is for people who build software; WSL2 required on Windows; plain words with the real term shown)**;
 - CLI ADR 0038 (Cloud's cluster access) and ADR 0042 (env keys).
 
 ---
 
 ## Goal
+
+Desktop is for people who build software, from beginners vibe coding their first app to experienced developers (ADR 0028). People who only want apps running go to LaraKube Cloud.
 
 - **Nothing to install.** A person downloads LaraKube Desktop and uses it without opening a terminal, installing anything else, or clicking an install button.
 - **One sign-in to Cloud.** It shows their servers and apps, ready to use, and gives them their own access to their servers, which also works in kubectl and k9s.
@@ -25,13 +27,14 @@ Read these first:
 
 ## What the old zero-install plan got wrong (checked against the code)
 
-| It said                                                      | What is true                                                                                                                                                                                                                                                                                      | What this plan does                                                                                                                                              |
-| :----------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Users must install kubectl, helm, doctl, aws-cli and gcloud. | **Nothing uses helm or doctl.** Desktop needs **the LaraKube CLI and kubectl**. OpenTofu is needed only to create a server from Desktop. gcloud and aws are needed only for those providers; gcloud is also needed for any GKE cluster, through `gke-gcloud-auth-plugin`.                         | **Bundle kubectl** with Desktop. **Install the other tools by themselves** when a flow first needs them.                                                         |
-| Cloud delivers the cluster's kubeconfig to Desktop once.     | **Cloud holds no admin kubeconfig to deliver.** ADR 0038 gives Cloud a read-only ServiceAccount, plus install access minted per Job that is never stored and never sent to a browser. A shared admin key handed to everyone also can't be taken back from one person without rotating it for all. | **Each person gets their own access,** created on their machine; see decision 2 and ADR 0049.                                                                    |
-| "Deploy" calls a Cloud API, and Cloud runs the pipeline.     | **Cloud has no projects and no deploy API.** That comes with the GitHub App onboarding work (`cloud/plans/active/github-app-onboarding.md`, someone else's, not started).                                                                                                                         | **Deploy stays as it is today** (`cloud:deploy` and CI). Phase 6 hooks Desktop up once Cloud has projects. Env editing in Cloud doesn't wait for that (Phase 3). |
-| Cloud never handles env values.                              | Kept in spirit: Cloud never **stores** them. But people need to change an API key from Cloud.                                                                                                                                                                                                     | **Cloud passes a new value through once, write-only, and keeps nothing** (decision 4, ADR 0050).                                                                 |
-| Local development uses OrbStack and is already zero-install. | **OrbStack is gone.** The local cluster is Kiri, which needs a container runtime.                                                                                                                                                                                                                 | **Out of scope.** Local development stays the developer path, under "Develop".                                                                                   |
+| It said                                                                                             | What is true                                                                                                                                                                                                                                                                                      | What this plan does                                                                                                                                              |
+| :-------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Users must install kubectl, helm, doctl, aws-cli and gcloud.                                        | **Nothing uses helm or doctl.** Desktop needs **the LaraKube CLI and kubectl**. OpenTofu is needed only to create a server from Desktop. gcloud and aws are needed only for those providers; gcloud is also needed for any GKE cluster, through `gke-gcloud-auth-plugin`.                         | **Bundle kubectl** with Desktop. **Install the other tools by themselves** when a flow first needs them.                                                         |
+| Cloud delivers the cluster's kubeconfig to Desktop once.                                            | **Cloud holds no admin kubeconfig to deliver.** ADR 0038 gives Cloud a read-only ServiceAccount, plus install access minted per Job that is never stored and never sent to a browser. A shared admin key handed to everyone also can't be taken back from one person without rotating it for all. | **Each person gets their own access,** created on their machine; see decision 2 and ADR 0049.                                                                    |
+| "Deploy" calls a Cloud API, and Cloud runs the pipeline.                                            | **Cloud has no projects and no deploy API.** That comes with the GitHub App onboarding work (`cloud/plans/active/github-app-onboarding.md`, someone else's, not started).                                                                                                                         | **Deploy stays as it is today** (`cloud:deploy` and CI). Phase 6 hooks Desktop up once Cloud has projects. Env editing in Cloud doesn't wait for that (Phase 3). |
+| Cloud never handles env values.                                                                     | Kept in spirit: Cloud never **stores** them. But people need to change an API key from Cloud.                                                                                                                                                                                                     | **Cloud passes a new value through once, write-only, and keeps nothing** (decision 4, ADR 0050).                                                                 |
+| Windows needs kubectl, aws, gcloud and OpenTofu outside WSL, so servers can be created without WSL. | Only true while Desktop served people who don't build software. They now use Cloud, and builders need WSL anyway.                                                                                                                                                                                 | **WSL2 is required on Windows** and every command runs in the LaraKube Linux distro (ADR 0028). The Windows-host tool paths are removed in Phase 1.              |
+| Local development uses OrbStack and is already zero-install.                                        | **OrbStack is gone.** The local cluster is Kiri, which needs a container runtime.                                                                                                                                                                                                                 | **Out of scope.** Local development stays as it is, under "Develop".                                                                                             |
 
 ---
 
@@ -42,7 +45,7 @@ Read these first:
 **What ships:**
 
 - **macOS and Linux:** the official kubectl binary for each platform build (macOS arm64 and x64, Linux x64 and arm64) is placed in the app bundle and signed and notarized with it.
-- **Windows:** kubectl ships inside the LaraKube Linux WSL image (ADR 0007), which the Windows installer already brings.
+- **Windows:** kubectl ships only inside the LaraKube Linux WSL image (ADR 0007). There is no Windows build of kubectl or any other tool: Desktop requires WSL2 on Windows and runs every command there (ADR 0028).
 
 **How it's used:**
 
@@ -143,7 +146,11 @@ After apps-as-data, every app action goes through the general verbs: `tool:show`
 
 ### 6. Setup stops being a gate
 
-The Setup page becomes "Setup and repair", under Advanced. Nothing blocks the first launch.
+The Setup page becomes "Setup and repair". Nothing blocks the first launch.
+
+### 7. Plain words, with the real term always shown (ADR 0028)
+
+Every label leads with the plain word and shows the technical term beside it, for example "Server" with the context name in small text, or "Running copies (pods)". Errors say in plain words what went wrong, then show the raw output under a collapsible "Details". Never invent a name that replaces a Kubernetes or Laravel term: beginners paste errors into AI assistants, which use the real terms.
 
 ---
 
@@ -183,8 +190,13 @@ Write the answers under "Phase 0 findings" below.
 3. **Desktop sets `LARAKUBE_KUBECTL`** on every CLI run, and uses the same binary for its own kubectl calls (`ToolLocator`).
 4. **First launch** installs the LaraKube CLI in the background with one calm progress line. It doesn't block the Dashboard, and on failure it offers a retry.
 5. **Install on demand:** OpenTofu when "Create server on my own account" starts, and gcloud or aws on that provider's path, each with a progress line inside the flow.
-6. **Setup becomes "Setup and repair" under Advanced:** status, reinstall, and channel switch. Onboarding no longer stops on missing tools.
-7. **A scheduled CI workflow** opens a pull request when a newer stable kubectl exists.
+6. **Setup becomes "Setup and repair":** status, reinstall, and channel switch. Onboarding no longer stops on missing tools.
+7. **Windows requires WSL2 (ADR 0028):**
+    - Remove the Windows-host paths: `runsOnWindowsHost()` and its callers for kubectl, aws, gcloud, OpenTofu, k9s, ssh and the LaraKube CLI (Phase 0 lists the files; about 16). On Windows every command runs in the LaraKube Linux distro.
+    - The Windows installer checks that WSL2 can run (virtualization on, enough rights) **before** installing anything. If it can't, it says so plainly and links to LaraKube Cloud. It never fails halfway.
+    - Mark `cli/plans/active/delegate-windows-desktop-logic-to-cli.md` as retired where it moves work out of WSL.
+    - Commit as `feat(windows)!:` with a `BREAKING CHANGE:` footer: Windows without WSL2 is no longer supported.
+8. **A scheduled CI workflow** opens a pull request when a newer stable kubectl exists.
 
 **Tests:** Pest with `Process::fake()`:
 
@@ -295,14 +307,14 @@ Write the answers under "Phase 0 findings" below.
 
 **STOP.**
 
-### Phase 4: navigation and plain words (Desktop UI)
+### Phase 4: navigation and words (Desktop UI)
 
 **The sidebar becomes:**
 
 - **Home** (the Dashboard);
 - **Projects**, **Apps** and **Servers**;
 - **Develop:** Local, Dev Boxes;
-- **Advanced:** Plex Commons, Activity, Setup and repair;
+- **Server tools:** Plex Commons, Activity, Setup and repair;
 - **Settings** and **Help**, at the bottom.
 
 Every item keeps its icon.
@@ -310,7 +322,8 @@ Every item keeps its icon.
 **Other changes:**
 
 - **Create server** offers "In LaraKube Cloud" first when signed in, and "On my own account" second.
-- **Words:** review every page title and empty state for people who aren't developers. Say "server" and "app", never "context", "namespace" or "cluster tool" outside Advanced.
+- **Nothing is hidden.** There is no "Advanced" area; the groups above only organise the sidebar (ADR 0028).
+- **Words** (decision 7): review every page title, label, empty state and error. Lead with the plain word and show the real term beside it. Errors get a plain sentence plus a collapsible "Details" with the raw output. Never invent a name that replaces a Kubernetes or Laravel term.
 - **No routes are removed.** Old URLs keep working.
 
 **Tests:** update `DashboardTest`, the layout tests and the Wayfinder routes. Check every page in the running app, in light and dark.
