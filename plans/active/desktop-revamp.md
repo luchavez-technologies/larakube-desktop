@@ -2,7 +2,7 @@
 
 **Status:** approved to build, not started. Written for Antigravity.
 **Repo:** desktop (most of the work). The cli, cloud and runner parts are named in each phase. Phase 3 is mostly Cloud work; `cloud/plans/active/env-editing-in-cloud.md` points here.
-**Supersedes:** `lean-desktop-zero-install.md`. Its goals are kept here, and the assumptions it got wrong are corrected below.
+**Supersedes:** the untracked `lean-desktop-zero-install.md`, now deleted. Its goals are kept here, and the assumptions it got wrong are corrected below.
 **Already done:** `cli/plans/active/desktop-trim-and-cloud-suites.md`. Mail, Drive, Identity, Secrets and Backups are gone from Desktop and live in Cloud. Phase 0 moves that plan to `cli/plans/completed/`.
 **Depends on:** `cli/plans/active/apps-as-data.md`, for Phase 5 only.
 
@@ -164,7 +164,6 @@ Each phase ends with a STOP: run the full suite (the commit hook does), report, 
 
 1. **Tidy the old plans.**
     - Move `cli/plans/active/desktop-trim-and-cloud-suites.md` to `cli/plans/completed/`. Check `git status` in cli first; another agent may be editing it.
-    - Mark `lean-desktop-zero-install.md` as superseded by this plan, with one line at the top. Or delete it, if the owner agrees: it is untracked, so ask first.
 2. **List every LaraKube CLI call Desktop makes,** with the file and line:
     - `grep` for `'larakube'`, `->call(` and `->run(`, and for the command names, under `app/`;
     - mark each call that names one app (`{tool}:show`, `{tool}:logs`, `supabase:…`, and so on).
