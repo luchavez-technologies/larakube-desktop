@@ -31,7 +31,7 @@ const DATABASE_SERVICES: Record<string, string> = {
 };
 
 const CACHE_SERVICES: Record<string, string> = {
-    redis: 'Redis / Valkey',
+    redis: 'Valkey',
 };
 
 const STORAGE_SERVICES: Record<string, string> = {

@@ -51,7 +51,7 @@ export default function Help({ howToVideos }: HelpProps) {
                                     Step through how an incoming HTTP request
                                     travels from a browser through DNS,
                                     Cloudflare, Traefik Ingress, FrankenPHP /
-                                    Octane pods, Redis cache, and database
+                                    Octane pods, Valkey cache, and database
                                     replicas inside a LaraKube cluster.
                                 </p>
                             </div>

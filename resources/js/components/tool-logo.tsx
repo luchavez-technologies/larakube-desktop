@@ -726,8 +726,8 @@ function getBrandVisual(
         };
     }
 
-    // 34.5. Valkey
-    if (id === 'valkey') {
+    // 34.5. Valkey (the Commons and project caches run Valkey; 'redis' is the driver name)
+    if (id === 'valkey' || id === 'redis') {
         return {
             containerClass:
                 'bg-blue-500/10 ring-1 ring-blue-500/25 text-[#123678] dark:text-[#60A5FA]',
@@ -746,8 +746,8 @@ function getBrandVisual(
         };
     }
 
-    // 35. Redis / RedisInsight
-    if (id === 'redis' || id === 'redisinsight') {
+    // 35. RedisInsight
+    if (id === 'redisinsight') {
         return {
             containerClass:
                 'bg-red-500/10 ring-1 ring-red-500/25 text-[#DC2626]',

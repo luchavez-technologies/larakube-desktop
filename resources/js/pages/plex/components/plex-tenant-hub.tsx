@@ -68,7 +68,7 @@ function EvictConfirmDialog({
                     Evict {tenant.name}?
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Frees its database, S3 bucket, and Redis index on this
+                    Frees its database, S3 bucket, and Valkey index on this
                     Commons. A safety backup is taken first. For the
                     orphaned-tenant case — if the project still exists, use{' '}
                     <code className="font-mono text-xs">plex:leave</code> from
@@ -147,7 +147,7 @@ function TenantRow({
                             <span className="inline-flex items-center gap-1.5">
                                 <Zap className="size-3" />
                                 <span>
-                                    Redis DB{' '}
+                                    Valkey DB{' '}
                                     <span className="font-mono text-foreground">
                                         {tenant.redisIndex}
                                     </span>

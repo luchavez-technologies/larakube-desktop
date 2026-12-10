@@ -102,7 +102,7 @@ export default function PlexCommonsCard({
                         Shared Commons Infrastructure
                     </p>
                     <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
-                        Shared PostgreSQL, Redis, and SeaweedFS storage for
+                        Shared PostgreSQL, Valkey, and SeaweedFS storage for
                         tenant apps and static sites. Saves cluster memory and
                         avoids duplicate database pods.
                     </p>
@@ -141,7 +141,7 @@ export default function PlexCommonsCard({
                                 <div className="flex items-center gap-2">
                                     <span className="text-xs">⚡</span>
                                     <span className="text-xs font-semibold text-foreground">
-                                        Redis
+                                        Valkey
                                     </span>
                                 </div>
                                 <p className="mt-1 truncate font-mono text-xs text-muted-foreground">

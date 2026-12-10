@@ -45,7 +45,7 @@ const AVAILABLE_FEATURES: FeatureDefinition[] = [
     {
         id: 'horizon',
         label: 'Horizon',
-        description: 'Redis queue supervisor & real-time dashboard',
+        description: 'Valkey queue supervisor & real-time dashboard',
         icon: Layers,
         ownPod: true,
     },

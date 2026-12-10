@@ -22,7 +22,7 @@ class ProjectPods
         'postgres' => 'PostgreSQL Database',
         'mysql' => 'MySQL Database',
         'mariadb' => 'MariaDB Database',
-        'redis' => 'Redis Cache',
+        'redis' => 'Valkey Cache',
     ];
 
     public function __construct(private ToolLocator $locator) {}

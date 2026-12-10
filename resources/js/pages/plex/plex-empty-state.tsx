@@ -650,9 +650,9 @@ export default function PlexEmptyState({
                                 </span>
                             </div>
                             <p className="mt-1 text-xs text-muted-foreground">
-                                Shared Valkey 8.0 instance (100% drop-in Redis
-                                replacement). Tenants receive isolated database
-                                indexes (DB 0–15) or key prefixes.
+                                One shared Valkey instance. Tenants receive
+                                isolated database indexes (DB 0–15) or key
+                                prefixes.
                             </p>
                         </div>
                     </div>
@@ -671,7 +671,7 @@ export default function PlexEmptyState({
                             <div>
                                 <div className="flex items-center gap-1.5">
                                     <span className="text-sm font-semibold text-foreground">
-                                        Valkey 8.0
+                                        Valkey
                                     </span>
                                     <span className="rounded bg-sky-500/10 px-1.5 py-0.5 text-xs font-medium text-sky-600 dark:text-sky-400">
                                         Redis-Compatible
@@ -681,10 +681,10 @@ export default function PlexEmptyState({
                                     </span>
                                 </div>
                                 <p className="mt-1 text-xs text-muted-foreground">
-                                    The Linux Foundation's high-performance,
-                                    open-source Redis fork. Wire-compatible with
-                                    all Laravel Redis drivers, cache, session
-                                    storage, and Horizon queues.
+                                    The Linux Foundation's open-source,
+                                    high-performance key-value store. Works with
+                                    Laravel's cache, sessions, queues and
+                                    Horizon.
                                 </p>
                             </div>
                         </div>

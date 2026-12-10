@@ -1589,19 +1589,19 @@ export default function QuickLaunchModal({
                                                         Shared Commons Services
                                                     </span>
                                                     <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
-                                                        Redis / Databases
+                                                        Valkey / Databases
                                                     </span>
                                                 </div>
                                                 <p className="text-xs leading-relaxed text-muted-foreground">
                                                     Deploying companion apps
                                                     that join the shared Commons
                                                     may restart shared cluster
-                                                    services (like Redis). Any
+                                                    services (like Valkey). Any
                                                     running companion apps
-                                                    sharing Redis on this server
-                                                    may briefly disconnect and
-                                                    reset in-memory
-                                                    cache/sessions.
+                                                    sharing Valkey on this
+                                                    server may briefly
+                                                    disconnect and reset
+                                                    in-memory cache/sessions.
                                                 </p>
                                                 <label className="flex cursor-pointer items-center gap-2 pt-1 select-none">
                                                     <input
@@ -1896,13 +1896,13 @@ export default function QuickLaunchModal({
                                     {currentServer?.name}
                                 </strong>{' '}
                                 joins the cluster's shared Commons
-                                infrastructure (e.g. <strong>Redis</strong> or
+                                infrastructure (e.g. <strong>Valkey</strong> or
                                 databases).
                             </p>
                             <p className="text-xs text-muted-foreground">
                                 ⚠️ <strong>Notice:</strong> If this deployment
-                                requires updating or restarting Redis, any
-                                companion apps sharing Redis on this cluster
+                                requires updating or restarting Valkey, any
+                                companion apps sharing Valkey on this cluster
                                 will briefly disconnect and in-memory caches and
                                 active sessions will be reset.
                             </p>

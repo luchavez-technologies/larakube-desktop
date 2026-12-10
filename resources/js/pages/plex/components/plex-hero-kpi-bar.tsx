@@ -195,7 +195,7 @@ export default function PlexHeroKpiBar({
                 label="Resource Slices"
                 icon={<Database className="size-4 text-muted-foreground" />}
                 value={totalSlices}
-                detail={`${dbCount} DBs · ${redisCount} Redis · ${s3Count} S3`}
+                detail={`${dbCount} DBs · ${redisCount} Valkey · ${s3Count} S3`}
             />
 
             {/* 4. Live Footprint */}

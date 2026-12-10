@@ -106,7 +106,7 @@ export default function PlexQuickConnectModal({
         driver?.includes('redis') ||
         !driver
     ) {
-        uriSnippet += `# Valkey / Redis Connection URI\nredis://${redisHost}:${redisPort}/${redisIndex}\n\n`;
+        uriSnippet += `# Valkey Connection URI\nredis://${redisHost}:${redisPort}/${redisIndex}\n\n`;
     }
     if (
         tenant?.s3Bucket ||
@@ -131,7 +131,7 @@ export default function PlexQuickConnectModal({
         },
         {
             key: 'cache',
-            label: 'Valkey / Redis',
+            label: 'Valkey',
             service: 'redis',
             namespace: 'larakube-plex',
             localPort: Number(redisPort) || 6379,

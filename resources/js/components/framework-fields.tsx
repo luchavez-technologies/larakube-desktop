@@ -59,7 +59,7 @@ function available(field: FrameworkField, server: string | null) {
     );
 }
 
-/** "Horizon (with Redis)" → "Horizon": the name without its explanation. */
+/** "Horizon (with Valkey)" → "Horizon": the name without its explanation. */
 function shortLabel(label: string): string {
     return label.replace(/\s*\(.*\)\s*$/, '');
 }

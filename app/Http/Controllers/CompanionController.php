@@ -39,7 +39,7 @@ class CompanionController extends Controller
         'redisinsight' => [
             'slug' => 'redisinsight',
             'name' => 'RedisInsight',
-            'description' => 'Visual GUI for Redis keys, streams, memory, and pub/sub metrics.',
+            'description' => 'Visual GUI for Valkey keys, streams, memory, and pub/sub metrics.',
             'icon' => '⚡',
             'port' => 5540,
         ],

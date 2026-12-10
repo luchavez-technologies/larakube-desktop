@@ -2281,7 +2281,7 @@ function InstallDialog({
             !usesNoPlex &&
             caps.cache?.some((c) => activeSet.has(c))
         ) {
-            matches.push('Redis');
+            matches.push('Valkey');
         }
         if (!usesNoPlex && caps.storage?.some((s) => activeSet.has(s))) {
             matches.push('S3 Storage');
@@ -2563,7 +2563,7 @@ function InstallDialog({
                                     )}
                                     <Checkbox
                                         name="confirm_commons_restart"
-                                        label="Allow shared Commons services (e.g. Redis) to restart if required"
+                                        label="Allow shared Commons services (e.g. Valkey) to restart if required"
                                     />
                                 </div>
                                 <div className="flex items-center justify-end gap-2.5 border-t border-border px-7 py-4">

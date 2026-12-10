@@ -88,7 +88,7 @@ export default function PlexProvisionModal({
         },
         {
             service: 'redis',
-            label: 'Valkey / Redis Cache & Queue DB',
+            label: 'Valkey Cache & Queue DB',
             available: redisActive,
         },
         {

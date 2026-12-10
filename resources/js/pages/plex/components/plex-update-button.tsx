@@ -136,7 +136,7 @@ export default function PlexUpdateButton({
                 }
                 notice={
                     restarting.length > 0
-                        ? `${restarting.map((change) => change.service).join(', ')} restart${restarting.length === 1 ? 's' : ''}: every app and tool using ${restarting.length === 1 ? 'it' : 'them'} is unavailable for a few seconds.${restarting.some((change) => change.service === 'redis') ? ' Redis keeps data in memory only, so sessions, caches and queued jobs are lost.' : ''} Your services, sizes and settings are kept.`
+                        ? `${restarting.map((change) => change.service).join(', ')} restart${restarting.length === 1 ? 's' : ''}: every app and tool using ${restarting.length === 1 ? 'it' : 'them'} is unavailable for a few seconds.${restarting.some((change) => change.service === 'redis') ? ' Valkey keeps data in memory only, so sessions, caches and queued jobs are lost.' : ''} Your services, sizes and settings are kept.`
                         : 'Nothing running restarts. Your services, sizes and settings are kept.'
                 }
             />

@@ -107,8 +107,8 @@ export default function CommonsCapabilityPills({
             : activeSet.has('redis');
         pills.push({
             key: 'redis',
-            label: 'Redis',
-            activeLabel: 'Redis Active',
+            label: 'Valkey',
+            activeLabel: 'Valkey Active',
             isActive: isRedisActive,
             icon: Zap,
         });

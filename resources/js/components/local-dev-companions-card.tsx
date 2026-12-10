@@ -65,7 +65,7 @@ const DEFAULT_COMPANIONS: CompanionApp[] = [
         slug: 'redisinsight',
         name: 'RedisInsight',
         description:
-            'Visual GUI for Redis keys, streams, memory, and pub/sub metrics.',
+            'Visual GUI for Valkey keys, streams, memory, and pub/sub metrics.',
         icon: '⚡',
         installed: false,
         running: false,

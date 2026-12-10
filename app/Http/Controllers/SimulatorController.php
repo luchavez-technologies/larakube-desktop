@@ -58,13 +58,13 @@ class SimulatorController extends Controller
         $presets = [
             [
                 'id' => 'laravel-postgres',
-                'name' => 'Laravel 12 (FrankenPHP) + PostgreSQL + Redis',
+                'name' => 'Laravel 12 (FrankenPHP) + PostgreSQL + Valkey',
                 'framework' => 'laravel',
                 'webHost' => 'laravel.dev.test',
                 'database' => 'pgsql',
                 'databaseName' => 'tenant_laravel_db',
                 'cache' => 'redis',
-                'description' => 'Standard high-concurrency Laravel Octane/FrankenPHP application with persistent PostgreSQL and Redis caching.',
+                'description' => 'Standard high-concurrency Laravel Octane/FrankenPHP application with persistent PostgreSQL and Valkey caching.',
             ],
             [
                 'id' => 'wordpress-sqlite',

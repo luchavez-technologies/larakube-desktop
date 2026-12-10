@@ -147,7 +147,7 @@ export default function TopologyInspector({
                                     <div className="flex items-center justify-between font-mono text-xs">
                                         <span className="flex items-center gap-1.5 text-foreground">
                                             <Zap className="size-3 text-rose-500" />
-                                            Redis Cache
+                                            Valkey Cache
                                         </span>
                                         <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-rose-500">
                                             REDIS 7
@@ -336,13 +336,13 @@ export default function TopologyInspector({
                                     </div>
                                 )}
 
-                                {/* Redis Cache */}
+                                {/* Valkey Cache */}
                                 {selection.tool.redisIndexes.length > 0 && (
                                     <div className="space-y-1">
                                         <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
                                             <Zap className="size-3 text-rose-500" />
                                             <span>
-                                                Redis Cache (
+                                                Valkey Cache (
                                                 {
                                                     selection.tool.redisIndexes
                                                         .length
@@ -495,7 +495,7 @@ export default function TopologyInspector({
                                         <div className="flex items-center justify-between rounded bg-card/80 px-2 py-1.5 font-mono text-xs">
                                             <span className="flex items-center gap-1.5 text-foreground">
                                                 <Zap className="size-3 text-rose-500" />
-                                                Redis Cache
+                                                Valkey Cache
                                             </span>
                                             <span className="rounded bg-rose-500/10 px-1.5 py-0.5 font-semibold text-rose-500">
                                                 Index{' '}
@@ -732,7 +732,7 @@ export default function TopologyInspector({
                                     null && (
                                     <div className="flex items-center justify-between">
                                         <span className="text-muted-foreground">
-                                            Redis Scope
+                                            Valkey Scope
                                         </span>
                                         <span className="font-semibold text-rose-500">
                                             {String(

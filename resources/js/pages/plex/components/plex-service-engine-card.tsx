@@ -267,7 +267,7 @@ export default function PlexServiceEngineCard({
             (t) => t.redisIndex !== null && t.redisIndex !== undefined,
         );
         allocationCount = redisTenants.length;
-        allocationDetail = `${allocationCount} Redis DB ${allocationCount === 1 ? 'Index' : 'Indices'}`;
+        allocationDetail = `${allocationCount} Valkey DB ${allocationCount === 1 ? 'Index' : 'Indices'}`;
     } else if (category.key === 'storage') {
         const s3Tenants = tenants.filter((t) => Boolean(t.s3Bucket));
         allocationCount = s3Tenants.length;

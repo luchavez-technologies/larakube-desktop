@@ -113,7 +113,7 @@ function ConsumerNodeComponent({
                         </span>
                     )}
 
-                    {/* Redis badge */}
+                    {/* Valkey badge */}
                     {((isApp &&
                         (consumer.project.cache === 'redis' ||
                             consumer.project.plex.includes('redis'))) ||
@@ -123,10 +123,10 @@ function ConsumerNodeComponent({
                             consumer.tenant.redisIndex !== undefined)) && (
                         <span
                             className="inline-flex items-center gap-0.5 rounded bg-rose-500/10 px-1 py-0.5 font-mono text-xs font-medium text-rose-600 dark:text-rose-400"
-                            title="Connected to Redis"
+                            title="Connected to Valkey"
                         >
                             <Zap className="size-2.5" />
-                            <span>Redis</span>
+                            <span>Valkey</span>
                         </span>
                     )}
 

@@ -462,7 +462,7 @@ class TrayController extends Controller
                     'postgres' => 'PostgreSQL',
                     'mysql' => 'MySQL',
                     'mariadb' => 'MariaDB',
-                    'redis' => 'Redis',
+                    'redis' => 'Valkey',
                     'valkey' => 'Valkey',
                     'seaweedfs' => 'SeaweedFS',
                     'garage' => 'Garage',
