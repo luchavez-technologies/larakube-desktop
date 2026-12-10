@@ -38,6 +38,17 @@ test('the default directory list covers Homebrew sbin, where dnsmasq actually in
         ->toContain('/home/linuxbrew/.linuxbrew/sbin');
 });
 
+test('docker is found where OrbStack, Kiri and Rancher Desktop put it', function () {
+    // These runtimes keep `docker` in their own folder. Missing one made every
+    // Desktop-started CLI run fail with "a container runtime is missing".
+    $home = ToolLocator::home();
+    $directories = (new ToolLocator(windows: false))->directories();
+
+    expect($directories)->toContain("{$home}/.orbstack/bin")
+        ->toContain("{$home}/.kiri/bin")
+        ->toContain("{$home}/.rd/bin");
+});
+
 test('invalid variable names are rejected before reaching the shell', function () {
     (new ToolLocator(['/usr/bin']))->isolate(['/usr/bin/true'], ['BAD;NAME' => 'x']);
 })->throws(InvalidArgumentException::class);

@@ -117,7 +117,11 @@ class ToolLocator
             '/usr/local/bin',
             '/home/linuxbrew/.linuxbrew/bin',
             $home !== '' ? "{$home}/google-cloud-sdk/bin" : null,
+            // Container runtimes that keep `docker` in their own folder instead of
+            // /usr/local/bin: OrbStack, Kiri, Rancher Desktop.
             $home !== '' ? "{$home}/.orbstack/bin" : null,
+            $home !== '' ? "{$home}/.kiri/bin" : null,
+            $home !== '' ? "{$home}/.rd/bin" : null,
             '/Applications/Docker.app/Contents/Resources/bin',
             '/usr/bin',
             '/bin',
