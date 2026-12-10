@@ -107,17 +107,17 @@ function forcedChoice(
     const picked = answerLabel(fields, key, expected);
 
     // A ticked feature locks by name ("Horizon needs Redis"). A single choice
-    // locks by its answer and question ("Redis scheduler lock backend"), and
+    // locks by its question ("the scheduler lock backend is Redis"), and
     // the hint says to change that question rather than turn it off.
     if (source.type !== 'multiselect') {
-        const by = rule.by ?? `${picked} ${source.label.toLowerCase()}`;
+        const question = source.label.toLowerCase();
 
         return {
             value: rule.value,
-            by,
+            by: rule.by ?? question,
             reason:
                 rule.reason ??
-                `${by} needs ${answerLabel(fields, field.key, rule.value)} for the ${field.label.toLowerCase()}. Change the ${source.label.toLowerCase()} to choose another.`,
+                `Locked to ${answerLabel(fields, field.key, rule.value)} because the ${question} is ${picked}. To choose another ${field.label.toLowerCase()}, change the ${question}.`,
         };
     }
 
