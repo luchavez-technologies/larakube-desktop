@@ -9,13 +9,14 @@ type Shared = { service: string; what: string };
 
 /**
  * What the chosen options would share on the Commons: one entry per distinct
- * service, named by the field it answers and the option picked.
+ * service, named by the option picked and every field that uses it
+ * ("Redis (cache, sessions, queue backend)").
  */
 function sharedServices(
     fields: FrameworkField[],
     answers: NewAppAnswers,
 ): Shared[] {
-    const shared = new Map<string, Shared>();
+    const shared = new Map<string, { label: string; uses: string[] }>();
 
     for (const field of fields) {
         const picked = answers[field.key];
@@ -23,16 +24,24 @@ function sharedServices(
 
         for (const option of field.options ?? []) {
             if (option.commons && values.includes(option.value)) {
-                shared.set(option.commons, {
-                    service: option.commons,
-                    what: `${option.label} (${field.label.toLowerCase()})`,
-                });
+                const entry = shared.get(option.commons) ?? {
+                    label: option.label,
+                    uses: [],
+                };
+                entry.uses.push(field.label.toLowerCase());
+                shared.set(option.commons, entry);
             }
         }
     }
 
-    return [...shared.values()];
+    return [...shared.entries()].map(([service, { label, uses }]) => ({
+        service,
+        what: `${label} (${uses.join(', ')})`,
+    }));
 }
+
+/** "runs" for one service, "run" for several. */
+const run = (items: Shared[]) => (items.length === 1 ? 'runs' : 'run');
 
 /**
  * Says, before anything runs, whether the new app will join the shared Commons
@@ -77,12 +86,12 @@ export default function CommonsNotice({
         body = `${list(shared)}. Desktop couldn't reach your local cluster to check it. If the Commons isn't running, creating the app starts it first.`;
     } else if (toStart.length === 0) {
         title = 'This app will join your running Commons';
-        body = `${list(shared)} already run there. The app gets its own database and login on it, so its data stays separate from your other apps.`;
+        body = `${list(shared)} already ${run(shared)} there. The app gets its own database and login on it, so its data stays separate from your other apps.`;
     } else {
         title = commons.initialized
             ? 'Creating this app starts part of your Commons first'
             : 'Creating this app sets up your Commons first';
-        body = `${list(toStart)} will be started on this computer${running.length > 0 ? ` (${list(running)} already run)` : ''}. The Commons is one shared set of services that all your apps use, so each app doesn't run its own copies and your computer stays light. It keeps running in the background.`;
+        body = `${list(toStart)} will be started on this computer${running.length > 0 ? ` (${list(running)} already ${run(running)})` : ''}. The Commons is one shared set of services that all your apps use, so each app doesn't run its own copies and your computer stays light. It keeps running in the background.`;
     }
 
     return (

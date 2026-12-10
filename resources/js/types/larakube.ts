@@ -758,7 +758,13 @@ export type FrameworkField = {
     optionHints?: Record<string, string>;
     conflicts?: string[][];
     visibleWhen?: Record<string, string | string[]>;
-    forcedWhen?: { when: Record<string, string>; value: string }[];
+    /** `by` names the locking answer on the badge; `reason` replaces the generic hint. */
+    forcedWhen?: {
+        when: Record<string, string>;
+        value: string;
+        by?: string;
+        reason?: string;
+    }[];
     defaultWhen?: { when: Record<string, string>; value: string }[];
     implies?: Record<string, Record<string, string>>;
 };

@@ -86,7 +86,7 @@ function forcedChoice(
     fields: FrameworkField[],
     field: FrameworkField,
     answers: NewAppAnswers,
-): { value: string; by: string } | null {
+): { value: string; by: string; reason: string | null } | null {
     const rule = (field.forcedWhen ?? []).find((candidate) =>
         matches(candidate.when, answers),
     );
@@ -94,13 +94,37 @@ function forcedChoice(
     if (!rule) return null;
 
     const [key, expected] = Object.entries(rule.when)[0] ?? [];
+    const source = fields.find((candidate) => candidate.key === key);
+
+    if (key === undefined || expected === undefined || !source) {
+        return {
+            value: rule.value,
+            by: rule.by ?? 'another choice',
+            reason: rule.reason ?? null,
+        };
+    }
+
+    const picked = answerLabel(fields, key, expected);
+
+    // A ticked feature locks by name ("Horizon needs Redis"). A single choice
+    // locks by its answer and question ("Redis scheduler lock backend"), and
+    // the hint says to change that question rather than turn it off.
+    if (source.type !== 'multiselect') {
+        const by = rule.by ?? `${picked} ${source.label.toLowerCase()}`;
+
+        return {
+            value: rule.value,
+            by,
+            reason:
+                rule.reason ??
+                `${by} needs ${answerLabel(fields, field.key, rule.value)} for the ${field.label.toLowerCase()}. Change the ${source.label.toLowerCase()} to choose another.`,
+        };
+    }
 
     return {
         value: rule.value,
-        by:
-            key !== undefined && expected !== undefined
-                ? answerLabel(fields, key, expected)
-                : 'another choice',
+        by: rule.by ?? picked,
+        reason: rule.reason ?? null,
     };
 }
 
@@ -249,7 +273,8 @@ export default function FrameworkFields({
         const hint = error
             ? undefined
             : forced
-              ? `${forced.by} needs ${forcedLabel}. Turn ${forced.by} off to choose another ${field.label.toLowerCase()}.`
+              ? (forced.reason ??
+                `${forced.by} needs ${forcedLabel}. Turn ${forced.by} off to choose another ${field.label.toLowerCase()}.`)
               : (field.optionHints?.[String(answer)] ?? field.description);
         const isSmallSelect =
             field.type === 'select' &&
