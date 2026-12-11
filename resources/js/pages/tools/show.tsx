@@ -10,8 +10,6 @@ import ImageRef, { PulledDigests } from '@/components/image-ref';
 import { ListRow, TwoLine } from '@/components/list-row';
 import PageHeader from '@/components/page-header';
 import StatusPill from '@/components/status-pill';
-import SupabaseFunctionsCard from '@/components/supabase-functions-card';
-import SupabaseMcpCard from '@/components/supabase-mcp-card';
 import type { Tone } from '@/components/status-pill';
 import ToolLogo from '@/components/tool-logo';
 import {
@@ -65,12 +63,7 @@ const TABS = [
     { key: 'configuration', label: 'Configuration' },
     { key: 'logs', label: 'Logs' },
     { key: 'images', label: 'Images' },
-    // Only for a tool the CLI sends developer panels for (Edge Functions, MCP).
-    { key: 'developer', label: 'Developer' },
 ] as const;
-
-/** The panels the Developer tab shows, when the CLI sends them for this tool. */
-const DEVELOPER_PANELS = ['edge-functions', 'mcp'];
 
 type Tab = (typeof TABS)[number]['key'];
 
@@ -97,20 +90,7 @@ export default function ShowTool({
 }) {
     const { url: pageUrl } = usePage();
     const [removing, setRemoving] = useState(false);
-    const hasDeveloperTab =
-        tool.host !== null &&
-        tool.host !== undefined &&
-        DEVELOPER_PANELS.some((panel) => tool.panels?.includes(panel));
-    const tabs = TABS.filter(
-        (item) => item.key !== 'developer' || hasDeveloperTab,
-    );
-    const [tab, setTab] = useState<Tab>(() => {
-        const requested = initialTab(pageUrl);
-
-        return requested === 'developer' && !hasDeveloperTab
-            ? 'overview'
-            : requested;
-    });
+    const [tab, setTab] = useState<Tab>(() => initialTab(pageUrl));
 
     useServerDataReload(server.name, { tools: ['tool'] });
 
@@ -229,7 +209,7 @@ export default function ShowTool({
                     aria-label={`${name} sections`}
                     className="mb-5 flex gap-1 border-b border-border"
                 >
-                    {tabs.map((item) => (
+                    {TABS.map((item) => (
                         <button
                             key={item.key}
                             type="button"
@@ -255,23 +235,6 @@ export default function ShowTool({
 
             {tool.installed && tab === 'logs' && (
                 <AppLogsPanel server={server} tool={tool} />
-            )}
-
-            {tool.installed && tab === 'developer' && tool.host && (
-                <div className="space-y-5">
-                    {tool.panels?.includes('edge-functions') && (
-                        <SupabaseFunctionsCard
-                            server={server.name}
-                            host={tool.host}
-                        />
-                    )}
-                    {tool.panels?.includes('mcp') && (
-                        <SupabaseMcpCard
-                            server={server.name}
-                            host={tool.host}
-                        />
-                    )}
-                </div>
             )}
 
             {tool.installed && tab === 'images' && (
