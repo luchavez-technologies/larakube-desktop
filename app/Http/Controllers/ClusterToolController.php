@@ -492,7 +492,6 @@ class ClusterToolController extends Controller
             'capability' => ['required', 'string', 'in:sso,mail,rotation,secrets,vpn,meet'],
             'domain' => ['nullable', 'string'],
             'engine' => ['nullable', 'string'],
-            'admin_email' => ['nullable', 'email'],
         ]);
 
         $stack = $this->readyServer($server);
@@ -519,10 +518,6 @@ class ClusterToolController extends Controller
         }
         if ($engine !== null && $engine !== '') {
             $args[] = "--engine={$engine}";
-        }
-        if ($capability === 'sso' && $request->filled('admin_email')) {
-            $adminEmail = $request->string('admin_email')->trim()->lower()->toString();
-            $args[] = "--admin-email={$adminEmail}";
         }
 
         $kind = match ($capability) {
