@@ -398,6 +398,14 @@ export default function CreateProject({
                                                     <span className="py-0.2 shrink-0 rounded-md bg-muted/50 px-1.5 text-xs font-medium text-muted-foreground ring-1 ring-border/70">
                                                         {option.tech}
                                                     </span>
+                                                    {option.beta && (
+                                                        <span
+                                                            title="This Laravel language is in beta; its APIs and configuration may change before 1.0."
+                                                            className="py-0.2 shrink-0 rounded-full bg-amber-500/15 px-1.5 text-xs font-semibold text-amber-600 ring-1 ring-amber-500/25"
+                                                        >
+                                                            Beta
+                                                        </span>
+                                                    )}
                                                     {option.comingSoon ? (
                                                         <span className="py-0.2 shrink-0 rounded-full bg-amber-500/15 px-1.5 text-xs font-semibold text-amber-600 ring-1 ring-amber-500/25">
                                                             Soon
@@ -549,6 +557,14 @@ export default function CreateProject({
                                             <span className="rounded-md bg-muted/50 px-2 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-border">
                                                 {selectedOption.tech}
                                             </span>
+                                            {selectedOption.beta && (
+                                                <span
+                                                    title="This Laravel language is in beta; its APIs and configuration may change before 1.0."
+                                                    className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-600 ring-1 ring-amber-500/25"
+                                                >
+                                                    Beta
+                                                </span>
+                                            )}
                                             {selectedOption.comingSoon && (
                                                 <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-600 ring-1 ring-amber-500/25">
                                                     Coming soon

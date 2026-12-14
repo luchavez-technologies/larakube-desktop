@@ -776,6 +776,7 @@ export type FrameworkInfo = {
     category: string;
     tech: string;
     comingSoon?: boolean;
+    beta?: boolean;
     fields: FrameworkField[];
 };
 
