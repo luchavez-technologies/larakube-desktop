@@ -222,7 +222,8 @@ class ProjectInspector
         $environments = [];
         if ($blueprint !== null && is_array($blueprint['environments'] ?? null)) {
             foreach ($blueprint['environments'] as $name => $envConfig) {
-                if (! is_string($name)) {
+                // `publish` is the LaraKube CLI's reserved name for the app's store version. It never runs anywhere.
+                if (! is_string($name) || $name === 'publish') {
                     continue;
                 }
                 $envHost = is_array($envConfig) ? ($envConfig['hosts']['web'] ?? null) : null;

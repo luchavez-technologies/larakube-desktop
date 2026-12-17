@@ -614,6 +614,16 @@ test('a blueprint with no framework reads as Laravel, as the LaraKube CLI does',
     File::deleteDirectory($sandbox['home']);
 });
 
+test('the reserved publish environment is not one of the project environments', function () {
+    $sandbox = projectsSandbox();
+    projectsFrameworks();
+    File::put("{$sandbox['app']}/.larakube.json", json_encode(['name' => 'shop', 'framework' => 'laravel', 'environments' => ['local' => [], 'staging' => [], 'publish' => ['replicas' => ['web' => 2]]]]));
+
+    expect(array_keys(app(ProjectInspector::class)->inspect($sandbox['app'])['environments']))->toBe(['local', 'staging']);
+
+    File::deleteDirectory($sandbox['home']);
+});
+
 test('project inspector resolves global tld from GlobalSettings when no local override is set', function () {
     $sandbox = projectsSandbox();
     projectsFrameworks();
