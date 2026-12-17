@@ -317,6 +317,7 @@ class ProjectDotenv
             ];
         }
 
+        $nextStep = $rolled ? '' : $this->nextStepMessage($pushData);
         $backend = is_array($pushData) ? ($pushData['backend'] ?? null) : null;
         if (in_array($backend, ['forgejo', 'github', 'gitlab'], true)) {
             $ciLabel = match ($backend) {
@@ -330,7 +331,7 @@ class ProjectDotenv
 
             return [
                 'success' => true,
-                'message' => "Environment variables saved to {$filename} and pushed to {$ciLabel} ({$secretName}).",
+                'message' => "Environment variables saved to {$filename} and pushed to {$ciLabel} ({$secretName}).{$nextStep}",
                 'status' => $status,
                 'rolled' => $rolled,
             ];
@@ -346,7 +347,7 @@ class ProjectDotenv
                 'success' => true,
                 'message' => $rolled
                     ? "Environment variables saved, pushed to cluster + CI ({$ciSecret}), and workloads rolled in '{$namespace}'."
-                    : "Environment variables saved and pushed to cluster + CI ({$ciSecret}).",
+                    : "Environment variables saved and pushed to cluster + CI ({$ciSecret}).{$nextStep}",
                 'status' => $status,
                 'rolled' => $rolled,
             ];
@@ -356,10 +357,28 @@ class ProjectDotenv
             'success' => true,
             'message' => $rolled
                 ? "Environment variables saved and application workloads rolled in '{$namespace}'."
-                : 'Environment variables saved and pushed to cluster.',
+                : "Environment variables saved and pushed to cluster.{$nextStep}",
             'status' => $status,
             'rolled' => $rolled,
         ];
+    }
+
+    /**
+     * What `dotenv:push` says has to happen before the app uses the new values, ready to add to a
+     * sentence. Empty with a CLI that doesn't report it yet.
+     *
+     * @param  array<mixed>|null  $pushData
+     */
+    private function nextStepMessage(?array $pushData): string
+    {
+        $next = is_array($pushData['next'] ?? null) ? $pushData['next'] : [];
+        $message = is_string($next['message'] ?? null) ? trim($next['message']) : '';
+
+        if ($message === '') {
+            return '';
+        }
+
+        return ' '.$message.(($next['action'] ?? null) === 'restart' ? ' Use Redeploy Pods to restart it.' : '');
     }
 
     private function formatEnvValue(string $value): string

@@ -2267,3 +2267,35 @@ test('a failed push never restarts the pods', function () {
 
     File::deleteDirectory($sandbox['home']);
 });
+
+test('saving env variables says what happens next, as dotenv:push reports it', function (?array $next, string $message) {
+    $sandbox = projectsSandbox();
+    File::put("{$sandbox['app']}/.larakube.json", json_encode([
+        'name' => 'shop',
+        'framework' => 'laravel',
+        'environments' => ['production' => []],
+    ]));
+    File::put("{$sandbox['app']}/.env.production", "APP_NAME=Shop\n");
+    $project = Project::create(['path' => $sandbox['app']]);
+
+    Process::fake([
+        '*dotenv:push*' => Process::result(output: json_encode(array_filter([
+            'success' => true,
+            'backend' => 'openbao',
+            'next' => $next,
+        ]))),
+        '*dotenv*--json*' => Process::result(output: json_encode(['success' => true, 'environment' => 'production', 'namespace' => 'shop-production', 'items' => [], 'summary' => []])),
+    ]);
+
+    $this->postJson(route('projects.dotenv.update', $project), [
+        'environment' => 'production',
+        'variables' => ['APP_NAME' => 'Shop 2'],
+        'redeploy' => false,
+    ])->assertOk()->assertJsonPath('message', $message);
+
+    File::deleteDirectory($sandbox['home']);
+})->with([
+    'restarts by itself' => [['action' => 'wait', 'message' => 'The app is restarting by itself.'], 'Environment variables saved and pushed to cluster. The app is restarting by itself.'],
+    'needs a restart' => [['action' => 'restart', 'message' => 'The app still runs with the old values.'], 'Environment variables saved and pushed to cluster. The app still runs with the old values. Use Redeploy Pods to restart it.'],
+    'an older CLI' => [null, 'Environment variables saved and pushed to cluster.'],
+]);
