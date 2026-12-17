@@ -41,7 +41,7 @@ test('syncing domains upserts rows and marks the server fresh', function () {
         $cmd = implode(' ', (array) $process->command);
 
         return match (true) {
-            str_contains($cmd, 'external-dns:list') => Process::result(output: json_encode([
+            str_contains($cmd, 'dns:list') => Process::result(output: json_encode([
                 ['slug' => 'cf1', 'zone' => 'example.com', 'ready' => true],
             ])),
             str_contains($cmd, 'tls:show') => Process::result(output: json_encode(['success' => true, 'zones' => ['secure.example.com']])),
@@ -80,7 +80,7 @@ test('a Route53-managed zone is persisted with its own provider, not assumed Clo
         $cmd = implode(' ', (array) $process->command);
 
         return match (true) {
-            str_contains($cmd, 'external-dns:list') => Process::result(output: json_encode([
+            str_contains($cmd, 'dns:list') => Process::result(output: json_encode([
                 ['slug' => 'aws1', 'zone' => 'example.com', 'ready' => true, 'provider' => 'route53'],
             ])),
             default => Process::result(output: ''),

@@ -87,9 +87,8 @@ class ConnectDomainTool extends Tool implements Completable
         $groupArg = $group !== '' ? ["--group={$group}"] : [];
 
         $arguments = [
-            'tool:init',
+            'dns:init',
             'production',
-            '--tool=external-dns',
             "--context={$context}",
             "--provider={$dnsProvider}",
             ...$groupArg,

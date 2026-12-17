@@ -546,7 +546,7 @@ class ServerController extends Controller
 
         $run = $runner->start(
             label: "Connect a domain to {$server}",
-            arguments: ['tool:init', 'production', '--tool=external-dns', "--context={$context}", ...$request->providerArgument(), ...$request->groupArgument(), '--force'],
+            arguments: ['dns:init', 'production', "--context={$context}", ...$request->providerArgument(), ...$request->groupArgument(), '--force'],
             secretEnvironment: $request->secretEnvironment(),
             kind: RunKind::ConnectDomain,
             subject: $server,
@@ -597,7 +597,7 @@ class ServerController extends Controller
 
         $run = $runner->start(
             label: "Disconnect domain group '{$group}' from {$server}",
-            arguments: ['external-dns:remove', 'production', "--group={$group}", "--context={$context}", '--force'],
+            arguments: ['dns:remove', 'production', "--group={$group}", "--context={$context}", '--force'],
             kind: RunKind::DisconnectDomain,
             subject: $server,
             meta: [

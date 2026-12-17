@@ -595,7 +595,7 @@ test('a fresh domains list renders at once, with no live DNS/TLS/ingress check',
             ['domain' => 'example.com', 'externalDns' => true, 'tls' => false, 'inUse' => false],
         ]]);
 
-    Process::assertNotRan(fn ($process): bool => str_contains(implode(' ', (array) $process->command), 'external-dns:list'));
+    Process::assertNotRan(fn ($process): bool => str_contains(implode(' ', (array) $process->command), 'dns:list'));
     Process::assertNotRan(fn ($process): bool => str_contains(implode(' ', (array) $process->command), 'tls:show'));
 
     File::deleteDirectory($bin);

@@ -8,7 +8,7 @@ use App\Models\Server;
  * Ticks SyncServerExternalDnsJob for every ready server with a context on a
  * recurring schedule, so the Servers detail page's `dns` prop only ever
  * reads `externaldns_data`. SyncServerExternalDnsJob itself stays on the
- * `default` queue (unqueued, not `sync`) — `external-dns:list`/`dns:list`
+ * `default` queue (unqueued, not `sync`) — `dns:list`
  * can take up to 60s, too slow for the fast `sync` worker's 30s timeout.
  */
 class SyncAllServerExternalDnsJob extends SyncJob

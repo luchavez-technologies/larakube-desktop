@@ -342,7 +342,7 @@ test('activity lists runs newest first', function () {
             ->where('runs.1.targetName', 'one'));
 });
 
-test('Connect a domain runs tool:init for external-dns against the server with the token in the environment only', function () {
+test('Connect a domain runs dns:init against the server with the token in the environment only', function () {
     $bin = serversFakeCli();
     serversFakeStacks();
     $fake = ChildProcess::fake();
@@ -356,7 +356,7 @@ test('Connect a domain runs tool:init for external-dns against the server with t
     expect(Run::sole()->kind)->toBe(RunKind::ConnectDomain)
         ->and(json_encode(Run::sole()->command))->not->toContain('cf-token');
 
-    $fake->assertStarted(fn (array|string $cmd, string $alias, ?string $cwd, ?array $env, mixed ...$rest): bool => array_slice($cmd, 4) === ["{$bin}/larakube", 'tool:init', 'production', '--tool=external-dns', '--context=larakube-203.0.113.21', '--group=company-domains', '--force', '--no-interaction']
+    $fake->assertStarted(fn (array|string $cmd, string $alias, ?string $cwd, ?array $env, mixed ...$rest): bool => array_slice($cmd, 4) === ["{$bin}/larakube", 'dns:init', 'production', '--context=larakube-203.0.113.21', '--group=company-domains', '--force', '--no-interaction']
         && ! str_contains(implode(' ', $cmd), 'cf-token')
         && ($env['LARAKUBE_CLOUDFLARE_TOKEN'] ?? null) === 'cf-token');
 
@@ -389,7 +389,7 @@ test('Connect domain and Automatic SSL support Route 53 with AWS credentials', f
         'group' => 'aws-dns',
     ])->assertRedirect(route('runs.show', Run::sole()));
 
-    $fake->assertStarted(fn (array|string $cmd, string $alias, ?string $cwd, ?array $env, mixed ...$rest): bool => array_slice($cmd, 4) === ["{$bin}/larakube", 'tool:init', 'production', '--tool=external-dns', '--context=larakube-203.0.113.21', '--provider=route53', '--group=aws-dns', '--force', '--no-interaction']
+    $fake->assertStarted(fn (array|string $cmd, string $alias, ?string $cwd, ?array $env, mixed ...$rest): bool => array_slice($cmd, 4) === ["{$bin}/larakube", 'dns:init', 'production', '--context=larakube-203.0.113.21', '--provider=route53', '--group=aws-dns', '--force', '--no-interaction']
         && ($env['AWS_ACCESS_KEY_ID'] ?? null) === 'AKIAEXAMPLE'
         && ($env['AWS_SECRET_ACCESS_KEY'] ?? null) === 'secret123'
         && ($env['AWS_DEFAULT_REGION'] ?? null) === 'us-west-2');
@@ -417,7 +417,7 @@ test('Connect domain and Automatic SSL support Google Cloud DNS with GCP credent
         'gcp_credentials' => '{"type": "service_account"}',
     ])->assertRedirect(route('runs.show', Run::sole()));
 
-    $fake->assertStarted(fn (array|string $cmd, string $alias, ?string $cwd, ?array $env, mixed ...$rest): bool => array_slice($cmd, 4) === ["{$bin}/larakube", 'tool:init', 'production', '--tool=external-dns', '--context=larakube-203.0.113.21', '--provider=google', '--force', '--no-interaction']
+    $fake->assertStarted(fn (array|string $cmd, string $alias, ?string $cwd, ?array $env, mixed ...$rest): bool => array_slice($cmd, 4) === ["{$bin}/larakube", 'dns:init', 'production', '--context=larakube-203.0.113.21', '--provider=google', '--force', '--no-interaction']
         && ($env['GCP_PROJECT_ID'] ?? null) === 'my-gcp-project'
         && ($env['GCP_SERVICE_ACCOUNT_JSON'] ?? null) === '{"type": "service_account"}');
 
@@ -770,7 +770,7 @@ test('the servers list enriches servers with managed ExternalDNS domains from da
     File::deleteDirectory($bin);
 });
 
-test('disconnecting a domain group starts external-dns:remove run', function () {
+test('disconnecting a domain group starts a dns:remove run', function () {
     $bin = serversFakeCli();
     $fake = ChildProcess::fake();
     serversFakeStacks();
@@ -782,7 +782,7 @@ test('disconnecting a domain group starts external-dns:remove run', function () 
     $response->assertRedirect();
 
     $fake->assertStarted(fn (array|string $cmd, mixed ...$rest): bool => array_slice($cmd, 4) === [
-        "{$bin}/larakube", 'external-dns:remove', 'production', '--group=company-domains', '--context=larakube-203.0.113.21', '--force', '--no-interaction',
+        "{$bin}/larakube", 'dns:remove', 'production', '--group=company-domains', '--context=larakube-203.0.113.21', '--force', '--no-interaction',
     ]);
 
     File::deleteDirectory($bin);

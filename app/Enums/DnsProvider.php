@@ -28,7 +28,7 @@ enum DnsProvider: string
     }
 
     /**
-     * Providers supported by ExternalDNS & automated TLS (`tool:init --tool=external-dns`).
+     * Providers supported by DNS & automated TLS (`dns:init`).
      *
      * @return list<string>
      */

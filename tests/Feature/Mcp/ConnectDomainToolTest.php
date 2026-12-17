@@ -42,7 +42,7 @@ function connectDomainFinishLatestRunOnSleep(int $exitCode = 0, string $output =
     });
 }
 
-test('connect-domain runs tool:init external-dns and passes token via secretEnvironment', function () {
+test('connect-domain runs dns:init and passes token via secretEnvironment', function () {
     $sandbox = connectDomainSandbox();
     $fake = ChildProcess::fake();
     Sleep::fake();
@@ -65,8 +65,7 @@ test('connect-domain runs tool:init external-dns and passes token via secretEnvi
 
     $run = Run::where('kind', RunKind::ConnectDomain)->sole();
     expect($run->status)->toBe(RunStatus::Succeeded)
-        ->and($run->command)->toContain('tool:init')
-        ->and($run->command)->toContain('--tool=external-dns')
+        ->and($run->command)->toContain('dns:init')
         ->and($run->command)->toContain('--context=larakube-gcp-prod')
         ->and($run->command)->toContain('--provider=cloudflare')
         ->and($run->meta['also_enable_tls'])->toBe('1');
@@ -74,7 +73,7 @@ test('connect-domain runs tool:init external-dns and passes token via secretEnvi
     // Also assert that the follow-up SSL run was automatically triggered by RecordRunOutput
     expect(Run::where('kind', RunKind::EnableSsl)->exists())->toBeTrue();
 
-    $fake->assertStarted(fn (array|string $cmd, string $alias, ?string $cwd, ?array $env, bool $persistent, mixed ...$rest): bool => in_array('--tool=external-dns', (array) $cmd, true) &&
+    $fake->assertStarted(fn (array|string $cmd, string $alias, ?string $cwd, ?array $env, bool $persistent, mixed ...$rest): bool => in_array('dns:init', (array) $cmd, true) &&
         ($env['LARAKUBE_CLOUDFLARE_TOKEN'] ?? null) === 'cf-test-token-789'
     );
 

@@ -6,7 +6,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/** Shared by Connect a domain (tool:init --tool=external-dns) and Automatic SSL certificates (tls:init). */
+/** Shared by Connect a domain (dns:init) and Automatic SSL certificates (tls:init). */
 class CloudflareStepRequest extends FormRequest
 {
     public function authorize(): bool

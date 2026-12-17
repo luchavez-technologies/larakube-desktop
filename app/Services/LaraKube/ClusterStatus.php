@@ -29,8 +29,7 @@ class ClusterStatus
     public function dns(string $context): ?array
     {
         return $this->remember("dns:{$context}", function () use ($context): ?array {
-            $rows = $this->json(['external-dns:list', 'production', "--context={$context}", '--json'], 60, wholeOutput: true)
-                ?? $this->json(['dns:list', 'production', "--context={$context}", '--json'], 60, wholeOutput: true);
+            $rows = $this->json(['dns:list', 'production', "--context={$context}", '--json'], 60, wholeOutput: true);
 
             if ($rows === null || ! array_is_list($rows)) {
                 return null;
@@ -39,8 +38,8 @@ class ClusterStatus
             $groups = [];
             foreach ($rows as $row) {
                 $slug = (string) ($row['slug'] ?? '');
-                // One tool:init --tool=external-dns instance holds one credential, so one
-                // provider — every row sharing a slug agrees, no need to merge.
+                // One dns:init instance holds one credential, so one provider:
+                // every row sharing a slug agrees, no need to merge.
                 $groups[$slug] ??= ['group' => $slug, 'zones' => [], 'ready' => true, 'provider' => (string) ($row['provider'] ?? 'cloudflare')];
                 $groups[$slug]['zones'][] = (string) ($row['zone'] ?? '');
                 $groups[$slug]['ready'] = $groups[$slug]['ready'] && (bool) ($row['ready'] ?? false);
