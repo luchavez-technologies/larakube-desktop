@@ -50,6 +50,8 @@ enum RunKind: string
     case DisconnectDomain = 'disconnect-domain';
     case EnableSsl = 'enable-ssl';
     case PruneTls = 'prune-tls';
+    /** Remove empty namespaces and finished pods that `cluster:tidy` lists. */
+    case CleanLeftovers = 'clean-leftovers';
     /** A brand-new app scaffolded by one of the CLI's `*:new` commands. */
     case NewProject = 'new-project';
     case CloneProject = 'clone-project';

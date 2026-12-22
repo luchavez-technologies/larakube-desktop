@@ -90,6 +90,21 @@ class ClusterStatus
     }
 
     /**
+     * What the cluster no longer uses: namespaces nothing runs in and finished pods left behind
+     * (`cluster:tidy --json`, read-only). Uncached: it is read on a server page visit.
+     *
+     * @return array{namespaces: list<array<string, mixed>>, pods: list<array<string, mixed>>}|null
+     */
+    public function leftovers(string $context): ?array
+    {
+        $report = $this->json(['cluster:tidy', "--context={$context}", '--json'], 60);
+
+        return is_array($report) && isset($report['namespaces'], $report['pods'])
+            ? ['namespaces' => array_values((array) $report['namespaces']), 'pods' => array_values((array) $report['pods'])]
+            : null;
+    }
+
+    /**
      * Plain-language cluster health — node pressure, OOM kills, pods stuck
      * Pending for lack of room — from `cloud:diagnose --json`. The one check
      * that explains *why* a cluster is unreachable instead of just saying so.

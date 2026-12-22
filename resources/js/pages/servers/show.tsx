@@ -38,6 +38,9 @@ import {
     RestartServerDialog,
 } from '@/components/server-dialogs';
 import DiagnoseCard from '@/components/diagnose-card';
+import LeftoversCard, {
+    type LeftoversReport,
+} from '@/components/leftovers-card';
 import DomainStatusPills from '@/components/domain-status-pills';
 import { ListRow, TwoLine } from '@/components/list-row';
 import PageHeader from '@/components/page-header';
@@ -123,6 +126,7 @@ export default function ShowServer({
     capacity,
     reachable,
     diagnosis,
+    leftovers,
     providers,
     k9sInstalled,
     hasLocalTofuState = false,
@@ -144,6 +148,7 @@ export default function ShowServer({
     /** The live kubectl reachability check — optimistically true until it loads, so a healthy cluster never flashes a warning. */
     reachable?: boolean;
     diagnosis?: DiagnoseReport | null;
+    leftovers?: LeftoversReport | null;
     providers?: Provider[] | null;
     k9sInstalled: boolean;
     hasLocalTofuState?: boolean;
@@ -397,6 +402,21 @@ export default function ShowServer({
 
                     {activeTab === 'workloads' && (
                         <div className="col-span-full flex max-w-4xl flex-col gap-4.5">
+                            {ready && (
+                                <Deferred
+                                    data="leftovers"
+                                    fallback={
+                                        <Card label="Leftovers">
+                                            <CheckingRow title="Checking for leftovers…" />
+                                        </Card>
+                                    }
+                                >
+                                    <LeftoversCard
+                                        serverName={server.name}
+                                        report={leftovers}
+                                    />
+                                </Deferred>
+                            )}
                             {!hideProjects && (
                                 <Card
                                     label={`Hosted Projects${projects && projects.length > 0 ? ` · ${projects.length}` : ''}`}

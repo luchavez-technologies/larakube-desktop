@@ -505,6 +505,9 @@ class ServerController extends Controller
             // "Ready" only ever meant "provisioning finished" — this is the live
             // signal that overrides the badge when the cluster stopped answering since.
             'reachable' => Inertia::defer(fn (): bool => $context === null || ($health->check([$context])[$context] ?? false), 'reachable'),
+            'leftovers' => $context !== null
+                ? Inertia::defer(fn (): ?array => $live(fn (string $c): ?array => $status->leftovers($c)), 'leftovers')
+                : null,
             'diagnosis' => $stack['kind'] === 'vps'
                 ? Inertia::defer(fn (): ?array => $live(fn (string $c): ?array => $status->diagnose($c)), 'diagnosis')
                 : null,
@@ -627,6 +630,26 @@ class ServerController extends Controller
                 'server' => $server,
                 'context' => $context,
             ],
+            targetType: 'server',
+            targetName: $server,
+            serverName: $server,
+            context: $context,
+        );
+
+        return to_route('runs.show', $run);
+    }
+
+    /** The click is the confirmation: the dialog has already listed what goes. */
+    public function cleanLeftovers(string $server, StackCatalog $catalog, CliRunner $runner): RedirectResponse
+    {
+        $context = $this->readyContext($server, $catalog);
+
+        $run = $runner->start(
+            label: "Clean up leftovers on {$server}",
+            arguments: ['cluster:tidy:apply', "--context={$context}", '--force'],
+            kind: RunKind::CleanLeftovers,
+            subject: $server,
+            meta: ['server' => $server, 'context' => $context],
             targetType: 'server',
             targetName: $server,
             serverName: $server,
