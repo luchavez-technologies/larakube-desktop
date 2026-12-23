@@ -1,0 +1,1 @@
+Pointer: the plan for creating projects and opening workspaces from LaraKube Cloud, with "Open in LaraKube Desktop" buttons (a new Desktop ADR when built), lives in LaraKube Cloud at `plans/active/cloud-projects-and-workspaces.md`.
