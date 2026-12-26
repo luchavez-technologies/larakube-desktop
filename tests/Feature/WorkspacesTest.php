@@ -4,6 +4,7 @@ use App\Enums\RunKind;
 use App\Models\Run;
 use App\Services\LaraKube\GlobalSettings;
 use App\Services\LaraKube\ToolLocator;
+use App\Services\TerminalLauncher;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Inertia\Testing\AssertableInertia;
@@ -136,20 +137,30 @@ test('acting on a workspace needs the server to be named, not guessed', function
     File::deleteDirectory($bin);
 });
 
-test('connecting starts the tunnel on a chosen port and returns to the page with the editor address', function () {
+test('opening the editor starts it in a terminal window and returns to the page with the app ports', function () {
     $bin = workspacesCli();
     workspacesExperimental(true);
     workspacesFakeCli();
-    $fake = ChildProcess::fake();
+    $opened = null;
+    $launcher = mock(TerminalLauncher::class);
+    $launcher->shouldReceive('open')->once()->andReturnUsing(function (string $command) use (&$opened): bool {
+        $opened = $command;
+
+        return true;
+    });
+    app()->instance(TerminalLauncher::class, $launcher);
 
     $response = $this->post(route('workspaces.open', 'api'), ['server' => 'dev-box']);
     $response->assertRedirect();
 
     parse_str((string) parse_url($response->headers->get('Location'), PHP_URL_QUERY), $query);
 
-    $fake->assertStarted(fn (array|string $cmd, mixed ...$rest): bool => in_array('--app-port='.$query['apps'][8000].':8000', $cmd, true));
-
-    expect($query['editor'])->toBe('api')->and((int) $query['port'])->toBeGreaterThan(1023)
+    expect($opened)->toContain("'workspace:open'")
+        ->toContain("'--name=api'")
+        ->toContain("'--app-port=".$query['apps'][8000].":8000'")
+        ->not->toContain('--port=')
+        ->and($query['editor'])->toBe('api')
+        ->and($query)->not->toHaveKey('port')
         ->and((int) $query['apps'][8000])->toBeGreaterThan(1023);
 
     File::deleteDirectory($bin);

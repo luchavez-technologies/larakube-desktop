@@ -34,9 +34,9 @@ class WorkspaceCatalog
      * @param  list<string>  $serverFlags  `--stack=name` or `--context=name`
      * @return list<array{name: string, namespace: string, repo: string, branch: string, size: string, framework: string, runtime: string, runtimeVersion: string, devCommand: string, devPorts: list<array{name: string, port: int}>, status: string, publicKey: string, password?: ?string}>|null null when the server could not be reached
      */
-    public function list(array $serverFlags, bool $reveal = false): ?array
+    public function list(array $serverFlags): ?array
     {
-        $decoded = $this->call(['workspace:list', ...$serverFlags, '--json', ...($reveal ? ['--reveal'] : [])]);
+        $decoded = $this->call(['workspace:list', ...$serverFlags, '--json']);
 
         return is_array($decoded['workspaces'] ?? null) && ($decoded['success'] ?? false) === true ? array_values($decoded['workspaces']) : null;
     }

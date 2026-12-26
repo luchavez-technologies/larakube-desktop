@@ -5,9 +5,10 @@ import {
     Link,
     router,
     useForm,
+    usePage,
     usePoll,
 } from '@inertiajs/react';
-import { ExternalLink, Pause, Play, Plus, Trash2 } from 'lucide-react';
+import { Pause, Play, Plus, SquareTerminal, Trash2 } from 'lucide-react';
 import Button, { buttonClass } from '@/components/button';
 import Card from '@/components/card';
 import ConfirmModal from '@/components/confirm-modal';
@@ -68,7 +69,6 @@ type Workspace = {
     devPorts: DevPort[];
     status: 'running' | 'suspended' | 'starting';
     publicKey: string;
-    password?: string | null;
 };
 
 const statusTone: Record<Workspace['status'], [string, Tone]> = {
@@ -91,13 +91,13 @@ export default function Workspaces({
     server: string | null;
     editor: {
         workspace: string;
-        url: string;
         apps: Record<string, number>;
     } | null;
     options?: Options | null;
     workspaces?: Workspace[] | null;
 }) {
     const anyStarting = (workspaces ?? []).some((w) => w.status === 'starting');
+    const { errors } = usePage<{ errors?: Record<string, string> }>().props;
 
     usePoll(
         3000,
@@ -111,7 +111,7 @@ export default function Workspaces({
             <PageHeader
                 title="Workspaces"
                 badge={<StatusPill tone="warn">Experimental</StatusPill>}
-                subtitle="A browser editor with your repository, running on your own server. Nothing here is hosted by LaraKube. Experimental: it can change or break between releases."
+                subtitle="A place to work on your repository that runs on your own server: its tools and an editor that opens in a terminal window. Nothing here is hosted by LaraKube. Experimental: it can change or break between releases."
                 actions={
                     servers.length > 0 && (
                         <SelectMenu
@@ -187,6 +187,11 @@ export default function Workspaces({
                         }
                     >
                         <Card label="Workspaces on this server">
+                            {errors?.terminal && (
+                                <p className="mb-3 text-xs text-destructive">
+                                    {errors.terminal}
+                                </p>
+                            )}
                             {workspaces == null ? (
                                 <p className="text-sm text-muted-foreground">
                                     This server did not answer. Check that it is
@@ -353,10 +358,10 @@ function NewWorkspace({
                 </div>
                 <div className="flex items-center justify-between gap-4 sm:col-span-2">
                     <p className="text-xs leading-relaxed text-muted-foreground">
-                        The first one takes a few minutes: LaraKube builds the
-                        editor image and sends it to the server. You get a
-                        deploy key to add to the repository, so the workspace
-                        can clone and push to a branch.
+                        The first one takes a few minutes: the server downloads
+                        the workspace image. You get a deploy key to add to the
+                        repository, so the workspace can clone and push to a
+                        branch.
                     </p>
                     <Button
                         type="submit"
@@ -382,9 +387,8 @@ function WorkspaceRow({
 }: {
     workspace: Workspace;
     server: string | null;
-    editor: { url: string; apps: Record<string, number> } | null;
+    editor: { apps: Record<string, number> } | null;
 }) {
-    const editorUrl = editor?.url ?? null;
     const [label, tone] = statusTone[workspace.status];
     const data = { server };
     const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
@@ -405,27 +409,18 @@ function WorkspaceRow({
                     </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                    {workspace.status === 'running' &&
-                        (editorUrl ? (
-                            <ExternalLinkButton
-                                url={editorUrl}
-                                showIcon
-                                className={buttonClass('dark', 'sm')}
-                            >
-                                <span>Open the editor</span>
-                            </ExternalLinkButton>
-                        ) : (
-                            <Link
-                                href={openEditor(workspace.name).url}
-                                method="post"
-                                data={data}
-                                as="button"
-                                className={buttonClass('primary', 'sm')}
-                            >
-                                <ExternalLink className="size-3.5" />
-                                <span>Connect</span>
-                            </Link>
-                        ))}
+                    {workspace.status === 'running' && (
+                        <Link
+                            href={openEditor(workspace.name).url}
+                            method="post"
+                            data={data}
+                            as="button"
+                            className={buttonClass('primary', 'sm')}
+                        >
+                            <SquareTerminal className="size-3.5" />
+                            <span>Open the editor</span>
+                        </Link>
+                    )}
                     {workspace.status === 'suspended' ? (
                         <Link
                             href={resume(workspace.name).url}
@@ -459,11 +454,10 @@ function WorkspaceRow({
                     </Button>
                 </div>
             </div>
-            {editorUrl && (
+            {editor && (
                 <p className="mt-2 text-xs text-muted-foreground">
-                    The tunnel to the editor is open at{' '}
-                    <span className="font-mono">{editorUrl}</span>. It closes
-                    when you stop it in Activity.
+                    The editor opened in a terminal window. Closing the editor
+                    (Ctrl+Q) also closes the links to the app below.
                 </p>
             )}
             {editor && workspace.devPorts.length > 0 && (
@@ -487,18 +481,10 @@ function WorkspaceRow({
                 </div>
             )}
             <div className="mt-2">
-                {workspace.password && (
-                    <ListRow action={<CopyButton value={workspace.password} />}>
-                        <TwoLine
-                            title="Editor password"
-                            detail="Asked for when the editor opens"
-                        />
-                    </ListRow>
-                )}
                 <ListRow action={<CopyButton value={workspace.devCommand} />}>
                     <TwoLine
                         title="Start the app"
-                        detail={`Run this in the editor's terminal: ${workspace.devCommand}`}
+                        detail={`Run this in the editor's own terminal (Alt+\`): ${workspace.devCommand}`}
                     />
                 </ListRow>
                 <ListRow action={<CopyButton value={workspace.publicKey} />}>

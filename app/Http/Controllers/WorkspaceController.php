@@ -6,7 +6,9 @@ use App\Enums\RunKind;
 use App\Services\LaraKube\CliRunner;
 use App\Services\LaraKube\GlobalSettings;
 use App\Services\LaraKube\StackCatalog;
+use App\Services\LaraKube\ToolLocator;
 use App\Services\LaraKube\WorkspaceCatalog;
+use App\Services\TerminalLauncher;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -25,19 +27,16 @@ class WorkspaceController extends Controller
         $servers = array_values(array_filter($stacks->all() ?? [], fn (array $s): bool => ($s['context'] ?? null) !== null && $s['status'] === 'ready'));
         $chosen = $this->server($servers, $request->query('server'), fallbackToFirst: true);
 
-        $port = (int) $request->query('port');
-
         return Inertia::render('workspaces/index', [
-            'editor' => $request->query('editor') !== null && $port > 0 ? [
+            'editor' => $request->query('editor') !== null ? [
                 'workspace' => (string) $request->query('editor'),
-                'url' => "http://127.0.0.1:{$port}/",
                 // remote dev port => the port it has on this computer
                 'apps' => collect((array) $request->query('apps'))->filter(fn (mixed $local, mixed $remote): bool => is_numeric($local) && is_numeric($remote))->map(fn (mixed $local): int => (int) $local)->all(),
             ] : null,
             'servers' => array_map(fn (array $s): array => ['name' => $s['name'], 'kind' => $s['kind'], 'ip' => $s['ip'] ?? null, 'bindings' => $s['bindings'] ?? []], $servers),
             'server' => $chosen['name'] ?? null,
             'options' => Inertia::defer(fn (): ?array => $catalog->options()),
-            'workspaces' => Inertia::defer(fn (): ?array => $chosen === null ? [] : $catalog->list($this->flags($chosen), reveal: true)),
+            'workspaces' => Inertia::defer(fn (): ?array => $chosen === null ? [] : $catalog->list($this->flags($chosen))),
         ]);
     }
 
@@ -82,15 +81,17 @@ class WorkspaceController extends Controller
         return $this->act($request, $workspace, $stacks, $runner, RunKind::WorkspaceRemove, 'Delete', ['workspace:remove', '--force']);
     }
 
-    /** Starts the tunnel on a port chosen here, so the page can link to the editor without parsing the run's output. */
-    public function open(Request $request, string $workspace, StackCatalog $stacks, CliRunner $runner, WorkspaceCatalog $catalog): RedirectResponse
+    /**
+     * Opens a terminal window with the workspace's editor in it. The same command tunnels the app's dev
+     * ports, on ports chosen here so the page can link to the app; both end when the editor is closed.
+     */
+    public function open(Request $request, string $workspace, StackCatalog $stacks, WorkspaceCatalog $catalog, ToolLocator $locator, TerminalLauncher $launcher): RedirectResponse
     {
         $this->ensureEnabled();
+        abort_unless(preg_match('/^[a-z0-9]([a-z0-9-]{0,28}[a-z0-9])?$/', $workspace) === 1, 404);
 
         $server = $this->server($stacks->all() ?? [], $request->input('server'));
         abort_if($server === null, 404);
-
-        $port = $this->freePort();
 
         // The app's dev ports come from the CLI; each gets a free port here so the page can link to it.
         $found = collect($catalog->list($this->flags($server)) ?? [])->firstWhere('name', $workspace);
@@ -99,18 +100,25 @@ class WorkspaceController extends Controller
             $apps[(int) $dev['port']] = $this->freePort();
         }
 
-        $runner->start(
-            label: "Editor tunnel for {$workspace}",
-            arguments: ['workspace:open', ...$this->flags($server), '--name='.$workspace, '--port='.$port, ...array_map(fn (int $remote, int $local): string => "--app-port={$local}:{$remote}", array_keys($apps), $apps)],
-            kind: RunKind::WorkspaceOpen,
-            subject: $workspace,
-            meta: ['server' => $server['name']],
-            targetType: 'server',
-            targetName: $server['name'],
-            serverName: $server['name'],
-        );
+        $cli = $locator->find('larakube');
 
-        return to_route('workspaces.index', ['server' => $server['name'], 'editor' => $workspace, 'port' => $port, 'apps' => $apps]);
+        if ($cli === null) {
+            return back()->withErrors(['terminal' => 'The LaraKube CLI is not installed.']);
+        }
+
+        $command = implode(' ', array_map(escapeshellarg(...), [
+            $cli,
+            'workspace:open',
+            ...$this->flags($server),
+            '--name='.$workspace,
+            ...array_map(fn (int $remote, int $local): string => "--app-port={$local}:{$remote}", array_keys($apps), $apps),
+        ]));
+
+        if (! $launcher->open($command)) {
+            return back()->withErrors(['terminal' => $launcher->lastFailure() ?? 'Could not open a terminal.']);
+        }
+
+        return to_route('workspaces.index', ['server' => $server['name'], 'editor' => $workspace, 'apps' => $apps]);
     }
 
     /** @param  list<string>  $arguments */
