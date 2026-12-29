@@ -41,9 +41,10 @@ class SyncAppIconCommand extends Command
             return self::SUCCESS;
         }
 
-        $filePath = (string) $this->option('file');
-        $urlPath = (string) $this->option('url');
-        $theme = (string) ($this->option('theme') ?: 'custom');
+        $text = fn (string $name): string => is_string($value = $this->option($name)) ? $value : '';
+        $filePath = $text('file');
+        $urlPath = $text('url');
+        $theme = $text('theme') ?: 'custom';
         $force = (bool) $this->option('force');
 
         $sourceFile = null;
