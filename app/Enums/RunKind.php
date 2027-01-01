@@ -66,6 +66,7 @@ enum RunKind: string
     case ConfigureHost = 'configure-host';
     case ConfigureCi = 'configure-ci';
     case ConfigureBackingServices = 'configure-backing-services';
+    case ConnectStorage = 'connect-storage';
     case ConfigureReplicas = 'configure-replicas';
     case ConfigureAutoscale = 'configure-autoscale';
     case ConfigureResources = 'configure-resources';

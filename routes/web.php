@@ -180,6 +180,7 @@ Route::post('/projects/{project}/init', [ProjectController::class, 'init'])->nam
 Route::post('/projects/{project}/link', [ProjectController::class, 'link'])->name('projects.link');
 Route::post('/projects/{project}/host', [ProjectController::class, 'host'])->name('projects.host');
 Route::post('/projects/{project}/backing-services', [ProjectController::class, 'configureBackingServices'])->name('projects.backing-services');
+Route::post('/projects/{project}/storage', [ProjectController::class, 'connectStorage'])->name('projects.storage');
 Route::post('/projects/{project}/environment/remove', [ProjectController::class, 'removeEnvironment'])->name('projects.removeEnvironment');
 Route::post('/projects/{project}/environment/destroy', [ProjectController::class, 'destroyEnvironment'])->name('projects.destroyEnvironment');
 Route::post('/projects/{project}/ci', [ProjectController::class, 'configureCi'])->name('projects.ci');

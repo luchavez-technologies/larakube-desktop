@@ -155,6 +155,7 @@ export type RunKind =
     | 'configure-host'
     | 'configure-ci'
     | 'configure-backing-services'
+    | 'connect-storage'
     | 'configure-replicas'
     | 'configure-autoscale'
     | 'configure-resources'

@@ -11,6 +11,7 @@ import {
 import type { FormEvent, ReactNode } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import {
+    HardDriveUpload,
     Eye,
     EyeOff,
     Trash2,
@@ -59,6 +60,7 @@ import HostPicker from '@/components/host-picker';
 import DomainStatusPills from '@/components/domain-status-pills';
 import { useRightDrawerOpen } from '@/lib/right-drawer-open';
 import BackingServicesCard from '@/components/backing-services-card';
+import ConnectStorageModal from '@/components/connect-storage-modal';
 import BackingServicesPicker, {
     eligibleBackingServices,
     promptableHostServices,
@@ -1860,6 +1862,7 @@ function EnvironmentBackingServicesCard({
     onConfigureServices?: () => void;
 }) {
     const [confirmLeaveOpen, setConfirmLeaveOpen] = useState(false);
+    const [storageOpen, setStorageOpen] = useState(false);
     const [leaving, setLeaving] = useState(false);
     const [selectedServices, setSelectedServices] = useState<string[]>([]);
     const [revealed, setRevealed] = useState<BackingServices | null>(null);
@@ -2012,6 +2015,10 @@ function EnvironmentBackingServicesCard({
             service.details.some((row) => row.secret),
     );
 
+    const storageService = shown?.services.find(
+        (service) => service.kind === 'storage' && service.driver,
+    );
+
     return (
         <BackingServicesCard
             label={`Backing Services · ${currentEnv.name.toUpperCase()}`}
@@ -2045,6 +2052,30 @@ function EnvironmentBackingServicesCard({
                                   ? 'Hide passwords and keys'
                                   : 'Show passwords and keys'}
                         </button>
+                    )}
+
+                    {storageService && currentEnv.name !== 'local' && (
+                        <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => setStorageOpen(true)}
+                            className="h-7 gap-1.5 px-2.5 text-xs"
+                        >
+                            <HardDriveUpload className="size-3.5" />
+                            <span>
+                                {storageService.mode === 'managed'
+                                    ? 'Change the bucket'
+                                    : 'Keep files in your own bucket'}
+                            </span>
+                        </Button>
+                    )}
+                    {storageOpen && (
+                        <ConnectStorageModal
+                            projectId={project.id}
+                            environment={currentEnv.name}
+                            onClose={() => setStorageOpen(false)}
+                        />
                     )}
 
                     {/* Plex Commons Status & Action Banner */}

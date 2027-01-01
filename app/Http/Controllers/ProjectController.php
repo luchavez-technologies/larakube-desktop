@@ -1001,6 +1001,35 @@ class ProjectController extends Controller
         );
     }
 
+    /** Keep an environment's files in an S3-compatible bucket outside its server. The CLI checks the bucket and copies the files. */
+    public function connectStorage(Request $request, Project $project, CliRunner $runner): RedirectResponse
+    {
+        $validated = $request->validate([
+            'environment' => ['required', 'string', 'alpha_dash', 'not_in:local'],
+            'endpoint' => ['required', 'url:https', 'max:255'],
+            'bucket' => ['required', 'string', 'max:63', 'regex:/^[a-z0-9][a-z0-9.-]+[a-z0-9]$/'],
+            'access_key' => ['required', 'string', 'max:255', 'regex:/^\S+$/'],
+            'secret_key' => ['required', 'string', 'max:255'],
+            'public_url' => ['nullable', 'url:https', 'max:255'],
+        ]);
+
+        $environment = $validated['environment'];
+        $args = ['storage:connect', $environment, "--endpoint={$validated['endpoint']}", "--bucket={$validated['bucket']}", "--access-key={$validated['access_key']}"];
+        if (filled($validated['public_url'] ?? null)) {
+            $args[] = "--public-url={$validated['public_url']}";
+        }
+
+        return $this->run(
+            $runner,
+            $project,
+            RunKind::ConnectStorage,
+            "Move the files of {$this->name($project)} ({$environment}) to {$validated['bucket']}",
+            $args,
+            $environment,
+            ['LARAKUBE_STORAGE_SECRET_KEY' => $validated['secret_key']],
+        );
+    }
+
     public function host(Request $request, Project $project, CliRunner $runner): RedirectResponse
     {
         $validated = $request->validate([
@@ -2068,7 +2097,7 @@ class ProjectController extends Controller
             return 'local';
         }
 
-        if (in_array($run->kind, [RunKind::DeployApp, RunKind::LinkServer, RunKind::ConfigureHost, RunKind::ConfigureBackingServices, RunKind::ConfigureCi, RunKind::ConfigureReplicas, RunKind::ConfigureAutoscale, RunKind::ConfigureResources, RunKind::DotenvPush, RunKind::DotenvPull], true)) {
+        if (in_array($run->kind, [RunKind::DeployApp, RunKind::LinkServer, RunKind::ConfigureHost, RunKind::ConfigureBackingServices, RunKind::ConnectStorage, RunKind::ConfigureCi, RunKind::ConfigureReplicas, RunKind::ConfigureAutoscale, RunKind::ConfigureResources, RunKind::DotenvPush, RunKind::DotenvPull], true)) {
             return 'production';
         }
 
@@ -2077,8 +2106,9 @@ class ProjectController extends Controller
 
     /**
      * @param  list<string>  $arguments
+     * @param  array<string, string>  $secretEnvironment  credentials passed by env, never stored on the Run
      */
-    private function run(CliRunner $runner, Project $project, RunKind $kind, string $label, array $arguments, ?string $environment = null): RedirectResponse
+    private function run(CliRunner $runner, Project $project, RunKind $kind, string $label, array $arguments, ?string $environment = null, array $secretEnvironment = []): RedirectResponse
     {
         abort_unless($project->existsOnHost(), 404);
 
@@ -2093,6 +2123,7 @@ class ProjectController extends Controller
         $run = $runner->start(
             label: $label,
             arguments: $arguments,
+            secretEnvironment: $secretEnvironment,
             kind: $kind,
             subject: "project:{$project->id}",
             meta: $meta,

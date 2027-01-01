@@ -2191,6 +2191,27 @@ test('saving backing services passes external services, and clears them when non
     File::deleteDirectory($sandbox['home']);
 });
 
+test('files move to an outside bucket, and its secret never lands on the command line or the run', function () {
+    $sandbox = projectsSandbox();
+    $project = Project::create(['path' => $sandbox['app']]);
+    $fake = ChildProcess::fake();
+    $form = ['environment' => 'staging', 'endpoint' => 'https://abc.r2.cloudflarestorage.com', 'bucket' => 'shop-files', 'access_key' => 'key-id', 'secret_key' => 'not-for-show', 'public_url' => 'https://files.example.com'];
+
+    $this->post(route('projects.storage', $project), ['environment' => 'local'] + $form)->assertSessionHasErrors('environment');
+    $this->post(route('projects.storage', $project), ['endpoint' => 'http://plain.example.com'] + $form)->assertSessionHasErrors('endpoint');
+    expect(Run::count())->toBe(0);
+
+    $this->post(route('projects.storage', $project), $form)->assertRedirect();
+
+    $fake->assertStarted(fn (array|string $cmd, string $alias, ?string $cwd, mixed ...$rest): bool => array_slice($cmd, 4) === [
+        "{$sandbox['bin']}/larakube", 'storage:connect', 'staging', '--endpoint=https://abc.r2.cloudflarestorage.com', '--bucket=shop-files', '--access-key=key-id', '--public-url=https://files.example.com', '--no-interaction',
+    ] && $cwd === $sandbox['app'] && str_contains((string) json_encode($rest), 'not-for-show'));
+    expect(Run::sole()->kind)->toBe(RunKind::ConnectStorage)
+        ->and((string) json_encode(Run::sole()->getAttributes()))->not->toContain('not-for-show');
+
+    File::deleteDirectory($sandbox['home']);
+});
+
 test('up refuses a cloud environment, which it would otherwise build on this computer', function () {
     $sandbox = projectsSandbox();
     $project = Project::create(['path' => $sandbox['app']]);
